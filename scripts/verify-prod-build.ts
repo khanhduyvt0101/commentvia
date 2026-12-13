@@ -3,11 +3,11 @@ import { join, relative } from "node:path";
 import {
 	productionApiBaseUrl,
 	productionAppBaseUrl,
-} from "../apps/util/src/index";
+} from "../packages/util/lib/index";
 
 const workspaceRoot = new URL("..", import.meta.url).pathname;
-const websiteDist = join(workspaceRoot, "apps/website/dist");
-const appClientDist = join(workspaceRoot, "apps/spa/build/client");
+const websiteDist = join(workspaceRoot, "packages/website/dist");
+const appClientDist = join(workspaceRoot, "packages/client/build/client");
 const devOriginPattern = /https?:\/\/localhost:4141[0-2]|localhost:4141[0-2]/;
 const args = new Set(process.argv.slice(2));
 const verifyWebsite = args.size === 0 || args.has("--website");
@@ -57,7 +57,10 @@ async function assertNoDevOrigins(dir: string) {
 
 async function verifyWebsiteBuild() {
 	const files = await listFiles(websiteDist);
-	const htmlFiles = files.filter((file) => file.endsWith(".html"));
+	// 404.html is the static error page copied from the old Pages site (no app bundle).
+	const htmlFiles = files.filter(
+		(file) => file.endsWith(".html") && file !== join(websiteDist, "404.html"),
+	);
 	assert(htmlFiles.length > 0, "Website build did not produce HTML files");
 
 	for (const file of htmlFiles) {

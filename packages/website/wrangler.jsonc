@@ -1,0 +1,55 @@
+/**
+ * Wrangler configuration of the website Worker `commentvia-web` (https://commentvia.com and https://www.commentvia.com,
+ * both serving the same files as the Cloudflare Pages project `commentvia-website` did). The site is the Vite static
+ * build in `dist/` (per-locale pages from scripts/generate-seo.ts); `workers/app.ts` answers `/healthz` and hands every
+ * other path to the assets (`_headers`, `404.html`, `/en` -> `/en/` like Pages).
+ * Environments are named: `env.production` and `env.preview` (scripts/lib/worker-config.ts derives a slot's name and
+ * host; `bun run preview <slot> --workers-dev <subdomain>` uses workers.dev, no DNS change). The top level has no
+ * `main`, so a command without an environment has nothing to deploy. No bindings besides the assets, no secrets.
+ */
+{
+	"$schema": "../../node_modules/wrangler/config-schema.json",
+	"name": "commentvia-web",
+	// The Cloudflare login sees several accounts; without this, non-interactive deploys stop and ask.
+	"account_id": "4619630cc2fa4da9fb7919dc1bc36889",
+	"compatibility_date": "2026-10-23",
+	"workers_dev": false,
+	"observability": { "enabled": true },
+	"assets": {
+		"directory": "./dist",
+		"binding": "ASSETS",
+		"html_handling": "auto-trailing-slash",
+		"not_found_handling": "404-page",
+		// The Worker runs first for pages (not hashed assets) so the trailing-slash redirect is 308, as on Pages.
+		"run_worker_first": ["/*", "!/assets/*"]
+	},
+	"env": {
+		"production": {
+			"name": "commentvia-web",
+			"main": "./workers/app.ts",
+			"routes": [
+				{ "pattern": "commentvia.com", "custom_domain": true },
+				{ "pattern": "www.commentvia.com", "custom_domain": true }
+			],
+			"vars": {
+				"APP_ENV": "production",
+				"APP_RELEASE": "dev",
+				"WEBSITE_URL": "https://commentvia.com"
+			},
+			"version_metadata": { "binding": "CF_VERSION_METADATA" }
+		},
+		"preview": {
+			"name": "commentvia-web-staging",
+			"main": "./workers/app.ts",
+			"routes": [
+				{ "pattern": "staging.commentvia.com", "custom_domain": true }
+			],
+			"vars": {
+				"APP_ENV": "preview",
+				"APP_RELEASE": "dev",
+				"WEBSITE_URL": "https://staging.commentvia.com"
+			},
+			"version_metadata": { "binding": "CF_VERSION_METADATA" }
+		}
+	}
+}

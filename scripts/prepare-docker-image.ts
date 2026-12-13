@@ -3,21 +3,21 @@ import { mkdir, rm } from "node:fs/promises";
 import { resolve } from "node:path";
 
 const monorepoRoot = resolve(import.meta.dirname, "..");
-const appsDir = resolve(monorepoRoot, "apps");
-const apiRoot = resolve(appsDir, "api");
+const packagesDir = resolve(monorepoRoot, "packages");
+const apiRoot = resolve(packagesDir, "server");
 const packageJson = await Bun.file(`${apiRoot}/package.json`).json();
 
 const imageId = "commentvia-api";
-const serverDirName = "api";
+const serverDirName = "server";
 
 async function findWorkspacePackageDir(packageName: string) {
 	for await (const packagePath of new Bun.Glob("*/package.json").scan({
-		cwd: appsDir,
+		cwd: packagesDir,
 		onlyFiles: true,
 	})) {
-		const candidate = await Bun.file(resolve(appsDir, packagePath)).json();
+		const candidate = await Bun.file(resolve(packagesDir, packagePath)).json();
 		if (candidate.name === packageName) {
-			return resolve(appsDir, packagePath.replace("/package.json", ""));
+			return resolve(packagesDir, packagePath.replace("/package.json", ""));
 		}
 	}
 
@@ -85,6 +85,21 @@ for (const packageDir of workspacePackageDirs) {
 		`${monorepoRoot}/${packageDir}/package.json`,
 	).json();
 	const { devDependencies, scripts, ...installPackageJson } = pkg;
+	// Workspace dependencies outside the image (kit modules under kit/core, type-only imports) are not installed.
+	if (installPackageJson.dependencies) {
+		installPackageJson.dependencies = Object.fromEntries(
+			await Promise.all(
+				Object.entries(
+					installPackageJson.dependencies as Record<string, string>,
+				).map(async ([name, version]) =>
+					!version.startsWith("workspace:") ||
+					(await findWorkspacePackageDir(name))
+						? [name, version]
+						: [],
+				),
+			).then((entries) => entries.filter((entry) => entry.length === 2)),
+		);
+	}
 	await Bun.write(
 		`${apiRoot}/dist/docker/installer/${packageDir}/package.json`,
 		`${JSON.stringify(
@@ -101,7 +116,6 @@ await Bun.$`bun install --lockfile-only`.cwd(
 );
 
 await Bun.$`cp ${monorepoRoot}/tsconfig.base.json ${apiRoot}/dist/docker/runner/tsconfig.base.json`;
-await Bun.$`cp ${monorepoRoot}/tsconfig.json ${apiRoot}/dist/docker/runner/tsconfig.json`;
 
 for (const packageDir of workspacePackageDirs) {
 	await mkdir(`${apiRoot}/dist/docker/runner/${packageDir}`, {
@@ -115,9 +129,11 @@ for (const packageDir of workspacePackageDirs) {
 		await Bun.$`cp ${tsconfigPath} ${apiRoot}/dist/docker/runner/${packageDir}/tsconfig.json`;
 	}
 
-	const srcPath = `${monorepoRoot}/${packageDir}/src`;
-	if (existsSync(srcPath)) {
-		await Bun.$`cp -r ${srcPath} ${apiRoot}/dist/docker/runner/${packageDir}/src`;
+	for (const sourceDir of ["src", "lib"]) {
+		const sourcePath = `${monorepoRoot}/${packageDir}/${sourceDir}`;
+		if (existsSync(sourcePath)) {
+			await Bun.$`cp -r ${sourcePath} ${apiRoot}/dist/docker/runner/${packageDir}/${sourceDir}`;
+		}
 	}
 
 	const drizzlePath = `${monorepoRoot}/${packageDir}/drizzle`;
@@ -139,12 +155,14 @@ ARG SENTRY_DSN=""
 ARG SENTRY_RELEASE=""
 ARG SENTRY_DIST=""
 ARG SENTRY_ENVIRONMENT=""
+ARG APP_RELEASE=""
 
 ENV NODE_ENV=production \\
     SENTRY_DSN=\${SENTRY_DSN} \\
     SENTRY_RELEASE=\${SENTRY_RELEASE} \\
     SENTRY_DIST=\${SENTRY_DIST} \\
-    SENTRY_ENVIRONMENT=\${SENTRY_ENVIRONMENT}
+    SENTRY_ENVIRONMENT=\${SENTRY_ENVIRONMENT} \\
+    APP_RELEASE=\${APP_RELEASE}
 
 RUN apt-get update \\
   && apt-get install -y --no-install-recommends curl ca-certificates \\
@@ -159,7 +177,7 @@ RUN bun install --frozen-lockfile --production && bun pm cache rm
 COPY --chown=bun:bun runner/ .
 
 USER bun
-WORKDIR /workspace/apps/${serverDirName}
+WORKDIR /workspace/packages/${serverDirName}
 EXPOSE 41412
 HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \\
   CMD curl -f http://localhost:\${PORT:-41412}/health || exit 1
@@ -180,5 +198,5 @@ if (process.env.GITHUB_OUTPUT) {
 }
 
 console.log(
-	`Docker context: apps/api/dist/${imageId}_${packageJson.version}_docker.tar.gz`,
+	`Docker context: packages/server/dist/${imageId}_${packageJson.version}_docker.tar.gz`,
 );

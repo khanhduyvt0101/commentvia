@@ -1,0 +1,21 @@
+{
+	"extends": "../../tsconfig.base.json",
+	"compilerOptions": {
+		"jsx": "react-jsx",
+		"lib": ["DOM", "DOM.Iterable", "ES2024"],
+		"noEmit": true,
+		"resolveJsonModule": true,
+		"types": ["vite/client", "bun"],
+		"rootDirs": [".", "./.react-router/types"],
+		"paths": {
+			"@/*": ["./app/*"]
+		}
+	},
+	"include": [
+		"app",
+		"test",
+		".react-router/types/**/*",
+		"react-router.config.ts",
+		"vite.config.ts"
+	]
+}

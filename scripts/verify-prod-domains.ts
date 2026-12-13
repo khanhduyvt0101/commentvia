@@ -2,7 +2,7 @@ import {
 	productionApiBaseUrl,
 	productionAppBaseUrl,
 	productionWebsiteBaseUrl,
-} from "../apps/util/src/index";
+} from "../packages/util/lib/index";
 
 const devOriginPattern = /https?:\/\/localhost:4141[0-2]|localhost:4141[0-2]/;
 

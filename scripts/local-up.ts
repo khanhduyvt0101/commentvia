@@ -47,10 +47,12 @@ try {
 	console.log(`[local-up] Postgres ready on localhost:${pgPort}`);
 	await ensurePostgresDatabase();
 	console.log("[local-up] Running Better Auth migrations");
-	await Bun.$`bun --filter @commentvia/api db:migrate`.cwd(workspaceRoot).env({
-		...process.env,
-		DATABASE_URL: databaseUrl,
-	});
+	await Bun.$`bun --filter @commentvia/server db:migrate`
+		.cwd(workspaceRoot)
+		.env({
+			...process.env,
+			DATABASE_URL: databaseUrl,
+		});
 
 	console.log("");
 	console.log("[local-up] Local dependencies are ready");

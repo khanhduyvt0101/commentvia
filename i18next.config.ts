@@ -5,15 +5,15 @@ const locales = ["en", "vi", "es", "zh", "hi", "ar", "pt", "fr", "de", "ja"];
 export default defineConfig({
 	locales,
 	extract: {
-		input: ["apps/spa/app/**/*.{ts,tsx}"],
+		input: ["packages/client/app/**/*.{ts,tsx}"],
 		ignore: [
 			"**/node_modules/**",
 			"**/.react-router/**",
-			"apps/spa/app/components/ui/**",
-			"apps/spa/app/locales/**",
-			"apps/spa/app/types/**",
+			"packages/client/app/components/ui/**",
+			"packages/client/app/locales/**",
+			"packages/client/app/types/**",
 		],
-		output: "apps/spa/app/locales/{{language}}/{{namespace}}.json",
+		output: "packages/client/app/locales/{{language}}/{{namespace}}.json",
 		defaultNS: "translation",
 		keySeparator: ".",
 		nsSeparator: ":",
@@ -43,9 +43,9 @@ export default defineConfig({
 		ignoredTags: ["code", "pre"],
 	},
 	types: {
-		input: "apps/spa/app/locales/en/*.json",
-		basePath: "apps/spa/app/locales/en",
-		output: "apps/spa/app/types/i18next.d.ts",
-		resourcesFile: "apps/spa/app/types/resources.d.ts",
+		input: "packages/client/app/locales/en/*.json",
+		basePath: "packages/client/app/locales/en",
+		output: "packages/client/app/types/i18next.d.ts",
+		resourcesFile: "packages/client/app/types/resources.d.ts",
 	},
 });

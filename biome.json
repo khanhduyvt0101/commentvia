@@ -1,25 +1,47 @@
 {
-	"files": {
-		"includes": [
-			"**",
-			"!!**/build",
-			"!!**/dist",
-			"!!**/.react-router",
-			"!!**/.tsc",
-			"!!**/*.tsbuildinfo",
-			"!!**/node_modules"
-		]
-	},
-	"css": {
-		"parser": {
-			"tailwindDirectives": true
-		}
-	},
-	"linter": {
-		"rules": {
-			"suspicious": {
-				"noArrayIndexKey": "off"
-			}
-		}
-	}
+  "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+  "extends": ["./kit/core/config/biome.base.json"],
+  "vcs": {
+    "enabled": true,
+    "clientKind": "git",
+    "useIgnoreFile": true
+  },
+  "files": {
+    "includes": ["**", "!**/*.md", "!**/*.mdx", "!kit/core", "!.agents", "!.kit", "!.claude"]
+  },
+  "assist": {
+    "actions": {
+      "source": {
+        "organizeImports": "off"
+      }
+    }
+  },
+  "overrides": [
+    {
+      "includes": [
+        "packages/contract/**",
+        "packages/api-client/**",
+        "packages/server/**",
+        "packages/client/**",
+        "packages/website/**",
+        "packages/util/lib/index.ts",
+        "packages/util/test/**",
+        "scripts/**",
+        "i18next.config.ts",
+        "tsconfig.base.json",
+        "package.json"
+      ],
+      "formatter": {
+        "indentStyle": "tab",
+        "lineWidth": 80
+      },
+      "linter": {
+        "rules": {
+          "suspicious": {
+            "noArrayIndexKey": "off"
+          }
+        }
+      }
+    }
+  ]
 }

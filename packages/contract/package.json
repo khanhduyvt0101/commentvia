@@ -1,0 +1,17 @@
+{
+	"name": "@commentvia/contract",
+	"version": "0.1.0",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"typecheck": "tsc --noEmit -p tsconfig.json"
+	},
+	"exports": {
+		".": "./src/index.ts"
+	},
+	"dependencies": {
+		"@orpc/contract": "1.14.6",
+		"zod": "4.4.3"
+	},
+	"description": "CommentVia oRPC contract (zod) shared by the API and its callers"
+}
