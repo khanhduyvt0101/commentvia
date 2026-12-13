@@ -4,6 +4,7 @@
  * database instead. Binaries come from PG_BIN, Homebrew's postgresql@17 or PATH. The cluster is stopped and
  * deleted when the run exits. Env is pinned to local mode so a shell with production VITE_* values cannot leak in.
  */
+import { afterAll } from "bun:test";
 import { existsSync, mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -103,13 +104,22 @@ export const testDatabaseUrl = (() => {
 		"-w",
 		"start",
 	]);
-	process.on("exit", () => {
+	let stopped = false;
+	const stop = () => {
+		if (stopped) {
+			return;
+		}
+		stopped = true;
 		Bun.spawnSync(
 			[pgBin("pg_ctl"), "-D", join(dir, "data"), "-m", "immediate", "stop"],
 			{ env: pgEnv },
 		);
 		rmSync(dir, { force: true, recursive: true });
-	});
+	};
+	// `afterAll` in a preload runs once after the last test file (bun test fires no `exit` event on a normal
+	// end, which left clusters running); `exit` still covers an interrupted run.
+	afterAll(stop);
+	process.on("exit", stop);
 	run([
 		pgBin("createdb"),
 		"-h",
