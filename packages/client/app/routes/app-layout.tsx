@@ -28,6 +28,7 @@ import {
 	DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Separator } from "@/components/ui/separator";
+import { identifyUser, resetUser } from "@/lib/telemetry";
 import {
 	Sheet,
 	SheetContent,
@@ -54,6 +55,7 @@ export async function clientLoader({ request }: { request: Request }) {
 		throw redirect(`/auth/sign-in?redirectTo=${encodeURIComponent(next)}`);
 	}
 
+	identifyUser(session.data.user.id);
 	return { user: session.data.user };
 }
 
@@ -170,6 +172,7 @@ function AccountMenu() {
 					<DropdownMenuItem
 						onSelect={async () => {
 							await authClient.signOut();
+							resetUser();
 							navigate("/auth/sign-in");
 						}}
 					>

@@ -9,6 +9,9 @@ and the 308 trailing-slash redirect. `public/404.html` and `public/_headers` mat
   never move them.
 - Scripts here deploy both Workers (website + app): `bun run preview <slot> [--workers-dev khanhduyvt0101]`,
   `bun run deploy:production [--dry-run]`, `bun run smoke production|<slot>`. The API is not deployed from here.
+- Telemetry: kit watch only (`src/telemetry.ts`, app `app/lib/telemetry.ts`). A production deploy bakes the watch host
+  and key from the login Keychain (`watch-ingest-host`, `watch-ingest-key-commentvia`) and stops without them. No
+  third-party analytics; Cloudflare Web Analytics (zone RUM) is off and must stay off.
 
 ## Essential flows
 

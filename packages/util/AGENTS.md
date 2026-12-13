@@ -6,8 +6,8 @@ Shared by every package: zod schemas, origins and pure functions. No I/O, no Rea
   (`getDefault*BaseUrl`, `isLive`/`isLocal` from `VITE_*`/`COMMENTVIA_LOCAL`/`NODE_ENV`), keyword rules and
   `findMatchingRule` (comment -> DM rule).
 - `lib/product.ts`, `lib/hosts.ts`: product identity and deploy hosts, used by the website/app deploy scripts.
-- `lib/api.ts`, `lib/plans.ts`, `lib/events.ts`, `lib/attribution.ts`: kit template files, unused by CommentVia
-  (`.kit/customizations.md`); `lib/events.ts` is still where an event goes first if telemetry is turned on.
+- `lib/events.ts`: the event catalogue typing `track` in the website, app and API telemetry seams (kit watch).
+- `lib/api.ts`, `lib/plans.ts`, `lib/attribution.ts`: kit template files, unused by CommentVia (`.kit/customizations.md`).
 - Check: `bun run typecheck`, `bun test`.
 
 ## Essential flows

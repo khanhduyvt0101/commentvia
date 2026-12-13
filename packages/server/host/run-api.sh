@@ -39,6 +39,10 @@ optional META_APP_SECRET commentvia-meta-app-secret
 optional META_PAGE_ACCESS_TOKEN commentvia-meta-page-access-token
 optional GOOGLE_CLIENT_ID commentvia-google-client-id
 optional GOOGLE_CLIENT_SECRET commentvia-google-client-secret
+# Kit watch (self-hosted errors and events): the ingest base URL and this product's write-only ingest key. Without
+# either one, telemetry stays off (src/telemetry.ts).
+optional WATCH_HOST watch-ingest-host
+optional WATCH_KEY watch-ingest-key-commentvia
 
 export NODE_ENV=production APP_ENV="${APP_ENV:-production}"
 export HOST="${HOST:-127.0.0.1}" PORT="${PORT:-41412}"

@@ -1,10 +1,14 @@
 import { handleRequest } from "./app";
 import { prepareDatabase } from "./db/migrations";
+import { captureHandled, startTelemetry } from "./telemetry";
+
+startTelemetry();
 
 try {
 	await prepareDatabase();
 	console.log("Database schema is ready.");
 } catch (error) {
+	captureHandled(error, { where: "prepare_database" });
 	console.warn(
 		"Database setup was skipped. Start Postgres with `docker compose up -d postgres`, run `bun --filter @commentvia/server db:migrate`, and restart the API.",
 	);
@@ -17,6 +21,12 @@ const server = Bun.serve({
 	hostname: process.env.HOST || undefined,
 	port: Number(process.env.PORT ?? 41412),
 	fetch: handleRequest,
+	// The one capture point for errors that escape a request (tracking.md rule 7); the answer stays a plain 500.
+	error(error) {
+		captureHandled(error, { where: "request" });
+		console.error(error);
+		return new Response("Internal Server Error", { status: 500 });
+	},
 });
 
 console.log(

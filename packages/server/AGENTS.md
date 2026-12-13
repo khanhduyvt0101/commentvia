@@ -16,7 +16,9 @@ Bun HTTP server on Postgres 17 + Drizzle, run on the owner's Mac mini by the Lau
 - Secrets (Keychain service names, never in git or files): `commentvia-db-password` (`DATABASE_URL`, Homebrew
   `postgresql@17` on 127.0.0.1:5432, db/role `commentvia`), `commentvia-better-auth-secret`, and optional
   `commentvia-meta-webhook-verify-token`, `commentvia-meta-app-id`/`-secret`, `commentvia-meta-page-access-token`,
-  `commentvia-google-client-id`/`-secret`. Missing optional ones only turn that provider off.
+  `commentvia-google-client-id`/`-secret`, and the kit watch pair `watch-ingest-host` + `watch-ingest-key-commentvia`
+  (`WATCH_HOST`/`WATCH_KEY`; `src/telemetry.ts` is the only file importing the SDK). Missing optional ones only turn
+  that provider off.
 - Release: `bun run release:api --dry-run`, then without the flag from a clean `main` on the Mac mini (gate deploy,
   install, migrate, switch, restart, health; a failed local health check switches back by itself). Rollback:
   `bun run release:api --rollback` (swaps `current` and `previous`). Before a release with a new migration:
