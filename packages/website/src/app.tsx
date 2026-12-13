@@ -69,7 +69,7 @@ const legalDocuments: Record<LegalPage, LegalDocument> = {
 		title: "Privacy Policy",
 		description:
 			"How CommentVia collects, uses, shares, retains, and protects information for the CommentVia website and app.",
-		lastUpdated: "June 28, 2026",
+		lastUpdated: "December 13, 2026",
 		intro: [
 			"This Privacy Policy explains how CommentVia collects and uses information when you visit our website, create an account, connect creator-commerce workflows, or use our comment-to-DM automation tools.",
 			"We wrote this notice to be clear about the categories of information we handle, the reasons we use it, the services we rely on, and the choices available to you.",
@@ -113,6 +113,7 @@ const legalDocuments: Record<LegalPage, LegalDocument> = {
 				title: "Cookies and Similar Technologies",
 				body: [
 					"We use cookies and similar technologies for authentication, security, preferences, analytics, and product diagnostics. You can control cookies through your browser, but disabling some cookies may prevent the app from working correctly.",
+					"Product analytics and error diagnostics (pages viewed, feature events, errors, and performance) are collected only on our production website and app and are processed by our own self-hosted service. We use no third-party analytics, advertising, or session-recording tools, we do not store your IP address, and we respect your browser's Do Not Track setting.",
 				],
 			},
 			{
@@ -296,7 +297,7 @@ const legalDocumentsByLanguage: Partial<
 			title: "Chính sách quyền riêng tư",
 			description:
 				"Cách CommentVia thu thập, sử dụng, chia sẻ, lưu giữ và bảo vệ thông tin cho website và ứng dụng CommentVia.",
-			lastUpdated: "Ngày 28 tháng 6 năm 2026",
+			lastUpdated: "Ngày 13 tháng 12 năm 2026",
 			intro: [
 				"Chính sách quyền riêng tư này giải thích cách CommentVia thu thập và sử dụng thông tin khi bạn truy cập website của chúng tôi, tạo tài khoản, kết nối các quy trình creator-commerce hoặc sử dụng công cụ tự động hóa từ bình luận đến DM của chúng tôi.",
 				"Chúng tôi soạn thông báo này để nêu rõ các danh mục thông tin chúng tôi xử lý, lý do chúng tôi sử dụng thông tin đó, các dịch vụ chúng tôi dựa vào và những lựa chọn dành cho bạn.",
@@ -340,6 +341,7 @@ const legalDocumentsByLanguage: Partial<
 					title: "Cookie và các công nghệ tương tự",
 					body: [
 						"Chúng tôi sử dụng cookie và các công nghệ tương tự cho mục đích xác thực, bảo mật, tùy chọn, phân tích và chẩn đoán sản phẩm. Bạn có thể kiểm soát cookie thông qua trình duyệt, nhưng việc tắt một số cookie có thể khiến ứng dụng không hoạt động đúng cách.",
+						"Dữ liệu phân tích sản phẩm và chẩn đoán lỗi (trang đã xem, sự kiện tính năng, lỗi và hiệu năng) chỉ được thu thập trên website và ứng dụng chính thức, và được xử lý bởi dịch vụ do chính chúng tôi tự vận hành. Chúng tôi không dùng công cụ phân tích, quảng cáo hay ghi lại phiên của bên thứ ba, không lưu địa chỉ IP của bạn và tôn trọng thiết lập Do Not Track của trình duyệt.",
 					],
 				},
 				{
@@ -518,7 +520,7 @@ const legalDocumentsByLanguage: Partial<
 			title: "Política de privacidad",
 			description:
 				"Cómo CommentVia recopila, usa, comparte, conserva y protege la información del sitio web y la app de CommentVia.",
-			lastUpdated: "28 de junio de 2026",
+			lastUpdated: "13 de diciembre de 2026",
 			intro: [
 				"Esta Política de privacidad explica cómo CommentVia recopila y usa información cuando visitas nuestro sitio web, creas una cuenta, conectas flujos de trabajo de comercio para creadores o usas nuestras herramientas de automatización de comentarios a DM.",
 				"Redactamos este aviso para explicar con claridad las categorías de información que tratamos, los motivos por los que la usamos, los servicios en los que nos apoyamos y las opciones disponibles para ti.",
@@ -562,6 +564,7 @@ const legalDocumentsByLanguage: Partial<
 					title: "Cookies y tecnologías similares",
 					body: [
 						"Usamos cookies y tecnologías similares para autenticación, seguridad, preferencias, analíticas y diagnósticos del producto. Puedes controlar las cookies desde tu navegador, pero desactivar algunas cookies puede impedir que la app funcione correctamente.",
+						"Las analíticas del producto y los diagnósticos de errores (páginas vistas, eventos de funciones, errores y rendimiento) se recopilan solo en nuestro sitio web y app de producción y los procesa nuestro propio servicio autoalojado. No usamos herramientas de analítica, publicidad ni grabación de sesiones de terceros, no almacenamos tu dirección IP y respetamos la opción Do Not Track de tu navegador.",
 					],
 				},
 				{
@@ -740,7 +743,7 @@ const legalDocumentsByLanguage: Partial<
 			title: "隐私政策",
 			description:
 				"CommentVia 如何为 CommentVia 网站和应用收集、使用、共享、保留和保护信息。",
-			lastUpdated: "2026年6月28日",
+			lastUpdated: "2026年12月13日",
 			intro: [
 				"本隐私政策说明当您访问我们的网站、创建账户、连接创作者电商工作流，或使用我们的评论转 DM 自动化工具时，CommentVia 如何收集和使用信息。",
 				"我们撰写本声明，旨在清晰说明我们处理的信息类别、使用信息的原因、所依赖的服务，以及您可作出的选择。",
@@ -784,6 +787,7 @@ const legalDocumentsByLanguage: Partial<
 					title: "Cookie 和类似技术",
 					body: [
 						"我们使用 Cookie 和类似技术用于身份验证、安全、偏好设置、分析和产品诊断。您可以通过浏览器控制 Cookie，但禁用某些 Cookie 可能会导致应用无法正常运行。",
+						"产品分析和错误诊断数据（浏览的页面、功能事件、错误和性能）仅在我们的正式网站和应用中收集，并由我们自行托管的服务处理。我们不使用任何第三方分析、广告或会话录制工具，不存储您的 IP 地址，并尊重浏览器的“请勿跟踪”（Do Not Track）设置。",
 					],
 				},
 				{
@@ -962,7 +966,7 @@ const legalDocumentsByLanguage: Partial<
 			title: "गोपनीयता नीति",
 			description:
 				"CommentVia वेबसाइट और ऐप के लिए CommentVia जानकारी कैसे एकत्र करता है, उसका उपयोग, साझा, संग्रहण और सुरक्षा कैसे करता है।",
-			lastUpdated: "28 जून, 2026",
+			lastUpdated: "13 दिसंबर, 2026",
 			intro: [
 				"यह गोपनीयता नीति बताती है कि जब आप हमारी वेबसाइट पर जाते हैं, खाता बनाते हैं, creator-commerce workflows कनेक्ट करते हैं, या हमारे comment-to-DM automation tools का उपयोग करते हैं, तो CommentVia जानकारी कैसे एकत्र करता है और उसका उपयोग कैसे करता है।",
 				"हमने यह सूचना इसलिए लिखी है ताकि हम जिन जानकारी श्रेणियों को संभालते हैं, उनका उपयोग करने के कारण, जिन सेवाओं पर हम निर्भर करते हैं, और आपके लिए उपलब्ध विकल्पों के बारे में स्पष्ट रहें।",
@@ -1006,6 +1010,7 @@ const legalDocumentsByLanguage: Partial<
 					title: "Cookies और समान Technologies",
 					body: [
 						"हम authentication, security, preferences, analytics, और product diagnostics के लिए cookies और समान technologies का उपयोग करते हैं। आप अपने browser के माध्यम से cookies नियंत्रित कर सकते हैं, लेकिन कुछ cookies को disable करने से app सही ढंग से काम नहीं कर सकता।",
+						"Product analytics और error diagnostics (देखे गए pages, feature events, errors और performance) केवल हमारी production website और app पर एकत्र किए जाते हैं और हमारी अपनी self-hosted service द्वारा process किए जाते हैं। हम किसी third-party analytics, advertising या session-recording tool का उपयोग नहीं करते, आपका IP address संग्रहीत नहीं करते, और आपके browser की Do Not Track setting का सम्मान करते हैं।",
 					],
 				},
 				{
@@ -1184,7 +1189,7 @@ const legalDocumentsByLanguage: Partial<
 			title: "سياسة الخصوصية",
 			description:
 				"كيف يجمع CommentVia المعلومات ويستخدمها ويشاركها ويحتفظ بها ويحميها لموقع CommentVia وتطبيقه.",
-			lastUpdated: "28 يونيو 2026",
+			lastUpdated: "13 ديسمبر 2026",
 			intro: [
 				"توضح سياسة الخصوصية هذه كيف يجمع CommentVia المعلومات ويستخدمها عند زيارتك لموقعنا الإلكتروني، أو إنشاء حساب، أو ربط سير عمل تجارة صنّاع المحتوى، أو استخدام أدوات الأتمتة من التعليقات إلى DM.",
 				"كتبنا هذا الإشعار لنوضّح فئات المعلومات التي نتعامل معها، والأسباب التي نستخدمها من أجلها، والخدمات التي نعتمد عليها، والخيارات المتاحة لك.",
@@ -1228,6 +1233,7 @@ const legalDocumentsByLanguage: Partial<
 					title: "ملفات تعريف الارتباط والتقنيات المماثلة",
 					body: [
 						"نستخدم ملفات تعريف الارتباط والتقنيات المماثلة للمصادقة، والأمان، والتفضيلات، والتحليلات، وتشخيصات المنتج. يمكنك التحكم في ملفات تعريف الارتباط من خلال متصفحك، لكن تعطيل بعض ملفات تعريف الارتباط قد يمنع التطبيق من العمل بشكل صحيح.",
+						"تُجمع تحليلات المنتج وتشخيصات الأخطاء (الصفحات التي تمت مشاهدتها وأحداث الميزات والأخطاء والأداء) فقط على موقعنا وتطبيقنا الرسميين، وتعالجها خدمة نستضيفها بأنفسنا. لا نستخدم أي أدوات تحليلات أو إعلانات أو تسجيل جلسات تابعة لجهات خارجية، ولا نخزّن عنوان IP الخاص بك، ونحترم إعداد عدم التتبع (Do Not Track) في متصفحك.",
 					],
 				},
 				{
@@ -1406,7 +1412,7 @@ const legalDocumentsByLanguage: Partial<
 			title: "Política de Privacidade",
 			description:
 				"Como o CommentVia coleta, usa, compartilha, retém e protege informações no site e no app do CommentVia.",
-			lastUpdated: "28 de junho de 2026",
+			lastUpdated: "13 de dezembro de 2026",
 			intro: [
 				"Esta Política de Privacidade explica como o CommentVia coleta e usa informações quando você visita nosso site, cria uma conta, conecta fluxos de trabalho de creator-commerce ou usa nossas ferramentas de automação de comentários para DM.",
 				"Escrevemos este aviso para explicar com clareza as categorias de informações que tratamos, os motivos pelos quais as usamos, os serviços dos quais dependemos e as opções disponíveis para você.",
@@ -1450,6 +1456,7 @@ const legalDocumentsByLanguage: Partial<
 					title: "Cookies e tecnologias semelhantes",
 					body: [
 						"Usamos cookies e tecnologias semelhantes para autenticação, segurança, preferências, analytics e diagnósticos de produto. Você pode controlar cookies pelo seu navegador, mas desativar alguns cookies pode impedir que o app funcione corretamente.",
+						"As análises do produto e os diagnósticos de erros (páginas vistas, eventos de recursos, erros e desempenho) são coletados apenas no nosso site e app de produção e processados pelo nosso próprio serviço auto-hospedado. Não usamos ferramentas de análise, publicidade ou gravação de sessão de terceiros, não armazenamos seu endereço IP e respeitamos a configuração Do Not Track do seu navegador.",
 					],
 				},
 				{
@@ -1628,7 +1635,7 @@ const legalDocumentsByLanguage: Partial<
 			title: "Politique de confidentialité",
 			description:
 				"Comment CommentVia collecte, utilise, partage, conserve et protège les informations pour le site web et l’application CommentVia.",
-			lastUpdated: "28 juin 2026",
+			lastUpdated: "13 décembre 2026",
 			intro: [
 				"Cette Politique de confidentialité explique comment CommentVia collecte et utilise les informations lorsque vous visitez notre site web, créez un compte, connectez des workflows de creator-commerce ou utilisez nos outils d’automatisation du commentaire au DM.",
 				"Nous avons rédigé cet avis afin d’expliquer clairement les catégories d’informations que nous traitons, les raisons pour lesquelles nous les utilisons, les services sur lesquels nous nous appuyons et les choix qui s’offrent à vous.",
@@ -1672,6 +1679,7 @@ const legalDocumentsByLanguage: Partial<
 					title: "Cookies et technologies similaires",
 					body: [
 						"Nous utilisons des cookies et des technologies similaires pour l’authentification, la sécurité, les préférences, l’analytique et les diagnostics produit. Vous pouvez contrôler les cookies depuis votre navigateur, mais la désactivation de certains cookies peut empêcher l’application de fonctionner correctement.",
+						"Les statistiques produit et les diagnostics d'erreurs (pages vues, événements de fonctionnalités, erreurs et performances) sont collectés uniquement sur notre site et notre application de production, et traités par notre propre service auto-hébergé. Nous n'utilisons aucun outil tiers d'analyse, de publicité ou d'enregistrement de session, nous ne conservons pas votre adresse IP et nous respectons le réglage Do Not Track de votre navigateur.",
 					],
 				},
 				{
@@ -1850,7 +1858,7 @@ const legalDocumentsByLanguage: Partial<
 			title: "Datenschutzerklärung",
 			description:
 				"Wie CommentVia Informationen für die CommentVia-Website und -App erhebt, verwendet, weitergibt, speichert und schützt.",
-			lastUpdated: "28. Juni 2026",
+			lastUpdated: "13. Dezember 2026",
 			intro: [
 				"Diese Datenschutzerklärung erläutert, wie CommentVia Informationen erhebt und verwendet, wenn du unsere Website besuchst, ein Konto erstellst, Creator-Commerce-Workflows verbindest oder unsere Comment-to-DM-Automatisierungstools nutzt.",
 				"Wir haben diesen Hinweis verfasst, um transparent darzustellen, welche Kategorien von Informationen wir verarbeiten, aus welchen Gründen wir sie verwenden, auf welche Dienste wir uns stützen und welche Auswahlmöglichkeiten dir zur Verfügung stehen.",
@@ -1894,6 +1902,7 @@ const legalDocumentsByLanguage: Partial<
 					title: "Cookies und ähnliche Technologien",
 					body: [
 						"Wir verwenden Cookies und ähnliche Technologien für Authentifizierung, Sicherheit, Präferenzen, Analytics und Produktdiagnosen. Du kannst Cookies über deinen Browser steuern, aber das Deaktivieren bestimmter Cookies kann dazu führen, dass die App nicht korrekt funktioniert.",
+						"Produktanalysen und Fehlerdiagnosen (aufgerufene Seiten, Funktionsereignisse, Fehler und Leistung) werden nur auf unserer Produktiv-Website und -App erfasst und von unserem eigenen, selbst betriebenen Dienst verarbeitet. Wir nutzen keine Analyse-, Werbe- oder Sitzungsaufzeichnungs-Tools von Drittanbietern, speichern Ihre IP-Adresse nicht und respektieren die Do-Not-Track-Einstellung Ihres Browsers.",
 					],
 				},
 				{
@@ -2072,7 +2081,7 @@ const legalDocumentsByLanguage: Partial<
 			title: "プライバシーポリシー",
 			description:
 				"CommentVia のウェブサイトおよびアプリにおける情報の収集、利用、共有、保持、保護について説明します。",
-			lastUpdated: "2026年6月28日",
+			lastUpdated: "2026年12月13日",
 			intro: [
 				"本プライバシーポリシーは、お客様が当社のウェブサイトを訪問し、アカウントを作成し、クリエイターコマースのワークフローを連携し、またはコメントからDMへの自動化ツールを利用する際に、CommentVia が情報を収集および利用する方法を説明するものです。",
 				"本通知は、当社が取り扱う情報のカテゴリ、その利用目的、当社が利用するサービス、お客様が選択できる事項について明確にお伝えするために作成されています。",
@@ -2116,6 +2125,7 @@ const legalDocumentsByLanguage: Partial<
 					title: "Cookieおよび類似技術",
 					body: [
 						"当社は、認証、セキュリティ、設定、分析、製品診断のためにCookieおよび類似技術を使用します。Cookieはブラウザで管理できますが、一部のCookieを無効にすると、アプリが正常に動作しない場合があります。",
+						"プロダクト分析とエラー診断（閲覧ページ、機能イベント、エラー、パフォーマンス）は、当社の本番ウェブサイトとアプリでのみ収集され、当社が自社で運用するサービスで処理されます。第三者の分析・広告・セッション記録ツールは使用せず、IP アドレスは保存せず、ブラウザの Do Not Track 設定を尊重します。",
 					],
 				},
 				{

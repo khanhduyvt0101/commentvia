@@ -12,7 +12,7 @@
  *   0. Build with the production origins, then `scripts/verify-prod-build.ts` (no dev origin, prod URLs present).
  *   1-3 in `kit/core/rollout`: `wrangler versions upload` (no traffic), the new version takes `--canary` percent
  *      (default 10), is polled until healthy (pinned with a version override), observed for `--observe` seconds
- *      (default 45; health only: watch is not wired, so there is no error check), then promoted to 100 percent or
+ *      (default 45; health only, no watch error check yet), then promoted to 100 percent or
  *      all traffic goes back to the previous version (exit 5).
  * After the rollout: smoke test, sitemap to search engines, tag `deploy-<stamp>`.
  *
@@ -29,7 +29,7 @@ import {
 	rolloutParallel,
 } from "@kit/rollout";
 import { deployTarget } from "@kit/watch/kit/config";
-import { prodBuildEnv } from "./lib/build-env.ts";
+import { prodBuildEnv, prodWatchEnv } from "./lib/build-env.ts";
 import { type Cf, type Worker, workersDriver } from "./lib/cloudflare.ts";
 import { checkHealth, deployedRelease, waitForEdge } from "./lib/health.ts";
 import { flag, gitRelease, option, run, runAsync, step } from "./lib/run.ts";
@@ -131,7 +131,15 @@ if (!deploys.size) {
 
 // ---- 0. build with the production origins, then check the bundles
 step(`Build ${[...deploys].join(" and ")} (release ${release})`);
-const env = { ...prodBuildEnv, APP_RELEASE: release };
+// Kit watch (self-hosted telemetry) goes into production builds only; a missing host or key stops the release.
+let watchEnv: Record<string, string> = {};
+try {
+	watchEnv = prodWatchEnv(release);
+} catch (error) {
+	if (!cf.dryRun) fail(String(error));
+	console.log(`  [dry-run] ${error}`);
+}
+const env = { ...prodBuildEnv, ...watchEnv, APP_RELEASE: release };
 if (cf.dryRun)
 	for (const kind of deploys)
 		console.log(

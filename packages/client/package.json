@@ -52,7 +52,9 @@
 		"sonner": "2.0.7",
 		"tailwind-merge": "3.6.0",
 		"vite": "8.1.0",
-		"@commentvia/api-client": "workspace:^"
+		"@commentvia/api-client": "workspace:^",
+		"@commentvia/util": "workspace:^",
+		"@kit/watch": "workspace:*"
 	},
 	"devDependencies": {
 		"@tailwindcss/vite": "4.3.1",

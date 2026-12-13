@@ -12,6 +12,9 @@ import {
 import "./app.css";
 import "./i18n";
 import { getResolvedLanguage, languageDirections } from "./i18n";
+import { captureException, initTelemetry } from "./lib/telemetry";
+
+initTelemetry();
 
 export const meta: MetaFunction = () => [
 	{ title: "CommentVia App" },
@@ -22,9 +25,8 @@ export const meta: MetaFunction = () => [
 	},
 ];
 
-export const links: LinksFunction = () => [
-	{ rel: "preconnect", href: "https://fonts.googleapis.com" },
-];
+// Fonts are self-hosted (@fontsource in app.css): no connection to a third-party font host.
+export const links: LinksFunction = () => [];
 
 export function Layout({ children }: { children: React.ReactNode }) {
 	const language = getResolvedLanguage();
@@ -65,6 +67,10 @@ export default function Root() {
 export function ErrorBoundary({ error }: { error: unknown }) {
 	let title = "Something went wrong";
 	let message = "The app hit an unexpected state.";
+
+	useEffect(() => {
+		if (!isRouteErrorResponse(error)) captureException(error);
+	}, [error]);
 
 	if (isRouteErrorResponse(error)) {
 		title = `${error.status} ${error.statusText}`;

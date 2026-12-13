@@ -9,4 +9,4 @@
 - [ ] autopilot-schedule | Enable the declared jobs (`bugfix`, `kit-update`, merge "pr", no deploy) in the agent host's scheduler | kit.config.ts | verify: `bun run autopilot status --json` | blocks: autopilot
 - [ ] cleanup-preview | Delete the preview Workers `commentvia-web-kitrebuild` and `commentvia-app-kitrebuild` after review | https://dash.cloudflare.com | verify: their workers.dev URLs answer 404 | blocks: none
 - [ ] cleanup-old | After the cutover is verified: delete the Pages projects, the GitHub Actions secrets/vars (VERCEL_*, DOKPLOY_*), the Vercel projects, the Dokploy app and the old VPS (78.47.142.199, abandoned; its database was not migrated) | https://github.com/khanhduyvt0101/commentvia/settings/secrets/actions | verify: none left | blocks: none
-- [ ] watch (optional) | Telemetry is off (no watch service); wire it later with skill kit-wire-services | kit/core/docs/STACK.md | verify: n/a | blocks: none
+- [x] watch | Wired to the self-hosted kit watch (2026-12-13); Keychain `watch-ingest-host` + `watch-ingest-key-commentvia` on the Mac mini | .kit/customizations.md | verify: events under project `commentvia` in watch | blocks: none
