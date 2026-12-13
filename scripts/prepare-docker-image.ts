@@ -155,12 +155,14 @@ ARG SENTRY_DSN=""
 ARG SENTRY_RELEASE=""
 ARG SENTRY_DIST=""
 ARG SENTRY_ENVIRONMENT=""
+ARG APP_RELEASE=""
 
 ENV NODE_ENV=production \\
     SENTRY_DSN=\${SENTRY_DSN} \\
     SENTRY_RELEASE=\${SENTRY_RELEASE} \\
     SENTRY_DIST=\${SENTRY_DIST} \\
-    SENTRY_ENVIRONMENT=\${SENTRY_ENVIRONMENT}
+    SENTRY_ENVIRONMENT=\${SENTRY_ENVIRONMENT} \\
+    APP_RELEASE=\${APP_RELEASE}
 
 RUN apt-get update \\
   && apt-get install -y --no-install-recommends curl ca-certificates \\

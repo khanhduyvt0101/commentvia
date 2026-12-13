@@ -13,7 +13,10 @@
 		"typecheck": "tsc --noEmit -p tsconfig.json",
 		"build": "vite build && bun scripts/generate-seo.ts",
 		"test": "bun test",
-		"bundle:check": "wrangler deploy --dry-run --env production --outdir build/worker"
+		"bundle:check": "wrangler deploy --dry-run --env production --outdir build/worker",
+		"preview": "bun scripts/preview.ts",
+		"deploy:production": "bun scripts/deploy.ts production",
+		"smoke": "bun scripts/smoke.ts"
 	},
 	"dependencies": {
 		"@commentvia/util": "workspace:^",
@@ -25,7 +28,9 @@
 		"react-dom": "19.2.7",
 		"react-i18next": "17.0.8",
 		"vite": "8.1.0",
-		"@commentvia/api-client": "workspace:^"
+		"@commentvia/api-client": "workspace:^",
+		"@kit/rollout": "workspace:*",
+		"@kit/watch": "workspace:*"
 	},
 	"devDependencies": {
 		"@types/react": "19.2.17",

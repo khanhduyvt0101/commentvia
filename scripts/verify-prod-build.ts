@@ -57,7 +57,10 @@ async function assertNoDevOrigins(dir: string) {
 
 async function verifyWebsiteBuild() {
 	const files = await listFiles(websiteDist);
-	const htmlFiles = files.filter((file) => file.endsWith(".html"));
+	// 404.html is the static error page copied from the old Pages site (no app bundle).
+	const htmlFiles = files.filter(
+		(file) => file.endsWith(".html") && file !== join(websiteDist, "404.html"),
+	);
 	assert(htmlFiles.length > 0, "Website build did not produce HTML files");
 
 	for (const file of htmlFiles) {

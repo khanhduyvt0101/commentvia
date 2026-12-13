@@ -15,3 +15,5 @@ tmp/
 .claude/settings.local.json
 .autopilot/
 .kit/license.json
+wrangler.*.gen.json
+.wrangler

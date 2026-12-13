@@ -1,0 +1,30 @@
+/**
+ * The signed-in app (Worker `commentvia-app`, https://app.commentvia.com) is static files only, no Worker code: the
+ * React Router SPA build in `build/client/` (with `healthz.json` from vite.config.ts and `_headers` from public/).
+ * Unknown paths answer `index.html` so client-side routes work, as on the Cloudflare Pages project it replaces.
+ * The API allows this origin (VITE_APP_URL of the API's environment).
+ */
+{
+	"$schema": "../../node_modules/wrangler/config-schema.json",
+	"name": "commentvia-app",
+	// The Cloudflare login sees several accounts; without this, non-interactive deploys stop and ask.
+	"account_id": "4619630cc2fa4da9fb7919dc1bc36889",
+	"compatibility_date": "2026-10-23",
+	"workers_dev": false,
+	"assets": {
+		"directory": "./build/client",
+		"not_found_handling": "single-page-application"
+	},
+	"env": {
+		"production": {
+			"name": "commentvia-app",
+			"routes": [{ "pattern": "app.commentvia.com", "custom_domain": true }]
+		},
+		"preview": {
+			"name": "commentvia-app-staging",
+			"routes": [
+				{ "pattern": "staging-app.commentvia.com", "custom_domain": true }
+			]
+		}
+	}
+}

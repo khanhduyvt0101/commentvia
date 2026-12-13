@@ -1,6 +1,7 @@
 # CommentVia
 
-Replace this line with one sentence saying what the product does and for whom.
+CommentVia DMs a creator's link when a viewer comments a keyword. API `packages/server` (Bun + Postgres, Docker on
+Dokploy), app `packages/client`, website `packages/website`; differences: `.kit/customizations.md`. No GitHub Actions.
 
 ## Commands
 

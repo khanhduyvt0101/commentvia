@@ -11,10 +11,7 @@
 		"db:studio": "drizzle-kit studio",
 		"typecheck": "tsc --noEmit -p tsconfig.json",
 		"test": "bun test",
-		"build": "bun scripts/prepare-docker-image.ts",
-		"preview": "bun scripts/preview.ts",
-		"deploy:production": "bun scripts/deploy.ts production",
-		"smoke": "bun scripts/smoke.ts",
+		"build": "bun ../../scripts/prepare-docker-image.ts",
 		"release:api": "bun scripts/release-api.ts"
 	},
 	"exports": {
@@ -31,7 +28,8 @@
 	},
 	"devDependencies": {
 		"@types/pg": "8.20.0",
-		"drizzle-kit": "0.31.10"
+		"drizzle-kit": "0.31.10",
+		"@commentvia/api-client": "workspace:^"
 	},
 	"description": "CommentVia API (Bun + Postgres, Docker image ghcr.io/khanhduyvt0101/commentvia-api on Dokploy): auth, oRPC, Meta webhooks, health"
 }

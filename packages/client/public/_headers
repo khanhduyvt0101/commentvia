@@ -1,0 +1,7 @@
+# Same headers as the Cloudflare Pages app this Worker replaces (read from the live responses).
+/*
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  X-Robots-Tag: noindex, nofollow

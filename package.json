@@ -33,7 +33,8 @@
 		"verify:prod": "bun scripts/verify-prod-domains.ts",
 		"docker:api:prepare": "bun scripts/prepare-docker-image.ts",
 		"release:api": "bun --cwd packages/server scripts/release-api.ts",
-		"format": "bunx biome check --write ."
+		"format": "bunx biome check --write .",
+		"verify:build:prod": "REQUIRE_PROD_URLS=true bun scripts/verify-prod-build.ts"
 	},
 	"devDependencies": {
 		"@biomejs/biome": "2.6.4",
@@ -46,5 +47,9 @@
 	},
 	"patchedDependencies": {
 		"@react-router/dev@8.0.1": "patches/@react-router%2Fdev@8.0.1.patch"
+	},
+	"overrides": {
+		"@better-auth/api-key": "1.6.22",
+		"@better-auth/passkey": "1.6.22"
 	}
 }

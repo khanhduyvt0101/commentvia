@@ -1,0 +1,17 @@
+# website (commentvia.com)
+
+The marketing site: a Vite + React static build (`src/app.tsx`) plus `scripts/generate-seo.ts`, which writes one page per
+locale and page (`/<lang>/`, `/<lang>/privacy/`, `/<lang>/terms/`, `/<lang>/data-deletion/`), `robots.txt` and
+`sitemap.xml` into `dist/`. Served by Worker `commentvia-web` (apex + www): assets first, `workers/app.ts` for `/healthz`
+and the 308 trailing-slash redirect. `public/404.html` and `public/_headers` match the old Pages site.
+
+- URLs, canonical/hreflang tags and the privacy/terms/data-deletion pages are referenced by Meta and Google reviews:
+  never move them.
+- Scripts here deploy both Workers (website + app): `bun run preview <slot> [--workers-dev khanhduyvt0101]`,
+  `bun run deploy:production [--dry-run]`, `bun run smoke production|<slot>`. The API is not deployed from here.
+
+## Essential flows
+
+| Flow | Test |
+|---|---|
+| Worker health (`/healthz` names the release), previews noindex, 308 trailing slash | `test/worker.test.ts` |
