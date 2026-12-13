@@ -96,3 +96,30 @@ test("a comment with the keyword matches the demo rule (no token: reply skipped)
 		ruleId: "rule_outfit",
 	});
 });
+
+test("the demo webhook answers 400 on a bad event and does not exist in production", async () => {
+	const bad = await call("/webhooks/instagram/test", {
+		method: "POST",
+		headers: { "content-type": "application/json" },
+		body: "{}",
+	});
+	expect(bad.status).toBe(400);
+
+	// In production it would let anyone make the page send private replies with the demo rule.
+	const script = `
+		const { handleRequest } = await import("./src/app");
+		const response = await handleRequest(new Request("https://api.commentvia.com/webhooks/instagram/test", {
+			method: "POST",
+			headers: { "content-type": "application/json" },
+			body: JSON.stringify({ commentId: "c1", mediaId: "m1", username: "v", text: "outfit", receivedAt: new Date().toISOString() }),
+		}));
+		console.log(response.status);
+		process.exit(0);`;
+	const child = Bun.spawnSync([process.execPath, "-e", script], {
+		cwd: `${import.meta.dir}/..`,
+		env: { ...process.env, COMMENTVIA_LOCAL: "false" },
+		stdout: "pipe",
+		stderr: "pipe",
+	});
+	expect(child.stdout.toString().trim()).toBe("404");
+});

@@ -1,6 +1,6 @@
 #!/bin/bash
 # Starts the CommentVia API on the Mac mini (launchd job com.commentvia.api, see com.commentvia.api.plist).
-#   run-api.sh [serve|migrate] [release dir]
+#   run-api.sh [serve|migrate|create-owner] [release dir]
 # The release dir defaults to "$COMMENTVIA_HOME/current" (a symlink into releases/<git sha>, set by
 # `bun run release:api`). Secrets come from the signed-in user's login Keychain at every start, so none are in the
 # job file, the repo or an env file. Third-party credentials that are not in the Keychain stay unset: the API runs
@@ -54,8 +54,16 @@ cd "$release_dir/packages/server"
 case "$mode" in
 serve) exec "$bun" src/index.ts ;;
 migrate) exec "$bun" src/migrate.ts ;;
+create-owner)
+	# Production email sign-up over HTTP is closed (src/auth.ts); the owner's password account is made here.
+	read -r -p "Invited email: " owner_email
+	read -r -p "Name: " owner_name
+	read -r -s -p "Password: " owner_password
+	echo >&2
+	printf '%s\n%s\n%s\n' "$owner_email" "$owner_name" "$owner_password" | "$bun" src/create-owner.ts
+	;;
 *)
-	echo "usage: run-api.sh [serve|migrate] [release dir]" >&2
+	echo "usage: run-api.sh [serve|migrate|create-owner] [release dir]" >&2
 	exit 64
 	;;
 esac

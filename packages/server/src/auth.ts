@@ -1,3 +1,4 @@
+import { AsyncLocalStorage } from "node:async_hooks";
 import { isLive } from "@commentvia/util";
 import { APIError, type BetterAuthOptions, betterAuth } from "better-auth";
 import { getMigrations } from "better-auth/db/migration";
@@ -9,12 +10,28 @@ const allowedProductionSignupEmails = new Set(["khanhduyvt0101@gmail.com"]);
 
 const normalizeEmail = (email: string) => email.trim().toLocaleLowerCase();
 
-const assertCanCreateAccount = (email: string) => {
-	if (!isLive) {
+// Set only by `createAccountOnHost` (the `create-owner` command run on the Mac mini), never by an HTTP request.
+const hostBootstrap = new AsyncLocalStorage<true>();
+
+/**
+ * Production is invite-only. An invited email is not enough on its own: email sign-up does not prove the address
+ * (no verification mail), so anyone could claim an invited address first and own that account. In production a new
+ * account therefore needs an invited email that is either verified by the sign-in provider (Google) or created on
+ * the host itself (`run-api.sh create-owner`).
+ */
+export const assertCanCreateAccount = (
+	user: { email: string; emailVerified?: boolean | null },
+	live = isLive,
+	onHost = hostBootstrap.getStore() === true,
+) => {
+	if (!live) {
 		return;
 	}
 
-	if (allowedProductionSignupEmails.has(normalizeEmail(email))) {
+	if (
+		allowedProductionSignupEmails.has(normalizeEmail(user.email)) &&
+		(user.emailVerified === true || onHost)
+	) {
 		return;
 	}
 
@@ -63,7 +80,7 @@ export const authOptions = {
 		user: {
 			create: {
 				before: async (user) => {
-					assertCanCreateAccount(user.email);
+					assertCanCreateAccount(user);
 				},
 			},
 		},
@@ -81,6 +98,13 @@ export const authOptions = {
 } satisfies BetterAuthOptions;
 
 export const auth = betterAuth(authOptions);
+
+/** Creates an email/password account from the host (not reachable over HTTP); the invite list still applies. */
+export const createAccountOnHost = (body: {
+	email: string;
+	password: string;
+	name: string;
+}) => hostBootstrap.run(true, () => auth.api.signUpEmail({ body }));
 
 export const runAuthMigrations = async () => {
 	const migrations = await getMigrations(authOptions);

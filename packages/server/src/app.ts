@@ -6,6 +6,7 @@ import {
 	getDefaultAppBaseUrl,
 	getDefaultWebsiteBaseUrl,
 	instagramCommentEventSchema,
+	isLive,
 	keywordRuleSchema,
 } from "@commentvia/util";
 import { RPCHandler } from "@orpc/server/fetch";
@@ -146,10 +147,17 @@ export async function handleRequest(request: Request): Promise<Response> {
 
 	if (
 		url.pathname === "/webhooks/instagram/test" &&
-		request.method === "POST"
+		request.method === "POST" &&
+		!isLive
 	) {
-		const event = instagramCommentEventSchema.parse(await request.json());
-		return json(await handleCommentAutomation(demoRules, event));
+		// Local demo only: in production it would let anyone make the page send private replies.
+		const event = instagramCommentEventSchema.safeParse(
+			await request.json().catch(() => undefined),
+		);
+		if (!event.success) {
+			return json({ error: "Invalid comment event" }, 400);
+		}
+		return json(await handleCommentAutomation(demoRules, event.data));
 	}
 
 	return json({ error: "Not found" }, 404);
