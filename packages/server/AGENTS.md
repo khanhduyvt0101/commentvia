@@ -23,7 +23,9 @@ Bun HTTP server on Postgres 17 + Drizzle, run on the owner's Mac mini by the Lau
   install, migrate, switch, restart, health; a failed local health check switches back by itself). Rollback:
   `bun run release:api --rollback` (swaps `current` and `previous`). Before a release with a new migration:
   `pg_dump -h 127.0.0.1 -U commentvia commentvia > <backup>` (password from the Keychain item).
-- Production is invite-only (`src/auth.ts`): sign-up from other emails answers 403 by design.
+- Production is invite-only (`src/auth.ts`): other emails get 403; HTTP email sign-up is closed even for the invited
+  email (unverified). Owner account: Google, or `host/run-api.sh create-owner` on the Mac mini.
+- `/webhooks/instagram/test` exists outside production only.
 
 ## Essential flows
 
