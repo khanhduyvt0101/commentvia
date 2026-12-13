@@ -38,13 +38,19 @@ export default {
 		const response = await env.ASSETS.fetch(request);
 		const permanent =
 			response.status === 307 && response.headers.has("location");
-		if (env.APP_ENV === "production" && !permanent) {
+		const type = response.headers.get("content-type") ?? "";
+		// Pages sent `charset=utf-8` on pages and text files; the assets binding does not.
+		const charset = /^text\/(html|plain)$/.test(type);
+		if (env.APP_ENV === "production" && !permanent && !charset) {
 			return response;
 		}
 		const out = new Response(response.body, {
 			headers: response.headers,
 			status: permanent ? 308 : response.status,
 		});
+		if (charset) {
+			out.headers.set("content-type", `${type}; charset=utf-8`);
+		}
 		if (env.APP_ENV !== "production") {
 			// Previews are never indexed.
 			out.headers.set("x-robots-tag", "noindex, nofollow");

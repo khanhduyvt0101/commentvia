@@ -51,3 +51,17 @@ test("the trailing-slash redirect is permanent, like Pages", async () => {
 	expect(response.status).toBe(308);
 	expect(response.headers.get("location")).toBe("/en/");
 });
+
+test("pages and text files carry charset=utf-8, like Pages", async () => {
+	const response = await worker.fetch(
+		new Request("https://commentvia.com/en/"),
+		{
+			...env("production"),
+			ASSETS: {
+				fetch: async () =>
+					new Response("<html>", { headers: { "content-type": "text/html" } }),
+			},
+		},
+	);
+	expect(response.headers.get("content-type")).toBe("text/html; charset=utf-8");
+});
