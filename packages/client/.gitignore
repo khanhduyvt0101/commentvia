@@ -1,3 +1,2 @@
-dist
 .wrangler
-*.gen.json
+.react-router

@@ -1,26 +1,50 @@
 {
-  "name": "commentvia",
-  "private": true,
-  "type": "module",
-  "packageManager": "bun@1.4.4",
-  "workspaces": [
-    "packages/*",
-    "kit/core/*",
-    "kit/core/*/*"
-  ],
-  "scripts": {
-    "kit": "bun kit/core/cli/src/main.ts",
-    "autopilot": "bun kit/core/autopilot/src/main.ts",
-    "gate:fast": "bun kit/core/cli/src/main.ts gate fast",
-    "gate:full": "bun kit/core/cli/src/main.ts gate full",
-    "gate:deploy": "bun kit/core/cli/src/main.ts gate deploy",
-    "gate:extended": "bun kit/core/cli/src/main.ts gate extended",
-    "prepare": "bun kit/core/cli/scripts/hooks-install.ts"
-  },
-  "devDependencies": {
-    "@biomejs/biome": "2.6.4",
-    "@types/bun": "^1.4.4",
-    "lefthook": "^2.2.2",
-    "typescript": "^7.0.2"
-  }
+	"name": "commentvia",
+	"private": true,
+	"type": "module",
+	"packageManager": "bun@1.4.4",
+	"workspaces": [
+		"packages/*",
+		"kit/core/*",
+		"kit/core/*/*"
+	],
+	"scripts": {
+		"kit": "bun kit/core/cli/src/main.ts",
+		"autopilot": "bun kit/core/autopilot/src/main.ts",
+		"gate:fast": "bun kit/core/cli/src/main.ts gate fast",
+		"gate:full": "bun kit/core/cli/src/main.ts gate full",
+		"gate:deploy": "bun kit/core/cli/src/main.ts gate deploy",
+		"gate:extended": "bun kit/core/cli/src/main.ts gate extended",
+		"prepare": "bun kit/core/cli/scripts/hooks-install.ts",
+		"dev": "bun --filter '@commentvia/client' dev",
+		"dev:website": "bun --filter '@commentvia/website' dev",
+		"dev:app": "bun --filter '@commentvia/client' dev",
+		"dev:api": "bun --filter '@commentvia/server' dev",
+		"local-up": "bun scripts/local-up.ts",
+		"local-down": "bun scripts/local-down.ts",
+		"i18n:extract": "i18next-cli extract && i18next-cli --config packages/website/i18next.config.ts extract",
+		"i18n:prepare": "bun run i18n:extract && bun run i18n:sync && bun run i18n:types && bun run format",
+		"i18n:sync": "i18next-cli sync && i18next-cli --config packages/website/i18next.config.ts sync",
+		"i18n:status": "i18next-cli status && i18next-cli --config packages/website/i18next.config.ts status",
+		"i18n:types": "i18next-cli types && i18next-cli --config packages/website/i18next.config.ts types",
+		"build:website": "bun --filter '@commentvia/website' build",
+		"build:app": "bun --filter '@commentvia/client' build",
+		"verify:build": "bun scripts/verify-prod-build.ts",
+		"verify:prod": "bun scripts/verify-prod-domains.ts",
+		"docker:api:prepare": "bun scripts/prepare-docker-image.ts",
+		"release:api": "bun --cwd packages/server scripts/release-api.ts",
+		"format": "bunx biome check --write ."
+	},
+	"devDependencies": {
+		"@biomejs/biome": "2.6.4",
+		"@types/bun": "^1.4.4",
+		"lefthook": "^2.2.2",
+		"typescript": "^7.0.2",
+		"@tsconfig/bun": "^1.0.10",
+		"@types/node": "^26.0.1",
+		"i18next-cli": "^1.64.2"
+	},
+	"patchedDependencies": {
+		"@react-router/dev@8.0.1": "patches/@react-router%2Fdev@8.0.1.patch"
+	}
 }

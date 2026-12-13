@@ -15,5 +15,33 @@
         "organizeImports": "off"
       }
     }
-  }
+  },
+  "overrides": [
+    {
+      "includes": [
+        "packages/contract/**",
+        "packages/api-client/**",
+        "packages/server/**",
+        "packages/client/**",
+        "packages/website/**",
+        "packages/util/lib/index.ts",
+        "packages/util/test/**",
+        "scripts/**",
+        "i18next.config.ts",
+        "tsconfig.base.json",
+        "package.json"
+      ],
+      "formatter": {
+        "indentStyle": "tab",
+        "lineWidth": 80
+      },
+      "linter": {
+        "rules": {
+          "suspicious": {
+            "noArrayIndexKey": "off"
+          }
+        }
+      }
+    }
+  ]
 }
