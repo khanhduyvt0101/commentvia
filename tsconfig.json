@@ -1,11 +1,4 @@
 {
-	"files": [],
-	"references": [
-		{ "path": "apps/util" },
-		{ "path": "apps/contract" },
-		{ "path": "apps/client" },
-		{ "path": "apps/api" },
-		{ "path": "apps/website" },
-		{ "path": "apps/spa" }
-	]
+  "extends": "./kit/core/config/tsconfig.base.json",
+  "include": ["kit.config.ts"]
 }
