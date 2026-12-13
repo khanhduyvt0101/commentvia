@@ -1,24 +1,48 @@
 /**
- * `bun run release:api [--dry-run] [--allow-dirty]`: production release of the API, the way the removed GitHub
- * workflow did it (owner rule: no GitHub Actions; releases run from the owner's machine):
- *   1. `scripts/prepare-docker-image.ts` -> Docker context `packages/server/dist/commentvia-api_<version>_docker.tar.gz`
- *   2. build it for linux/arm64 and push `ghcr.io/khanhduyvt0101/commentvia-api:<version>` (+ `:<git sha>`), with the
- *      git sha as APP_RELEASE (reported by `/healthz`)
- *   3. trigger the Dokploy application deploy (`DOKPLOY_API_KEY`, `COMMENTVIA_API_DOKPLOY_APP_ID`; endpoint
- *      `DOKPLOY_URL`, default the Dokploy cloud endpoint the workflow used)
- *   4. poll https://api.commentvia.com/healthz until it reports this release (at most 5 minutes)
- * Needs Docker with buildx and a GHCR login on this machine. Migrations: the API applies its Drizzle migrations at
- * start (`src/db/migrations.ts`); a release with a new migration needs the owner's OK and a database backup first.
- * `--dry-run` prepares the context and prints the remaining commands without building, pushing or deploying.
+ * `bun run release:api [--dry-run] [--allow-dirty] | --rollback`: production release of the API on the owner's Mac
+ * mini (no Docker, no remote host; `.kit/customizations.md`). From a clean `main`:
+ *   1. `kit gate deploy` must pass on this tree.
+ *   2. `scripts/prepare-api-bundle.ts` -> `packages/server/dist/bundle`, copied to
+ *      `~/Library/Application Support/commentvia-api/releases/<sha>@<stamp>`, then `bun install --frozen-lockfile
+ *      --production` there.
+ *   3. Migrations: `host/run-api.sh migrate <release>` (Better Auth migrator + Drizzle `drizzle/`, secrets from the
+ *      login Keychain). A release with a new migration needs the owner's OK and a backup first (`pg_dump`, AGENTS.md).
+ *   4. `current` -> the new release, `previous` -> the one it replaces; the LaunchAgent `com.commentvia.api` is
+ *      (re)written from `host/com.commentvia.api.plist` and restarted (`launchctl kickstart -k`).
+ *   5. http://127.0.0.1:41412/healthz must report the sha within 60 s, else `current` goes back to `previous`
+ *      (exit 5); then https://api.commentvia.com/healthz (through the Cloudflare Tunnel) within 60 s.
+ *   6. Releases other than `current` and `previous` are deleted.
+ * `--rollback` swaps `current` and `previous` and restarts. `--dry-run` builds the bundle and prints the rest.
  */
-import { join } from "node:path";
+import { existsSync, mkdirSync, readlinkSync, rmSync } from "node:fs";
+import {
+	cp,
+	readdir,
+	readFile,
+	rename,
+	symlink,
+	writeFile,
+} from "node:fs/promises";
+import { homedir, userInfo } from "node:os";
+import { basename, join } from "node:path";
 
 const args = new Set(process.argv.slice(2));
 const dryRun = args.has("--dry-run");
 const serverDir = join(import.meta.dir, "..");
 const repoRoot = join(serverDir, "../..");
-const image = "ghcr.io/khanhduyvt0101/commentvia-api";
-const healthUrl = "https://api.commentvia.com/healthz";
+const label = "com.commentvia.api";
+const home =
+	process.env.COMMENTVIA_HOME ??
+	join(homedir(), "Library/Application Support/commentvia-api");
+const releasesDir = join(home, "releases");
+const currentLink = join(home, "current");
+const previousLink = join(home, "previous");
+const plistPath = join(homedir(), "Library/LaunchAgents", `${label}.plist`);
+const logDir = join(homedir(), "Library/Logs/commentvia");
+const localHealth = "http://127.0.0.1:41412/healthz";
+const publicHealth = "https://api.commentvia.com/healthz";
+const domain = `gui/${userInfo().uid}`;
+const bun = process.execPath;
 
 const sh = (cmd: string[], cwd = repoRoot) => {
 	const result = Bun.spawnSync(cmd, { cwd, stdout: "pipe", stderr: "pipe" });
@@ -27,123 +51,187 @@ const sh = (cmd: string[], cwd = repoRoot) => {
 		out: `${result.stdout}${result.stderr}`.trim(),
 	};
 };
-const fail = (message: string): never => {
+const run = (cmd: string[], cwd = repoRoot) =>
+	Bun.spawnSync(cmd, { cwd, stdout: "inherit", stderr: "inherit" }).exitCode ===
+	0;
+const fail = (message: string, code = 1): never => {
 	console.error(message);
-	process.exit(1);
+	process.exit(code);
+};
+const linkTarget = (link: string) => {
+	try {
+		return readlinkSync(link);
+	} catch {
+		return undefined;
+	}
+};
+const setLink = async (link: string, target: string) => {
+	const tmp = `${link}.tmp`;
+	rmSync(tmp, { force: true });
+	await symlink(target, tmp);
+	await rename(tmp, link);
 };
 
-const release = sh(["git", "rev-parse", "--short=7", "HEAD"]).out;
+async function restart() {
+	mkdirSync(logDir, { recursive: true });
+	const template = await readFile(
+		join(serverDir, "host", `${label}.plist`),
+		"utf8",
+	);
+	const plist = template
+		.replaceAll("{{HOME}}", homedir())
+		.replaceAll("{{BUN}}", bun);
+	const changed =
+		!existsSync(plistPath) || (await readFile(plistPath, "utf8")) !== plist;
+	if (changed) {
+		await writeFile(plistPath, plist);
+	}
+	const loaded = sh(["launchctl", "print", `${domain}/${label}`]).ok;
+	if (loaded && !changed) {
+		if (!sh(["launchctl", "kickstart", "-k", `${domain}/${label}`]).ok) {
+			fail(`launchctl kickstart ${label} failed.`);
+		}
+		return;
+	}
+	if (loaded) {
+		sh(["launchctl", "bootout", `${domain}/${label}`]);
+	}
+	for (let attempt = 0; attempt < 10; attempt++) {
+		if (sh(["launchctl", "bootstrap", domain, plistPath]).ok) {
+			sh(["launchctl", "enable", `${domain}/${label}`]);
+			return;
+		}
+		await Bun.sleep(1000);
+	}
+	fail(`launchctl bootstrap ${plistPath} failed.`);
+}
+
+async function waitFor(url: string, release: string, seconds: number) {
+	const deadline = Date.now() + seconds * 1000;
+	while (Date.now() < deadline) {
+		const body = (await fetch(url, { signal: AbortSignal.timeout(5000) })
+			.then((r) => (r.ok ? r.json() : null))
+			.catch(() => null)) as { release?: string } | null;
+		if (body?.release === release) {
+			return true;
+		}
+		await Bun.sleep(2000);
+	}
+	return false;
+}
+
+const releaseOf = (dir: string) => basename(dir).split("@")[0] ?? "";
+
+async function rollback(reason: string) {
+	const previous = linkTarget(previousLink);
+	if (!previous || !existsSync(previous)) {
+		fail(`${reason} No previous release to roll back to.`, 5);
+		return;
+	}
+	const current = linkTarget(currentLink);
+	await setLink(currentLink, previous);
+	if (current) {
+		await setLink(previousLink, current);
+	}
+	await restart();
+	const ok = await waitFor(localHealth, releaseOf(previous), 60);
+	console.error(
+		`${reason} Rolled back to ${basename(previous)} (${ok ? "healthy" : "NOT healthy: read ~/Library/Logs/commentvia/api.log"}).`,
+	);
+}
+
+if (args.has("--rollback")) {
+	await rollback("Rollback requested.");
+	process.exit(0);
+}
+
+const sha = sh(["git", "rev-parse", "--short=7", "HEAD"]).out;
+const dirty = Boolean(sh(["git", "status", "--porcelain"]).out);
 if (!dryRun && !args.has("--allow-dirty")) {
 	if (sh(["git", "rev-parse", "--abbrev-ref", "HEAD"]).out !== "main") {
 		fail("Release only from main.");
 	}
-	if (sh(["git", "status", "--porcelain"]).out) {
+	if (dirty) {
 		fail("Working tree is not clean.");
 	}
 }
-const { version } = (await Bun.file(
-	join(serverDir, "package.json"),
-).json()) as {
-	version: string;
-};
+const release = dirty ? `${sha}-dirty` : sha;
+const stamp = new Date().toISOString().replace(/\D/g, "").slice(0, 14);
+const releaseDir = join(releasesDir, `${release}@${stamp}`);
 
-console.log(
-	`> Prepare the Docker context (release ${release}, version ${version})`,
-);
-const prepared = sh(["bun", "scripts/prepare-docker-image.ts"]);
-if (!prepared.ok) {
-	fail(prepared.out);
-}
-const context = join(serverDir, "dist");
-const tarball = join(context, `commentvia-api_${version}_docker.tar.gz`);
-
-const build = [
-	"docker",
-	"buildx",
-	"build",
-	"--platform",
-	"linux/arm64",
-	"--provenance=false",
-	"--sbom=false",
-	"--build-arg",
-	`APP_RELEASE=${release}`,
-	...["SENTRY_DSN", "SENTRY_ENVIRONMENT"].flatMap((name) =>
-		process.env[name] ? ["--build-arg", `${name}=${process.env[name]}`] : [],
-	),
-	"--label",
-	"org.opencontainers.image.source=https://github.com/khanhduyvt0101/commentvia",
-	"--label",
-	`org.opencontainers.image.version=${version}`,
-	"-t",
-	`${image}:${version}`,
-	"-t",
-	`${image}:${release}`,
-	"--push",
-	join(context, "docker"),
-];
-const endpoint =
-	process.env.DOKPLOY_URL ?? "https://app.dokploy.com/api/application.deploy";
+console.log(`> Gate deploy (release ${release})`);
 if (dryRun) {
-	console.log(`  context: ${tarball}`);
-	console.log(`  [dry-run] tar -xzf ${tarball} -C ${context}`);
-	console.log(`  [dry-run] ${build.join(" ")}`);
-	console.log(
-		`  [dry-run] POST ${endpoint} {"applicationId": $COMMENTVIA_API_DOKPLOY_APP_ID} (x-api-key: $DOKPLOY_API_KEY)`,
-	);
-	console.log(`  [dry-run] poll ${healthUrl} until release ${release}`);
+	console.log("  [dry-run] bun run kit gate deploy --json");
+} else if (
+	!run([bun, "kit/core/cli/src/main.ts", "gate", "deploy", "--json"])
+) {
+	fail("gate deploy is not green.");
+}
+
+console.log("> Build the API bundle");
+const built = sh([bun, "run", "build"], serverDir);
+if (!built.ok) {
+	fail(built.out);
+}
+if (dryRun) {
+	for (const line of [
+		`cp -R packages/server/dist/bundle ${releaseDir}; bun install --frozen-lockfile --production`,
+		`host/run-api.sh migrate ${releaseDir}`,
+		`current -> ${basename(releaseDir)}, previous -> ${linkTarget(currentLink) ?? "(none)"}`,
+		`render ${plistPath}; launchctl bootstrap|kickstart -k ${domain}/${label}`,
+		`poll ${localHealth} then ${publicHealth} for release ${release}`,
+	]) {
+		console.log(`  [dry-run] ${line}`);
+	}
 	process.exit(0);
 }
 
-for (const name of ["DOKPLOY_API_KEY", "COMMENTVIA_API_DOKPLOY_APP_ID"]) {
-	if (!process.env[name]) {
-		fail(`${name} is not set.`);
-	}
-}
-if (!sh(["docker", "buildx", "version"]).ok) {
-	fail("Docker with buildx is required on this machine.");
-}
-console.log("> Build and push the arm64 image");
-const untar = sh(["tar", "-xzf", tarball, "-C", context]);
-if (!untar.ok) {
-	fail(untar.out);
-}
-const pushed = Bun.spawnSync(build, {
-	cwd: repoRoot,
-	stdout: "inherit",
-	stderr: "inherit",
-});
-if (pushed.exitCode !== 0) {
-	fail("docker buildx build failed.");
+console.log(`> Install ${releaseDir}`);
+mkdirSync(releasesDir, { recursive: true });
+await cp(join(serverDir, "dist/bundle"), releaseDir, { recursive: true });
+if (!run([bun, "install", "--frozen-lockfile", "--production"], releaseDir)) {
+	rmSync(releaseDir, { force: true, recursive: true });
+	fail("bun install in the release failed.");
 }
 
-console.log("> Trigger the Dokploy deploy");
-const response = await fetch(endpoint, {
-	method: "POST",
-	headers: {
-		accept: "application/json",
-		"content-type": "application/json",
-		"x-api-key": String(process.env.DOKPLOY_API_KEY),
-	},
-	body: JSON.stringify({
-		applicationId: process.env.COMMENTVIA_API_DOKPLOY_APP_ID,
-	}),
-});
-if (response.status !== 200) {
-	fail(`Dokploy deploy failed (${response.status}).`);
+console.log("> Migrate the database");
+const wrapper = join(releaseDir, "packages/server/host/run-api.sh");
+if (!run(["/bin/bash", wrapper, "migrate", releaseDir])) {
+	rmSync(releaseDir, { force: true, recursive: true });
+	fail("Migration failed; nothing was switched.");
 }
 
-console.log(`> Wait for ${healthUrl} to report ${release}`);
-const deadline = Date.now() + 5 * 60_000;
-while (Date.now() < deadline) {
-	const body = (await fetch(healthUrl, { signal: AbortSignal.timeout(10_000) })
-		.then((r) => (r.ok ? r.json() : null))
-		.catch(() => null)) as { release?: string } | null;
-	if (body?.release === release) {
-		console.log(`API ${release} is live. Next: bun run verify:prod`);
-		process.exit(0);
-	}
-	await Bun.sleep(5000);
+console.log(`> Switch and restart ${label}`);
+const before = linkTarget(currentLink);
+await setLink(currentLink, releaseDir);
+if (before && before !== releaseDir) {
+	await setLink(previousLink, before);
 }
-fail(
-	`The API did not report ${release} within 5 minutes: check Dokploy; roll back by redeploying the previous image tag there.`,
+await restart();
+
+console.log(`> Wait for ${localHealth}`);
+if (!(await waitFor(localHealth, release, 60))) {
+	await rollback(`${release} did not answer ${localHealth} within 60 s.`);
+	process.exit(5);
+}
+console.log(`> Wait for ${publicHealth}`);
+if (!(await waitFor(publicHealth, release, 60))) {
+	fail(
+		`${release} runs locally but ${publicHealth} does not report it: check the tunnel job (infra/macmini-tunnel).`,
+		5,
+	);
+}
+
+const keep = new Set(
+	[linkTarget(currentLink), linkTarget(previousLink)].map(
+		(target) => target && basename(target),
+	),
+);
+for (const entry of await readdir(releasesDir)) {
+	if (!keep.has(entry)) {
+		rmSync(join(releasesDir, entry), { force: true, recursive: true });
+	}
+}
+console.log(
+	`API ${release} is live (${basename(releaseDir)}). Rollback: bun run release:api --rollback`,
 );

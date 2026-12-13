@@ -5,7 +5,7 @@
  *
  * Production release of the two Cloudflare Workers with a gradual rollout: the website `commentvia-web`
  * (commentvia.com + www) and the signed-in app `commentvia-app` (app.commentvia.com, static assets). The kit's web pack
- * script cut down to these two Workers: the API is the Docker image on Dokploy (`bun run release:api` in
+ * script cut down to these two Workers: the API runs on the owner's Mac mini (`bun run release:api` in
  * packages/server; `.kit/customizations.md`), so there is no D1, migration or restore point here.
  *   Plan. Each Worker's health (`/healthz`, `/healthz.json`) names the release it serves; `git diff <release>..HEAD`
  *      over its inputs decides whether it is deployed (`changedUnits`, `kit/core/rollout`). `--all` deploys both.

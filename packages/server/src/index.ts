@@ -11,9 +11,14 @@ try {
 	console.warn(error);
 }
 
+// HOST: the production launchd job binds loopback only (the Cloudflare Tunnel is the public entry); Bun's default
+// (all interfaces) stays for local development.
 const server = Bun.serve({
+	hostname: process.env.HOST || undefined,
 	port: Number(process.env.PORT ?? 41412),
 	fetch: handleRequest,
 });
 
-console.log(`CommentVia API running on http://localhost:${server.port}`);
+console.log(
+	`CommentVia API running on http://${server.hostname}:${server.port}`,
+);

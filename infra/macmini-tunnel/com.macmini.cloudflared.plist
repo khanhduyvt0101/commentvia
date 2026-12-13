@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  LaunchAgent of the Mac mini's shared Cloudflare Tunnel. install.sh renders it ({{HOME}} filled) to
+  ~/Library/LaunchAgents/com.macmini.cloudflared.plist. No secrets here: run-tunnel.sh reads the token from Keychain.
+-->
+<plist version="1.0">
+<dict>
+	<key>Label</key>
+	<string>com.macmini.cloudflared</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>/bin/bash</string>
+		<string>{{HOME}}/Library/Application Support/macmini-tunnel/run-tunnel.sh</string>
+	</array>
+	<key>RunAtLoad</key>
+	<true/>
+	<key>KeepAlive</key>
+	<true/>
+	<key>ThrottleInterval</key>
+	<integer>10</integer>
+	<key>StandardOutPath</key>
+	<string>{{HOME}}/Library/Logs/macmini-tunnel/cloudflared.log</string>
+	<key>StandardErrorPath</key>
+	<string>{{HOME}}/Library/Logs/macmini-tunnel/cloudflared.log</string>
+</dict>
+</plist>

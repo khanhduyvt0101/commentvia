@@ -1,7 +1,7 @@
 import { defineConfig } from "./kit/core/config/src/index.ts";
 
 // What is installed lives in .kit/manifest.json. This file holds choices and overrides only.
-// CommentVia keeps its API on Bun + Postgres (Docker image on Dokploy) and adds packages the web pack does not have:
+// CommentVia keeps its API on Bun + Postgres (launchd job on the owner's Mac mini) and adds packages the web pack does not have:
 // `contract` (oRPC contract) and `api-client` (typed client + URLs); the website/app deploy scripts live in the
 // website package (.kit/customizations.md). Their checks are declared here; the pack's steps keep their ids and run
 // the ported packages' own `typecheck`, `test` and `build` scripts.

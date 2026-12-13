@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  LaunchAgent of the CommentVia API on the Mac mini. `bun run release:api` renders it to
+  ~/Library/LaunchAgents/com.commentvia.api.plist ({{HOME}}, {{BUN}} filled) and loads it in the user's gui domain.
+  No secrets here: run-api.sh reads them from the login Keychain at each start.
+-->
+<plist version="1.0">
+<dict>
+	<key>Label</key>
+	<string>com.commentvia.api</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>/bin/bash</string>
+		<string>{{HOME}}/Library/Application Support/commentvia-api/current/packages/server/host/run-api.sh</string>
+		<string>serve</string>
+	</array>
+	<key>EnvironmentVariables</key>
+	<dict>
+		<key>BUN_BIN</key>
+		<string>{{BUN}}</string>
+		<key>HOST</key>
+		<string>127.0.0.1</string>
+		<key>PORT</key>
+		<string>41412</string>
+		<key>APP_ENV</key>
+		<string>production</string>
+	</dict>
+	<key>RunAtLoad</key>
+	<true/>
+	<key>KeepAlive</key>
+	<true/>
+	<key>ThrottleInterval</key>
+	<integer>10</integer>
+	<key>ProcessType</key>
+	<string>Interactive</string>
+	<key>StandardOutPath</key>
+	<string>{{HOME}}/Library/Logs/commentvia/api.log</string>
+	<key>StandardErrorPath</key>
+	<string>{{HOME}}/Library/Logs/commentvia/api.log</string>
+</dict>
+</plist>

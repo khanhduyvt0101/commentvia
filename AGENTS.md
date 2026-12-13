@@ -1,7 +1,7 @@
 # CommentVia
 
-CommentVia DMs a creator's link when a viewer comments a keyword. API `packages/server` (Bun + Postgres, Docker on
-Dokploy), app `packages/client`, website `packages/website`; differences: `.kit/customizations.md`. No GitHub Actions.
+CommentVia DMs a creator's link when a viewer comments a keyword. API `packages/server` (Bun + Postgres, launchd on the
+owner's Mac mini behind a Cloudflare Tunnel), app `packages/client`, website `packages/website`; differences: `.kit/customizations.md`. No GitHub Actions.
 
 ## Commands
 

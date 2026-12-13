@@ -4,8 +4,8 @@
  * `commentvia-app-<slot>`, then smoke tests them. Default hosts: `https://<slot>.commentvia.com` and
  * `https://<slot>-app.commentvia.com` (custom domains: the first deploy of a slot creates DNS records).
  * `--workers-dev <subdomain>`: no custom domain, `https://commentvia-web-<slot>.<subdomain>.workers.dev` (no DNS change).
- * Previews take all traffic at once and are noindex. The API is never deployed from here: it is the Docker image
- * (`packages/server`, `bun run release:api`), and a preview app calls the production API (whose CORS refuses it).
+ * Previews take all traffic at once and are noindex. The API is never deployed from here: it runs on the owner's
+ * Mac mini (`packages/server`, `bun run release:api`), and a preview app calls the production API (whose CORS refuses it).
  */
 
 import { isSlot, type Target } from "@commentvia/util/hosts";
