@@ -31,7 +31,7 @@
 		"build:app": "bun --filter '@commentvia/client' build",
 		"verify:build": "bun scripts/verify-prod-build.ts",
 		"verify:prod": "bun scripts/verify-prod-domains.ts",
-		"docker:api:prepare": "bun scripts/prepare-docker-image.ts",
+		"api:bundle": "bun scripts/prepare-api-bundle.ts",
 		"release:api": "bun --cwd packages/server scripts/release-api.ts",
 		"format": "bunx biome check --write .",
 		"verify:build:prod": "REQUIRE_PROD_URLS=true bun scripts/verify-prod-build.ts"

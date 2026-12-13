@@ -1,0 +1,57 @@
+#!/bin/bash
+# Starts the CommentVia API on the Mac mini (launchd job com.commentvia.api, see com.commentvia.api.plist).
+#   run-api.sh [serve|migrate] [release dir]
+# The release dir defaults to "$COMMENTVIA_HOME/current" (a symlink into releases/<git sha>, set by
+# `bun run release:api`). Secrets come from the signed-in user's login Keychain at every start, so none are in the
+# job file, the repo or an env file. Third-party credentials that are not in the Keychain stay unset: the API runs
+# without Google/Facebook sign-in and without Meta sending until the owner adds them (packages/server/AGENTS.md).
+set -euo pipefail
+
+mode="${1:-serve}"
+home="${COMMENTVIA_HOME:-$HOME/Library/Application Support/commentvia-api}"
+release_dir="${2:-$home/current}"
+bun="${BUN_BIN:-$HOME/.bun/bin/bun}"
+
+secret() { /usr/bin/security find-generic-password -s "$1" -w 2>/dev/null || true; }
+required() {
+	local value
+	value="$(secret "$1")"
+	if [ -z "$value" ]; then
+		echo "run-api: Keychain item $1 is missing or the login Keychain is locked" >&2
+		exit 78
+	fi
+	printf '%s' "$value"
+}
+optional() {
+	local value
+	value="$(secret "$2")"
+	if [ -n "$value" ]; then export "$1=$value"; fi
+}
+
+db_password="$(required commentvia-db-password)"
+export DATABASE_URL="postgres://commentvia:${db_password}@127.0.0.1:${COMMENTVIA_DB_PORT:-5432}/commentvia"
+unset db_password
+BETTER_AUTH_SECRET="$(required commentvia-better-auth-secret)"
+export BETTER_AUTH_SECRET
+optional META_WEBHOOK_VERIFY_TOKEN commentvia-meta-webhook-verify-token
+optional META_APP_ID commentvia-meta-app-id
+optional META_APP_SECRET commentvia-meta-app-secret
+optional META_PAGE_ACCESS_TOKEN commentvia-meta-page-access-token
+optional GOOGLE_CLIENT_ID commentvia-google-client-id
+optional GOOGLE_CLIENT_SECRET commentvia-google-client-secret
+
+export NODE_ENV=production APP_ENV="${APP_ENV:-production}"
+export HOST="${HOST:-127.0.0.1}" PORT="${PORT:-41412}"
+# Release dirs are named <git sha>@<stamp>; /healthz reports the sha.
+release_name="$(basename "$(cd "$release_dir" && pwd -P)")"
+export APP_RELEASE="${release_name%%@*}"
+
+cd "$release_dir/packages/server"
+case "$mode" in
+serve) exec "$bun" src/index.ts ;;
+migrate) exec "$bun" src/migrate.ts ;;
+*)
+	echo "usage: run-api.sh [serve|migrate] [release dir]" >&2
+	exit 64
+	;;
+esac

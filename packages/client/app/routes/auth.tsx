@@ -7,6 +7,7 @@ import {
 	type AuthViewPath,
 	type SocialOptions,
 } from "better-auth-ui";
+import { useCallback, useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import {
 	Link,
@@ -36,6 +37,28 @@ export async function clientLoader() {
 export default function AuthRoute() {
 	const navigate = useNavigate();
 	const location = useLocation();
+	// better-auth-ui re-runs its post-sign-in redirect effect whenever its transition settles or `navigate` changes;
+	// each run started a new navigation (and the dashboard loader) before the previous one finished, so on a slow
+	// network the app looped on /rpc/dashboard until the browser failed the requests. Navigate once per target until
+	// the location changes.
+	const pendingHref = useRef<string | null>(null);
+	useEffect(() => {
+		pendingHref.current = null;
+	}, [location.key]);
+	const navigateTo = useCallback(
+		(href: string, replace = false) => {
+			if (pendingHref.current === href) {
+				return;
+			}
+			pendingHref.current = href;
+			void navigate(href, { replace });
+		},
+		[navigate],
+	);
+	const replaceTo = useCallback(
+		(href: string) => navigateTo(href, true),
+		[navigateTo],
+	);
 	const params = useParams();
 	const readiness = useLoaderData() as PlatformReadiness;
 	const { t } = useTranslation();
@@ -80,9 +103,9 @@ export default function AuthRoute() {
 				</Link>
 			)}
 			localization={localization}
-			navigate={(href) => navigate(href)}
+			navigate={navigateTo}
 			redirectTo={redirectTo}
-			replace={(href) => navigate(href, { replace: true })}
+			replace={replaceTo}
 			signUp={{ fields: ["name"] }}
 			social={social}
 		>

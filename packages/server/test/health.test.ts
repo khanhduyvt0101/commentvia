@@ -1,7 +1,7 @@
 import { expect, test } from "bun:test";
 import { handleRequest } from "../src/app";
 
-// Essential flow: health. `/health` is what the Docker HEALTHCHECK and Dokploy poll (shape unchanged); `/healthz` is
+// Essential flow: health. `/health` is the old public probe (shape unchanged); `/healthz` is
 // the kit contract with the database check.
 test("/health answers the old payload", async () => {
 	const response = await handleRequest(new Request("http://api.test/health"));
