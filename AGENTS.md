@@ -66,4 +66,4 @@ Detail: `kit/core/docs/standards/<topic>.md`, read on demand.
 
 ## Product notes
 
-Decisions and gotchas specific to CommentVia go here. Keep it short; move detail into package `AGENTS.md`.
+- No automated e2e tests (owner rule): unit tests only in gates; check flows by hand in the app or simulator.

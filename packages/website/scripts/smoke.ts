@@ -3,7 +3,8 @@
  *
  * Read-only checks of the website and app Workers. Polls the website's `/healthz` and the app's `/healthz.json` until
  * healthy (no fixed sleep), then checks the URLs visitors, crawlers and Meta's reviewers depend on. Exit code 0 = all
- * passed, 5 = a check failed. The API (Mac mini, launchd) has its own check: `bun run verify:prod`.
+ * passed, 5 = a check failed. The API (Mac mini, launchd) has its own health probes in
+ * `bun run release:api` (packages/server/scripts/release-api.ts).
  */
 import { hostsFor, isSlot, type Target } from "@commentvia/util/hosts";
 import { waitForHealth } from "./lib/health.ts";

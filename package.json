@@ -30,7 +30,6 @@
 		"build:website": "bun --filter '@commentvia/website' build",
 		"build:app": "bun --filter '@commentvia/client' build",
 		"verify:build": "bun scripts/verify-prod-build.ts",
-		"verify:prod": "bun scripts/verify-prod-domains.ts",
 		"api:bundle": "bun scripts/prepare-api-bundle.ts",
 		"release:api": "bun --cwd packages/server scripts/release-api.ts",
 		"format": "bunx biome check --write .",
