@@ -11,7 +11,11 @@ import { decryptToken, getTokenKey } from "./crypto";
 import { db } from "./db/client";
 import { pickAccount } from "./db/owned";
 import { igAccounts, replyEvents } from "./db/schema";
-import { type GraphComment, type GraphMedia, graphClient } from "./graph";
+import {
+	type GraphComment,
+	type GraphMedia,
+	graphReader,
+} from "./graph-client";
 import { InstagramApiError } from "./instagram";
 import { DAY_MS } from "./periods";
 
@@ -75,7 +79,7 @@ export const recentMedia = async (
 ) => {
 	const { account, token } = await accountToken(userId, input.igAccountId);
 	const media = await graphCall(account, () =>
-		graphClient().listMedia(token, input.limit ?? 24),
+		graphReader().listMedia({ token, limit: input.limit ?? 24 }),
 	);
 	return {
 		igAccountId: account.id,
@@ -105,8 +109,10 @@ export const runScan = async (
 	now = new Date(),
 ): Promise<ScanPayload> => {
 	const { account, token } = await accountToken(userId, input.igAccountId);
-	const client = graphClient();
-	const recent = await graphCall(account, () => client.listMedia(token, 25));
+	const client = graphReader();
+	const recent = await graphCall(account, () =>
+		client.listMedia({ token, limit: 25 }),
+	);
 	const chosen = input.mediaIds?.length
 		? recent.filter((media) => input.mediaIds?.includes(media.id))
 		: recent.slice(0, SCAN_MEDIA);
@@ -115,7 +121,7 @@ export const runScan = async (
 		[];
 	for (const media of chosen) {
 		const comments = await graphCall(account, () =>
-			client.listComments(token, media.id, since),
+			client.listComments({ token, mediaId: media.id, since }),
 		);
 		perMediaComments.push({
 			media,

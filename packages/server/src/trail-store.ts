@@ -28,7 +28,7 @@ import { notFound, proRequired } from "./app-errors";
 import { db } from "./db/client";
 import { ownedEvent } from "./db/owned";
 import { keywordRules, replyEvents } from "./db/schema";
-import { loadEntitlements } from "./entitlements";
+import { loadEntitlements } from "./engine";
 import {
 	DAY_MS,
 	type TallyRange,
@@ -393,6 +393,7 @@ export const getTally = async (
 	]);
 	const sparklines = new Map<string, number[]>();
 	for (const point of points) {
+		if (!point.ruleId) continue;
 		const line = sparklines.get(point.ruleId) ?? Array(7).fill(0);
 		if (point.day >= 0 && point.day < 7) line[point.day] += point.n;
 		sparklines.set(point.ruleId, line);

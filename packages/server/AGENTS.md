@@ -13,9 +13,10 @@ Bun HTTP server on Postgres 17 + Drizzle, run on the owner's Mac mini by the Lau
   `health`/`platformReadiness`/`pricing.foundingSeats` stay public (the last one with CORS for the website origin).
 - App API (T4, no migration): `src/rule-store.ts` (editor; Free limits as typed errors `rule_limit`/`pro_required`
   from the contract's `appErrors`, thrown via `src/app-errors.ts`), `src/trail-store.ts` (Trail pages, retention
-  lock, CSV, Tally), `src/instagram-reads.ts` (post picker + dry-run scan through the injectable `src/graph.ts`
-  client; tests `setGraphClient(fake)`), `src/entitlements.ts` (`loadEntitlementInput`: the ONE place billing extends;
-  `countFoundingSeatsTaken` is a placeholder billing replaces), `src/account.ts`. No `scan.send` until the live
+  lock, CSV, Tally), `src/instagram-reads.ts` (post picker + dry-run scan through the injectable `GraphReader`
+  reader in `src/graph-client.ts`; tests `setGraphReader(fake)`), `src/entitlements.ts` (month usage from
+  `usage_monthly`; `countFoundingSeatsTaken` is a placeholder billing replaces), `src/account.ts`. Plans come from
+  `src/engine.ts` `loadEntitlements` (its `loadEntitlementInput` is the ONE place billing extends). No `scan.send` until the live
   check in `docs/meta-behaviour.md`.
 - Instagram connection (Instagram API with Instagram Login, `docs/meta-behaviour.md`): `metaConnection` returns the
   instagram.com authorize URL with a session-bound single-use `state` (`oauth_states`); `/meta/oauth/callback`

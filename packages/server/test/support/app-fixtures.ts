@@ -38,7 +38,7 @@ export const PRO_TRIAL = { daysAgo: 1 };
 
 /** A Delivery Trail row `hoursAgo` hours old. */
 export const addEvent = async (
-	ruleId: string,
+	ruleId: string | null,
 	igAccountId: string | null,
 	options: {
 		hoursAgo?: number;

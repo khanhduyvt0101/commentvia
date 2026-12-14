@@ -1,5 +1,6 @@
 /**
- * The ONE module the send worker talks to Instagram through (Instagram API with Instagram Login, graph.instagram.com).
+ * The ONE module the server talks to the Instagram Graph API through (sends: the worker; reads: the app's post picker
+ * and missed-comment scan, `GraphReader`) (Instagram API with Instagram Login, graph.instagram.com).
  * Injectable: the worker takes a `GraphClient`, tests pass a fake (no live HTTP in tests). Every call sends the
  * account's token as a bearer header and throws `InstagramApiError` (step + status + flags only, never the token or
  * the message body) on failure.
@@ -109,3 +110,94 @@ export const instagramGraphClient = (
 		return typeof value === "boolean" ? value : null;
 	},
 });
+
+export type GraphMedia = {
+	id: string;
+	caption?: string;
+	media_type?: string;
+	media_url?: string;
+	thumbnail_url?: string;
+	permalink?: string;
+	timestamp?: string;
+};
+
+export type GraphComment = {
+	id: string;
+	text?: string;
+	username?: string;
+	timestamp?: string;
+	from?: { id?: string; username?: string };
+};
+
+/** Reads for the app (`src/instagram-reads.ts`): never sends anything. */
+export type GraphReader = {
+	/** `GET /me/media`: the account's most recent media, newest first. */
+	listMedia(input: { token: string; limit: number }): Promise<GraphMedia[]>;
+	/** `GET /{media-id}/comments`, following pages until one holds only comments older than `since`. */
+	listComments(input: {
+		token: string;
+		mediaId: string;
+		since: Date;
+	}): Promise<GraphComment[]>;
+};
+
+const MAX_COMMENT_PAGES = 6;
+
+const getAuthed = async (step: string, url: URL | string, token: string) =>
+	readJson(
+		step,
+		await fetch(url, { headers: { Authorization: `Bearer ${token}` } }),
+	);
+
+export const instagramGraphReader = (
+	config: Pick<InstagramConfig, "graphApiVersion">,
+): GraphReader => ({
+	async listMedia({ token, limit }) {
+		const url = graph(config, "/me/media");
+		url.searchParams.set(
+			"fields",
+			"id,caption,media_type,media_url,thumbnail_url,permalink,timestamp",
+		);
+		url.searchParams.set("limit", String(limit));
+		const body = await getAuthed("media", url, token);
+		return (Array.isArray(body.data) ? body.data : []) as GraphMedia[];
+	},
+	async listComments({ token, mediaId, since }) {
+		const url = graph(config, `/${encodeURIComponent(mediaId)}/comments`);
+		url.searchParams.set("fields", "id,text,username,timestamp,from");
+		url.searchParams.set("limit", "50");
+		const comments: GraphComment[] = [];
+		let next: string | undefined = url.toString();
+		for (let page = 0; next && page < MAX_COMMENT_PAGES; page += 1) {
+			const body = await getAuthed("comments", next, token);
+			const data = (
+				Array.isArray(body.data) ? body.data : []
+			) as GraphComment[];
+			comments.push(...data);
+			const paging = body.paging as { next?: string } | undefined;
+			const anyRecent = data.some(
+				(comment) => Date.parse(comment.timestamp ?? "") >= since.getTime(),
+			);
+			next = anyRecent ? paging?.next : undefined;
+		}
+		return comments;
+	},
+});
+
+const defaultReader = () =>
+	instagramGraphReader({
+		graphApiVersion: process.env.META_GRAPH_API_VERSION ?? "v24.0",
+	});
+
+let reader: GraphReader | undefined;
+
+/** The reader the app procedures use (the real one unless a test swapped it). */
+export const graphReader = () => {
+	reader ??= defaultReader();
+	return reader;
+};
+
+/** Tests: swap in a fake Instagram; call with no argument to restore the real reader. */
+export const setGraphReader = (fake?: GraphReader) => {
+	reader = fake;
+};

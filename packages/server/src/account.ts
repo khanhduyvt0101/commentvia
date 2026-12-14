@@ -4,11 +4,8 @@ import { sql } from "drizzle-orm";
 import { notFound } from "./app-errors";
 import { listConnections } from "./connections";
 import { db } from "./db/client";
-import {
-	loadEntitlements,
-	loadFoundingSeats,
-	loadMonthUsage,
-} from "./entitlements";
+import { loadEntitlements } from "./engine";
+import { loadFoundingSeats, loadMonthUsage } from "./entitlements";
 
 type UserRow = {
 	id: string;

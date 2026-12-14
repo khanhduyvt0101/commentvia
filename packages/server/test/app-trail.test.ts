@@ -32,8 +32,21 @@ test("trail.* and tally.get need a session and never show another user's rows", 
 	const a = await setUp(PRO_TRIAL);
 	const b = await setUp(PRO_TRIAL);
 	const eventB = await addEvent(b.rule.id, b.account.id, { viewer: "@bfan" });
-	// An event linked only by account (no rule of A's) still belongs to B.
-	expect((await a.client.trail.list()).items).toEqual([]);
+	// A comment no rule matched has no rule: it belongs to B through B's account only.
+	const noMatchB = await addEvent(null, b.account.id, {
+		status: "skipped",
+		reason: "no_match",
+		viewer: "@bstranger",
+	});
+	expect((await a.client.trail.list({ includeNoMatch: true })).items).toEqual(
+		[],
+	);
+	expect(await outcome(a.client.trail.get({ id: noMatchB }))).toBe("NOT_FOUND");
+	expect(
+		(await b.client.trail.list({ includeNoMatch: true })).items.map(
+			(row) => row.handle,
+		),
+	).toContain("bstranger");
 	expect(await outcome(a.client.trail.get({ id: eventB }))).toBe("NOT_FOUND");
 	expect((await a.client.tally.get({ range: "7d" })).counts.matched).toBe(0);
 	expect((await a.client.trail.exportCsv()).csv).not.toContain("bfan");

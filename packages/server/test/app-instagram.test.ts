@@ -6,8 +6,9 @@ import {
 import { eq } from "drizzle-orm";
 import { handleRequest } from "../src/app";
 import { db } from "../src/db/client";
+import { countSentDm } from "../src/engine";
 import { igAccounts } from "../src/db/schema";
-import { type GraphClient, setGraphClient } from "../src/graph";
+import { type GraphReader, setGraphReader } from "../src/graph-client";
 import { InstagramApiError } from "../src/instagram";
 import {
 	addEvent,
@@ -33,7 +34,7 @@ beforeEach(() => {
 });
 afterEach(() => {
 	delete process.env.COMMENTVIA_TOKEN_KEY;
-	setGraphClient();
+	setGraphReader();
 });
 
 const fakeGraph = (
@@ -44,8 +45,8 @@ const fakeGraph = (
 	failWith?: InstagramApiError,
 ) => {
 	const tokens: string[] = [];
-	const client: GraphClient = {
-		async listMedia(token) {
+	const client: GraphReader = {
+		async listMedia({ token }) {
 			tokens.push(token);
 			if (failWith) throw failWith;
 			return [
@@ -66,7 +67,7 @@ const fakeGraph = (
 				},
 			];
 		},
-		async listComments(token, mediaId) {
+		async listComments({ token, mediaId }) {
 			tokens.push(token);
 			return (comments[mediaId] ?? []).map((c) => ({
 				id: c.id,
@@ -76,7 +77,7 @@ const fakeGraph = (
 			}));
 		},
 	};
-	setGraphClient(client);
+	setGraphReader(client);
 	return tokens;
 };
 
@@ -164,6 +165,7 @@ test("account.get and plan.get: own profile, accounts without tokens, entitlemen
 	const account = await connectAccount(user.id, PRO_TRIAL);
 	const rule = await client.rule.create({ ...validRule, live: false });
 	await addEvent(rule.id, account.id, { status: "sent", sentAt: new Date() });
+	await countSentDm(db, account.id, new Date());
 	const after = await client.account.get();
 	expect(after.entitlements).toMatchObject({ tier: "pro", reason: "trial" });
 	expect(after.entitlements.trialDaysLeft).toBe(13);

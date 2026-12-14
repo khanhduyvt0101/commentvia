@@ -16,7 +16,7 @@ import { appError, notFound, proRequired } from "./app-errors";
 import { db } from "./db/client";
 import { pickAccount } from "./db/owned";
 import { keywordRules, replyEvents, type SelectKeywordRule } from "./db/schema";
-import { loadEntitlements } from "./entitlements";
+import { loadEntitlements } from "./engine";
 import { startOfLocalDay } from "./periods";
 
 /** `post_url` is NOT NULL and the old shape wants a URL: rules without a chosen post keep Instagram's home. */
@@ -90,6 +90,7 @@ const todayCounts = async (ruleIds: string[], utcOffsetMinutes = 0) => {
 		)
 		.groupBy(replyEvents.ruleId, replyEvents.status);
 	for (const row of rows) {
+		if (!row.ruleId) continue;
 		const entry = counts.get(row.ruleId) ?? { sent: 0, opened: 0 };
 		entry.sent += row.n;
 		if (row.status === "opened") {
@@ -208,7 +209,7 @@ export const listRules = async (userId: string, utcOffsetMinutes?: number) => {
 			.from(keywordRules)
 			.where(eq(keywordRules.userId, userId))
 			.orderBy(keywordRules.createdAt),
-		loadEntitlements(userId),
+		loadEntitlements(userId, new Date()),
 	]);
 	const today = await todayCounts(
 		rows.map((row) => row.id),
@@ -232,7 +233,7 @@ export const getRule = async (
 };
 
 export const createRule = async (userId: string, input: RuleCreateData) => {
-	const entitlements = await loadEntitlements(userId);
+	const entitlements = await loadEntitlements(userId, new Date());
 	assertPlanAllows(input, entitlements);
 	const account = input.igAccountId
 		? await pickAccount(userId, input.igAccountId)
@@ -270,7 +271,7 @@ export const createRule = async (userId: string, input: RuleCreateData) => {
 
 export const updateRule = async (userId: string, input: RuleUpdateData) => {
 	const existing = await ownRule(userId, input.id);
-	assertPlanAllows(input, await loadEntitlements(userId));
+	assertPlanAllows(input, await loadEntitlements(userId, new Date()));
 	if (input.igAccountId !== undefined) {
 		await pickAccount(userId, input.igAccountId);
 	}
@@ -300,7 +301,9 @@ export const setRuleLive = async (
 ) => {
 	const existing = await ownRule(userId, id);
 	if (isLive(existing) !== live) {
-		const entitlements = live ? await loadEntitlements(userId) : undefined;
+		const entitlements = live
+			? await loadEntitlements(userId, new Date())
+			: undefined;
 		await db.transaction(async (tx) => {
 			if (entitlements) {
 				await assertCanGoLive(tx, userId, entitlements);
