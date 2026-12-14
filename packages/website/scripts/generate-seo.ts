@@ -346,7 +346,9 @@ function preservedHeadAssets(template: string) {
 			(line) =>
 				line.startsWith('<link rel="modulepreload"') ||
 				line.startsWith('<link rel="stylesheet"') ||
-				line.startsWith('<script type="module"'),
+				line.startsWith('<script type="module"') ||
+				// The support chat launcher at first paint (vite.config.ts `supportChatEarly`), after the stylesheets.
+				line.startsWith('<script src="/support-chat-early.js"'),
 		)
 		.join("\n\t\t");
 }

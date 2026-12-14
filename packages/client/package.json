@@ -54,6 +54,7 @@
 		"vite": "8.1.0",
 		"@commentvia/api-client": "workspace:^",
 		"@commentvia/util": "workspace:^",
+		"@kit/support-chat": "workspace:*",
 		"@kit/watch": "workspace:*"
 	},
 	"devDependencies": {

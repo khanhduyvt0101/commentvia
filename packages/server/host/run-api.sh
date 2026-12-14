@@ -43,6 +43,12 @@ optional GOOGLE_CLIENT_SECRET commentvia-google-client-secret
 # either one, telemetry stays off (src/telemetry.ts).
 optional WATCH_HOST watch-ingest-host
 optional WATCH_KEY watch-ingest-key-commentvia
+# Support chat (kit support desk): desk URL, this product's inbox id and its server-only inbox secret (signs the
+# signed-in user's chat token). Without URL or inbox the chat route answers `{ config: null }`; without the secret
+# everyone chats anonymously (src/support-chat.ts).
+optional LIBREDESK_URL support-desk-url-commentvia
+optional LIBREDESK_INBOX_ID support-desk-inbox-id-commentvia
+optional LIBREDESK_INBOX_SECRET support-desk-inbox-secret-commentvia
 
 export NODE_ENV=production APP_ENV="${APP_ENV:-production}"
 export HOST="${HOST:-127.0.0.1}" PORT="${PORT:-41412}"

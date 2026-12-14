@@ -21,6 +21,7 @@ import {
 	verifyWebhookChallenge,
 } from "./meta";
 import { router } from "./router/index";
+import { supportChat } from "./support-chat";
 
 const demoRules = [
 	keywordRuleSchema.parse({
@@ -91,6 +92,12 @@ const rpcHandler = new RPCHandler(router, {
 
 export async function handleRequest(request: Request): Promise<Response> {
 	const url = new URL(request.url);
+
+	// Support chat config (`/api/support/chat`): its own CORS for the commentvia.com hosts.
+	const chat = await supportChat(request);
+	if (chat) {
+		return chat;
+	}
 
 	if (url.pathname.startsWith("/api/auth")) {
 		if (request.method === "OPTIONS") {

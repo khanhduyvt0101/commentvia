@@ -3,5 +3,6 @@
   X-Frame-Options: DENY
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
-  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  # Support chat: the desk's frame may use the microphone and camera (voice messages, photos); kit support-chat:csp.
+  Permissions-Policy: camera=(self "https://support.khanhduy.com"), microphone=(self "https://support.khanhduy.com"), geolocation=()
   X-Robots-Tag: noindex, nofollow
