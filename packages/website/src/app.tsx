@@ -10,7 +10,7 @@ import {
 	Sun,
 	X,
 } from "lucide-react";
-import type { CSSProperties } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import authorAvatarUrl from "./assets/author-account-avatar.png";
@@ -69,7 +69,7 @@ const legalDocuments: Record<LegalPage, LegalDocument> = {
 		title: "Privacy Policy",
 		description:
 			"How CommentVia collects, uses, shares, retains, and protects information for the CommentVia website and app.",
-		lastUpdated: "December 13, 2026",
+		lastUpdated: "December 14, 2026",
 		intro: [
 			"This Privacy Policy explains how CommentVia collects and uses information when you visit our website, create an account, connect creator-commerce workflows, or use our comment-to-DM automation tools.",
 			"We wrote this notice to be clear about the categories of information we handle, the reasons we use it, the services we rely on, and the choices available to you.",
@@ -113,7 +113,13 @@ const legalDocuments: Record<LegalPage, LegalDocument> = {
 				title: "Cookies and Similar Technologies",
 				body: [
 					"We use cookies and similar technologies for authentication, security, preferences, analytics, and product diagnostics. You can control cookies through your browser, but disabling some cookies may prevent the app from working correctly.",
-					"Product analytics and error diagnostics (pages viewed, feature events, errors, and performance) are collected only on our production website and app and are processed by our own self-hosted service. We use no third-party analytics, advertising, or session-recording tools, we do not store your IP address, and we respect your browser's Do Not Track setting.",
+					"Product analytics and error diagnostics (pages viewed, feature events, errors, and performance) are collected only on our production website and app and are processed by our own analytics service. We use no third-party analytics, advertising, or session-recording tools, we do not store your IP address, and we respect your browser's Do Not Track setting.",
+				],
+			},
+			{
+				title: "Live Chat",
+				body: [
+					"The chat on this website and in the CommentVia app sends nothing until you write in it. When you do, your messages, the email address you give and any files, photos or voice messages you attach are stored in CommentVia's support desk; attachments are stored in Cloudflare R2. To answer quickly, the text of your messages is sent to Google Gemini (Vertex AI), which drafts or writes an answer from CommentVia's public documentation; questions it cannot answer go to the developer, who can read every conversation. Chats are not shared with anyone else and are not used for analytics or advertising. Conversations and attachments are kept until you ask us to delete them (there is no automatic deletion; the desk's single backup copy is replaced every night). The chat keeps a session identifier in this browser's cookies and local storage so your conversation continues when you come back; the session ends after 180 days without use. To have a conversation deleted, ask in the chat or email khanhduyvt0101@gmail.com. The chat software is open source under the AGPL-3.0; its source code is available at [support.khanhduy.com](https://support.khanhduy.com/static/public/licenses.html).",
 				],
 			},
 			{
@@ -297,7 +303,7 @@ const legalDocumentsByLanguage: Partial<
 			title: "Chính sách quyền riêng tư",
 			description:
 				"Cách CommentVia thu thập, sử dụng, chia sẻ, lưu giữ và bảo vệ thông tin cho website và ứng dụng CommentVia.",
-			lastUpdated: "Ngày 13 tháng 12 năm 2026",
+			lastUpdated: "Ngày 14 tháng 12 năm 2026",
 			intro: [
 				"Chính sách quyền riêng tư này giải thích cách CommentVia thu thập và sử dụng thông tin khi bạn truy cập website của chúng tôi, tạo tài khoản, kết nối các quy trình creator-commerce hoặc sử dụng công cụ tự động hóa từ bình luận đến DM của chúng tôi.",
 				"Chúng tôi soạn thông báo này để nêu rõ các danh mục thông tin chúng tôi xử lý, lý do chúng tôi sử dụng thông tin đó, các dịch vụ chúng tôi dựa vào và những lựa chọn dành cho bạn.",
@@ -341,7 +347,13 @@ const legalDocumentsByLanguage: Partial<
 					title: "Cookie và các công nghệ tương tự",
 					body: [
 						"Chúng tôi sử dụng cookie và các công nghệ tương tự cho mục đích xác thực, bảo mật, tùy chọn, phân tích và chẩn đoán sản phẩm. Bạn có thể kiểm soát cookie thông qua trình duyệt, nhưng việc tắt một số cookie có thể khiến ứng dụng không hoạt động đúng cách.",
-						"Dữ liệu phân tích sản phẩm và chẩn đoán lỗi (trang đã xem, sự kiện tính năng, lỗi và hiệu năng) chỉ được thu thập trên website và ứng dụng chính thức, và được xử lý bởi dịch vụ do chính chúng tôi tự vận hành. Chúng tôi không dùng công cụ phân tích, quảng cáo hay ghi lại phiên của bên thứ ba, không lưu địa chỉ IP của bạn và tôn trọng thiết lập Do Not Track của trình duyệt.",
+						"Dữ liệu phân tích sản phẩm và chẩn đoán lỗi (trang đã xem, sự kiện tính năng, lỗi và hiệu năng) chỉ được thu thập trên website và ứng dụng chính thức, và được xử lý bởi dịch vụ phân tích của riêng chúng tôi. Chúng tôi không dùng công cụ phân tích, quảng cáo hay ghi lại phiên của bên thứ ba, không lưu địa chỉ IP của bạn và tôn trọng thiết lập Do Not Track của trình duyệt.",
+					],
+				},
+				{
+					title: "Trò chuyện trực tiếp",
+					body: [
+						"Khung chat trên website này và trong ứng dụng CommentVia không gửi gì cho đến khi bạn viết vào đó. Khi bạn viết, tin nhắn của bạn, địa chỉ email bạn cung cấp và mọi tệp, ảnh hoặc tin nhắn thoại bạn đính kèm được lưu trong hệ thống hỗ trợ của CommentVia; tệp đính kèm được lưu trên Cloudflare R2. Để trả lời nhanh, nội dung văn bản trong tin nhắn của bạn được gửi tới Google Gemini (Vertex AI), công cụ này soạn nháp hoặc viết câu trả lời dựa trên tài liệu công khai của CommentVia; những câu hỏi nó không trả lời được sẽ được chuyển cho nhà phát triển, người có thể đọc mọi cuộc trò chuyện. Các cuộc trò chuyện không được chia sẻ với bất kỳ ai khác và không được dùng cho phân tích hay quảng cáo. Cuộc trò chuyện và tệp đính kèm được lưu giữ cho đến khi bạn yêu cầu chúng tôi xóa (không có cơ chế tự động xóa; bản sao lưu duy nhất của hệ thống hỗ trợ được thay mới mỗi đêm). Khung chat lưu một mã định danh phiên trong cookie và bộ nhớ cục bộ (local storage) của trình duyệt này để cuộc trò chuyện tiếp tục khi bạn quay lại; phiên kết thúc sau 180 ngày không sử dụng. Để xóa một cuộc trò chuyện, hãy yêu cầu trong khung chat hoặc gửi email tới khanhduyvt0101@gmail.com. Phần mềm chat là mã nguồn mở theo giấy phép AGPL-3.0; mã nguồn có tại [support.khanhduy.com](https://support.khanhduy.com/static/public/licenses.html).",
 					],
 				},
 				{
@@ -520,7 +532,7 @@ const legalDocumentsByLanguage: Partial<
 			title: "Política de privacidad",
 			description:
 				"Cómo CommentVia recopila, usa, comparte, conserva y protege la información del sitio web y la app de CommentVia.",
-			lastUpdated: "13 de diciembre de 2026",
+			lastUpdated: "14 de diciembre de 2026",
 			intro: [
 				"Esta Política de privacidad explica cómo CommentVia recopila y usa información cuando visitas nuestro sitio web, creas una cuenta, conectas flujos de trabajo de comercio para creadores o usas nuestras herramientas de automatización de comentarios a DM.",
 				"Redactamos este aviso para explicar con claridad las categorías de información que tratamos, los motivos por los que la usamos, los servicios en los que nos apoyamos y las opciones disponibles para ti.",
@@ -564,7 +576,13 @@ const legalDocumentsByLanguage: Partial<
 					title: "Cookies y tecnologías similares",
 					body: [
 						"Usamos cookies y tecnologías similares para autenticación, seguridad, preferencias, analíticas y diagnósticos del producto. Puedes controlar las cookies desde tu navegador, pero desactivar algunas cookies puede impedir que la app funcione correctamente.",
-						"Las analíticas del producto y los diagnósticos de errores (páginas vistas, eventos de funciones, errores y rendimiento) se recopilan solo en nuestro sitio web y app de producción y los procesa nuestro propio servicio autoalojado. No usamos herramientas de analítica, publicidad ni grabación de sesiones de terceros, no almacenamos tu dirección IP y respetamos la opción Do Not Track de tu navegador.",
+						"Las analíticas del producto y los diagnósticos de errores (páginas vistas, eventos de funciones, errores y rendimiento) se recopilan solo en nuestro sitio web y app de producción y los procesa nuestro propio servicio de analítica. No usamos herramientas de analítica, publicidad ni grabación de sesiones de terceros, no almacenamos tu dirección IP y respetamos la opción Do Not Track de tu navegador.",
+					],
+				},
+				{
+					title: "Chat en vivo",
+					body: [
+						"El chat de este sitio web y de la app de CommentVia no envía nada hasta que escribes en él. Cuando lo haces, tus mensajes, la dirección de correo electrónico que indiques y los archivos, fotos o mensajes de voz que adjuntes se guardan en el servicio de soporte de CommentVia; los archivos adjuntos se guardan en Cloudflare R2. Para responder rápido, el texto de tus mensajes se envía a Google Gemini (Vertex AI), que redacta un borrador o una respuesta a partir de la documentación pública de CommentVia; las preguntas que no puede responder pasan al desarrollador, que puede leer todas las conversaciones. Los chats no se comparten con nadie más y no se usan para analítica ni publicidad. Las conversaciones y los archivos adjuntos se conservan hasta que nos pidas eliminarlos (no hay eliminación automática; la única copia de seguridad del servicio de soporte se reemplaza cada noche). El chat guarda un identificador de sesión en las cookies y el almacenamiento local de este navegador para que tu conversación continúe cuando vuelvas; la sesión termina tras 180 días sin uso. Para eliminar una conversación, pídelo en el chat o escribe a khanhduyvt0101@gmail.com. El software del chat es de código abierto bajo la licencia AGPL-3.0; su código fuente está disponible en [support.khanhduy.com](https://support.khanhduy.com/static/public/licenses.html).",
 					],
 				},
 				{
@@ -743,7 +761,7 @@ const legalDocumentsByLanguage: Partial<
 			title: "隐私政策",
 			description:
 				"CommentVia 如何为 CommentVia 网站和应用收集、使用、共享、保留和保护信息。",
-			lastUpdated: "2026年12月13日",
+			lastUpdated: "2026年12月14日",
 			intro: [
 				"本隐私政策说明当您访问我们的网站、创建账户、连接创作者电商工作流，或使用我们的评论转 DM 自动化工具时，CommentVia 如何收集和使用信息。",
 				"我们撰写本声明，旨在清晰说明我们处理的信息类别、使用信息的原因、所依赖的服务，以及您可作出的选择。",
@@ -787,7 +805,13 @@ const legalDocumentsByLanguage: Partial<
 					title: "Cookie 和类似技术",
 					body: [
 						"我们使用 Cookie 和类似技术用于身份验证、安全、偏好设置、分析和产品诊断。您可以通过浏览器控制 Cookie，但禁用某些 Cookie 可能会导致应用无法正常运行。",
-						"产品分析和错误诊断数据（浏览的页面、功能事件、错误和性能）仅在我们的正式网站和应用中收集，并由我们自行托管的服务处理。我们不使用任何第三方分析、广告或会话录制工具，不存储您的 IP 地址，并尊重浏览器的“请勿跟踪”（Do Not Track）设置。",
+						"产品分析和错误诊断数据（浏览的页面、功能事件、错误和性能）仅在我们的正式网站和应用中收集，并由我们自己的分析服务处理。我们不使用任何第三方分析、广告或会话录制工具，不存储您的 IP 地址，并尊重浏览器的“请勿跟踪”（Do Not Track）设置。",
+					],
+				},
+				{
+					title: "在线聊天",
+					body: [
+						"本网站和 CommentVia 应用中的聊天在您输入内容之前不会发送任何信息。当您输入时，您的消息、您提供的电子邮件地址以及您附加的任何文件、照片或语音消息都会存储在 CommentVia 的客服系统中；附件存储在 Cloudflare R2。为了快速回复，您消息的文字内容会发送给 Google Gemini（Vertex AI），它会根据 CommentVia 的公开文档起草或撰写回答；它无法回答的问题会转给开发者，开发者可以阅读每一段对话。聊天内容不会与任何其他人共享，也不会用于分析或广告。对话和附件会一直保留，直到您要求我们删除（没有自动删除；客服系统唯一的备份副本每晚替换一次）。聊天会在此浏览器的 Cookie 和本地存储中保存一个会话标识符，以便您回来时继续对话；会话在 180 天未使用后结束。如需删除对话，请在聊天中提出或发送电子邮件至 khanhduyvt0101@gmail.com。聊天软件以 AGPL-3.0 许可开源；其源代码可在 [support.khanhduy.com](https://support.khanhduy.com/static/public/licenses.html) 获取。",
 					],
 				},
 				{
@@ -966,7 +990,7 @@ const legalDocumentsByLanguage: Partial<
 			title: "गोपनीयता नीति",
 			description:
 				"CommentVia वेबसाइट और ऐप के लिए CommentVia जानकारी कैसे एकत्र करता है, उसका उपयोग, साझा, संग्रहण और सुरक्षा कैसे करता है।",
-			lastUpdated: "13 दिसंबर, 2026",
+			lastUpdated: "14 दिसंबर, 2026",
 			intro: [
 				"यह गोपनीयता नीति बताती है कि जब आप हमारी वेबसाइट पर जाते हैं, खाता बनाते हैं, creator-commerce workflows कनेक्ट करते हैं, या हमारे comment-to-DM automation tools का उपयोग करते हैं, तो CommentVia जानकारी कैसे एकत्र करता है और उसका उपयोग कैसे करता है।",
 				"हमने यह सूचना इसलिए लिखी है ताकि हम जिन जानकारी श्रेणियों को संभालते हैं, उनका उपयोग करने के कारण, जिन सेवाओं पर हम निर्भर करते हैं, और आपके लिए उपलब्ध विकल्पों के बारे में स्पष्ट रहें।",
@@ -1010,7 +1034,13 @@ const legalDocumentsByLanguage: Partial<
 					title: "Cookies और समान Technologies",
 					body: [
 						"हम authentication, security, preferences, analytics, और product diagnostics के लिए cookies और समान technologies का उपयोग करते हैं। आप अपने browser के माध्यम से cookies नियंत्रित कर सकते हैं, लेकिन कुछ cookies को disable करने से app सही ढंग से काम नहीं कर सकता।",
-						"Product analytics और error diagnostics (देखे गए pages, feature events, errors और performance) केवल हमारी production website और app पर एकत्र किए जाते हैं और हमारी अपनी self-hosted service द्वारा process किए जाते हैं। हम किसी third-party analytics, advertising या session-recording tool का उपयोग नहीं करते, आपका IP address संग्रहीत नहीं करते, और आपके browser की Do Not Track setting का सम्मान करते हैं।",
+						"Product analytics और error diagnostics (देखे गए pages, feature events, errors और performance) केवल हमारी production website और app पर एकत्र किए जाते हैं और हमारी अपनी analytics service द्वारा process किए जाते हैं। हम किसी third-party analytics, advertising या session-recording tool का उपयोग नहीं करते, आपका IP address संग्रहीत नहीं करते, और आपके browser की Do Not Track setting का सम्मान करते हैं।",
+					],
+				},
+				{
+					title: "लाइव चैट",
+					body: [
+						"इस website और CommentVia app में मौजूद chat तब तक कुछ नहीं भेजता जब तक आप उसमें लिखते नहीं। जब आप लिखते हैं, तो आपके messages, आपके द्वारा दिया गया email address और आपके द्वारा attach की गई कोई भी files, photos या voice messages CommentVia के support desk में संग्रहीत किए जाते हैं; attachments Cloudflare R2 में संग्रहीत किए जाते हैं। जल्दी जवाब देने के लिए, आपके messages का text Google Gemini (Vertex AI) को भेजा जाता है, जो CommentVia के public documentation से जवाब का draft बनाता है या जवाब लिखता है; जिन सवालों का जवाब वह नहीं दे सकता, वे developer के पास जाते हैं, जो हर conversation पढ़ सकता है। Chats किसी और के साथ share नहीं किए जाते और analytics या advertising के लिए उपयोग नहीं किए जाते। Conversations और attachments तब तक रखे जाते हैं जब तक आप हमसे उन्हें delete करने के लिए नहीं कहते (कोई automatic deletion नहीं है; desk की एकमात्र backup copy हर रात बदली जाती है)। Chat इस browser की cookies और local storage में एक session identifier रखता है ताकि लौटने पर आपकी conversation जारी रहे; 180 दिनों तक उपयोग न होने पर session समाप्त हो जाता है। किसी conversation को delete करवाने के लिए chat में कहें या khanhduyvt0101@gmail.com पर email करें। Chat software AGPL-3.0 के तहत open source है; इसका source code [support.khanhduy.com](https://support.khanhduy.com/static/public/licenses.html) पर उपलब्ध है।",
 					],
 				},
 				{
@@ -1189,7 +1219,7 @@ const legalDocumentsByLanguage: Partial<
 			title: "سياسة الخصوصية",
 			description:
 				"كيف يجمع CommentVia المعلومات ويستخدمها ويشاركها ويحتفظ بها ويحميها لموقع CommentVia وتطبيقه.",
-			lastUpdated: "13 ديسمبر 2026",
+			lastUpdated: "14 ديسمبر 2026",
 			intro: [
 				"توضح سياسة الخصوصية هذه كيف يجمع CommentVia المعلومات ويستخدمها عند زيارتك لموقعنا الإلكتروني، أو إنشاء حساب، أو ربط سير عمل تجارة صنّاع المحتوى، أو استخدام أدوات الأتمتة من التعليقات إلى DM.",
 				"كتبنا هذا الإشعار لنوضّح فئات المعلومات التي نتعامل معها، والأسباب التي نستخدمها من أجلها، والخدمات التي نعتمد عليها، والخيارات المتاحة لك.",
@@ -1233,7 +1263,13 @@ const legalDocumentsByLanguage: Partial<
 					title: "ملفات تعريف الارتباط والتقنيات المماثلة",
 					body: [
 						"نستخدم ملفات تعريف الارتباط والتقنيات المماثلة للمصادقة، والأمان، والتفضيلات، والتحليلات، وتشخيصات المنتج. يمكنك التحكم في ملفات تعريف الارتباط من خلال متصفحك، لكن تعطيل بعض ملفات تعريف الارتباط قد يمنع التطبيق من العمل بشكل صحيح.",
-						"تُجمع تحليلات المنتج وتشخيصات الأخطاء (الصفحات التي تمت مشاهدتها وأحداث الميزات والأخطاء والأداء) فقط على موقعنا وتطبيقنا الرسميين، وتعالجها خدمة نستضيفها بأنفسنا. لا نستخدم أي أدوات تحليلات أو إعلانات أو تسجيل جلسات تابعة لجهات خارجية، ولا نخزّن عنوان IP الخاص بك، ونحترم إعداد عدم التتبع (Do Not Track) في متصفحك.",
+						"تُجمع تحليلات المنتج وتشخيصات الأخطاء (الصفحات التي تمت مشاهدتها وأحداث الميزات والأخطاء والأداء) فقط على موقعنا وتطبيقنا الرسميين، وتعالجها خدمة التحليلات الخاصة بنا. لا نستخدم أي أدوات تحليلات أو إعلانات أو تسجيل جلسات تابعة لجهات خارجية، ولا نخزّن عنوان IP الخاص بك، ونحترم إعداد عدم التتبع (Do Not Track) في متصفحك.",
+					],
+				},
+				{
+					title: "الدردشة المباشرة",
+					body: [
+						"لا ترسل الدردشة في هذا الموقع وفي تطبيق CommentVia أي شيء حتى تكتب فيها. عندما تكتب، تُخزَّن رسائلك وعنوان البريد الإلكتروني الذي تقدمه وأي ملفات أو صور أو رسائل صوتية ترفقها في نظام الدعم الخاص بـ CommentVia؛ وتُخزَّن المرفقات في Cloudflare R2. وللرد بسرعة، يُرسَل نص رسائلك إلى Google Gemini (Vertex AI)، الذي يصوغ مسودة إجابة أو يكتب إجابة استنادًا إلى وثائق CommentVia العامة؛ أما الأسئلة التي لا يستطيع الإجابة عنها فتُحال إلى المطوّر، الذي يمكنه قراءة كل محادثة. لا تُشارَك المحادثات مع أي جهة أخرى ولا تُستخدم للتحليلات أو الإعلانات. تُحفَظ المحادثات والمرفقات إلى أن تطلب منا حذفها (لا يوجد حذف تلقائي؛ وتُستبدل النسخة الاحتياطية الوحيدة لنظام الدعم كل ليلة). تحتفظ الدردشة بمعرّف جلسة في ملفات تعريف الارتباط والتخزين المحلي لهذا المتصفح حتى تستمر محادثتك عند عودتك؛ وتنتهي الجلسة بعد 180 يومًا من عدم الاستخدام. لحذف محادثة، اطلب ذلك في الدردشة أو راسلنا على khanhduyvt0101@gmail.com. برنامج الدردشة مفتوح المصدر بموجب ترخيص AGPL-3.0؛ وشفرته المصدرية متاحة على [support.khanhduy.com](https://support.khanhduy.com/static/public/licenses.html).",
 					],
 				},
 				{
@@ -1412,7 +1448,7 @@ const legalDocumentsByLanguage: Partial<
 			title: "Política de Privacidade",
 			description:
 				"Como o CommentVia coleta, usa, compartilha, retém e protege informações no site e no app do CommentVia.",
-			lastUpdated: "13 de dezembro de 2026",
+			lastUpdated: "14 de dezembro de 2026",
 			intro: [
 				"Esta Política de Privacidade explica como o CommentVia coleta e usa informações quando você visita nosso site, cria uma conta, conecta fluxos de trabalho de creator-commerce ou usa nossas ferramentas de automação de comentários para DM.",
 				"Escrevemos este aviso para explicar com clareza as categorias de informações que tratamos, os motivos pelos quais as usamos, os serviços dos quais dependemos e as opções disponíveis para você.",
@@ -1456,7 +1492,13 @@ const legalDocumentsByLanguage: Partial<
 					title: "Cookies e tecnologias semelhantes",
 					body: [
 						"Usamos cookies e tecnologias semelhantes para autenticação, segurança, preferências, analytics e diagnósticos de produto. Você pode controlar cookies pelo seu navegador, mas desativar alguns cookies pode impedir que o app funcione corretamente.",
-						"As análises do produto e os diagnósticos de erros (páginas vistas, eventos de recursos, erros e desempenho) são coletados apenas no nosso site e app de produção e processados pelo nosso próprio serviço auto-hospedado. Não usamos ferramentas de análise, publicidade ou gravação de sessão de terceiros, não armazenamos seu endereço IP e respeitamos a configuração Do Not Track do seu navegador.",
+						"As análises do produto e os diagnósticos de erros (páginas vistas, eventos de recursos, erros e desempenho) são coletados apenas no nosso site e app de produção e processados pelo nosso próprio serviço de análise. Não usamos ferramentas de análise, publicidade ou gravação de sessão de terceiros, não armazenamos seu endereço IP e respeitamos a configuração Do Not Track do seu navegador.",
+					],
+				},
+				{
+					title: "Chat ao vivo",
+					body: [
+						"O chat deste site e do app CommentVia não envia nada até você escrever nele. Quando você escreve, suas mensagens, o endereço de e-mail que você informar e quaisquer arquivos, fotos ou mensagens de voz que você anexar são armazenados no sistema de suporte da CommentVia; os anexos são armazenados no Cloudflare R2. Para responder rapidamente, o texto das suas mensagens é enviado ao Google Gemini (Vertex AI), que rascunha ou escreve uma resposta com base na documentação pública da CommentVia; as perguntas que ele não consegue responder vão para o desenvolvedor, que pode ler todas as conversas. Os chats não são compartilhados com mais ninguém e não são usados para análises ou publicidade. As conversas e os anexos são mantidos até que você nos peça para excluí-los (não há exclusão automática; a única cópia de backup do sistema de suporte é substituída todas as noites). O chat mantém um identificador de sessão nos cookies e no armazenamento local deste navegador para que sua conversa continue quando você voltar; a sessão termina após 180 dias sem uso. Para excluir uma conversa, peça no chat ou envie um e-mail para khanhduyvt0101@gmail.com. O software do chat é de código aberto sob a licença AGPL-3.0; seu código-fonte está disponível em [support.khanhduy.com](https://support.khanhduy.com/static/public/licenses.html).",
 					],
 				},
 				{
@@ -1635,7 +1677,7 @@ const legalDocumentsByLanguage: Partial<
 			title: "Politique de confidentialité",
 			description:
 				"Comment CommentVia collecte, utilise, partage, conserve et protège les informations pour le site web et l’application CommentVia.",
-			lastUpdated: "13 décembre 2026",
+			lastUpdated: "14 décembre 2026",
 			intro: [
 				"Cette Politique de confidentialité explique comment CommentVia collecte et utilise les informations lorsque vous visitez notre site web, créez un compte, connectez des workflows de creator-commerce ou utilisez nos outils d’automatisation du commentaire au DM.",
 				"Nous avons rédigé cet avis afin d’expliquer clairement les catégories d’informations que nous traitons, les raisons pour lesquelles nous les utilisons, les services sur lesquels nous nous appuyons et les choix qui s’offrent à vous.",
@@ -1679,7 +1721,13 @@ const legalDocumentsByLanguage: Partial<
 					title: "Cookies et technologies similaires",
 					body: [
 						"Nous utilisons des cookies et des technologies similaires pour l’authentification, la sécurité, les préférences, l’analytique et les diagnostics produit. Vous pouvez contrôler les cookies depuis votre navigateur, mais la désactivation de certains cookies peut empêcher l’application de fonctionner correctement.",
-						"Les statistiques produit et les diagnostics d'erreurs (pages vues, événements de fonctionnalités, erreurs et performances) sont collectés uniquement sur notre site et notre application de production, et traités par notre propre service auto-hébergé. Nous n'utilisons aucun outil tiers d'analyse, de publicité ou d'enregistrement de session, nous ne conservons pas votre adresse IP et nous respectons le réglage Do Not Track de votre navigateur.",
+						"Les statistiques produit et les diagnostics d'erreurs (pages vues, événements de fonctionnalités, erreurs et performances) sont collectés uniquement sur notre site et notre application de production, et traités par notre propre service d'analyse. Nous n'utilisons aucun outil tiers d'analyse, de publicité ou d'enregistrement de session, nous ne conservons pas votre adresse IP et nous respectons le réglage Do Not Track de votre navigateur.",
+					],
+				},
+				{
+					title: "Chat en direct",
+					body: [
+						"Le chat de ce site et de l'application CommentVia n'envoie rien tant que vous n'y écrivez pas. Lorsque vous écrivez, vos messages, l'adresse e-mail que vous indiquez et les fichiers, photos ou messages vocaux que vous joignez sont stockés dans le service d'assistance de CommentVia ; les pièces jointes sont stockées dans Cloudflare R2. Pour répondre rapidement, le texte de vos messages est envoyé à Google Gemini (Vertex AI), qui rédige un brouillon de réponse ou une réponse à partir de la documentation publique de CommentVia ; les questions auxquelles il ne peut pas répondre sont transmises au développeur, qui peut lire chaque conversation. Les conversations ne sont partagées avec personne d'autre et ne servent ni à l'analyse ni à la publicité. Les conversations et les pièces jointes sont conservées jusqu'à ce que vous nous demandiez de les supprimer (il n'y a pas de suppression automatique ; l'unique copie de sauvegarde du service d'assistance est remplacée chaque nuit). Le chat conserve un identifiant de session dans les cookies et le stockage local de ce navigateur afin que votre conversation reprenne à votre retour ; la session prend fin après 180 jours sans utilisation. Pour faire supprimer une conversation, demandez-le dans le chat ou écrivez à khanhduyvt0101@gmail.com. Le logiciel du chat est open source sous licence AGPL-3.0 ; son code source est disponible sur [support.khanhduy.com](https://support.khanhduy.com/static/public/licenses.html).",
 					],
 				},
 				{
@@ -1858,7 +1906,7 @@ const legalDocumentsByLanguage: Partial<
 			title: "Datenschutzerklärung",
 			description:
 				"Wie CommentVia Informationen für die CommentVia-Website und -App erhebt, verwendet, weitergibt, speichert und schützt.",
-			lastUpdated: "13. Dezember 2026",
+			lastUpdated: "14. Dezember 2026",
 			intro: [
 				"Diese Datenschutzerklärung erläutert, wie CommentVia Informationen erhebt und verwendet, wenn du unsere Website besuchst, ein Konto erstellst, Creator-Commerce-Workflows verbindest oder unsere Comment-to-DM-Automatisierungstools nutzt.",
 				"Wir haben diesen Hinweis verfasst, um transparent darzustellen, welche Kategorien von Informationen wir verarbeiten, aus welchen Gründen wir sie verwenden, auf welche Dienste wir uns stützen und welche Auswahlmöglichkeiten dir zur Verfügung stehen.",
@@ -1902,7 +1950,13 @@ const legalDocumentsByLanguage: Partial<
 					title: "Cookies und ähnliche Technologien",
 					body: [
 						"Wir verwenden Cookies und ähnliche Technologien für Authentifizierung, Sicherheit, Präferenzen, Analytics und Produktdiagnosen. Du kannst Cookies über deinen Browser steuern, aber das Deaktivieren bestimmter Cookies kann dazu führen, dass die App nicht korrekt funktioniert.",
-						"Produktanalysen und Fehlerdiagnosen (aufgerufene Seiten, Funktionsereignisse, Fehler und Leistung) werden nur auf unserer Produktiv-Website und -App erfasst und von unserem eigenen, selbst betriebenen Dienst verarbeitet. Wir nutzen keine Analyse-, Werbe- oder Sitzungsaufzeichnungs-Tools von Drittanbietern, speichern Ihre IP-Adresse nicht und respektieren die Do-Not-Track-Einstellung Ihres Browsers.",
+						"Produktanalysen und Fehlerdiagnosen (aufgerufene Seiten, Funktionsereignisse, Fehler und Leistung) werden nur auf unserer Produktiv-Website und -App erfasst und von unserem eigenen Analysedienst verarbeitet. Wir nutzen keine Analyse-, Werbe- oder Sitzungsaufzeichnungs-Tools von Drittanbietern, speichern Ihre IP-Adresse nicht und respektieren die Do-Not-Track-Einstellung Ihres Browsers.",
+					],
+				},
+				{
+					title: "Live-Chat",
+					body: [
+						"Der Chat auf dieser Website und in der CommentVia-App sendet nichts, bevor du darin schreibst. Wenn du schreibst, werden deine Nachrichten, die von dir angegebene E-Mail-Adresse und alle Dateien, Fotos oder Sprachnachrichten, die du anhängst, im Support-Desk von CommentVia gespeichert; Anhänge werden in Cloudflare R2 gespeichert. Damit wir schnell antworten können, wird der Text deiner Nachrichten an Google Gemini (Vertex AI) gesendet, das anhand der öffentlichen Dokumentation von CommentVia eine Antwort entwirft oder schreibt; Fragen, die es nicht beantworten kann, gehen an den Entwickler, der jede Unterhaltung lesen kann. Chats werden mit niemandem sonst geteilt und nicht für Analysen oder Werbung verwendet. Unterhaltungen und Anhänge werden aufbewahrt, bis du uns bittest, sie zu löschen (es gibt keine automatische Löschung; die einzige Sicherungskopie des Support-Desks wird jede Nacht ersetzt). Der Chat speichert eine Sitzungskennung in den Cookies und im lokalen Speicher dieses Browsers, damit deine Unterhaltung weitergeht, wenn du zurückkommst; die Sitzung endet nach 180 Tagen ohne Nutzung. Um eine Unterhaltung löschen zu lassen, frag im Chat danach oder schreib an khanhduyvt0101@gmail.com. Die Chat-Software ist Open Source unter der AGPL-3.0; ihr Quellcode ist unter [support.khanhduy.com](https://support.khanhduy.com/static/public/licenses.html) verfügbar.",
 					],
 				},
 				{
@@ -2081,7 +2135,7 @@ const legalDocumentsByLanguage: Partial<
 			title: "プライバシーポリシー",
 			description:
 				"CommentVia のウェブサイトおよびアプリにおける情報の収集、利用、共有、保持、保護について説明します。",
-			lastUpdated: "2026年12月13日",
+			lastUpdated: "2026年12月14日",
 			intro: [
 				"本プライバシーポリシーは、お客様が当社のウェブサイトを訪問し、アカウントを作成し、クリエイターコマースのワークフローを連携し、またはコメントからDMへの自動化ツールを利用する際に、CommentVia が情報を収集および利用する方法を説明するものです。",
 				"本通知は、当社が取り扱う情報のカテゴリ、その利用目的、当社が利用するサービス、お客様が選択できる事項について明確にお伝えするために作成されています。",
@@ -2125,7 +2179,13 @@ const legalDocumentsByLanguage: Partial<
 					title: "Cookieおよび類似技術",
 					body: [
 						"当社は、認証、セキュリティ、設定、分析、製品診断のためにCookieおよび類似技術を使用します。Cookieはブラウザで管理できますが、一部のCookieを無効にすると、アプリが正常に動作しない場合があります。",
-						"プロダクト分析とエラー診断（閲覧ページ、機能イベント、エラー、パフォーマンス）は、当社の本番ウェブサイトとアプリでのみ収集され、当社が自社で運用するサービスで処理されます。第三者の分析・広告・セッション記録ツールは使用せず、IP アドレスは保存せず、ブラウザの Do Not Track 設定を尊重します。",
+						"プロダクト分析とエラー診断（閲覧ページ、機能イベント、エラー、パフォーマンス）は、当社の本番ウェブサイトとアプリでのみ収集され、当社独自の分析サービスで処理されます。第三者の分析・広告・セッション記録ツールは使用せず、IP アドレスは保存せず、ブラウザの Do Not Track 設定を尊重します。",
+					],
+				},
+				{
+					title: "ライブチャット",
+					body: [
+						"このウェブサイトと CommentVia アプリのチャットは、あなたが書き込むまで何も送信しません。書き込むと、あなたのメッセージ、入力したメールアドレス、添付したファイル・写真・音声メッセージは CommentVia のサポートデスクに保存されます。添付ファイルは Cloudflare R2 に保存されます。迅速に回答するため、メッセージのテキストは Google Gemini（Vertex AI）に送信され、CommentVia の公開ドキュメントをもとに回答の下書きまたは回答を作成します。回答できない質問は開発者に回され、開発者はすべての会話を読むことができます。チャットが他の誰かと共有されることはなく、分析や広告に使われることもありません。会話と添付ファイルは、削除を依頼されるまで保存されます（自動削除はありません。サポートデスクの唯一のバックアップコピーは毎晩置き換えられます）。チャットは、戻ってきたときに会話を続けられるよう、このブラウザの Cookie とローカルストレージにセッション識別子を保存します。セッションは 180 日間使用されないと終了します。会話の削除を希望する場合は、チャットでお申し出いただくか、khanhduyvt0101@gmail.com までメールでご連絡ください。チャットソフトウェアは AGPL-3.0 のもとでオープンソースとして公開されており、ソースコードは [support.khanhduy.com](https://support.khanhduy.com/static/public/licenses.html) で入手できます。",
 					],
 				},
 				{
@@ -2393,6 +2453,27 @@ function setMetaTag(
 	return meta;
 }
 
+const legalLinkPattern = /\[([^\]]+)\]\((https:\/\/[^)\s]+)\)/g;
+
+// Legal copy is plain text; `[label](https://...)` becomes a link.
+function renderLegalText(text: string): ReactNode {
+	const parts: ReactNode[] = [];
+	let last = 0;
+	for (const match of text.matchAll(legalLinkPattern)) {
+		const index = match.index ?? 0;
+		parts.push(text.slice(last, index));
+		parts.push(
+			<a key={index} href={match[2]} rel="noopener noreferrer" target="_blank">
+				{match[1]}
+			</a>,
+		);
+		last = index + match[0].length;
+	}
+	if (parts.length === 0) return text;
+	parts.push(text.slice(last));
+	return parts;
+}
+
 function LegalDocumentPage({ document }: { document: LegalDocument }) {
 	return (
 		<main className="legal-page" id="top">
@@ -2407,12 +2488,12 @@ function LegalDocumentPage({ document }: { document: LegalDocument }) {
 					<section key={section.title}>
 						<h2>{section.title}</h2>
 						{section.body?.map((paragraph) => (
-							<p key={paragraph}>{paragraph}</p>
+							<p key={paragraph}>{renderLegalText(paragraph)}</p>
 						))}
 						{section.items ? (
 							<ul>
 								{section.items.map((item) => (
-									<li key={item}>{item}</li>
+									<li key={item}>{renderLegalText(item)}</li>
 								))}
 							</ul>
 						) : null}
