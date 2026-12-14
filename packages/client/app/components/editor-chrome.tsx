@@ -57,7 +57,8 @@ export function Section({
 
 /**
  * Phone/tablet chrome of the editor (§5.5): the sticky bottom bar "Preview" + "Save", and the bottom sheet with the
- * phone preview. Hidden from 1024 px, where the preview sits in the right column.
+ * phone preview. Hidden from 1024 px, where the preview sits in the right column. The bar rests on the shell's tab
+ * bar (64 px + safe area); its bottom padding leaves room for the raised "New rule" button.
  */
 export function EditorActionBar({
 	saveLabel,
@@ -79,7 +80,7 @@ export function EditorActionBar({
 		<>
 			<div
 				className={cn(
-					"sticky bottom-[var(--app-bottom-inset,0px)] z-20 -mx-4 flex gap-3 border-t px-4 pt-3 pb-[max(12px,env(safe-area-inset-bottom))] backdrop-blur lg:hidden",
+					"sticky bottom-[calc(4rem+env(safe-area-inset-bottom))] z-20 -mx-4 flex gap-3 border-t px-4 pt-3 pb-5 backdrop-blur lg:hidden",
 					tk.line,
 					"bg-[color-mix(in_oklab,var(--paper)_88%,transparent)]",
 				)}

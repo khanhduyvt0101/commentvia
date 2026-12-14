@@ -158,7 +158,7 @@ function Editor({ rule, id }: { rule?: Rule; id?: string }) {
 	const saveLabel = save.isPending ? t("editor.saving") : t("editor.save");
 
 	return (
-		<div className="mx-auto w-full max-w-[1120px]">
+		<div className="mx-auto w-full max-w-[960px]">
 			<div className="mb-5 flex flex-wrap items-center justify-between gap-3">
 				<div className="grid gap-1">
 					<Link
@@ -183,18 +183,6 @@ function Editor({ rule, id }: { rule?: Rule; id?: string }) {
 						{id ? t("editor.editTitle") : t("editor.newTitle")}
 					</h1>
 				</div>
-				<button
-					className={cn(
-						"hidden h-11 items-center rounded-[12px] px-5 text-sm font-semibold lg:inline-flex",
-						tk.accentFill,
-						tk.focus,
-					)}
-					disabled={save.isPending}
-					onClick={() => submit()}
-					type="button"
-				>
-					{saveLabel}
-				</button>
 			</div>
 
 			{savedPaused ? (
@@ -206,7 +194,7 @@ function Editor({ rule, id }: { rule?: Rule; id?: string }) {
 				</div>
 			) : null}
 
-			<div className="lg:grid lg:grid-cols-[minmax(0,560px)_1fr] lg:items-start lg:gap-10">
+			<div className="lg:grid lg:grid-cols-[minmax(0,560px)_1fr] lg:items-start lg:gap-12">
 				<form
 					className="grid gap-4 pb-28 lg:pb-10"
 					noValidate
@@ -305,8 +293,8 @@ function Editor({ rule, id }: { rule?: Rule; id?: string }) {
 						n={3}
 						title={t("editor.dm.title")}
 					>
-						<div className="grid gap-4" id="field-dmMessage">
-							<span id="field-dmLink" />
+						<div className="relative grid gap-4" id="field-dmMessage">
+							<span className="sr-only" id="field-dmLink" />
 							<DmFields
 								errors={{
 									dmMessage: message(errors.dmMessage),
@@ -361,7 +349,22 @@ function Editor({ rule, id }: { rule?: Rule; id?: string }) {
 					aria-label={t("editor.preview")}
 					className="hidden lg:block lg:self-stretch"
 				>
-					<div className="sticky top-24">{preview}</div>
+					{/* Preview and Save stay in view while the long form scrolls. */}
+					<div className="sticky top-24 ms-auto grid w-[300px] gap-4">
+						{preview}
+						<button
+							className={cn(
+								"inline-flex h-12 w-full items-center justify-center rounded-[12px] text-sm font-semibold",
+								tk.accentFill,
+								tk.focus,
+							)}
+							disabled={save.isPending}
+							onClick={() => submit()}
+							type="button"
+						>
+							{saveLabel}
+						</button>
+					</div>
 				</aside>
 			</div>
 

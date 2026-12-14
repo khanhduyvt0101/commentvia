@@ -50,14 +50,14 @@ export function ReplyVariants({
 							<textarea
 								aria-label={t("editor.reply.variantLabel", { n: index + 1 })}
 								className={cn(
-									"min-h-12 flex-1 resize-y p-3 text-base sm:text-sm",
+									"field-sizing-content min-h-[72px] max-h-[200px] min-w-0 flex-1 resize-y p-3 text-base sm:text-sm",
 									tk.control,
 									tk.focus,
 								)}
 								maxLength={VARIANT_MAX}
 								onChange={(event) => update(index, event.target.value)}
 								onFocus={() => onSelect(index)}
-								rows={2}
+								rows={3}
 								value={variant}
 							/>
 							<button
@@ -77,7 +77,7 @@ export function ReplyVariants({
 							</button>
 						</div>
 						{variant.trim() === requestsHint ? (
-							<p className={cn("ms-7 text-[13px]", tk.muted)}>
+							<p className={cn("ms-7 mt-1 text-[13px]", tk.muted)}>
 								{t("editor.reply.hintNote")}
 							</p>
 						) : null}

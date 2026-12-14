@@ -133,7 +133,8 @@ export function KeywordTester({
 				<div
 					aria-live="polite"
 					className={cn(
-						"flex items-start justify-between gap-3 text-sm",
+						"flex flex-wrap items-center justify-between gap-2 rounded-[12px] border border-brand px-3 py-2.5 text-sm",
+						tk.raised,
 						tk.ink,
 					)}
 				>
@@ -148,7 +149,7 @@ export function KeywordTester({
 						return (
 							<li
 								className={cn(
-									"flex items-center justify-between gap-3 rounded-[12px] border px-3 py-2 text-sm",
+									"flex flex-wrap items-center justify-between gap-2 rounded-[12px] border px-3 py-2.5 text-sm",
 									tk.line,
 									tk.raised,
 									tk.ink,

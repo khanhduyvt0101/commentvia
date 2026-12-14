@@ -2,8 +2,8 @@ import type { IgAccount, PlatformReadiness } from "@commentvia/api-client";
 import { authClient } from "@commentvia/api-client/auth";
 import { orpc } from "@commentvia/api-client/orpc";
 import {
+	ChevronDown,
 	CircleCheck,
-	CircleX,
 	ExternalLink,
 	KeyRound,
 	Link2,
@@ -82,32 +82,25 @@ function AccountCard({
 			className={cn("grid gap-3 rounded-[16px] border p-4", tk.line, tk.paper)}
 		>
 			<div className="flex flex-wrap items-center justify-between gap-3">
-				<div className="flex min-w-0 items-center gap-3">
-					<HealthDot ok={ok} />
-					<div className="min-w-0">
-						<p className={cn("truncate font-semibold", tk.ink)}>
-							@{account.username}
-						</p>
-						<p
-							className={cn(
-								"flex items-center gap-1 text-sm",
-								ok ? tk.okInk : tk.failInk,
-							)}
-						>
-							{ok ? (
-								<CircleCheck aria-hidden className="size-4" />
-							) : (
-								<CircleX aria-hidden className="size-4" />
-							)}
-							{ok
-								? account.lastWebhookAt
-									? t("connectionsPage.connectedLast", {
-											when: ago(account.lastWebhookAt, i18n.language),
-										})
-									: t("connectionsPage.connectedWaiting")
-								: t(`connectionsPage.status.${account.status}`)}
-						</p>
-					</div>
+				<div className="min-w-0">
+					<p
+						className={cn(
+							"flex min-w-0 items-center gap-2 font-semibold",
+							tk.ink,
+						)}
+					>
+						<HealthDot ok={ok} />
+						<span className="truncate">@{account.username}</span>
+					</p>
+					<p className={cn("text-sm", ok ? tk.okInk : tk.failInk)}>
+						{ok
+							? account.lastWebhookAt
+								? t("connectionsPage.connectedLast", {
+										when: ago(account.lastWebhookAt, i18n.language),
+									})
+								: t("connectionsPage.connectedWaiting")
+							: t(`connectionsPage.status.${account.status}`)}
+					</p>
 				</div>
 				<div className="flex flex-wrap gap-2">
 					<button
@@ -170,17 +163,24 @@ function ReviewDetails({ readiness }: { readiness: PlatformReadiness }) {
 		});
 	return (
 		<details
-			className={cn("rounded-[20px] border p-4 sm:p-6", tk.line, tk.raised)}
+			className={cn("group rounded-[20px] border p-4", tk.line, tk.raised)}
 		>
 			<summary
 				className={cn(
-					"flex min-h-11 cursor-pointer items-center gap-2 text-sm font-semibold",
+					"flex min-h-11 cursor-pointer list-none items-center gap-2 text-sm font-semibold [&::-webkit-details-marker]:hidden",
 					tk.ink,
 					tk.focus,
 				)}
 			>
 				<ShieldCheck aria-hidden className={cn("size-4", tk.muted)} />
-				{t("connectionsPage.review")}
+				<span className="flex-1">{t("connectionsPage.review")}</span>
+				<ChevronDown
+					aria-hidden
+					className={cn(
+						"size-4 transition-transform group-open:rotate-180 motion-reduce:transition-none",
+						tk.muted,
+					)}
+				/>
 			</summary>
 			<div className="mt-4 grid gap-3">
 				<dl className="grid gap-2 sm:grid-cols-2">
@@ -385,18 +385,18 @@ export default function ConnectionsRoute() {
 						</h3>
 						<ul className="grid gap-2">
 							{readiness.data.meta.requestedPermissions.map((scope) => (
-								<li className="flex gap-2 text-sm" key={scope.name}>
+								<li className="flex gap-2" key={scope.name}>
 									<CircleCheck
 										aria-hidden
-										className={cn("mt-0.5 size-4 shrink-0", tk.okInk)}
+										className={cn("mt-1 size-4 shrink-0", tk.okInk)}
 									/>
-									<span>
-										<code className={cn("text-xs", tk.ink)}>{scope.name}</code>
-										<span
-											className={cn("block text-[13px] leading-5", tk.muted)}
-										>
+									<span className="grid gap-0.5">
+										<span className={cn("text-[15px] leading-6", tk.ink)}>
 											{scope.reason}
 										</span>
+										<code className={cn("text-xs break-all", tk.muted)}>
+											{scope.name}
+										</code>
 									</span>
 								</li>
 							))}

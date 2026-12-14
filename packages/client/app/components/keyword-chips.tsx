@@ -52,7 +52,7 @@ export function KeywordChips({
 						<button
 							aria-label={t("editor.keywords.remove", { keyword })}
 							className={cn(
-								"grid size-6 place-items-center rounded-full hover:bg-black/5 dark:hover:bg-white/10",
+								"relative grid size-6 place-items-center rounded-full after:absolute after:-inset-2.5 after:content-[''] hover:bg-black/5 dark:hover:bg-white/10",
 								tk.focus,
 							)}
 							onClick={() => onChange(value.filter((item) => item !== keyword))}

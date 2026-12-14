@@ -1,11 +1,13 @@
 import { authClient } from "@commentvia/api-client/auth";
 import { openSupportChat } from "@kit/support-chat/react";
 import {
+	ChevronDown,
 	Download,
 	ExternalLink,
 	LogOut,
 	MessageCircleQuestion,
 	Plug,
+	ShieldCheck,
 	Trash2,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
@@ -45,14 +47,18 @@ function Segmented<T extends string>({
 	return (
 		<div
 			aria-label={label}
-			className={cn("inline-flex rounded-[12px] border p-1", tk.line, tk.paper)}
+			className={cn(
+				"grid w-full grid-cols-3 rounded-[12px] border p-1 sm:max-w-[320px]",
+				tk.line,
+				tk.paper,
+			)}
 			role="radiogroup"
 		>
 			{options.map((option) => (
 				<button
 					aria-checked={option.value === value}
 					className={cn(
-						"h-10 min-w-20 rounded-[9px] px-3 text-sm font-medium",
+						"min-h-11 w-full rounded-[9px] px-2 text-sm font-medium",
 						tk.focus,
 						option.value === value
 							? cn(tk.raised, tk.ink, "shadow-sm")
@@ -113,7 +119,7 @@ export default function AccountRoute() {
 					</div>
 					<button
 						className={cn(
-							"inline-flex h-11 items-center gap-2 rounded-[12px] border px-4 text-sm font-medium",
+							"inline-flex size-11 shrink-0 items-center justify-center gap-2 rounded-[12px] border text-sm font-medium sm:w-auto sm:px-4",
 							tk.line,
 							tk.ink,
 							tk.focus,
@@ -126,7 +132,9 @@ export default function AccountRoute() {
 						type="button"
 					>
 						<LogOut aria-hidden className="size-4 rtl:rotate-180" />
-						{t("account.signOut")}
+						<span className="sr-only sm:not-sr-only">
+							{t("account.signOut")}
+						</span>
 					</button>
 				</div>
 			</section>
@@ -142,22 +150,31 @@ export default function AccountRoute() {
 					>
 						{t("common.language")}
 					</label>
-					<select
-						className={cn(
-							"h-11 w-full max-w-72 px-3 text-base sm:text-sm",
-							tk.control,
-							tk.focus,
-						)}
-						id="language"
-						onChange={(event) => void i18n.changeLanguage(event.target.value)}
-						value={getResolvedLanguage()}
-					>
-						{supportedLanguages.map((language) => (
-							<option key={language} value={language}>
-								{languageLabels[language]}
-							</option>
-						))}
-					</select>
+					<div className="relative w-full sm:max-w-[320px]">
+						<select
+							className={cn(
+								"h-11 w-full appearance-none ps-3 pe-10 text-base sm:text-sm",
+								tk.control,
+								tk.focus,
+							)}
+							id="language"
+							onChange={(event) => void i18n.changeLanguage(event.target.value)}
+							value={getResolvedLanguage()}
+						>
+							{supportedLanguages.map((language) => (
+								<option key={language} value={language}>
+									{languageLabels[language]}
+								</option>
+							))}
+						</select>
+						<ChevronDown
+							aria-hidden
+							className={cn(
+								"pointer-events-none absolute end-3 top-1/2 size-4 -translate-y-1/2",
+								tk.muted,
+							)}
+						/>
+					</div>
 					<span className={cn("text-sm font-medium", tk.ink)}>
 						{t("accountPage.theme.label")}
 					</span>
@@ -226,8 +243,9 @@ export default function AccountRoute() {
 						rel="noreferrer"
 						target="_blank"
 					>
-						<ExternalLink aria-hidden className={cn("size-4", tk.muted)} />
+						<ShieldCheck aria-hidden className={cn("size-4", tk.muted)} />
 						<span className="flex-1">{t("accountPage.data.privacy")}</span>
+						<ExternalLink aria-hidden className={cn("size-4", tk.muted)} />
 					</a>
 				</div>
 			</section>
