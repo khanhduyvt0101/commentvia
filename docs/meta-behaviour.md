@@ -36,6 +36,9 @@ both the professional account id `user_id` and the app-scoped `id` from `/me`).
 | Inbox Assist "Ask them to tap first" (design-spec §6.4) | Off: the private reply carries the link directly | Checks 3 and 4 pass |
 | Self-test copy | "Test from a second account" | Check 2 confirms own comments are refused |
 
+Inbox Assist tap-first is behind env `COMMENTVIA_TAP_FIRST=on` (plus the rule's `inbox_assist` and a Pro/trial plan);
+without it the private reply carries the tracked link directly.
+
 ## Connection flow (as built in T1)
 
 1. The signed-in app calls oRPC `metaConnection`: the API stores a single-use `state` (sha256 only, 10 min, bound
@@ -55,3 +58,31 @@ both the professional account id `user_id` and the app-scoped `id` from `/me`).
 `META_APP_ID` / `META_APP_SECRET` hold the **Instagram** app id and secret (Meta app > Instagram > API setup with
 Instagram login). Facebook sign-in uses its own `FACEBOOK_CLIENT_ID` / `FACEBOOK_CLIENT_SECRET`. Without the
 Instagram pair and a valid token key the connection reports `configured: false` and the app's button stays disabled.
+
+## Comment engine (as built in T3)
+
+Code: `src/webhooks.ts`, `src/engine.ts`, `src/worker.ts`, `src/graph-client.ts` (the only Graph client the worker
+uses; tests pass a fake). Unverified assumptions, each with its safe choice:
+
+- **Webhook signature**: `X-Hub-Signature-256` is assumed to be signed with the Instagram app secret
+  (`META_APP_SECRET`). No secret = 503; unsigned or wrongly signed = 401/403; nothing is processed. If Meta signs with
+  the parent Meta app secret instead, only that env value changes.
+- **Comment timestamp**: the `comments` change carries no creation time, so `entry.time` (epoch seconds) is used,
+  else the receive time. It drives the 7-day private-reply window and held expiry.
+- **Own comments** (including our own public replies, which come back as `comments` webhooks): `from.id` equal to the
+  account's `ig_user_id` is skipped as `own_comment`.
+- **Next-post rules**: the webhook has no media timestamp, so a live `next_post` rule binds to the first media that
+  gets a comment after `armed_at` (else `created_at`) and that this account never had a recorded comment on before
+  then. An old post that gets its very first comment after arming would capture the rule; a `media` poll (Graph
+  `GET /{media-id}?fields=timestamp`) can replace this once live calls are possible.
+- **Private reply**: `POST graph.instagram.com/{v}/{ig-user-id}/messages` with `recipient.comment_id`, bearer token;
+  the response `message_id` is stored as `dm_message_id`. Public reply: `POST /{comment-id}/replies` with `message`.
+- **Taps**: the tap-first button is a quick reply (payload `cv_link:<reply event id>`); its webhook is read from
+  `messaging[].message.quick_reply.payload` or `messaging[].postback.payload`, the sender IGSID becomes the link
+  message recipient (`recipient.id`). Follow check: `GET /{igsid}?fields=is_user_follow_business`; an error or a
+  missing value sends the link anyway and records `follow_check_unknown`.
+- **Errors**: HTTP 429 or a 4xx with Graph code 4/17/32/613 = rate limit (back off 1, 2, 4 ... 30 min, retried until
+  the 7-day window ends); code 190 / `OAuthException` / HTTP 401 = the account becomes `needs_reconnect` and the
+  event `failed: connection_expired`; anything else fails as `instagram_error` after 3 attempts.
+- **Pacing**: 600 DMs per account per rolling hour (token bucket, `@commentvia/util` pacing), below Meta's documented
+  ~750/hour for private replies. Public replies are not paced separately (one per sent DM).

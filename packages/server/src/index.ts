@@ -1,7 +1,9 @@
 import { handleRequest } from "./app";
 import { prepareDatabase } from "./db/migrations";
+import { startNightlyJob } from "./housekeeping";
 import { captureHandled, startTelemetry } from "./telemetry";
 import { startTokenRefreshJob } from "./token-refresh";
+import { startSendWorker } from "./worker";
 
 startTelemetry();
 
@@ -34,6 +36,12 @@ const server = Bun.serve({
 startTokenRefreshJob((error) =>
 	captureHandled(error, { where: "token_refresh" }),
 );
+
+// Every second: send due DMs and public replies from `send_jobs` (paced per account; no-op without a token key).
+startSendWorker((error) => captureHandled(error, { where: "send_worker" }));
+
+// Nightly: expire held comments older than 7 days, purge Trail rows past 90 days.
+startNightlyJob((error) => captureHandled(error, { where: "nightly" }));
 
 console.log(
 	`CommentVia API running on http://${server.hostname}:${server.port}`,

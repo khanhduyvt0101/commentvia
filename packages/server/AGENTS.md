@@ -5,7 +5,7 @@ Bun HTTP server on Postgres 17 + Drizzle, run on the owner's Mac mini by the Lau
 (`infra/macmini-tunnel/`). Not a Worker, no Docker (`.kit/customizations.md`).
 
 - `src/app.ts`: every route (`/api/auth/*` better-auth, `/rpc` oRPC, `/health`, `/healthz`, `/meta/*`,
-  `/webhooks/instagram*`, `/api/support/chat` support chat config). Paths and response shapes are a contract with Meta, Google and old clients: never rename.
+  `/webhooks/instagram*`, `/l/:code`, `/api/support/chat` support chat config). Paths and response shapes are a contract with Meta, Google and old clients: never rename.
 - Tenancy: every oRPC procedure that reads rules, events or connections (`dashboard`, `rules`, `metaConnection`,
   `connections.list`) uses `authed` (`src/orpc.ts`: better-auth session from the request headers, else 401) and
   filters by `user_id`. Rows with `user_id` null (old demo rows) are shown to nobody. `health`/`platformReadiness`
@@ -16,6 +16,15 @@ Bun HTTP server on Postgres 17 + Drizzle, run on the owner's Mac mini by the Lau
   `ig_accounts`, subscribes webhooks, then 302s to `<app>/connections?provider=meta[&error=<code>]`. Never put a
   token in a URL, response or log. `src/token-refresh.ts` refreshes tokens expiring in < 10 days (daily, started in
   `src/index.ts`). `/meta/data-deletion` also deletes the named `ig_accounts` row and its events.
+- Comment engine (migration 0002, design-spec §6.1-6.4): `POST /webhooks/instagram` (`src/webhooks.ts`) checks
+  `X-Hub-Signature-256` over the raw body with `META_APP_SECRET` (missing 401, wrong 403, no secret 503) and records
+  each comment once (`src/engine.ts`: own comment / `no_match` / `rule_paused` / `duplicate_commenter` skips, next-post
+  binding, Free cap via `capDecision` + `usage_monthly`, `held` or a `send_jobs` row). Plan input comes from
+  `loadEntitlementInput` (the seam billing extends). `src/worker.ts` (1 s loop from `src/index.ts`, `FOR UPDATE SKIP
+  LOCKED`, per-account pacing in `ig_accounts.pacing_state`) sends through `src/graph-client.ts`, the ONE Graph client
+  (tests pass a fake); texts in `src/messages.ts`. `GET /l/:code` (`src/links.ts`) 302s to the rule link and records
+  the open. `src/housekeeping.ts`: nightly expiry of held > 7 days and 90-day purge, `releaseHeld(userId)` for
+  upgrades. Inbox Assist tap-first needs env `COMMENTVIA_TAP_FIRST=on` (off until verified, `docs/meta-behaviour.md`).
 - `src/index.ts`: migrations at start (`src/db/migrations.ts`: better-auth migrator, Drizzle `drizzle/`, demo seed), then
   `Bun.serve`. Contract first: zod in `packages/contract`, then the handler in `src/router/`.
 - One migration per PR (`bun run db:generate`, runs drizzle-kit under Bun); it must work with the running version. Never run one on production
@@ -49,6 +58,8 @@ Bun HTTP server on Postgres 17 + Drizzle, run on the owner's Mac mini by the Lau
 | oRPC: the api-client calls `/rpc`; signed out = 401 on user data; user A never sees user B's rules/events; bad input 400 | `test/rpc.test.ts` |
 | Support chat: anonymous config, signed-in user token (id/email), own-domain CORS, off outside production | `test/support-chat.test.ts` |
 | Meta: webhook verify; Instagram callback stores an encrypted account for the signed-in user (fake Instagram), foreign/reused/unknown state rejected, no token in any answer; signed data deletion removes the account; keyword comment match | `test/meta.test.ts` |
+| Webhook: signature reject/accept, comment recorded once, own/no-match skips, Free cap send/forgiven/hold, next-post binding | `test/webhooks.test.ts` |
+| Send queue: private + public reply with the fake Graph client, pacing on a fake clock, auth/rate-limit errors, held release/expiry, `/l/:code`, Inbox Assist | `test/worker.test.ts` |
 | Tokens: AES-256-GCM round trip, wrong key/tamper rejected; which tokens the daily job refreshes | `test/crypto.test.ts`, `test/token-refresh.test.ts` |
 
 `bun test` starts a throwaway Postgres cluster (`test/support/setup.ts`: Homebrew `postgresql@17`, `PG_BIN`, or

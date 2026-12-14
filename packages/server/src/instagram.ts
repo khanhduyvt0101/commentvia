@@ -50,35 +50,59 @@ export const buildAuthorizeUrl = (config: InstagramConfig, state: string) => {
 	return url.toString();
 };
 
-/** A failed Instagram call. `authFailed` = the token is invalid/expired (Graph OAuthException 190 or HTTP 401). */
+/**
+ * A failed Instagram call. `authFailed` = the token is invalid/expired (Graph OAuthException 190 or HTTP 401);
+ * `rateLimited` = HTTP 429 or a 4xx with Graph code 4/17/32/613 (back off and retry); `code` = Graph error code.
+ */
 export class InstagramApiError extends Error {
 	constructor(
 		readonly step: string,
 		readonly status: number,
 		readonly authFailed: boolean,
+		readonly rateLimited = false,
+		readonly code?: number,
 	) {
 		// Only the step and status: Graph error bodies can echo request data.
 		super(`Instagram ${step} failed (${status})`);
 	}
 }
 
-const readJson = async (step: string, response: Response) => {
+const RATE_LIMIT_CODES = new Set([4, 17, 32, 613]);
+
+export const readJson = async (step: string, response: Response) => {
 	const body = (await response.json().catch(() => ({}))) as Record<
 		string,
 		unknown
 	> & { error?: { code?: number; type?: string } };
 	if (!response.ok || body.error) {
+		const code = body.error?.code;
+		const rateLimited =
+			response.status === 429 ||
+			(response.status >= 400 &&
+				response.status < 500 &&
+				code !== undefined &&
+				RATE_LIMIT_CODES.has(code));
+		// Graph sends some throttles as OAuthException too (code 4/17/32/613): those are not auth failures.
 		const authFailed =
-			response.status === 401 ||
-			body.error?.code === 190 ||
-			body.error?.type === "OAuthException";
-		throw new InstagramApiError(step, response.status, authFailed);
+			!rateLimited &&
+			(response.status === 401 ||
+				code === 190 ||
+				body.error?.type === "OAuthException");
+		throw new InstagramApiError(
+			step,
+			response.status,
+			authFailed,
+			rateLimited,
+			code,
+		);
 	}
 	return body;
 };
 
-const graph = (config: InstagramConfig, path: string) =>
-	new URL(`https://graph.instagram.com/${config.graphApiVersion}${path}`);
+export const graph = (
+	config: Pick<InstagramConfig, "graphApiVersion">,
+	path: string,
+) => new URL(`https://graph.instagram.com/${config.graphApiVersion}${path}`);
 
 /** code -> short-lived token (the response is either flat or wrapped in `data[0]`). */
 export const exchangeCode = async (config: InstagramConfig, code: string) => {
