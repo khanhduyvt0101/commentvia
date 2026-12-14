@@ -24,7 +24,10 @@ export const platformReadinessSchema = z.object({
 		verificationChecklist: z.array(z.string()),
 	}),
 	meta: z.object({
+		/** Facebook sign-in is configured. */
 		enabled: z.boolean(),
+		/** The Instagram connection (Instagram API with Instagram Login) is configured on this server. */
+		instagramConnectEnabled: z.boolean().optional(),
 		graphApiVersion: z.string(),
 		authRedirectUri: z.string().url(),
 		connectionRedirectUri: z.string().url(),

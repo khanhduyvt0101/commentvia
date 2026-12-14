@@ -41,7 +41,7 @@ test("a production start removes the demo seed and never re-seeds", async () => 
 });
 
 test("dashboard metrics carry no invented change", async () => {
-	const payload = await getDashboardPayload("7d");
+	const payload = await getDashboardPayload("no-such-user", "7d");
 	for (const metric of payload.metrics) {
 		expect(metric.change).not.toMatch(/%|pts/);
 	}

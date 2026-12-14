@@ -34,9 +34,15 @@ unset db_password
 BETTER_AUTH_SECRET="$(required commentvia-better-auth-secret)"
 export BETTER_AUTH_SECRET
 optional META_WEBHOOK_VERIFY_TOKEN commentvia-meta-webhook-verify-token
+# Instagram API with Instagram Login (per-user connections): the Instagram app id/secret plus the AES-256-GCM key
+# that encrypts each user's token at rest. Without all three the Instagram connection stays off. The old single
+# page access token is not read here: one shared token must never send for anyone.
 optional META_APP_ID commentvia-meta-app-id
 optional META_APP_SECRET commentvia-meta-app-secret
-optional META_PAGE_ACCESS_TOKEN commentvia-meta-page-access-token
+optional COMMENTVIA_TOKEN_KEY commentvia-token-key
+# Facebook sign-in has its own app keys (no fallback to the Instagram app).
+optional FACEBOOK_CLIENT_ID commentvia-facebook-client-id
+optional FACEBOOK_CLIENT_SECRET commentvia-facebook-client-secret
 optional GOOGLE_CLIENT_ID commentvia-google-client-id
 optional GOOGLE_CLIENT_SECRET commentvia-google-client-secret
 # Kit watch (self-hosted errors and events): the ingest base URL and this product's write-only ingest key. Without

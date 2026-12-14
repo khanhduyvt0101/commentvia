@@ -6,9 +6,9 @@
 	"scripts": {
 		"dev": "bun --hot src/index.ts",
 		"start": "bun src/index.ts",
-		"db:generate": "drizzle-kit generate",
+		"db:generate": "bun --bun drizzle-kit generate",
 		"db:migrate": "bun src/migrate.ts",
-		"db:studio": "drizzle-kit studio",
+		"db:studio": "bun --bun drizzle-kit studio",
 		"typecheck": "tsc --noEmit -p tsconfig.json",
 		"test": "bun test",
 		"build": "bun ../../scripts/prepare-api-bundle.ts",

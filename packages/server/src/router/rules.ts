@@ -1,4 +1,6 @@
 import { listDashboardRules } from "../db/queries";
-import { procedure } from "../orpc";
+import { authed } from "../orpc";
 
-export const rules = procedure.rules.handler(() => listDashboardRules());
+export const rules = authed.rules.handler(({ context }) =>
+	listDashboardRules(context.session.userId),
+);

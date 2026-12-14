@@ -1,11 +1,14 @@
+import { sql } from "drizzle-orm";
 import {
 	boolean,
 	index,
 	integer,
+	jsonb,
 	pgEnum,
 	pgTable,
 	text,
 	timestamp,
+	uniqueIndex,
 } from "drizzle-orm/pg-core";
 
 export const ruleStatus = pgEnum("rule_status", ["active", "paused", "review"]);
@@ -14,7 +17,66 @@ export const replyStatus = pgEnum("reply_status", [
 	"delivered",
 	"needs review",
 	"failed",
+	"queued",
+	"sent",
+	"opened",
+	"held",
+	"expired",
+	"skipped",
 ]);
+
+export const igAccountStatus = pgEnum("ig_account_status", [
+	"connected",
+	"needs_reconnect",
+	"disconnected",
+]);
+
+const timestamptz = (name: string) =>
+	timestamp(name, { mode: "date", withTimezone: true });
+
+/**
+ * One connected Instagram professional account (Instagram API with Instagram Login). `user_id` is the better-auth
+ * user id; the long-lived token is stored AES-256-GCM encrypted (`src/crypto.ts`), never in clear text.
+ */
+export const igAccounts = pgTable(
+	"ig_accounts",
+	{
+		id: text("id").primaryKey(),
+		userId: text("user_id").notNull(),
+		igUserId: text("ig_user_id").notNull(),
+		// App-scoped id from /me `id` (what Meta's data-deletion callback may send); `ig_user_id` is the webhook id.
+		appScopedId: text("app_scoped_id"),
+		username: text("username").notNull(),
+		accessTokenEnc: text("access_token_enc").notNull(),
+		tokenExpiresAt: timestamptz("token_expires_at"),
+		status: igAccountStatus("status").notNull().default("connected"),
+		lastWebhookAt: timestamptz("last_webhook_at"),
+		connectedAt: timestamptz("connected_at").notNull().defaultNow(),
+		updatedAt: timestamptz("updated_at")
+			.notNull()
+			.defaultNow()
+			.$onUpdate(() => new Date()),
+	},
+	(table) => [
+		uniqueIndex("ig_accounts_ig_user_id_idx").on(table.igUserId),
+		index("ig_accounts_user_id_idx").on(table.userId),
+	],
+);
+
+/** Single-use OAuth `state` values bound to the signed-in session (CSRF guard for `/meta/oauth/callback`). */
+export const oauthStates = pgTable(
+	"oauth_states",
+	{
+		// sha256 of the state sent to Instagram; the raw value is never stored.
+		stateHash: text("state_hash").primaryKey(),
+		userId: text("user_id").notNull(),
+		sessionId: text("session_id").notNull(),
+		provider: text("provider").notNull().default("instagram"),
+		expiresAt: timestamptz("expires_at").notNull(),
+		createdAt: timestamptz("created_at").notNull().defaultNow(),
+	},
+	(table) => [index("oauth_states_expires_at_idx").on(table.expiresAt)],
+);
 
 export const keywordRules = pgTable(
 	"keyword_rules",
@@ -30,6 +92,20 @@ export const keywordRules = pgTable(
 		enabled: boolean("enabled").notNull().default(true),
 		sent: integer("sent").notNull().default(0),
 		clicks: integer("clicks").notNull().default(0),
+		// Tenancy and the rule engine (migration 0001). Rows with user_id null (old demo rows) are hidden from everyone.
+		userId: text("user_id"),
+		igAccountId: text("ig_account_id"),
+		mediaId: text("media_id"),
+		nextPost: boolean("next_post").notNull().default(false),
+		keywords: text("keywords").array(),
+		matchOptions: jsonb("match_options")
+			.$type<Record<string, unknown>>()
+			.notNull()
+			.default(sql`'{}'::jsonb`),
+		replyVariants: text("reply_variants").array(),
+		inboxAssist: boolean("inbox_assist").notNull().default(false),
+		followersOnly: boolean("followers_only").notNull().default(false),
+		namePost: boolean("name_post").notNull().default(true),
 		createdAt: timestamp("created_at", {
 			mode: "date",
 			withTimezone: true,
@@ -47,6 +123,8 @@ export const keywordRules = pgTable(
 	(table) => [
 		index("keyword_rules_keyword_idx").on(table.keyword),
 		index("keyword_rules_status_idx").on(table.status),
+		index("keyword_rules_user_id_idx").on(table.userId),
+		index("keyword_rules_ig_account_id_idx").on(table.igAccountId),
 	],
 );
 
@@ -62,6 +140,17 @@ export const replyEvents = pgTable(
 		reply: text("reply").notNull(),
 		status: replyStatus("status").notNull().default("delivered"),
 		timeLabel: text("time_label").notNull(),
+		igAccountId: text("ig_account_id"),
+		commentId: text("comment_id"),
+		mediaId: text("media_id"),
+		commenterId: text("commenter_id"),
+		matchKind: text("match_kind"),
+		reason: text("reason"),
+		commentCreatedAt: timestamptz("comment_created_at"),
+		queuedAt: timestamptz("queued_at"),
+		sentAt: timestamptz("sent_at"),
+		openedAt: timestamptz("opened_at"),
+		dmMessageId: text("dm_message_id"),
 		receivedAt: timestamp("received_at", {
 			mode: "date",
 			withTimezone: true,
@@ -78,6 +167,8 @@ export const replyEvents = pgTable(
 	(table) => [
 		index("reply_events_received_at_idx").on(table.receivedAt),
 		index("reply_events_rule_id_idx").on(table.ruleId),
+		uniqueIndex("reply_events_comment_id_idx").on(table.commentId),
+		index("reply_events_ig_account_id_idx").on(table.igAccountId),
 	],
 );
 
@@ -92,5 +183,7 @@ export type InsertKeywordRule = typeof keywordRules.$inferInsert;
 export type SelectKeywordRule = typeof keywordRules.$inferSelect;
 export type InsertReplyEvent = typeof replyEvents.$inferInsert;
 export type SelectReplyEvent = typeof replyEvents.$inferSelect;
+export type InsertIgAccount = typeof igAccounts.$inferInsert;
+export type SelectIgAccount = typeof igAccounts.$inferSelect;
 export type InsertActivityPoint = typeof activityDaily.$inferInsert;
 export type SelectActivityPoint = typeof activityDaily.$inferSelect;

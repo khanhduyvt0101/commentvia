@@ -15,3 +15,5 @@ Rules: `kit/core/docs/standards/working-style.md` 21-25.
   <head> and drops any tag it does not list (the support chat early script vanished from the built pages).
 - After a DNS change, test the public host with `curl --resolve <host>:443:<edge ip>`: this Mac's resolver keeps the
   old record for its TTL (300 s here) and the local browser does too.
+- Run drizzle-kit under Bun (`bun --bun drizzle-kit`, as `db:generate` does): under Node, `src/root-env.ts`'s
+  `import.meta.dirname` is undefined and generate fails with "paths[0] argument must be of type string".

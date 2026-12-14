@@ -41,7 +41,18 @@ export const replyQueueItemSchema = z.object({
 	viewer: z.string(),
 	comment: z.string(),
 	reply: z.string(),
-	status: z.enum(["delivered", "needs review", "failed"]),
+	// The first three are the original values; the rest arrive with the send queue (migration 0001).
+	status: z.enum([
+		"delivered",
+		"needs review",
+		"failed",
+		"queued",
+		"sent",
+		"opened",
+		"held",
+		"expired",
+		"skipped",
+	]),
 	time: z.string(),
 });
 

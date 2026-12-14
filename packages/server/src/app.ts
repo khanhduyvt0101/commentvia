@@ -12,6 +12,7 @@ import {
 import { RPCHandler } from "@orpc/server/fetch";
 import { CORSPlugin } from "@orpc/server/plugins";
 import { auth } from "./auth";
+import { deleteInstagramData, handleInstagramCallback } from "./connections";
 import { healthzResponse } from "./healthz";
 import {
 	getPublicOrigins,
@@ -111,7 +112,7 @@ export async function handleRequest(request: Request): Promise<Response> {
 	}
 
 	const { matched, response } = await rpcHandler.handle(request, {
-		context: {},
+		context: { headers: request.headers },
 		prefix: "/rpc",
 	});
 
@@ -133,19 +134,18 @@ export async function handleRequest(request: Request): Promise<Response> {
 		return json({
 			productionNeedsMetaReview: true,
 			permissions: requiredMetaPermissions,
-			accountType:
-				"Instagram Creator or Business account connected to a Facebook Page",
+			accountType: "Instagram professional account (Business or Creator)",
 			dataDeletionUrl: origins.dataDeletionUrl,
 			oAuthCallbackUrl: `${origins.apiUrl}/meta/oauth/callback`,
 		});
 	}
 
 	if (url.pathname === "/meta/oauth/callback") {
-		return Response.redirect(`${appOrigin}/connections?provider=meta`, 302);
+		return handleInstagramCallback(request);
 	}
 
 	if (url.pathname === "/meta/data-deletion") {
-		return json(await handleMetaDataDeletion(request));
+		return json(await handleMetaDataDeletion(request, deleteInstagramData));
 	}
 
 	if (url.pathname === "/webhooks/instagram" && request.method === "GET") {
