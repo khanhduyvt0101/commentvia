@@ -65,20 +65,21 @@ export async function getDashboardPayload(
 	const totalClicks = rules.reduce((sum, rule) => sum + rule.clicks, 0);
 	const activeRules = rules.filter((rule) => rule.status === "active").length;
 
+	// No period-over-period history is stored yet, so `change` stays empty (never an invented percentage).
 	return {
 		range,
 		metrics: [
 			{
 				label: "DMs sent",
 				value: totalDms,
-				change: "+18.4%",
-				trend: "up",
+				change: "",
+				trend: "flat",
 			},
 			{
 				label: "Link clicks",
 				value: totalClicks,
-				change: "+12.1%",
-				trend: "up",
+				change: "",
+				trend: "flat",
 			},
 			{
 				label: "Active rules",
@@ -90,8 +91,8 @@ export async function getDashboardPayload(
 				label: "Avg click rate",
 				value:
 					totalDms === 0 ? 0 : roundOneDecimal((totalClicks / totalDms) * 100),
-				change: "+4.6 pts",
-				trend: "up",
+				change: "",
+				trend: "flat",
 			},
 		],
 		activity,
