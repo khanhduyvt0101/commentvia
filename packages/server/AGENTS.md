@@ -5,18 +5,18 @@ Bun HTTP server on Postgres 17 + Drizzle, run on the owner's Mac mini by the Lau
 (`infra/macmini-tunnel/`). Not a Worker, no Docker (`.kit/customizations.md`).
 
 - `src/app.ts`: every route (`/api/auth/*` better-auth, `/rpc` oRPC, `/health`, `/healthz`, `/meta/*`,
-  `/webhooks/instagram*`, `/l/:code`, `/api/support/chat` support chat config). Paths and response shapes are a contract with Meta, Google and old clients: never rename.
+  `/webhooks/instagram*`, `/webhooks/polar`, `/l/:code`, `/api/support/chat` support chat config). Paths and response shapes are a contract with Meta, Google and old clients: never rename.
 - Tenancy: every oRPC procedure that reads rules, events or connections (`dashboard`, `rules`, `metaConnection`,
   `connections.list`, and the app's `rule.*`, `trail.*`, `tally.get`, `media.recent`, `scan.run`, `account.get`,
-  `plan.get`) uses `authed` (`src/orpc.ts`: better-auth session from the request headers, else 401) and filters by
+  `plan.get`, `billing.*`) uses `authed` (`src/orpc.ts`: better-auth session from the request headers, else 401) and filters by
   `user_id` (events: `src/db/owned.ts` `ownedEvent`). Rows with `user_id` null (old demo rows) are shown to nobody.
   `health`/`platformReadiness`/`pricing.foundingSeats` stay public (the last one with CORS for the website origin).
 - App API (T4, no migration): `src/rule-store.ts` (editor; Free limits as typed errors `rule_limit`/`pro_required`
   from the contract's `appErrors`, thrown via `src/app-errors.ts`), `src/trail-store.ts` (Trail pages, retention
   lock, CSV, Tally), `src/instagram-reads.ts` (post picker + dry-run scan through the injectable `GraphReader`
   reader in `src/graph-client.ts`; tests `setGraphReader(fake)`), `src/entitlements.ts` (month usage from
-  `usage_monthly`; `countFoundingSeatsTaken` is a placeholder billing replaces), `src/account.ts`. Plans come from
-  `src/engine.ts` `loadEntitlements` (its `loadEntitlementInput` is the ONE place billing extends). No `scan.send` until the live
+  `usage_monthly`; `countFoundingSeatsTaken` counts live founding subscriptions), `src/account.ts`. Plans come from
+  `src/engine.ts` `loadEntitlements` (its `loadEntitlementInput` reads `src/subscriptions.ts`). No `scan.send` until the live
   check in `docs/meta-behaviour.md`.
 - Instagram connection (Instagram API with Instagram Login, `docs/meta-behaviour.md`): `metaConnection` returns the
   instagram.com authorize URL with a session-bound single-use `state` (`oauth_states`); `/meta/oauth/callback`
@@ -33,6 +33,12 @@ Bun HTTP server on Postgres 17 + Drizzle, run on the owner's Mac mini by the Lau
   (tests pass a fake); texts in `src/messages.ts`. `GET /l/:code` (`src/links.ts`) 302s to the rule link and records
   the open. `src/housekeeping.ts`: nightly expiry of held > 7 days and 90-day purge, `releaseHeld(userId)` for
   upgrades. Inbox Assist tap-first needs env `COMMENTVIA_TAP_FIRST=on` (off until verified, `docs/meta-behaviour.md`).
+- Billing (migration 0003 `subscriptions` + `billing_events`): who is Pro = owner > subscription > comp > trial >
+  free; `trial_started_at` is written once at the first Instagram connection. `billing.checkout`/`billing.portal`
+  (`src/billing.ts`) call Polar via `src/polar.ts` (plain fetch, version + product ids in `src/billing-config.ts`
+  by `POLAR_ENV`). `POST /webhooks/polar` (`src/polar-webhook.ts`, Standard Webhooks signature, 5-min window, 503
+  without secret, once per `webhook-id`; effects in `src/billing-sync.ts`). Launch comp (owner runs it):
+  `DATABASE_URL=... bun scripts/comp-invited.ts [--dry-run] [--owner <email>]`.
 - `src/index.ts`: migrations at start (`src/db/migrations.ts`: better-auth migrator, Drizzle `drizzle/`, demo seed), then
   `Bun.serve`. Contract first: zod in `packages/contract`, then the handler in `src/router/`.
 - One migration per PR (`bun run db:generate`, runs drizzle-kit under Bun); it must work with the running version. Never run one on production
@@ -48,7 +54,8 @@ Bun HTTP server on Postgres 17 + Drizzle, run on the owner's Mac mini by the Lau
   (Facebook sign-in), `commentvia-google-client-id`/`-secret`, and the kit watch pair `watch-ingest-host` + `watch-ingest-key-commentvia`
   (`WATCH_HOST`/`WATCH_KEY`; `src/telemetry.ts` is the only file importing the SDK), and the support chat trio
   `support-desk-url-commentvia`, `support-desk-inbox-id-commentvia`, `support-desk-inbox-secret-commentvia`
-  (`LIBREDESK_*`, `src/support-chat.ts`). Missing optional ones only turn that provider off.
+  (`LIBREDESK_*`, `src/support-chat.ts`), and billing `commentvia-polar-access-token` (`POLAR_ACCESS_TOKEN`) and
+  `commentvia-polar-webhook-secret` (`POLAR_WEBHOOK_SECRET`). Missing optional ones only turn that provider off.
 - Release: `bun run release:api --dry-run`, then without the flag from a clean `main` on the Mac mini (gate deploy,
   install, migrate, switch, restart, health; a failed local health check switches back by itself). Rollback:
   `bun run release:api --rollback` (swaps `current` and `previous`). Before a release with a new migration:
@@ -72,6 +79,8 @@ Bun HTTP server on Postgres 17 + Drizzle, run on the owner's Mac mini by the Lau
 | Trail/Tally: isolation, cursor pages, `no_match` hidden, Free rows > 7 days locked without content, CSV Pro only, no delta without a previous period | `test/app-trail.test.ts` |
 | Post picker + scan (fake Graph client, typed Instagram errors), account/plan entitlements, public founding seats + website CORS | `test/app-instagram.test.ts` |
 | Tokens: AES-256-GCM round trip, wrong key/tamper rejected; which tokens the daily job refreshes | `test/crypto.test.ts`, `test/token-refresh.test.ts` |
+| Billing: Polar webhook signature/stale/replay, cancel keeps Pro to period end, renewals, checkout + typed errors, founding cap, held released on activation | `test/billing.test.ts` |
+| Who is Pro via `account.get`, trial start frozen across reconnects, launch comp script | `test/billing-accounts.test.ts` |
 
 `bun test` starts a throwaway Postgres cluster (`test/support/setup.ts`: Homebrew `postgresql@17`, `PG_BIN`, or
 `TEST_DATABASE_URL`). Tests: `.agents/skills/kit-testing/SKILL.md`.
