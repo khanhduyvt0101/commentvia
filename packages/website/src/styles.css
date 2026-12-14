@@ -974,6 +974,12 @@ img {
 	margin-top: 12px;
 }
 
+.legal-content a {
+	color: var(--foreground);
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
 .legal-content ul {
 	display: grid;
 	gap: 10px;
