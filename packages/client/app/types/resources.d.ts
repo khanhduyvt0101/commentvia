@@ -66,7 +66,13 @@ export default interface Resources {
 		};
 		auth: {
 			body: "Sign in to manage keyword rules, connect product links, and see which comments turn into clicks.";
+			points: {
+				one: "Sends your link the moment someone comments your keyword.";
+				three: "One flat price. A viral Reel never changes it.";
+				two: "Shows what happened to every comment.";
+			};
 			title: "Bring your Instagram replies into one clean workspace.";
+			trial: "14-day Pro trial from your first Instagram connection. No card.";
 		};
 		authUi: {
 			ALREADY_HAVE_AN_ACCOUNT: "Already have an account?";
@@ -107,7 +113,8 @@ export default interface Resources {
 			reconnect: "Reconnect Instagram";
 			seePlans: "See plans";
 			sendThem: "Send them";
-			trialEnding: "Your Pro trial ends in {{days}} d.";
+			trialEnds_one: "Your Pro trial ends in {{count}} day.";
+			trialEnds_other: "Your Pro trial ends in {{count}} days.";
 			usage: "{{used}} of {{limit}} free DMs used this month.";
 		};
 		common: {
@@ -310,9 +317,128 @@ export default interface Resources {
 			};
 		};
 		onboarding: {
-			connect: "Connect Instagram";
+			back: "Back";
+			connect: {
+				body: "CommentVia asks Instagram for three permissions. Here is what each one is for:";
+				button: "Continue with Instagram";
+				connected: "Connected as @{{handle}}";
+				continuePaused: "Build the rule (paused)";
+				error: "Instagram didn't connect. Try again, or build the rule and connect later.";
+				perm: {
+					basic: "Identify your Instagram professional account and show whether it's connected.";
+					comments: "Read and manage comments, so your keywords are spotted and the public reply is posted.";
+					messages: "Send the private reply with your link after someone comments your keyword.";
+				};
+				redirecting: "Opening Instagram…";
+				requirement: "Needs a Professional (Creator or Business) account.";
+				soonBody: "We're finishing Instagram's review. Build your rule now: it's saved paused, and you switch it on once you can connect.";
+				soonTitle: "Instagram connection opens soon";
+				title: "Connect Instagram";
+				trial: "Your 14-day Pro trial starts when you connect. No card.";
+				willAsk: "What CommentVia will ask Instagram for";
+			};
+			continue: "Continue";
+			link: {
+				hint: "Your shop, recipe or product page. It starts with https://";
+				label: "The link people get";
+				linkHttps: "Use a link that starts with https://";
+				linkInvalid: "That link doesn't look right.";
+				linkRequired: "Add the link people should get.";
+				placeholder: "https://";
+			};
+			live: {
+				captionLater: "Save this line for when your rule is on";
+				captionTitle: "Add this line to your caption";
+				edit: "Edit the rule";
+				error: "Couldn't save the rule.";
+				home: "Go to Home";
+				keywords: "Replies to {{keywords}}";
+				listening: "Listening";
+				paused: "Paused until Instagram is connected";
+				pausedNote: "Turns on once Instagram is connected.";
+				pausedShort: "Paused";
+				saving: "Saving your rule…";
+				title: "You're live";
+				titlePaused: "Your rule is ready";
+			};
+			niche: {
+				affiliate: "Affiliate deals";
+				body: "We'll start you with a rule that fits. You can change every word later.";
+				digital: "Digital products";
+				other: "Something else";
+				outfits: "Outfits & beauty";
+				recipes: "Recipes";
+				title: "What do you share links for?";
+			};
+			preview: {
+				dm: "DM";
+				keywords: "Keywords";
+				replies: "Public reply";
+			};
+			progress: "Step {{n}} of {{total}}";
 			rule: "Create your first rule";
+			scan: {
+				comments: "{{found}} matching comments on {{posts}} posts.";
+				countOnly: "This is a count only. CommentVia replies to new comments from now on.";
+				day: "{{n}} on {{day}}";
+				error: "Couldn't read your comments just now.";
+				found: "{{people}} people commented {{keyword}} in the last 7 days.";
+				foundLabel: "people commented {{keyword}} in the last 7 days";
+				post: "Post";
+				posts: "Where they commented";
+				primary: "Set it up for new comments";
+				running: "Reading the last 7 days of comments…";
+				skip: "Skip this step";
+				timeline: "Matching comments per day, last 7 days";
+				title: "Comments from the last 7 days";
+				today: "Today";
+				weekAgo: "7 days ago";
+				zeroBody: "No one commented {{keyword}} in the last 7 days. Put this line in your next caption and every comment gets the link.";
+				zeroTitle: "Your next post is covered";
+			};
 			skip: "Skip for now";
+			template: {
+				affiliate: {
+					dm: "Here's the deal I mentioned 👇 (affiliate link)";
+					keywords: "DEAL, LINK";
+					name: "Deal link";
+					reply1: "Sent! Check your DMs 💌";
+					reply2: "Just sent you the deal!";
+					reply3: "It's in your DMs ✨";
+				};
+				digital: {
+					dm: "Here's the link to get it 👇";
+					keywords: "GUIDE, LINK";
+					name: "Product link";
+					reply1: "Sent! Check your DMs 💌";
+					reply2: "Just sent you the link!";
+					reply3: "It's in your DMs ✨";
+				};
+				other: {
+					dm: "Here's the link you asked for 👇";
+					keywords: "LINK";
+					name: "Link in DM";
+					reply1: "Sent! Check your DMs 💌";
+					reply2: "Just sent it to you!";
+					reply3: "It's in your DMs ✨";
+				};
+				outfits: {
+					dm: "Here are the links to everything I'm wearing 💌";
+					keywords: "LINK, OUTFIT";
+					name: "Outfit links";
+					reply1: "Sent! Check your DMs 💌";
+					reply2: "Just sent it to you!";
+					reply3: "In your DMs now ✨";
+				};
+				recipes: {
+					dm: "Here's the full recipe 🍝 Enjoy!";
+					keywords: "RECIPE, LINK";
+					name: "Recipe link";
+					reply1: "Recipe sent! Check your DMs 💌";
+					reply2: "Just sent you the recipe!";
+					reply3: "It's in your DMs ✨";
+				};
+			};
 			title: "Let's get your first link out.";
 		};
 		plan: {
@@ -404,7 +530,8 @@ export default interface Resources {
 			plan: {
 				free: "Free";
 				pro: "Pro";
-				trial: "Pro trial · {{days}} d";
+				trial_one: "Pro trial · {{count}} day";
+				trial_other: "Pro trial · {{count}} days";
 			};
 			tab: {
 				account: "Account";
@@ -511,6 +638,65 @@ export default interface Resources {
 				title: "The free plan runs {{limit}} live rules at once";
 			};
 			seePro: "See Pro";
+		};
+		upgradeSheet: {
+			close: "Close";
+			cta: "Continue to secure checkout";
+			current: "You're on Pro. Thank you!";
+			done: {
+				body: "Every rule and DM is unlimited now.";
+				cta: "Done";
+				title: "You're on Pro";
+			};
+			error: {
+				already_subscribed: "You already have Pro.";
+				billing_unavailable: "Checkout isn't available yet. Your trial and Free plan keep working.";
+				founding_sold_out: "The founding seats just ran out. Monthly and yearly are still open.";
+				generic: "Checkout didn't open. Try again.";
+				portal: "Billing can't open right now. Try again in a minute.";
+			};
+			foundingKept: "Founding price, kept while you stay subscribed";
+			foundingNote: "Founding price, kept while you stay subscribed · {{n}} seats left";
+			gain: {
+				branding: "No “Sent with CommentVia” line";
+				dms: "Unlimited DMs, safely paced";
+				held: "Send your {{n}} held DMs now";
+				inboxAssist: "Inbox Assist: links land in their inbox";
+				nextPost: "Next-post rules: set up before you publish";
+				rules: "Unlimited live rules";
+				trail: "90 days of Delivery Trail, funnel and CSV export";
+			};
+			gainsTitle: "With Pro";
+			last7: "Your last 7 days";
+			line: {
+				held: "{{n}} held, waiting for Pro";
+				matched: "{{n}} comments matched";
+				sent: "{{n}} DMs sent";
+			};
+			manageBilling: "Manage billing";
+			newTab: "Opens in a new tab. Cancel anytime in Manage billing.";
+			opening: "Opening secure checkout…";
+			per: {
+				month: "/ month";
+				year: "/ year";
+			};
+			plan: {
+				founding: "Founding";
+				label: "Billing period";
+				monthly: "Monthly";
+				yearly: "Yearly";
+			};
+			subtitle: "Unlimited DMs and rules at one flat price.";
+			timeout: {
+				body: "We'll email you when it's active. You can close this; there's nothing else to do.";
+				title: "Almost there";
+			};
+			title: "Go Pro";
+			waiting: {
+				body: "This takes a few seconds after checkout.";
+				title: "Confirming your upgrade…";
+			};
+			yearlyNote: "= {{price}} / month · {{n}} months free";
 		};
 	};
 }

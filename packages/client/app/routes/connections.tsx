@@ -11,9 +11,10 @@ import {
 	ShieldCheck,
 	TriangleAlert,
 } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { useSearchParams } from "react-router";
+import { useNavigate, useSearchParams } from "react-router";
+import { ONBOARDING_RETURN_KEY } from "@/lib/onboarding";
 import { useConnections, useReadiness } from "@/lib/queries";
 import { tk } from "@/lib/tokens";
 import { cn } from "@/lib/utils";
@@ -257,6 +258,16 @@ export default function ConnectionsRoute() {
 		connections.data?.configured ??
 		false;
 	const accounts = connections.data?.accounts ?? [];
+	const navigate = useNavigate();
+
+	// Started from onboarding: Instagram still returns here (server path unchanged); hand the user back.
+	useEffect(() => {
+		if (!returned || sessionStorage.getItem(ONBOARDING_RETURN_KEY) !== "1")
+			return;
+		sessionStorage.removeItem(ONBOARDING_RETURN_KEY);
+		const query = rawError ? `&error=${encodeURIComponent(rawError)}` : "";
+		void navigate(`/onboarding?provider=meta${query}`, { replace: true });
+	}, [returned, rawError, navigate]);
 
 	const connect = async () => {
 		setBusy(true);

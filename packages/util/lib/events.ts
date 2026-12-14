@@ -30,7 +30,7 @@ export interface Events extends CoreEvents {
   note_added: {};
   /** Money fact sent by the billing webhook only (tracking.md rule 3): a paid renewal. */
   subscription_renewed: { order_id: string; amount_cents: number; currency: string };
-  /** Onboarding step reached (app `/onboarding`); `step` = `connect | scan | rule | test | done`. */
+  /** Onboarding step reached (app `/onboarding`); `step` = `template | connect | scan | live`. */
   onboarding_step: { step: string };
   /** Missed-comment scan finished; counts as `countBucket` codes, never raw numbers of a user. */
   scan_completed: { found_bucket: CountBucket; expiring_bucket: CountBucket };

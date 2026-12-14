@@ -2,16 +2,84 @@
 	"account": {
 		"signOut": "Déconnexion"
 	},
+	"accountPage": {
+		"data": {
+			"delete": "Supprimer tes données",
+			"export": "Demander une copie de tes données",
+			"privacy": "Politique de confidentialité",
+			"title": "Tes données"
+		},
+		"help": {
+			"body": "Une question sur une règle, Instagram ou ton forfait ? Notre équipe te répond.",
+			"cta": "Contacter l’assistance",
+			"title": "Besoin d’aide ?"
+		},
+		"instagram": "Instagram",
+		"loadError": "Impossible de charger ton forfait. Actualise la page pour réessayer.",
+		"manage": "Gérer",
+		"noInstagram": "Aucun compte Instagram connecté",
+		"plan": {
+			"billingFailed": "Impossible d'ouvrir la facturation. Réessaie.",
+			"billingNone": "Rien à gérer pour l'instant : aucun achat sur ce compte.",
+			"billingUnavailable": "La facturation n'est pas disponible pour le moment. Réessaie plus tard.",
+			"days_many": "{{count}} jours",
+			"days_one": "{{count}} jour",
+			"days_other": "{{count}} jours",
+			"dms": "Messages privés par mois",
+			"endsOn": "Annulé : Pro reste actif jusqu'au {{date}}.",
+			"export": "Entonnoir par règle et export CSV",
+			"free": "Forfait gratuit",
+			"inboxAssist": "Assistance de messagerie",
+			"included": "Inclus",
+			"liveRules": "Règles actives",
+			"manageBilling": "Gérer la facturation",
+			"nextPost": "Règles pour la prochaine publication",
+			"noBranding": "Sans la mention « envoyé avec CommentVia »",
+			"notIncluded": "Non inclus",
+			"pro": "Forfait Pro",
+			"reason": {
+				"comp": "On t’offre Pro.",
+				"free": "Gratuit à vie : 3 règles actives et 1 000 messages privés par mois.",
+				"owner": "Le compte propriétaire bénéficie toujours de Pro.",
+				"subscription": "Abonnement Pro.",
+				"trial_many": "Essai Pro : il reste {{count}} jours.",
+				"trial_one": "Essai Pro : il reste {{count}} jour.",
+				"trial_other": "Essai Pro : il reste {{count}} jours."
+			},
+			"renews": "Renouvellement le {{date}}.",
+			"rewind": "Renvoi sur 7 jours",
+			"trail": "Historique des envois",
+			"unlimited": "Illimité",
+			"usage": "{{sent}} messages privés sur {{limit}} ce mois-ci",
+			"usageUnlimited": "{{sent}} messages privés ce mois-ci",
+			"variants": "Variantes de réponse publique"
+		},
+		"preferences": "Préférences",
+		"profile": "Profil",
+		"theme": {
+			"dark": "Sombre",
+			"label": "Thème",
+			"light": "Clair",
+			"system": "Système"
+		},
+		"title": "Compte"
+	},
 	"auth": {
 		"body": "Connectez-vous pour gérer les règles, relier les produits et voir quels commentaires génèrent des clics.",
-		"title": "Regroupez vos réponses Instagram dans un workspace clair."
+		"points": {
+			"one": "Envoie votre lien dès que quelqu’un commente avec votre mot-clé.",
+			"three": "Un tarif fixe, même si un Reel devient viral.",
+			"two": "Vous montre ce qui s’est passé pour chaque commentaire."
+		},
+		"title": "Regroupez vos réponses Instagram dans un workspace clair.",
+		"trial": "14 jours d’essai Pro dès votre première connexion à Instagram. Sans carte."
 	},
 	"authUi": {
 		"ALREADY_HAVE_AN_ACCOUNT": "Vous avez déjà un compte ?",
 		"DONT_HAVE_AN_ACCOUNT": "Pas encore de compte ?",
 		"EMAIL": "Email",
 		"EMAIL_INSTRUCTIONS": "Please enter a valid email address.",
-		"EMAIL_PLACEHOLDER": "m@example.com",
+		"EMAIL_PLACEHOLDER": "you@example.com",
 		"EMAIL_REQUIRED": "L’email est obligatoire",
 		"FORGOT_PASSWORD": "Mot de passe oublié",
 		"FORGOT_PASSWORD_ACTION": "Envoyer le lien",
@@ -45,7 +113,9 @@
 		"reconnect": "Reconnecter Instagram",
 		"seePlans": "Voir les offres",
 		"sendThem": "Les envoyer",
-		"trialEnding": "Votre essai Pro se termine dans {{days}} j.",
+		"trialEnds_many": "Votre essai Pro se termine dans {{count}} jours.",
+		"trialEnds_one": "Votre essai Pro se termine dans {{count}} jour.",
+		"trialEnds_other": "Votre essai Pro se termine dans {{count}} jours.",
 		"usage": "Vous avez utilisé {{used}} DM gratuits sur {{limit}} ce mois-ci."
 	},
 	"common": {
@@ -53,6 +123,41 @@
 		"language": "Langue",
 		"loadError": "Impossible de charger.",
 		"tryAgain": "Réessayer"
+	},
+	"connectionsPage": {
+		"connect": "Connecter Instagram",
+		"connectedLast": "Connecté · dernier commentaire reçu {{when}}",
+		"connectedNow": "Instagram est connecté.",
+		"connectedWaiting": "Connecté · en attente du premier commentaire",
+		"description": "CommentVia lit les commentaires et envoie des messages privés depuis ton compte professionnel Instagram.",
+		"disconnect": "Déconnecter",
+		"disconnectNote": "Pour déconnecter ton compte, retire CommentVia dans « Applications et sites web » sur Instagram. Les règles s’arrêteront aussitôt.",
+		"errors": {
+			"account_in_use": "Ce compte Instagram est déjà connecté à un autre compte CommentVia.",
+			"denied": "Instagram n’a pas autorisé l’accès. Réessaie et accorde toutes les autorisations.",
+			"exchange_failed": "Instagram a refusé la connexion. Réessaie.",
+			"invalid_request": "Instagram a envoyé une réponse incomplète. Réessaie.",
+			"invalid_state": "Le lien de connexion a expiré ou a déjà été utilisé. Réessaie.",
+			"not_configured": "La connexion à Instagram n’est pas encore disponible.",
+			"signed_out": "Ta session a pris fin pendant la connexion. Identifie-toi et réessaie.",
+			"subscribe_failed": "Instagram n’a pas activé les mises à jour des commentaires pour ce compte. Réessaie.",
+			"unknown": "La connexion à Instagram n’a pas abouti. Réessaie."
+		},
+		"igBody": "Un compte professionnel Instagram par compte CommentVia.",
+		"loadError": "Impossible de charger les connexions. Actualise la page pour réessayer.",
+		"none": "Aucun compte Instagram n’est connecté pour le moment. Connecte ton compte professionnel pour choisir des publications et envoyer des messages privés.",
+		"notAvailable": "La connexion à Instagram sera bientôt disponible.",
+		"permissions": "Ce que CommentVia peut faire",
+		"reconnect": "Reconnecter",
+		"renews": "L’accès se renouvelle automatiquement, au plus tard le {{date}}.",
+		"renewsNoDate": "L’accès se renouvelle automatiquement.",
+		"review": "Détails pour l’examen de l’application",
+		"status": {
+			"connected": "Connecté",
+			"disconnected": "Déconnecté",
+			"needs_reconnect": "À reconnecter"
+		},
+		"title": "Connexions"
 	},
 	"editor": {
 		"back": "Règles",
@@ -213,9 +318,128 @@
 		}
 	},
 	"onboarding": {
-		"connect": "Connecter Instagram",
+		"back": "Retour",
+		"connect": {
+			"body": "CommentVia demande trois autorisations à Instagram. Voici à quoi elles servent :",
+			"button": "Continuer avec Instagram",
+			"connected": "Connecté avec @{{handle}}",
+			"continuePaused": "Créer la règle en pause",
+			"error": "La connexion à Instagram a échoué. Réessayez ou créez la règle et connectez votre compte plus tard.",
+			"perm": {
+				"basic": "Identifier votre compte professionnel Instagram et afficher son statut de connexion.",
+				"comments": "Lire et gérer les commentaires pour repérer vos mots-clés et publier la réponse publique.",
+				"messages": "Envoyer votre lien en message privé quand quelqu’un commente avec votre mot-clé."
+			},
+			"redirecting": "Ouverture d’Instagram…",
+			"requirement": "Un compte professionnel (créateur ou entreprise) est requis.",
+			"soonBody": "La validation par Instagram touche à sa fin. Créez votre règle dès maintenant. Elle restera en pause et vous pourrez l’activer après avoir connecté votre compte.",
+			"soonTitle": "Connexion à Instagram bientôt disponible",
+			"title": "Connecter Instagram",
+			"trial": "Votre essai Pro de 14 jours commence à la connexion. Sans carte.",
+			"willAsk": "Ce que CommentVia demandera à Instagram"
+		},
+		"continue": "Continuer",
+		"link": {
+			"hint": "Votre boutique, votre recette ou votre page produit. Le lien commence par https://",
+			"label": "Lien à envoyer",
+			"linkHttps": "Utilisez un lien qui commence par https://",
+			"linkInvalid": "Ce lien semble incorrect.",
+			"linkRequired": "Ajoutez le lien à envoyer.",
+			"placeholder": "https://"
+		},
+		"live": {
+			"captionLater": "Gardez cette phrase pour quand votre règle sera active",
+			"captionTitle": "Ajoutez cette phrase à votre légende",
+			"edit": "Modifier la règle",
+			"error": "Impossible d’enregistrer la règle.",
+			"home": "Aller à l’accueil",
+			"keywords": "Répond à {{keywords}}",
+			"listening": "À l’écoute des commentaires",
+			"paused": "En pause jusqu’à la connexion à Instagram",
+			"pausedNote": "S'active dès qu'Instagram est connecté.",
+			"pausedShort": "En pause",
+			"saving": "Enregistrement de votre règle…",
+			"title": "Votre règle est active",
+			"titlePaused": "Votre règle est prête"
+		},
+		"niche": {
+			"affiliate": "Offres affiliées",
+			"body": "Nous vous proposons une règle adaptée. Vous pourrez modifier tout le texte plus tard.",
+			"digital": "Produits numériques",
+			"other": "Autre chose",
+			"outfits": "Mode et beauté",
+			"recipes": "Recettes",
+			"title": "Quels liens partagez-vous ?"
+		},
+		"preview": {
+			"dm": "Message privé",
+			"keywords": "Mots-clés",
+			"replies": "Réponse publique"
+		},
+		"progress": "Étape {{n}} sur {{total}}",
 		"rule": "Créer votre première règle",
+		"scan": {
+			"comments": "{{found}} commentaires correspondants sur {{posts}} publications.",
+			"countOnly": "Ceci n'est qu'un décompte. CommentVia répond aux nouveaux commentaires à partir de maintenant.",
+			"day": "{{n}} le {{day}}",
+			"error": "Impossible de lire vos commentaires pour le moment.",
+			"found": "{{people}} personnes ont commenté « {{keyword}} » ces 7 derniers jours.",
+			"foundLabel": "personnes ont commenté {{keyword}} ces 7 derniers jours",
+			"post": "Publication",
+			"posts": "Où les commentaires ont été publiés",
+			"primary": "Configurer pour les nouveaux commentaires",
+			"running": "Lecture des commentaires des 7 derniers jours…",
+			"skip": "Passer cette étape",
+			"timeline": "Commentaires correspondants par jour sur les 7 derniers jours",
+			"title": "Commentaires des 7 derniers jours",
+			"today": "Aujourd’hui",
+			"weekAgo": "Il y a 7 jours",
+			"zeroBody": "Personne n’a commenté « {{keyword}} » ces 7 derniers jours. Ajoutez cette phrase à votre prochaine légende pour envoyer le lien à chaque commentaire.",
+			"zeroTitle": "Tout est prêt pour votre prochaine publication"
+		},
 		"skip": "Passer pour l’instant",
+		"template": {
+			"affiliate": {
+				"dm": "Voici l’offre dont je vous ai parlé 👇 (lien affilié)",
+				"keywords": "LINK, OFFRE",
+				"name": "Lien de l’offre",
+				"reply1": "C’est envoyé ! Regardez vos messages 💌",
+				"reply2": "Je viens de vous envoyer l’offre !",
+				"reply3": "C’est dans vos messages ✨"
+			},
+			"digital": {
+				"dm": "Voici le lien pour l’obtenir 👇",
+				"keywords": "LINK, GUIDE",
+				"name": "Lien du produit",
+				"reply1": "C’est envoyé ! Regardez vos messages 💌",
+				"reply2": "Je viens de vous envoyer le lien !",
+				"reply3": "C’est dans vos messages ✨"
+			},
+			"other": {
+				"dm": "Voici le lien que vous avez demandé 👇",
+				"keywords": "LINK, LIEN",
+				"name": "Lien par message privé",
+				"reply1": "C’est envoyé ! Regardez vos messages 💌",
+				"reply2": "Je viens de vous l’envoyer !",
+				"reply3": "C’est dans vos messages ✨"
+			},
+			"outfits": {
+				"dm": "Voici les liens de tout ce que je porte 💌",
+				"keywords": "LINK, TENUE",
+				"name": "Liens de la tenue",
+				"reply1": "C’est envoyé ! Regardez vos messages 💌",
+				"reply2": "Je viens de vous l’envoyer !",
+				"reply3": "C’est dans vos messages ✨"
+			},
+			"recipes": {
+				"dm": "Voici la recette complète 🍝 Bon appétit !",
+				"keywords": "LINK, RECETTE",
+				"name": "Lien de la recette",
+				"reply1": "Recette envoyée ! Regardez vos messages 💌",
+				"reply2": "Je viens de vous envoyer la recette !",
+				"reply3": "C’est dans vos messages ✨"
+			}
+		},
 		"title": "Envoyez votre premier lien."
 	},
 	"plan": {
@@ -225,6 +449,40 @@
 		"seatsLeft": "Tarif de lancement · {{n}} places restantes",
 		"title": "Offre",
 		"year": "an"
+	},
+	"preview": {
+		"aboutPost": "À propos de « {{post}}… » :",
+		"branding": "envoyé avec CommentVia",
+		"caption": "Aperçu. L’affichage dans Instagram peut être légèrement différent.",
+		"commentPlaceholder": "Son commentaire s’affiche ici",
+		"dmPlaceholder": "Ton message s’affiche ici",
+		"followersNote": "Les personnes qui ne te suivent pas sont invitées à s’abonner à {{handle}}.",
+		"linkPlaceholder": "Ton lien",
+		"messages": "Messages",
+		"post": "Ta publication",
+		"tapButton": "Envoie-moi le lien",
+		"variantN": "Afficher la variante {{n}}",
+		"variants": "Variantes de réponse publique",
+		"viewer": "Visiteur",
+		"viewerHandle": "a.follower",
+		"you": "@you"
+	},
+	"pro": {
+		"badge": "Pro",
+		"close": "Fermer",
+		"inbox_assist": {
+			"body": "Avec Pro, le message privé affiche le bouton « Envoie-moi le lien ». Un appui ouvre la conversation et le lien arrive directement dans la boîte de réception. Tu peux aussi réserver l’envoi à tes abonnés.",
+			"title": "L’assistance de messagerie est incluse dans Pro"
+		},
+		"next_post": {
+			"body": "Avec Pro, tu prépares la règle dès maintenant. Elle s’applique à ta prochaine publication ou à ton prochain reel dès sa mise en ligne.",
+			"title": "Les règles pour la prochaine publication sont incluses dans Pro"
+		},
+		"rule_limit": {
+			"body": "Avec Pro, tu peux activer autant de règles que tu veux. Ta règle est enregistrée et mise en pause. Active-la après avoir changé de forfait, ou mets d’abord une autre règle en pause.",
+			"title": "Le forfait gratuit permet 3 règles actives"
+		},
+		"seePlans": "Voir les forfaits Pro"
 	},
 	"reason": {
 		"already_replied": "A déjà reçu une réponse",
@@ -273,7 +531,9 @@
 		"plan": {
 			"free": "Gratuit",
 			"pro": "Pro",
-			"trial": "Essai Pro · {{days}} j"
+			"trial_many": "Essai Pro · {{count}} jours",
+			"trial_one": "Essai Pro · {{count}} jour",
+			"trial_other": "Essai Pro · {{count}} jours"
 		},
 		"tab": {
 			"account": "Compte",
@@ -381,135 +641,63 @@
 		},
 		"seePro": "Voir Pro"
 	},
-	"accountPage": {
-		"data": {
-			"delete": "Supprimer tes données",
-			"export": "Demander une copie de tes données",
-			"privacy": "Politique de confidentialité",
-			"title": "Tes données"
-		},
-		"help": {
-			"body": "Une question sur une règle, Instagram ou ton forfait ? Notre équipe te répond.",
-			"cta": "Contacter l’assistance",
-			"title": "Besoin d’aide ?"
-		},
-		"instagram": "Instagram",
-		"loadError": "Impossible de charger ton forfait. Actualise la page pour réessayer.",
-		"manage": "Gérer",
-		"noInstagram": "Aucun compte Instagram connecté",
-		"plan": {
-			"billingFailed": "Impossible d'ouvrir la facturation. Réessaie.",
-			"billingNone": "Rien à gérer pour l'instant : aucun achat sur ce compte.",
-			"billingUnavailable": "La facturation n'est pas disponible pour le moment. Réessaie plus tard.",
-			"days_many": "{{count}} jours",
-			"days_one": "{{count}} jour",
-			"days_other": "{{count}} jours",
-			"dms": "Messages privés par mois",
-			"endsOn": "Annulé : Pro reste actif jusqu'au {{date}}.",
-			"export": "Entonnoir par règle et export CSV",
-			"free": "Forfait gratuit",
-			"inboxAssist": "Assistance de messagerie",
-			"included": "Inclus",
-			"liveRules": "Règles actives",
-			"manageBilling": "Gérer la facturation",
-			"nextPost": "Règles pour la prochaine publication",
-			"noBranding": "Sans la mention « envoyé avec CommentVia »",
-			"notIncluded": "Non inclus",
-			"pro": "Forfait Pro",
-			"reason": {
-				"comp": "On t’offre Pro.",
-				"free": "Gratuit à vie : 3 règles actives et 1 000 messages privés par mois.",
-				"owner": "Le compte propriétaire bénéficie toujours de Pro.",
-				"subscription": "Abonnement Pro.",
-				"trial_many": "Essai Pro : il reste {{count}} jours.",
-				"trial_one": "Essai Pro : il reste {{count}} jour.",
-				"trial_other": "Essai Pro : il reste {{count}} jours."
-			},
-			"renews": "Renouvellement le {{date}}.",
-			"rewind": "Renvoi sur 7 jours",
-			"trail": "Historique des envois",
-			"unlimited": "Illimité",
-			"usage": "{{sent}} messages privés sur {{limit}} ce mois-ci",
-			"usageUnlimited": "{{sent}} messages privés ce mois-ci",
-			"variants": "Variantes de réponse publique"
-		},
-		"preferences": "Préférences",
-		"profile": "Profil",
-		"theme": {
-			"dark": "Sombre",
-			"label": "Thème",
-			"light": "Clair",
-			"system": "Système"
-		},
-		"title": "Compte"
-	},
-	"connectionsPage": {
-		"connect": "Connecter Instagram",
-		"connectedLast": "Connecté · dernier commentaire reçu {{when}}",
-		"connectedNow": "Instagram est connecté.",
-		"connectedWaiting": "Connecté · en attente du premier commentaire",
-		"description": "CommentVia lit les commentaires et envoie des messages privés depuis ton compte professionnel Instagram.",
-		"disconnect": "Déconnecter",
-		"disconnectNote": "Pour déconnecter ton compte, retire CommentVia dans « Applications et sites web » sur Instagram. Les règles s’arrêteront aussitôt.",
-		"errors": {
-			"account_in_use": "Ce compte Instagram est déjà connecté à un autre compte CommentVia.",
-			"denied": "Instagram n’a pas autorisé l’accès. Réessaie et accorde toutes les autorisations.",
-			"exchange_failed": "Instagram a refusé la connexion. Réessaie.",
-			"invalid_request": "Instagram a envoyé une réponse incomplète. Réessaie.",
-			"invalid_state": "Le lien de connexion a expiré ou a déjà été utilisé. Réessaie.",
-			"not_configured": "La connexion à Instagram n’est pas encore disponible.",
-			"signed_out": "Ta session a pris fin pendant la connexion. Identifie-toi et réessaie.",
-			"subscribe_failed": "Instagram n’a pas activé les mises à jour des commentaires pour ce compte. Réessaie.",
-			"unknown": "La connexion à Instagram n’a pas abouti. Réessaie."
-		},
-		"igBody": "Un compte professionnel Instagram par compte CommentVia.",
-		"loadError": "Impossible de charger les connexions. Actualise la page pour réessayer.",
-		"none": "Aucun compte Instagram n’est connecté pour le moment. Connecte ton compte professionnel pour choisir des publications et envoyer des messages privés.",
-		"notAvailable": "La connexion à Instagram sera bientôt disponible.",
-		"permissions": "Ce que CommentVia peut faire",
-		"reconnect": "Reconnecter",
-		"renews": "L’accès se renouvelle automatiquement, au plus tard le {{date}}.",
-		"renewsNoDate": "L’accès se renouvelle automatiquement.",
-		"review": "Détails pour l’examen de l’application",
-		"status": {
-			"connected": "Connecté",
-			"disconnected": "Déconnecté",
-			"needs_reconnect": "À reconnecter"
-		},
-		"title": "Connexions"
-	},
-	"preview": {
-		"aboutPost": "À propos de « {{post}}… » :",
-		"branding": "envoyé avec CommentVia",
-		"caption": "Aperçu. L’affichage dans Instagram peut être légèrement différent.",
-		"commentPlaceholder": "Son commentaire s’affiche ici",
-		"dmPlaceholder": "Ton message s’affiche ici",
-		"followersNote": "Les personnes qui ne te suivent pas sont invitées à s’abonner à {{handle}}.",
-		"linkPlaceholder": "Ton lien",
-		"messages": "Messages",
-		"post": "Ta publication",
-		"tapButton": "Envoie-moi le lien",
-		"variantN": "Afficher la variante {{n}}",
-		"variants": "Variantes de réponse publique",
-		"viewer": "Visiteur",
-		"viewerHandle": "a.follower",
-		"you": "@you"
-	},
-	"pro": {
-		"badge": "Pro",
+	"upgradeSheet": {
 		"close": "Fermer",
-		"inbox_assist": {
-			"body": "Avec Pro, le message privé affiche le bouton « Envoie-moi le lien ». Un appui ouvre la conversation et le lien arrive directement dans la boîte de réception. Tu peux aussi réserver l’envoi à tes abonnés.",
-			"title": "L’assistance de messagerie est incluse dans Pro"
+		"cta": "Continuer vers le paiement sécurisé",
+		"current": "Vous êtes sur Pro. Merci !",
+		"done": {
+			"body": "Vos règles et vos messages sont désormais illimités.",
+			"cta": "Terminé",
+			"title": "Vous êtes sur Pro"
 		},
-		"next_post": {
-			"body": "Avec Pro, tu prépares la règle dès maintenant. Elle s’applique à ta prochaine publication ou à ton prochain reel dès sa mise en ligne.",
-			"title": "Les règles pour la prochaine publication sont incluses dans Pro"
+		"error": {
+			"already_subscribed": "Vous avez déjà Pro.",
+			"billing_unavailable": "Le paiement n’est pas encore disponible. Votre essai et l’offre Free restent actifs.",
+			"founding_sold_out": "Toutes les places de membre fondateur viennent d’être prises. Les offres mensuelle et annuelle restent disponibles.",
+			"generic": "La page de paiement ne s’est pas ouverte. Réessayez.",
+			"portal": "Impossible d’ouvrir la facturation pour l’instant. Réessayez dans une minute."
 		},
-		"rule_limit": {
-			"body": "Avec Pro, tu peux activer autant de règles que tu veux. Ta règle est enregistrée et mise en pause. Active-la après avoir changé de forfait, ou mets d’abord une autre règle en pause.",
-			"title": "Le forfait gratuit permet 3 règles actives"
+		"foundingKept": "Tarif fondateur tant que vous restez abonné",
+		"foundingNote": "Tarif fondateur tant que vous restez abonné · {{n}} places restantes",
+		"gain": {
+			"branding": "Sans la mention « Envoyé avec CommentVia »",
+			"dms": "Messages illimités, envoyés à un rythme sûr",
+			"held": "Envoyez vos {{n}} messages en attente",
+			"inboxAssist": "Assistant de messagerie : les liens arrivent dans leur boîte de réception",
+			"nextPost": "Règles pour la prochaine publication : configurez-les avant de publier",
+			"rules": "Règles actives illimitées",
+			"trail": "90 jours d’historique d’envoi, entonnoir et export CSV"
 		},
-		"seePlans": "Voir les forfaits Pro"
+		"gainsTitle": "Avec Pro",
+		"last7": "Vos 7 derniers jours",
+		"line": {
+			"held": "{{n}} en attente de Pro",
+			"matched": "{{n}} commentaires correspondants",
+			"sent": "{{n}} messages envoyés"
+		},
+		"manageBilling": "Gérer la facturation",
+		"newTab": "S’ouvre dans un nouvel onglet. Résiliez à tout moment dans Gérer la facturation.",
+		"opening": "Ouverture du paiement sécurisé…",
+		"per": {
+			"month": "/ mois",
+			"year": "/ an"
+		},
+		"plan": {
+			"founding": "Membre fondateur",
+			"label": "Période de facturation",
+			"monthly": "Mensuelle",
+			"yearly": "Annuelle"
+		},
+		"subtitle": "Messages et règles illimités à tarif fixe.",
+		"timeout": {
+			"body": "Nous vous enverrons un e-mail dès l’activation. Vous pouvez fermer cette fenêtre.",
+			"title": "C’est presque prêt"
+		},
+		"title": "Passer à Pro",
+		"waiting": {
+			"body": "Cela prend quelques secondes après le paiement.",
+			"title": "Confirmation du changement d’offre…"
+		},
+		"yearlyNote": "= {{price}} / mois · {{n}} % d'économie"
 	}
 }

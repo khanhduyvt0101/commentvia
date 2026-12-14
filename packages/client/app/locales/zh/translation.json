@@ -2,16 +2,82 @@
 	"account": {
 		"signOut": "退出登录"
 	},
+	"accountPage": {
+		"data": {
+			"delete": "删除你的数据",
+			"export": "申请数据副本",
+			"privacy": "隐私政策",
+			"title": "你的数据"
+		},
+		"help": {
+			"body": "对规则、Instagram 或当前方案有疑问？客服人员会亲自回复。",
+			"cta": "联系人工客服",
+			"title": "需要帮助？"
+		},
+		"instagram": "Instagram",
+		"loadError": "无法加载你的方案。请刷新页面后重试。",
+		"manage": "管理",
+		"noInstagram": "未连接 Instagram 账户",
+		"plan": {
+			"billingFailed": "无法打开账单页面，请重试。",
+			"billingNone": "暂无可管理的内容：此账号还没有购买记录。",
+			"billingUnavailable": "账单功能暂不可用，请稍后再试。",
+			"days_one": "{{count}} 天",
+			"days_other": "{{count}} 天",
+			"dms": "每月私信数",
+			"endsOn": "已取消：Pro 可用至 {{date}}。",
+			"export": "按规则查看转化漏斗及导出 CSV",
+			"free": "免费方案",
+			"inboxAssist": "收件箱助手",
+			"included": "已包含",
+			"liveRules": "已启用的规则",
+			"manageBilling": "管理账单",
+			"nextPost": "下一篇帖子规则",
+			"noBranding": "隐藏“由 CommentVia 发送”",
+			"notIncluded": "未包含",
+			"pro": "Pro 方案",
+			"reason": {
+				"comp": "免费赠送 Pro。",
+				"free": "永久免费：可启用 3 条规则，每月发送 1,000 条私信。",
+				"owner": "账户所有者始终享有 Pro。",
+				"subscription": "Pro 订阅。",
+				"trial_one": "Pro 试用还剩 {{count}} 天。",
+				"trial_other": "Pro 试用还剩 {{count}} 天。"
+			},
+			"renews": "将于 {{date}} 续订。",
+			"rewind": "补发近 7 天的私信",
+			"trail": "发送记录",
+			"unlimited": "不限",
+			"usage": "本月已发 {{sent}} 条私信，上限 {{limit}} 条",
+			"usageUnlimited": "本月已发送 {{sent}} 条私信",
+			"variants": "公开回复版本"
+		},
+		"preferences": "偏好设置",
+		"profile": "个人资料",
+		"theme": {
+			"dark": "深色",
+			"label": "主题",
+			"light": "浅色",
+			"system": "跟随系统"
+		},
+		"title": "账户"
+	},
 	"auth": {
 		"body": "登录后管理关键词规则、连接产品链接，并查看哪些评论带来点击。",
-		"title": "把 Instagram 回复集中到一个清爽工作台。"
+		"points": {
+			"one": "有人评论你的关键词，马上发送链接。",
+			"three": "价格固定，Reel 爆火也不涨价。",
+			"two": "每条评论的处理结果一目了然。"
+		},
+		"title": "把 Instagram 回复集中到一个清爽工作台。",
+		"trial": "首次连接 Instagram 即可试用 Pro 14 天，无需绑卡。"
 	},
 	"authUi": {
 		"ALREADY_HAVE_AN_ACCOUNT": "已有账号？",
 		"DONT_HAVE_AN_ACCOUNT": "还没有账号？",
 		"EMAIL": "Email",
 		"EMAIL_INSTRUCTIONS": "Please enter a valid email address.",
-		"EMAIL_PLACEHOLDER": "m@example.com",
+		"EMAIL_PLACEHOLDER": "you@example.com",
 		"EMAIL_REQUIRED": "邮箱为必填项",
 		"FORGOT_PASSWORD": "忘记密码",
 		"FORGOT_PASSWORD_ACTION": "发送重置链接",
@@ -45,7 +111,8 @@
 		"reconnect": "重新连接 Instagram",
 		"seePlans": "查看套餐",
 		"sendThem": "立即发送",
-		"trialEnding": "你的 Pro 试用还有 {{days}} 天结束。",
+		"trialEnds_one": "你的 Pro 试用将在 {{count}} 天后结束。",
+		"trialEnds_other": "你的 Pro 试用将在 {{count}} 天后结束。",
 		"usage": "本月已使用 {{used}} / {{limit}} 条免费 DM。"
 	},
 	"common": {
@@ -53,6 +120,41 @@
 		"language": "语言",
 		"loadError": "加载失败。",
 		"tryAgain": "重试"
+	},
+	"connectionsPage": {
+		"connect": "连接 Instagram",
+		"connectedLast": "已连接 · 上次收到评论：{{when}}",
+		"connectedNow": "Instagram 已连接。",
+		"connectedWaiting": "已连接 · 正在等待第一条评论",
+		"description": "CommentVia 通过你的 Instagram 专业账户读取评论并发送私信。",
+		"disconnect": "断开连接",
+		"disconnectNote": "如需断开，请在 Instagram 的“应用和网站”中移除 CommentVia。你的规则会立即停止运行。",
+		"errors": {
+			"account_in_use": "此 Instagram 账户已与另一个 CommentVia 账户连接。",
+			"denied": "Instagram 未授予访问权限。请重试并允许所有权限。",
+			"exchange_failed": "Instagram 拒绝了连接。请重试。",
+			"invalid_request": "Instagram 返回的信息不完整。请重试。",
+			"invalid_state": "连接链接已过期或已使用。请重试。",
+			"not_configured": "暂不支持连接 Instagram。",
+			"signed_out": "连接时登录会话已结束。请重新登录后重试。",
+			"subscribe_failed": "Instagram 未为此账户开启评论更新。请重试。",
+			"unknown": "Instagram 连接未完成。请重试。"
+		},
+		"igBody": "每个 CommentVia 账户可连接一个 Instagram 专业账户。",
+		"loadError": "无法加载连接信息。请刷新页面后重试。",
+		"none": "还没有连接 Instagram 账户。连接专业账户后即可选择帖子并发送私信。",
+		"notAvailable": "Instagram 连接功能即将开放。",
+		"permissions": "CommentVia 的权限",
+		"reconnect": "重新连接",
+		"renews": "访问权限将自动续期，下次续期不晚于 {{date}}。",
+		"renewsNoDate": "访问权限将自动续期。",
+		"review": "应用审核详情",
+		"status": {
+			"connected": "已连接",
+			"disconnected": "已断开",
+			"needs_reconnect": "需要重新连接"
+		},
+		"title": "账户连接"
 	},
 	"editor": {
 		"back": "规则",
@@ -213,9 +315,128 @@
 		}
 	},
 	"onboarding": {
-		"connect": "连接 Instagram",
+		"back": "返回",
+		"connect": {
+			"body": "CommentVia 会向 Instagram 申请三项权限，用途如下：",
+			"button": "使用 Instagram 继续",
+			"connected": "已连接 @{{handle}}",
+			"continuePaused": "创建规则（暂停）",
+			"error": "连接 Instagram 失败。请重试，或先创建规则，稍后再连接。",
+			"perm": {
+				"basic": "识别你的 Instagram 专业账号，并显示连接状态。",
+				"comments": "读取和管理评论，以便识别关键词并公开回复。",
+				"messages": "有人评论你的关键词时，通过私信发送链接。"
+			},
+			"redirecting": "正在打开 Instagram…",
+			"requirement": "需要专业账号（创作者或商业账号）。",
+			"soonBody": "Instagram 审核即将完成。你可以先创建规则，规则会暂停保存，连接后即可开启。",
+			"soonTitle": "即将开放 Instagram 连接",
+			"title": "连接 Instagram",
+			"trial": "连接后即可试用 Pro 14 天，无需绑卡。",
+			"willAsk": "CommentVia 会向 Instagram 申请哪些权限"
+		},
+		"continue": "继续",
+		"link": {
+			"hint": "填入店铺、食谱或商品页面的链接，以 https:// 开头",
+			"label": "发送给对方的链接",
+			"linkHttps": "请使用以 https:// 开头的链接",
+			"linkInvalid": "这个链接似乎无效。",
+			"linkRequired": "请添加要发送的链接。",
+			"placeholder": "https://"
+		},
+		"live": {
+			"captionLater": "保存这句文案，等规则开启后再用",
+			"captionTitle": "把这句话加到配文里",
+			"edit": "编辑规则",
+			"error": "无法保存规则。",
+			"home": "返回首页",
+			"keywords": "回复包含 {{keywords}} 的评论",
+			"listening": "正在监听评论",
+			"paused": "已暂停，等待连接 Instagram",
+			"pausedNote": "连接 Instagram 后自动开启。",
+			"pausedShort": "已暂停",
+			"saving": "正在保存规则…",
+			"title": "规则已开启",
+			"titlePaused": "规则已就绪"
+		},
+		"niche": {
+			"affiliate": "联盟推广优惠",
+			"body": "我们会为你准备一条合适的规则，所有文字之后都可以修改。",
+			"digital": "数字产品",
+			"other": "其他",
+			"outfits": "穿搭和美妆",
+			"recipes": "食谱",
+			"title": "你通常分享什么链接？"
+		},
+		"preview": {
+			"dm": "私信",
+			"keywords": "关键词",
+			"replies": "公开回复"
+		},
+		"progress": "第 {{n}} 步，共 {{total}} 步",
 		"rule": "创建第一条规则",
+		"scan": {
+			"comments": "在 {{posts}} 篇帖子中找到 {{found}} 条匹配的评论。",
+			"countOnly": "这只是计数。从现在起，CommentVia 会回复新的评论。",
+			"day": "{{day}}有 {{n}} 条",
+			"error": "暂时无法读取你的评论。",
+			"found": "过去 7 天有 {{people}} 人评论了 {{keyword}}。",
+			"foundLabel": "人在过去 7 天评论了 {{keyword}}",
+			"post": "帖子",
+			"posts": "评论所在的帖子",
+			"primary": "设置新评论回复",
+			"running": "正在读取过去 7 天的评论…",
+			"skip": "跳过此步",
+			"timeline": "过去 7 天每日匹配评论数",
+			"title": "过去 7 天的评论",
+			"today": "今天",
+			"weekAgo": "7 天前",
+			"zeroBody": "过去 7 天没人评论 {{keyword}}。把这句话加到下一篇帖子的配文里，每条评论都能收到链接。",
+			"zeroTitle": "下一篇帖子已准备就绪"
+		},
 		"skip": "暂时跳过",
+		"template": {
+			"affiliate": {
+				"dm": "我提到的优惠在这里 👇（联盟推广链接）",
+				"keywords": "LINK, 优惠",
+				"name": "优惠链接",
+				"reply1": "发给你啦！记得看私信 💌",
+				"reply2": "刚把优惠发给你啦！",
+				"reply3": "已经发到私信啦 ✨"
+			},
+			"digital": {
+				"dm": "点这里获取 👇",
+				"keywords": "LINK, 指南",
+				"name": "产品链接",
+				"reply1": "发给你啦！记得看私信 💌",
+				"reply2": "刚把链接发给你啦！",
+				"reply3": "已经发到私信啦 ✨"
+			},
+			"other": {
+				"dm": "你要的链接在这里 👇",
+				"keywords": "LINK, 链接",
+				"name": "私信发送链接",
+				"reply1": "发给你啦！记得看私信 💌",
+				"reply2": "刚发给你啦！",
+				"reply3": "已经发到私信啦 ✨"
+			},
+			"outfits": {
+				"dm": "我这身穿搭的链接都在这里啦 💌",
+				"keywords": "LINK, 穿搭",
+				"name": "穿搭链接",
+				"reply1": "发给你啦！记得看私信 💌",
+				"reply2": "刚发给你啦！",
+				"reply3": "已经发到私信啦 ✨"
+			},
+			"recipes": {
+				"dm": "完整食谱在这里 🍝 快试试吧！",
+				"keywords": "LINK, 食谱",
+				"name": "食谱链接",
+				"reply1": "食谱发给你啦！记得看私信 💌",
+				"reply2": "刚把食谱发给你啦！",
+				"reply3": "已经发到私信啦 ✨"
+			}
+		},
 		"title": "来发送你的第一个链接吧。"
 	},
 	"plan": {
@@ -225,6 +446,40 @@
 		"seatsLeft": "首发优惠价 · 剩余 {{n}} 个名额",
 		"title": "套餐",
 		"year": "年"
+	},
+	"preview": {
+		"aboutPost": "关于“{{post}}……”：",
+		"branding": "由 CommentVia 发送",
+		"caption": "这是预览，Instagram 上的实际显示可能略有不同。",
+		"commentPlaceholder": "对方的评论会显示在这里",
+		"dmPlaceholder": "你的消息会显示在这里",
+		"followersNote": "尚未关注的用户会收到提示，先关注 {{handle}}。",
+		"linkPlaceholder": "你的链接",
+		"messages": "消息",
+		"post": "你的帖子",
+		"tapButton": "把链接发给我",
+		"variantN": "显示版本 {{n}}",
+		"variants": "公开回复版本",
+		"viewer": "浏览者",
+		"viewerHandle": "a.follower",
+		"you": "@you"
+	},
+	"pro": {
+		"badge": "Pro",
+		"close": "关闭",
+		"inbox_assist": {
+			"body": "使用 Pro，私信里会显示“把链接发给我”按钮。对方点击后会打开对话，链接就会直接发到对方的收件箱。你也可以只向粉丝发送。",
+			"title": "收件箱助手是 Pro 功能"
+		},
+		"next_post": {
+			"body": "使用 Pro，你可以先设置规则。下一篇帖子或 Reels 一发布，规则就会自动生效。",
+			"title": "为下一篇帖子设置规则是 Pro 功能"
+		},
+		"rule_limit": {
+			"body": "Pro 可启用任意数量的规则。当前规则已保存并暂停。升级后即可启用，也可以先暂停另一条规则。",
+			"title": "免费版可同时启用 3 条规则"
+		},
+		"seePlans": "查看 Pro 方案"
 	},
 	"reason": {
 		"already_replied": "已收到回复",
@@ -273,7 +528,8 @@
 		"plan": {
 			"free": "免费",
 			"pro": "Pro",
-			"trial": "Pro 试用 · 剩 {{days}} 天"
+			"trial_one": "Pro 试用 · {{count}} 天",
+			"trial_other": "Pro 试用 · {{count}} 天"
 		},
 		"tab": {
 			"account": "账号",
@@ -381,133 +637,63 @@
 		},
 		"seePro": "查看 Pro"
 	},
-	"accountPage": {
-		"data": {
-			"delete": "删除你的数据",
-			"export": "申请数据副本",
-			"privacy": "隐私政策",
-			"title": "你的数据"
-		},
-		"help": {
-			"body": "对规则、Instagram 或当前方案有疑问？客服人员会亲自回复。",
-			"cta": "联系人工客服",
-			"title": "需要帮助？"
-		},
-		"instagram": "Instagram",
-		"loadError": "无法加载你的方案。请刷新页面后重试。",
-		"manage": "管理",
-		"noInstagram": "未连接 Instagram 账户",
-		"plan": {
-			"billingFailed": "无法打开账单页面，请重试。",
-			"billingNone": "暂无可管理的内容：此账号还没有购买记录。",
-			"billingUnavailable": "账单功能暂不可用，请稍后再试。",
-			"days_one": "{{count}} 天",
-			"days_other": "{{count}} 天",
-			"dms": "每月私信数",
-			"endsOn": "已取消：Pro 可用至 {{date}}。",
-			"export": "按规则查看转化漏斗及导出 CSV",
-			"free": "免费方案",
-			"inboxAssist": "收件箱助手",
-			"included": "已包含",
-			"liveRules": "已启用的规则",
-			"manageBilling": "管理账单",
-			"nextPost": "下一篇帖子规则",
-			"noBranding": "隐藏“由 CommentVia 发送”",
-			"notIncluded": "未包含",
-			"pro": "Pro 方案",
-			"reason": {
-				"comp": "免费赠送 Pro。",
-				"free": "永久免费：可启用 3 条规则，每月发送 1,000 条私信。",
-				"owner": "账户所有者始终享有 Pro。",
-				"subscription": "Pro 订阅。",
-				"trial_one": "Pro 试用还剩 {{count}} 天。",
-				"trial_other": "Pro 试用还剩 {{count}} 天。"
-			},
-			"renews": "将于 {{date}} 续订。",
-			"rewind": "补发近 7 天的私信",
-			"trail": "发送记录",
-			"unlimited": "不限",
-			"usage": "本月已发 {{sent}} 条私信，上限 {{limit}} 条",
-			"usageUnlimited": "本月已发送 {{sent}} 条私信",
-			"variants": "公开回复版本"
-		},
-		"preferences": "偏好设置",
-		"profile": "个人资料",
-		"theme": {
-			"dark": "深色",
-			"label": "主题",
-			"light": "浅色",
-			"system": "跟随系统"
-		},
-		"title": "账户"
-	},
-	"connectionsPage": {
-		"connect": "连接 Instagram",
-		"connectedLast": "已连接 · 上次收到评论：{{when}}",
-		"connectedNow": "Instagram 已连接。",
-		"connectedWaiting": "已连接 · 正在等待第一条评论",
-		"description": "CommentVia 通过你的 Instagram 专业账户读取评论并发送私信。",
-		"disconnect": "断开连接",
-		"disconnectNote": "如需断开，请在 Instagram 的“应用和网站”中移除 CommentVia。你的规则会立即停止运行。",
-		"errors": {
-			"account_in_use": "此 Instagram 账户已与另一个 CommentVia 账户连接。",
-			"denied": "Instagram 未授予访问权限。请重试并允许所有权限。",
-			"exchange_failed": "Instagram 拒绝了连接。请重试。",
-			"invalid_request": "Instagram 返回的信息不完整。请重试。",
-			"invalid_state": "连接链接已过期或已使用。请重试。",
-			"not_configured": "暂不支持连接 Instagram。",
-			"signed_out": "连接时登录会话已结束。请重新登录后重试。",
-			"subscribe_failed": "Instagram 未为此账户开启评论更新。请重试。",
-			"unknown": "Instagram 连接未完成。请重试。"
-		},
-		"igBody": "每个 CommentVia 账户可连接一个 Instagram 专业账户。",
-		"loadError": "无法加载连接信息。请刷新页面后重试。",
-		"none": "还没有连接 Instagram 账户。连接专业账户后即可选择帖子并发送私信。",
-		"notAvailable": "Instagram 连接功能即将开放。",
-		"permissions": "CommentVia 的权限",
-		"reconnect": "重新连接",
-		"renews": "访问权限将自动续期，下次续期不晚于 {{date}}。",
-		"renewsNoDate": "访问权限将自动续期。",
-		"review": "应用审核详情",
-		"status": {
-			"connected": "已连接",
-			"disconnected": "已断开",
-			"needs_reconnect": "需要重新连接"
-		},
-		"title": "账户连接"
-	},
-	"preview": {
-		"aboutPost": "关于“{{post}}……”：",
-		"branding": "由 CommentVia 发送",
-		"caption": "这是预览，Instagram 上的实际显示可能略有不同。",
-		"commentPlaceholder": "对方的评论会显示在这里",
-		"dmPlaceholder": "你的消息会显示在这里",
-		"followersNote": "尚未关注的用户会收到提示，先关注 {{handle}}。",
-		"linkPlaceholder": "你的链接",
-		"messages": "消息",
-		"post": "你的帖子",
-		"tapButton": "把链接发给我",
-		"variantN": "显示版本 {{n}}",
-		"variants": "公开回复版本",
-		"viewer": "浏览者",
-		"viewerHandle": "a.follower",
-		"you": "@you"
-	},
-	"pro": {
-		"badge": "Pro",
+	"upgradeSheet": {
 		"close": "关闭",
-		"inbox_assist": {
-			"body": "使用 Pro，私信里会显示“把链接发给我”按钮。对方点击后会打开对话，链接就会直接发到对方的收件箱。你也可以只向粉丝发送。",
-			"title": "收件箱助手是 Pro 功能"
+		"cta": "前往安全结账",
+		"current": "你已开通 Pro。谢谢！",
+		"done": {
+			"body": "现在规则和私信都不限量。",
+			"cta": "完成",
+			"title": "你已开通 Pro"
 		},
-		"next_post": {
-			"body": "使用 Pro，你可以先设置规则。下一篇帖子或 Reels 一发布，规则就会自动生效。",
-			"title": "为下一篇帖子设置规则是 Pro 功能"
+		"error": {
+			"already_subscribed": "你已开通 Pro。",
+			"billing_unavailable": "暂时无法结账。试用和 Free 套餐仍可使用。",
+			"founding_sold_out": "创始会员名额刚刚用完。仍可选择按月或按年订阅。",
+			"generic": "结账页面未打开，请重试。",
+			"portal": "暂时无法打开账单页面，请稍后再试。"
 		},
-		"rule_limit": {
-			"body": "Pro 可启用任意数量的规则。当前规则已保存并暂停。升级后即可启用，也可以先暂停另一条规则。",
-			"title": "免费版可同时启用 3 条规则"
+		"foundingKept": "持续订阅即可保留创始会员价",
+		"foundingNote": "持续订阅即可保留创始会员价 · 剩余 {{n}} 个名额",
+		"gain": {
+			"branding": "移除“由 CommentVia 发送”字样",
+			"dms": "私信不限量，按安全频率发送",
+			"held": "立即发送 {{n}} 条待发私信",
+			"inboxAssist": "收件箱助手：链接直达对方收件箱",
+			"nextPost": "下一帖规则：发帖前即可设置",
+			"rules": "可开启任意数量的规则",
+			"trail": "90 天发送记录、转化漏斗和 CSV 导出"
 		},
-		"seePlans": "查看 Pro 方案"
+		"gainsTitle": "Pro 权益",
+		"last7": "你过去 7 天的数据",
+		"line": {
+			"held": "{{n}} 条待升级 Pro 后发送",
+			"matched": "{{n}} 条匹配评论",
+			"sent": "已发送 {{n}} 条私信"
+		},
+		"manageBilling": "管理账单",
+		"newTab": "将在新标签页打开。可随时在「管理账单」中取消。",
+		"opening": "正在打开安全结账页面…",
+		"per": {
+			"month": "/ 月",
+			"year": "/ 年"
+		},
+		"plan": {
+			"founding": "创始会员",
+			"label": "计费周期",
+			"monthly": "按月",
+			"yearly": "按年"
+		},
+		"subtitle": "一个固定价格，私信和规则不限量。",
+		"timeout": {
+			"body": "开通后我们会发邮件通知你。你可以关闭此窗口。",
+			"title": "快好啦"
+		},
+		"title": "升级 Pro",
+		"waiting": {
+			"body": "结账后需要几秒钟。",
+			"title": "正在确认升级…"
+		},
+		"yearlyNote": "= {{price}} / 月 · 省 {{n}}%"
 	}
 }

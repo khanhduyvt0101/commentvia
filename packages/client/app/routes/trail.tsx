@@ -25,6 +25,7 @@ import {
 } from "@/lib/queries";
 import { track } from "@/lib/telemetry";
 import { cn } from "@/lib/utils";
+import { useUpgrade } from "@/lib/upgrade";
 
 export const meta = () => [{ title: "Delivery Trail · CommentVia" }];
 
@@ -53,7 +54,7 @@ export default function TrailRoute() {
 	const deferredHandle = useDeferredValue(handle.trim());
 	const [range, setRange] = useState<TallyRange>("7d");
 	const [openId, setOpenId] = useState<string | null>(null);
-	const [upgrade, setUpgrade] = useState(false);
+	const openUpgrade = useUpgrade();
 
 	const filter = useMemo<TrailFilter>(
 		() => ({
@@ -86,16 +87,21 @@ export default function TrailRoute() {
 			{ replace: true, viewTransition: key === "view" },
 		);
 
-	const onExport = () =>
+	const onExport = () => {
+		if (canExport === false) {
+			openUpgrade("trail");
+			return;
+		}
 		exportCsv.mutate(filter, {
 			onSuccess: (result) => {
 				download(result.filename, result.csv);
 				track("trail_exported", {});
 			},
 			onError: (error) => {
-				if (appErrorOf(error)?.code === "pro_required") setUpgrade(true);
+				if (appErrorOf(error)?.code === "pro_required") openUpgrade("trail");
 			},
 		});
+	};
 
 	return (
 		<>
@@ -164,15 +170,8 @@ export default function TrailRoute() {
 				</div>
 			</div>
 
-			{upgrade ? (
-				<UpgradePrompt
-					body={t("upgrade.export.body")}
-					moment="trail"
-					onDismiss={() => setUpgrade(false)}
-					title={t("upgrade.export.title")}
-				/>
-			) : null}
-			{exportCsv.isError && !upgrade ? (
+			{exportCsv.isError &&
+			appErrorOf(exportCsv.error)?.code !== "pro_required" ? (
 				<p className="text-sm text-fail-ink">{t("common.loadError")}</p>
 			) : null}
 

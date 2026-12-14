@@ -9,10 +9,12 @@ import {
 	UserRound,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { Link, Outlet, redirect, useNavigate } from "react-router";
+import { useCallback } from "react";
+import { Link, Outlet, redirect, useLocation, useNavigate } from "react-router";
 import { Logo, PlanPill, Rail, TabBar } from "@/components/app-nav";
 import { BannerSlot } from "@/components/banner-slot";
 import { LanguageSwitcher } from "@/components/language-switcher";
+import { UpgradeSheet } from "@/components/upgrade-sheet";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import {
 	DropdownMenu,
@@ -26,6 +28,7 @@ import {
 import { useAccount } from "@/lib/queries";
 import { identifyUser, resetUser } from "@/lib/telemetry";
 import { type ThemeChoice, useTheme } from "@/lib/theme";
+import { UpgradeProvider } from "@/lib/upgrade";
 
 export async function clientLoader({ request }: { request: Request }) {
 	const session = await authClient.getSession();
@@ -130,32 +133,41 @@ function AccountMenu() {
  */
 export default function AppLayout() {
 	const account = useAccount();
+	const location = useLocation();
+	const navigate = useNavigate();
+	// `/plan` is Home with the sheet open: closing it leaves the alias for Home.
+	const onSheetClose = useCallback(() => {
+		if (location.pathname === "/plan") void navigate("/", { replace: true });
+	}, [location.pathname, navigate]);
 
 	return (
-		<div className="flex min-h-dvh bg-paper text-ink">
-			<Rail account={account.data} />
-			<div className="flex min-w-0 flex-1 flex-col">
-				<header className="sticky top-0 z-30 border-b border-line/70 bg-paper/85 px-4 pt-[env(safe-area-inset-top)] backdrop-blur-md lg:px-8">
-					{/* Same padding + max-width as <main>, so the top bar lines up with the content column. */}
-					<div className="mx-auto flex h-16 w-full max-w-[1120px] items-center gap-3">
-						<span className="lg:hidden">
-							<Logo compact />
-						</span>
-						<PlanPill account={account.data} />
-						<div className="ms-auto flex items-center gap-2">
-							<LanguageSwitcher />
-							<AccountMenu />
+		<UpgradeProvider onClose={onSheetClose}>
+			<div className="flex min-h-dvh bg-paper text-ink">
+				<Rail account={account.data} />
+				<div className="flex min-w-0 flex-1 flex-col">
+					<header className="sticky top-0 z-30 border-b border-line/70 bg-paper/85 px-4 pt-[env(safe-area-inset-top)] backdrop-blur-md lg:px-8">
+						{/* Same padding + max-width as <main>, so the top bar lines up with the content column. */}
+						<div className="mx-auto flex h-16 w-full max-w-[1120px] items-center gap-3">
+							<span className="lg:hidden">
+								<Logo compact />
+							</span>
+							<PlanPill account={account.data} />
+							<div className="ms-auto flex items-center gap-2">
+								<LanguageSwitcher />
+								<AccountMenu />
+							</div>
 						</div>
-					</div>
-				</header>
-				<main className="flex-1 px-4 pt-4 pb-[calc(6rem+env(safe-area-inset-bottom))] lg:px-8 lg:pt-6 lg:pb-12">
-					<div className="mx-auto flex w-full max-w-[1120px] flex-col gap-6">
-						<BannerSlot />
-						<Outlet />
-					</div>
-				</main>
+					</header>
+					<main className="flex-1 px-4 pt-4 pb-[calc(6rem+env(safe-area-inset-bottom))] lg:px-8 lg:pt-6 lg:pb-12">
+						<div className="mx-auto flex w-full max-w-[1120px] flex-col gap-6">
+							<BannerSlot />
+							<Outlet />
+						</div>
+					</main>
+				</div>
+				<TabBar />
 			</div>
-			<TabBar />
-		</div>
+			<UpgradeSheet />
+		</UpgradeProvider>
 	);
 }

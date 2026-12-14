@@ -3,7 +3,6 @@ import { matchComment } from "@commentvia/util/match";
 import { Lock, MessageCircle, Send } from "lucide-react";
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
-import { Link } from "react-router";
 import {
 	heldDaysLeft,
 	queueEta,
@@ -14,6 +13,7 @@ import {
 import { dynKey, tDyn } from "@/lib/i18n-keys";
 import { cn } from "@/lib/utils";
 import { StatusChip } from "./status-chip";
+import { useUpgrade } from "@/lib/upgrade";
 
 export type RuleMatchInfo = {
 	keywords: string[];
@@ -132,6 +132,7 @@ function Connector() {
 
 function LockedRow({ trailDays }: { trailDays: number }) {
 	const { t } = useTranslation();
+	const openUpgrade = useUpgrade();
 	return (
 		<div className="relative flex min-h-16 items-center gap-3 px-4 py-3">
 			<div aria-hidden className="cv-locked flex flex-1 items-center gap-3">
@@ -140,14 +141,14 @@ function LockedRow({ trailDays }: { trailDays: number }) {
 				<span className="h-3 flex-1 rounded bg-line" />
 				<span className="h-6 w-16 rounded-full bg-line" />
 			</div>
-			<Link
-				className="absolute inset-0 flex items-center justify-center gap-2 text-sm font-semibold text-brand"
-				to="/plan"
-				viewTransition
+			<button
+				className="absolute inset-0 flex items-center justify-center gap-2 text-sm font-semibold text-brand outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-inset"
+				onClick={() => openUpgrade("trail")}
+				type="button"
 			>
 				<Lock aria-hidden className="size-4" />
 				{t("trail.locked", { days: trailDays })}
-			</Link>
+			</button>
 		</div>
 	);
 }
