@@ -55,7 +55,6 @@
 		"tryAgain": "もう一度試す"
 	},
 	"editor": {
-		"placeholder": "次のアップデートで、ルール編集機能がすべて使えるようになります。",
 		"back": "ルール",
 		"caption": {
 			"copied": "コピーしました",

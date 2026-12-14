@@ -55,7 +55,6 @@
 		"tryAgain": "重试"
 	},
 	"editor": {
-		"placeholder": "完整的规则编辑器将在下次更新中推出。",
 		"back": "规则",
 		"caption": {
 			"copied": "已复制",

@@ -55,7 +55,6 @@
 		"tryAgain": "Try again"
 	},
 	"editor": {
-		"placeholder": "The full rule editor arrives in the next update.",
 		"back": "Rules",
 		"caption": {
 			"copied": "Copied",

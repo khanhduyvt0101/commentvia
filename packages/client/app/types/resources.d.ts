@@ -206,7 +206,6 @@ export default interface Resources {
 			};
 			newTitle: "New rule";
 			notFound: "This rule doesn't exist or was deleted.";
-			placeholder: "The full rule editor arrives in the next update.";
 			preview: "Preview";
 			previewBody: "What the commenter sees on Instagram.";
 			reply: {
