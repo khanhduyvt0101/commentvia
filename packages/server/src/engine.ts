@@ -25,6 +25,7 @@ import {
 	usageMonthly,
 } from "./db/schema";
 import { TAP_PREFIX } from "./messages";
+import { loadBillingInput } from "./subscriptions";
 
 type Tx = Parameters<Parameters<typeof db.transaction>[0]>[0];
 
@@ -33,19 +34,13 @@ export const newId = (prefix: string) => `${prefix}_${crypto.randomUUID()}`;
 export const newLinkCode = () => randomBytes(8).toString("base64url");
 
 /**
- * The seam T5 (billing) extends: what decides a user's plan. Until subscriptions exist every user is Free with the
- * reverse trial counted from their first Instagram connection.
+ * What decides a user's plan (billing, migration 0003): owner, subscription, comp and the reverse-trial start come
+ * from `subscriptions` (`src/subscriptions.ts`); the precedence is `entitlementsFor` in util.
  */
 export const loadEntitlementInput = async (
 	userId: string,
 	now: Date,
-): Promise<EntitlementInput> => {
-	const [row] = await db
-		.select({ first: min(igAccounts.connectedAt) })
-		.from(igAccounts)
-		.where(eq(igAccounts.userId, userId));
-	return { plan: null, trialStartedAt: row?.first ?? null, now };
-};
+): Promise<EntitlementInput> => ({ ...(await loadBillingInput(userId)), now });
 
 export const loadEntitlements = async (
 	userId: string,

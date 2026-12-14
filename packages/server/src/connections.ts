@@ -25,6 +25,7 @@ import {
 } from "./instagram";
 import { getPublicOrigins, metaConnectionPermissions } from "./meta";
 import { getSession } from "./session";
+import { earliestConnection, markTrialStarted } from "./subscriptions";
 import { captureHandled } from "./telemetry";
 
 const STATE_TTL_MS = 10 * 60 * 1000;
@@ -148,6 +149,8 @@ export const handleInstagramCallback = async (
 		await subscribeWebhooks(config, long.accessToken);
 
 		const now = new Date();
+		// Read before the upsert: a reconnect rewrites `connected_at`, the reverse trial must not restart.
+		const firstConnectedAt = await earliestConnection(session.userId);
 		const values = {
 			userId: session.userId,
 			username: profile.username,
@@ -165,6 +168,7 @@ export const handleInstagramCallback = async (
 				...values,
 			})
 			.onConflictDoUpdate({ target: igAccounts.igUserId, set: values });
+		await markTrialStarted(session.userId, firstConnectedAt ?? now);
 		return backToApp();
 	} catch (error) {
 		if (error instanceof InstagramApiError) {

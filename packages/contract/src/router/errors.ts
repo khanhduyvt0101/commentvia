@@ -43,6 +43,26 @@ export const appErrors = {
 		status: 502,
 		message: "Instagram did not answer. Try again.",
 	},
+	/** Billing is not set up on this server or the provider refused/failed: show "Billing is not available yet". */
+	billing_unavailable: {
+		status: 503,
+		message: "Billing is not available right now. Try again later.",
+	},
+	/** All founding seats are taken: offer the regular yearly plan. */
+	founding_sold_out: {
+		status: 409,
+		message: "The founding offer is sold out.",
+	},
+	/** The user already has a paid plan: open "Manage billing" instead. */
+	already_subscribed: {
+		status: 409,
+		message: "You already have Pro.",
+	},
+	/** "Manage billing" before any purchase. */
+	no_billing_account: {
+		status: 409,
+		message: "There is no billing account yet.",
+	},
 } as const;
 
 export type AppErrorCode = keyof typeof appErrors;

@@ -58,11 +58,30 @@ export const foundingSeatsSchema = z.object({
 	total: z.number(),
 });
 
+/** The user's billing state for the plan screen (T5). */
+export const billingStateSchema = z.object({
+	/** `free | owner | pro_monthly | pro_yearly | pro_founding_yearly`. */
+	plan: z.string(),
+	/** Billing status of a paid plan (`active`, `past_due`, `canceled`, ...); null without one. */
+	status: z.string().nullable(),
+	/** ISO end of the paid period; null without a paid plan. */
+	currentPeriodEnd: z.string().nullable(),
+	/** Cancelled: Pro stays until `currentPeriodEnd`. */
+	cancelAtPeriodEnd: z.boolean(),
+	/** "Manage billing" can open (a billing account exists). */
+	canManage: z.boolean(),
+	/** The founding plan can be bought (seats left, or an invited account keeping the right after its comp). */
+	foundingEligible: z.boolean(),
+	/** ISO end of complimentary Pro (invited accounts); null otherwise. */
+	compUntil: z.string().nullable(),
+});
+
 export const planPayloadSchema = z.object({
 	entitlements: entitlementsSchema,
 	plans: z.array(planSchema),
 	foundingSeats: foundingSeatsSchema,
 	usage: usageSchema,
+	billing: billingStateSchema,
 });
 
 export const account = {
@@ -71,7 +90,7 @@ export const account = {
 		.output(accountPayloadSchema),
 };
 
-/** The upgrade sheet's data. Checkout and the billing portal come with billing (T5). */
+/** The upgrade sheet's data; checkout and "Manage billing" are `billing.*`. */
 export const plan = {
 	get: oc
 		.route({ method: "GET", path: "/plan", tags: ["Account"] })
@@ -93,3 +112,4 @@ export type AccountPayload = z.infer<typeof accountPayloadSchema>;
 export type PlanPayload = z.infer<typeof planPayloadSchema>;
 export type Entitlements = z.infer<typeof entitlementsSchema>;
 export type FoundingSeats = z.infer<typeof foundingSeatsSchema>;
+export type BillingState = z.infer<typeof billingStateSchema>;

@@ -1,4 +1,5 @@
 import { account, plan, pricing } from "./account";
+import { billing } from "./billing";
 import { connections } from "./connections";
 import { dashboard } from "./dashboard";
 import { media, scan } from "./media";
@@ -10,6 +11,7 @@ import { tally, trail } from "./trail";
 
 export const contract = {
 	account,
+	billing,
 	connections,
 	dashboard,
 	health,
@@ -26,6 +28,7 @@ export const contract = {
 } as const;
 
 export * from "./account";
+export * from "./billing";
 export * from "./connections";
 export * from "./dashboard";
 export * from "./errors";

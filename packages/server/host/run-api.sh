@@ -55,6 +55,11 @@ optional WATCH_KEY watch-ingest-key-commentvia
 optional LIBREDESK_URL support-desk-url-commentvia
 optional LIBREDESK_INBOX_ID support-desk-inbox-id-commentvia
 optional LIBREDESK_INBOX_SECRET support-desk-inbox-secret-commentvia
+# Billing (Polar, production org): the org access token (checkout + customer portal) and the webhook signing secret
+# of the /webhooks/polar endpoint. Without the token checkout answers `billing_unavailable`; without the secret the
+# webhook answers 503 (src/polar.ts, src/polar-webhook.ts). Product ids are not secret (src/billing-config.ts).
+optional POLAR_ACCESS_TOKEN commentvia-polar-access-token
+optional POLAR_WEBHOOK_SECRET commentvia-polar-webhook-secret
 
 export NODE_ENV=production APP_ENV="${APP_ENV:-production}"
 export HOST="${HOST:-127.0.0.1}" PORT="${PORT:-41412}"
