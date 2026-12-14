@@ -17,3 +17,4 @@ tmp/
 .kit/license.json
 wrangler.*.gen.json
 .wrangler
+/.kit/map.md
