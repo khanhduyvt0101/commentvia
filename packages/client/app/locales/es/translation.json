@@ -55,7 +55,110 @@
 		"tryAgain": "Volver a intentar"
 	},
 	"editor": {
-		"placeholder": "El editor completo de reglas llega en la próxima actualización."
+		"back": "Reglas",
+		"caption": {
+			"copied": "Copiado",
+			"copy": "Copiar",
+			"description": "Diles qué comentar. Pega esta línea en el pie de tu publicación.",
+			"empty": "Añade una palabra clave para generar una línea para tu publicación.",
+			"template": "Comenta «{{keyword}}» y te mando el enlace 💌",
+			"title": "Ayuda con el pie de foto"
+		},
+		"dm": {
+			"description": "El mensaje privado que recibe cada persona que comenta. Instagram permite uno por comentario en un plazo de 7 días.",
+			"followers": "Enviar solo a seguidores",
+			"followersBody": "Tras tocar el botón, se pide a quienes no te siguen que lo hagan primero. Requiere «Pedir que toquen primero».",
+			"link": "Enlace",
+			"message": "Mensaje",
+			"messagePlaceholder": "¡Hola! Aquí tienes el enlace que pediste:",
+			"namePost": "Mencionar la publicación en el mensaje",
+			"namePostBody": "Añade las primeras palabras del pie de foto para que quienes comenten en varias publicaciones sepan de cuál es cada enlace.",
+			"tapFirst": "Pedir que toquen primero",
+			"tapFirstBody": "El mensaje muestra el botón «Envíame el enlace». Al tocarlo, el enlace llega directo a su bandeja de entrada.",
+			"title": "Mensaje directo"
+		},
+		"editTitle": "Editar regla",
+		"errors": {
+			"dmRequired": "Escribe el mensaje que van a recibir.",
+			"dmTooLong": "El mensaje debe tener menos de 1000 caracteres.",
+			"keywordsRequired": "Añade al menos una palabra clave.",
+			"linkHttps": "Usa un enlace que empiece por https://",
+			"linkInvalid": "No parece una dirección web válida.",
+			"linkRequired": "Añade el enlace que quieres enviar.",
+			"proRequired": "Parte de esta regla requiere Pro. Desactívala o cambia de plan y vuelve a guardar.",
+			"saveFailed": "No se pudo guardar la regla. Revisa tu conexión y vuelve a intentarlo.",
+			"variantLimit": "Tu plan admite {{limit}} variantes de respuesta.",
+			"variantTooLong": "Cada respuesta pública debe tener menos de 300 caracteres.",
+			"whereRequired": "Elige una publicación o un reel, o prepara la regla para tu próxima publicación."
+		},
+		"keywords": {
+			"accents": "Ignorar tildes",
+			"accentsBody": "«cafe» también coincide con «café».",
+			"accentsNote": "Las palabras clave con tilde solo coinciden si llevan esa misma tilde.",
+			"description": "El mensaje se envía cuando un comentario contiene alguna de estas palabras.",
+			"hint": "Pulsa Enter o escribe una coma para añadir. Las mayúsculas y minúsculas dan igual.",
+			"label": "Palabras clave",
+			"more": "Añadir otra",
+			"placeholder": "Escribe una palabra clave y pulsa Enter",
+			"remove": "Quitar {{keyword}}",
+			"title": "Palabras clave",
+			"typos": "Permitir pequeños errores",
+			"typosBody": "En palabras clave de 5 letras o más, se admite una letra equivocada, omitida o intercambiada.",
+			"typosCjk": "No está disponible para palabras clave en chino, japonés, coreano o tailandés.",
+			"typosShort": "Las palabras clave de menos de 5 letras deben coincidir exactamente."
+		},
+		"newTitle": "Nueva regla",
+		"notFound": "Esta regla no existe o se ha borrado.",
+		"preview": "Vista previa",
+		"previewBody": "Lo que ve en Instagram quien comenta.",
+		"reply": {
+			"add": "Añadir variante",
+			"addHint": "Añadir aviso de Solicitudes",
+			"count": "{{n}} de {{limit}}",
+			"description": "Una respuesta breve debajo del comentario para que todos vean que funcionó. Las variantes se alternan.",
+			"hintNote": "Indica a quienes no te siguen dónde encontrar el mensaje.",
+			"none": "Quienes comenten solo recibirán el mensaje directo.",
+			"proMore": "Hasta 10 variantes con Pro",
+			"remove": "Quitar variante {{n}}",
+			"requestsHint": "¡Enviado! Si todavía no me sigues, mira tus Solicitudes de mensajes 💌",
+			"title": "Respuesta pública",
+			"variantLabel": "Variante de respuesta {{n}}"
+		},
+		"save": "Guardar regla",
+		"savedPaused": "Se guardó en pausa porque ya usas todas las reglas activas de tu plan.",
+		"saving": "Guardando…",
+		"tester": {
+			"empty": "Añade una palabra clave para ver comentarios de ejemplo.",
+			"kind": {
+				"accent": "Coincide sin tildes",
+				"exact": "Coincidencia exacta",
+				"none": "No coincide",
+				"typo": "Coincide con un error"
+			},
+			"label": "Prueba un comentario",
+			"placeholder": "Escribe un comentario como lo harían tus seguidores…",
+			"sampleExact": "{{keyword}} porfa 🙏",
+			"sampleNone": "Qué bonito 😍",
+			"sampleVariant": "ay necesito el {{keyword}} ya",
+			"samples": "Comentarios de ejemplo"
+		},
+		"where": {
+			"connect": "Conectar Instagram",
+			"connectBody": "Aquí verás tus publicaciones y reels cuando conectes tu cuenta profesional de Instagram.",
+			"connectTitle": "Conecta Instagram primero",
+			"description": "Elige la publicación o el reel donde se aplicará la regla.",
+			"error": "Instagram no respondió.",
+			"expiredBody": "Instagram dejó de aceptar la conexión. Vuelve a conectar para ver tus publicaciones.",
+			"expiredTitle": "Hay que volver a conectar Instagram",
+			"gridLabel": "Publicaciones recientes de @{{username}}",
+			"nextPost": "Próxima publicación",
+			"nextPostBody": "Prepárala ahora y se aplicará a tu próxima publicación o reel.",
+			"noPosts": "Aún no hay publicaciones. Publica algo o sube un reel, o prepara la regla para la próxima vez.",
+			"reconnect": "Volver a conectar Instagram",
+			"retry": "Reintentar",
+			"title": "Dónde se aplica",
+			"untitled": "Publicación sin pie de foto"
+		}
 	},
 	"empty": {
 		"home": {
@@ -277,5 +380,136 @@
 			"title": "El plan gratuito permite {{limit}} reglas activas a la vez"
 		},
 		"seePro": "Ver Pro"
+	},
+	"accountPage": {
+		"data": {
+			"delete": "Eliminar tus datos",
+			"export": "Pedir una copia de tus datos",
+			"privacy": "Política de privacidad",
+			"title": "Tus datos"
+		},
+		"help": {
+			"body": "Si tienes dudas sobre una regla, Instagram o tu plan, te responderá una persona.",
+			"cta": "Hablar con soporte",
+			"title": "¿Necesitas ayuda?"
+		},
+		"instagram": "Instagram",
+		"loadError": "No se pudo cargar tu plan. Actualiza la página para reintentar.",
+		"manage": "Gestionar",
+		"noInstagram": "Ninguna cuenta de Instagram conectada",
+		"plan": {
+			"billingFailed": "No se pudo abrir la facturación. Inténtalo de nuevo.",
+			"billingNone": "Aún no hay nada que gestionar: esta cuenta no tiene compras.",
+			"billingUnavailable": "La facturación no está disponible ahora. Inténtalo más tarde.",
+			"days_many": "{{count}} días",
+			"days_one": "{{count}} día",
+			"days_other": "{{count}} días",
+			"dms": "Mensajes directos al mes",
+			"endsOn": "Cancelado: Pro sigue activo hasta el {{date}}.",
+			"export": "Embudo por regla y CSV",
+			"free": "Plan gratis",
+			"inboxAssist": "Asistencia de bandeja de entrada",
+			"included": "Incluido",
+			"liveRules": "Reglas activas",
+			"manageBilling": "Gestionar pagos",
+			"nextPost": "Reglas para la próxima publicación",
+			"noBranding": "Sin la línea «enviado con CommentVia»",
+			"notIncluded": "No incluido",
+			"pro": "Plan Pro",
+			"reason": {
+				"comp": "Te invitamos a Pro.",
+				"free": "Gratis para siempre: 3 reglas activas y 1000 mensajes directos al mes.",
+				"owner": "La cuenta del propietario siempre tiene Pro.",
+				"subscription": "Suscripción a Pro.",
+				"trial_many": "Prueba de Pro: quedan {{count}} días.",
+				"trial_one": "Prueba de Pro: queda {{count}} día.",
+				"trial_other": "Prueba de Pro: quedan {{count}} días."
+			},
+			"renews": "Se renueva el {{date}}.",
+			"rewind": "Reenvío de 7 días",
+			"trail": "Historial de envíos",
+			"unlimited": "Sin límite",
+			"usage": "{{sent}} de {{limit}} mensajes directos este mes",
+			"usageUnlimited": "{{sent}} mensajes directos este mes",
+			"variants": "Variantes de respuesta pública"
+		},
+		"preferences": "Preferencias",
+		"profile": "Perfil",
+		"theme": {
+			"dark": "Oscuro",
+			"label": "Tema",
+			"light": "Claro",
+			"system": "Del sistema"
+		},
+		"title": "Cuenta"
+	},
+	"connectionsPage": {
+		"connect": "Conectar Instagram",
+		"connectedLast": "Conectado · último comentario recibido {{when}}",
+		"connectedNow": "Instagram está conectado.",
+		"connectedWaiting": "Conectado · en espera del primer comentario",
+		"description": "CommentVia lee comentarios y envía mensajes directos desde tu cuenta profesional de Instagram.",
+		"disconnect": "Desconectar",
+		"disconnectNote": "Para desconectar, quita CommentVia en Aplicaciones y sitios web de Instagram. Tus reglas se detendrán al instante.",
+		"errors": {
+			"account_in_use": "Esta cuenta de Instagram ya está conectada a otra cuenta de CommentVia.",
+			"denied": "Instagram no concedió acceso. Vuelve a intentarlo y concede todos los permisos.",
+			"exchange_failed": "Instagram rechazó la conexión. Vuelve a intentarlo.",
+			"invalid_request": "Instagram envió una respuesta incompleta. Vuelve a intentarlo.",
+			"invalid_state": "El enlace de conexión ha caducado o ya se usó. Vuelve a intentarlo.",
+			"not_configured": "Aún no está disponible la conexión con Instagram.",
+			"signed_out": "Tu sesión terminó durante la conexión. Inicia sesión y vuelve a intentarlo.",
+			"subscribe_failed": "Instagram no activó las actualizaciones de comentarios para esta cuenta. Vuelve a intentarlo.",
+			"unknown": "No se completó la conexión con Instagram. Vuelve a intentarlo."
+		},
+		"igBody": "Una cuenta profesional de Instagram por cuenta de CommentVia.",
+		"loadError": "No se pudieron cargar las conexiones. Actualiza la página para reintentar.",
+		"none": "Aún no hay una cuenta de Instagram conectada. Conecta tu cuenta profesional para elegir publicaciones y enviar mensajes directos.",
+		"notAvailable": "Pronto podrás conectar Instagram.",
+		"permissions": "Qué puede hacer CommentVia",
+		"reconnect": "Volver a conectar",
+		"renews": "El acceso se renueva automáticamente, a más tardar el {{date}}.",
+		"renewsNoDate": "El acceso se renueva automáticamente.",
+		"review": "Datos para la revisión de la aplicación",
+		"status": {
+			"connected": "Conectado",
+			"disconnected": "Desconectado",
+			"needs_reconnect": "Hay que volver a conectar"
+		},
+		"title": "Conexiones"
+	},
+	"preview": {
+		"aboutPost": "Sobre «{{post}}…»:",
+		"branding": "enviado con CommentVia",
+		"caption": "Vista previa. El aspecto en Instagram puede variar un poco.",
+		"commentPlaceholder": "Aquí aparece su comentario",
+		"dmPlaceholder": "Aquí aparece tu mensaje",
+		"followersNote": "Se pide a quienes no te siguen que sigan a {{handle}} primero.",
+		"linkPlaceholder": "Tu enlace",
+		"messages": "Mensajes",
+		"post": "Tu publicación",
+		"tapButton": "Envíame el enlace",
+		"variantN": "Mostrar variante {{n}}",
+		"variants": "Variantes de respuesta pública",
+		"viewer": "Espectador",
+		"viewerHandle": "a.follower",
+		"you": "@you"
+	},
+	"pro": {
+		"badge": "Pro",
+		"close": "Cerrar",
+		"inbox_assist": {
+			"body": "Con Pro, el mensaje directo muestra el botón «Envíame el enlace». Al tocarlo, se abre la conversación y el enlace llega a su bandeja de entrada. También puedes enviarlo solo a tus seguidores.",
+			"title": "La asistencia de bandeja de entrada está en Pro"
+		},
+		"next_post": {
+			"body": "Con Pro, puedes preparar la regla ahora y se aplicará a tu próxima publicación o reel en cuanto lo publiques.",
+			"title": "Las reglas para la próxima publicación están en Pro"
+		},
+		"rule_limit": {
+			"body": "Con Pro puedes activar todas las reglas que quieras. Tu regla queda guardada y en pausa. Actívala tras cambiar de plan o pausa primero otra regla.",
+			"title": "El plan gratis permite 3 reglas activas"
+		},
+		"seePlans": "Ver planes Pro"
 	}
 }

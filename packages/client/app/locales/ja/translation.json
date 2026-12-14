@@ -55,7 +55,110 @@
 		"tryAgain": "もう一度試す"
 	},
 	"editor": {
-		"placeholder": "次のアップデートで、ルール編集機能がすべて使えるようになります。"
+		"back": "ルール",
+		"caption": {
+			"copied": "コピーしました",
+			"copy": "コピー",
+			"description": "何とコメントしてほしいかを伝えましょう。この文をキャプションに貼り付けてください。",
+			"empty": "キーワードを追加すると、キャプション用の一文が表示されます。",
+			"template": "「{{keyword}}」ってコメントしてくれたら、リンクを送るね 💌",
+			"title": "キャプション作成"
+		},
+		"dm": {
+			"description": "コメントした人に届くプライベートメッセージです。Instagram では、コメントから7日以内に1件につき1通送れます。",
+			"followers": "フォロワーのみに送信",
+			"followersBody": "タップした人が未フォローの場合は、先にフォローをお願いします。「先にタップしてもらう」をオンにしてください。",
+			"link": "リンク",
+			"message": "メッセージ",
+			"messagePlaceholder": "こんにちは！リクエストしてくれたリンクはこちらです。",
+			"namePost": "DM に投稿の情報を入れる",
+			"namePostBody": "キャプションの冒頭を添えます。複数の投稿にコメントした人も、どのリンクかすぐわかります。",
+			"tapFirst": "先にタップしてもらう",
+			"tapFirstBody": "DM に「リンクを送って」ボタンが表示されます。相手がタップすると、リンクが受信箱に直接届きます。",
+			"title": "DM"
+		},
+		"editTitle": "ルールを編集",
+		"errors": {
+			"dmRequired": "送信するメッセージを入力してください。",
+			"dmTooLong": "メッセージは1,000文字未満にしてください。",
+			"keywordsRequired": "キーワードを1つ以上追加してください。",
+			"linkHttps": "https:// で始まるリンクを使ってください",
+			"linkInvalid": "ウェブアドレスが正しくないようです。",
+			"linkRequired": "送信するリンクを追加してください。",
+			"proRequired": "このルールの一部には Pro が必要です。該当する機能をオフにするか、アップグレードしてから保存し直してください。",
+			"saveFailed": "ルールを保存できませんでした。接続を確認して、もう一度お試しください。",
+			"variantLimit": "ご利用のプランでは、返信を {{limit}} パターンまで設定できます。",
+			"variantTooLong": "公開返信は1件につき300文字未満にしてください。",
+			"whereRequired": "投稿かリールを選ぶか、次の投稿にルールを設定してください。"
+		},
+		"keywords": {
+			"accents": "アクセント記号を無視",
+			"accentsBody": "「cafe」は「café」にも一致します。",
+			"accentsNote": "アクセント記号付きのキーワードは、その記号まで同じ場合のみ一致します。",
+			"description": "コメントにいずれかのキーワードが含まれていると、DM が送信されます。",
+			"hint": "Enter キーかカンマで追加します。大文字と小文字は区別しません。",
+			"label": "キーワード",
+			"more": "もう1つ追加",
+			"placeholder": "キーワードを入力して Enter",
+			"remove": "{{keyword}} を削除",
+			"title": "キーワード",
+			"typos": "軽い入力ミスを許容",
+			"typosBody": "5文字以上のキーワードは、1文字の誤りや抜け、隣り合う文字の入れ替わりがあっても一致します。",
+			"typosCjk": "中国語、日本語、韓国語、タイ語のキーワードには使えません。",
+			"typosShort": "5文字未満のキーワードは、表記が完全に同じ場合のみ一致します。"
+		},
+		"newTitle": "新規ルール",
+		"notFound": "このルールは存在しないか、削除されています。",
+		"preview": "プレビュー",
+		"previewBody": "コメントした人に Instagram でどう見えるかを確認できます。",
+		"reply": {
+			"add": "パターンを追加",
+			"addHint": "リクエストの案内を追加",
+			"count": "{{n}} / {{limit}}",
+			"description": "コメントの下に短く返信し、DM を送ったことを伝えます。各パターンを順番に使います。",
+			"hintNote": "未フォローの人に DM の確認先を伝えます。",
+			"none": "コメントした人には DM だけが届きます。",
+			"proMore": "Pro では最大10パターン",
+			"remove": "パターン {{n}} を削除",
+			"requestsHint": "送ったよ！まだフォローしていなかったら、メッセージリクエストを見てね 💌",
+			"title": "公開返信",
+			"variantLabel": "返信パターン {{n}}"
+		},
+		"save": "ルールを保存",
+		"savedPaused": "有効にできるルールの上限に達したため、一時停止の状態で保存しました。",
+		"saving": "保存中…",
+		"tester": {
+			"empty": "キーワードを追加するとコメント例が表示されます。",
+			"kind": {
+				"accent": "アクセント記号を除いて一致",
+				"exact": "完全一致",
+				"none": "一致しません",
+				"typo": "入力ミスを含めて一致"
+			},
+			"label": "コメントを試す",
+			"placeholder": "フォロワーになったつもりでコメントを入力…",
+			"sampleExact": "{{keyword}} お願いします 🙏",
+			"sampleNone": "かわいすぎる 😍",
+			"sampleVariant": "わー、私も {{keyword}} 欲しい！",
+			"samples": "コメント例"
+		},
+		"where": {
+			"connect": "Instagram を接続",
+			"connectBody": "Instagram のプロアカウントを接続すると、投稿とリールがここに表示されます。",
+			"connectTitle": "まず Instagram を接続",
+			"description": "ルールを適用する投稿かリールを選びます。",
+			"error": "Instagram から応答がありませんでした。",
+			"expiredBody": "Instagram との接続が切れました。投稿を見るには再接続してください。",
+			"expiredTitle": "Instagram の再接続が必要です",
+			"gridLabel": "@{{username}} の最近の投稿",
+			"nextPost": "次の投稿",
+			"nextPostBody": "今設定しておくと、次の投稿やリールに自動で適用されます。",
+			"noPosts": "投稿はまだありません。投稿やリールを公開するか、次の投稿にこのルールを設定してください。",
+			"reconnect": "Instagram を再接続",
+			"retry": "再試行",
+			"title": "適用先",
+			"untitled": "キャプションのない投稿"
+		}
 	},
 	"empty": {
 		"home": {
@@ -277,5 +380,134 @@
 			"title": "無料プランで同時に有効にできるルールは{{limit}}件です"
 		},
 		"seePro": "Pro を見る"
+	},
+	"accountPage": {
+		"data": {
+			"delete": "データを削除",
+			"export": "データのコピーをリクエスト",
+			"privacy": "プライバシーポリシー",
+			"title": "あなたのデータ"
+		},
+		"help": {
+			"body": "ルール、Instagram、プランに関する質問には、担当者がお答えします。",
+			"cta": "サポートに連絡",
+			"title": "お困りですか？"
+		},
+		"instagram": "Instagram",
+		"loadError": "プランを読み込めませんでした。ページを更新して再試行してください。",
+		"manage": "管理",
+		"noInstagram": "Instagram アカウントが未接続",
+		"plan": {
+			"billingFailed": "お支払いページを開けませんでした。もう一度お試しください。",
+			"billingNone": "まだ管理する内容はありません。このアカウントには購入履歴がありません。",
+			"billingUnavailable": "現在お支払い機能を利用できません。後でもう一度お試しください。",
+			"days_one": "{{count}} 日",
+			"days_other": "{{count}} 日",
+			"dms": "月あたりの DM 数",
+			"endsOn": "解約済み：Pro は {{date}} まで使えます。",
+			"export": "ルール別のファネルと CSV",
+			"free": "無料プラン",
+			"inboxAssist": "受信箱アシスト",
+			"included": "あり",
+			"liveRules": "有効なルール",
+			"manageBilling": "お支払いを管理",
+			"nextPost": "次回投稿ルール",
+			"noBranding": "「CommentVia から送信」を非表示",
+			"notIncluded": "なし",
+			"pro": "Pro プラン",
+			"reason": {
+				"comp": "Pro を無料でご利用いただけます。",
+				"free": "ずっと無料：有効なルール3件、DM は月1,000通まで。",
+				"owner": "オーナーアカウントは常に Pro です。",
+				"subscription": "Pro のサブスクリプション。",
+				"trial_one": "Pro の試用期間は残り {{count}} 日です。",
+				"trial_other": "Pro の試用期間は残り {{count}} 日です。"
+			},
+			"renews": "{{date}} に更新されます。",
+			"rewind": "過去7日分の再送",
+			"trail": "配信履歴",
+			"unlimited": "無制限",
+			"usage": "今月の DM：{{sent}} / {{limit}} 通",
+			"usageUnlimited": "今月の DM：{{sent}} 通",
+			"variants": "公開返信のパターン"
+		},
+		"preferences": "設定",
+		"profile": "プロフィール",
+		"theme": {
+			"dark": "ダーク",
+			"label": "テーマ",
+			"light": "ライト",
+			"system": "システム設定"
+		},
+		"title": "アカウント"
+	},
+	"connectionsPage": {
+		"connect": "Instagram を接続",
+		"connectedLast": "接続済み · 最新コメントの受信：{{when}}",
+		"connectedNow": "Instagram に接続済みです。",
+		"connectedWaiting": "接続済み · 最初のコメントを待っています",
+		"description": "CommentVia は、あなたの Instagram プロアカウントでコメントを読み取り、DM を送信します。",
+		"disconnect": "接続を解除",
+		"disconnectNote": "接続を解除するには、Instagram の「アプリとウェブサイト」から CommentVia を削除してください。ルールはすぐに停止します。",
+		"errors": {
+			"account_in_use": "この Instagram アカウントは、すでに別の CommentVia アカウントに接続されています。",
+			"denied": "Instagram からアクセスが許可されませんでした。もう一度試し、すべての権限を許可してください。",
+			"exchange_failed": "Instagram が接続を拒否しました。もう一度お試しください。",
+			"invalid_request": "Instagram からの応答に必要な情報がありませんでした。もう一度お試しください。",
+			"invalid_state": "接続リンクの有効期限が切れているか、すでに使用されています。もう一度お試しください。",
+			"not_configured": "Instagram の接続機能はまだ利用できません。",
+			"signed_out": "接続中にログインセッションが終了しました。ログインして、もう一度お試しください。",
+			"subscribe_failed": "Instagram がこのアカウントのコメント更新を有効にしませんでした。もう一度お試しください。",
+			"unknown": "Instagram の接続が完了しませんでした。もう一度お試しください。"
+		},
+		"igBody": "CommentVia アカウント1件につき、Instagram のプロアカウントを1件接続できます。",
+		"loadError": "接続情報を読み込めませんでした。ページを更新して再試行してください。",
+		"none": "Instagram アカウントはまだ接続されていません。プロアカウントを接続すると、投稿の選択と DM の送信ができます。",
+		"notAvailable": "まもなく Instagram に接続できるようになります。",
+		"permissions": "CommentVia に許可される操作",
+		"reconnect": "再接続",
+		"renews": "アクセス権は自動更新されます。次回は {{date}} までに更新されます。",
+		"renewsNoDate": "アクセス権は自動更新されます。",
+		"review": "アプリ審査用の詳細",
+		"status": {
+			"connected": "接続済み",
+			"disconnected": "未接続",
+			"needs_reconnect": "再接続が必要"
+		},
+		"title": "接続"
+	},
+	"preview": {
+		"aboutPost": "「{{post}}…」について：",
+		"branding": "CommentVia から送信",
+		"caption": "プレビューです。実際の Instagram の表示とは多少異なる場合があります。",
+		"commentPlaceholder": "相手のコメントがここに表示されます",
+		"dmPlaceholder": "あなたのメッセージがここに表示されます",
+		"followersNote": "未フォローの人には、先に {{handle}} をフォローするよう案内します。",
+		"linkPlaceholder": "あなたのリンク",
+		"messages": "メッセージ",
+		"post": "あなたの投稿",
+		"tapButton": "リンクを送って",
+		"variantN": "パターン {{n}} を表示",
+		"variants": "公開返信のパターン",
+		"viewer": "閲覧者",
+		"viewerHandle": "a.follower",
+		"you": "@you"
+	},
+	"pro": {
+		"badge": "Pro",
+		"close": "閉じる",
+		"inbox_assist": {
+			"body": "Pro では、DM に「リンクを送って」ボタンが表示されます。相手がタップすると会話が開き、リンクが受信箱に直接届きます。フォロワーに限定して送ることもできます。",
+			"title": "受信箱アシストは Pro で利用できます"
+		},
+		"next_post": {
+			"body": "Pro では、今作ったルールを次の投稿やリールの公開と同時に適用できます。",
+			"title": "次回投稿ルールは Pro で利用できます"
+		},
+		"rule_limit": {
+			"body": "Pro では、ルールをいくつでも有効にできます。このルールは一時停止の状態で保存されました。アップグレードするか、別のルールを一時停止してから有効にできます。",
+			"title": "無料プランで有効にできるルールは3件まで"
+		},
+		"seePlans": "Pro プランを見る"
 	}
 }

@@ -36,6 +36,9 @@ export const queryKeys = {
 	trailFeed: (limit: number) => ["trail", "feed", limit] as const,
 	trailList: (filter: TrailFilter) => ["trail", "list", filter] as const,
 	trailRow: (id: string) => ["trail", "row", id] as const,
+	rule: (id: string) => ["rule", "get", id] as const,
+	media: ["media", "recent"] as const,
+	readiness: ["platformReadiness"] as const,
 };
 
 export const useAccount = () =>
@@ -53,6 +56,32 @@ export const useConnections = () =>
 		queryKey: queryKeys.connections,
 		queryFn: () => orpc.connections.list(),
 		staleTime: 30_000,
+	});
+
+/** Static app config (OAuth callbacks, legal URLs, Meta review status). */
+export const useReadiness = () =>
+	useQuery({
+		queryKey: queryKeys.readiness,
+		queryFn: () => orpc.platformReadiness(),
+		staleTime: 5 * 60_000,
+	});
+
+/** The rule editor's rule (`/rules/:id`); no retry so a missing rule shows "not found" at once. */
+export const useRule = (id: string | undefined) =>
+	useQuery({
+		queryKey: queryKeys.rule(id ?? ""),
+		queryFn: () => orpc.rule.get({ id: id as string }),
+		enabled: Boolean(id),
+		retry: false,
+	});
+
+/** The connected account's recent posts/Reels for the editor's post picker (errors carry `not_connected` etc.). */
+export const useRecentMedia = () =>
+	useQuery({
+		queryKey: queryKeys.media,
+		queryFn: () => orpc.media.recent({ limit: 24 }),
+		retry: false,
+		staleTime: 60_000,
 	});
 
 export const useRuleList = () =>
