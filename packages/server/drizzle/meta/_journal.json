@@ -22,6 +22,13 @@
 			"when": 1797272816956,
 			"tag": "0002_send_queue",
 			"breakpoints": true
+		},
+		{
+			"idx": 3,
+			"version": "7",
+			"when": 1797275022682,
+			"tag": "0003_billing_subscriptions",
+			"breakpoints": true
 		}
 	]
 }

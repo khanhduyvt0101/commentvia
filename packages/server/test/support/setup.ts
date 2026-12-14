@@ -28,6 +28,11 @@ for (const key of [
 	"FACEBOOK_CLIENT_SECRET",
 	"GOOGLE_CLIENT_ID",
 	"GOOGLE_CLIENT_SECRET",
+	"POLAR_ACCESS_TOKEN",
+	"POLAR_WEBHOOK_SECRET",
+	"POLAR_ENV",
+	"POLAR_API_URL",
+	"OWNER_EMAIL",
 ]) {
 	delete process.env[key];
 }

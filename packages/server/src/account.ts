@@ -2,6 +2,7 @@
 import { plans } from "@commentvia/util";
 import { sql } from "drizzle-orm";
 import { notFound } from "./app-errors";
+import { loadBillingState } from "./billing";
 import { listConnections } from "./connections";
 import { db } from "./db/client";
 import { loadEntitlements } from "./engine";
@@ -53,5 +54,6 @@ export const getPlan = async (userId: string) => {
 		plans: plans.map((plan) => ({ ...plan })),
 		foundingSeats,
 		usage,
+		billing: await loadBillingState(userId, foundingSeats.seatsLeft, now),
 	};
 };

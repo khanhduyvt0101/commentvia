@@ -22,6 +22,7 @@ import {
 	requiredMetaPermissions,
 	verifyWebhookChallenge,
 } from "./meta";
+import { handlePolarWebhook } from "./polar-webhook";
 import { router } from "./router/index";
 import { supportChat } from "./support-chat";
 import { handleInstagramWebhook } from "./webhooks";
@@ -163,6 +164,10 @@ export async function handleRequest(request: Request): Promise<Response> {
 
 	if (url.pathname === "/webhooks/instagram" && request.method === "POST") {
 		return handleInstagramWebhook(request);
+	}
+
+	if (url.pathname === "/webhooks/polar" && request.method === "POST") {
+		return handlePolarWebhook(request);
 	}
 
 	if (url.pathname.startsWith("/l/") && request.method === "GET") {

@@ -234,6 +234,46 @@ export const usageMonthly = pgTable(
 	(table) => [primaryKey({ columns: [table.igAccountId, table.month] })],
 );
 
+/**
+ * Billing state per user (migration 0003, `src/subscriptions.ts`). One row per user, written by the Polar webhook
+ * (`src/polar-webhook.ts`), the first Instagram connection (`trial_started_at`, set once, never reset on reconnect)
+ * and the host scripts (`comp_until`, plan `owner`). `plan`: `free | owner | pro_monthly | pro_yearly |
+ * pro_founding_yearly`; `status` is Polar's subscription status (`revoked` when access ended early).
+ */
+export const subscriptions = pgTable(
+	"subscriptions",
+	{
+		userId: text("user_id").primaryKey(),
+		plan: text("plan").notNull().default("free"),
+		status: text("status"),
+		polarCustomerId: text("polar_customer_id"),
+		polarSubscriptionId: text("polar_subscription_id"),
+		currentPeriodEnd: timestamptz("current_period_end"),
+		cancelAtPeriodEnd: boolean("cancel_at_period_end").notNull().default(false),
+		trialStartedAt: timestamptz("trial_started_at"),
+		compUntil: timestamptz("comp_until"),
+		founding: boolean("founding").notNull().default(false),
+		forgivenOverageAt: timestamptz("forgiven_overage_at"),
+		updatedAt: timestamptz("updated_at")
+			.notNull()
+			.defaultNow()
+			.$onUpdate(() => new Date()),
+	},
+	(table) => [
+		uniqueIndex("subscriptions_polar_subscription_id_idx").on(
+			table.polarSubscriptionId,
+		),
+		index("subscriptions_polar_customer_id_idx").on(table.polarCustomerId),
+	],
+);
+
+/** Polar webhook deliveries already applied (`webhook-id`), so a replay changes nothing (migration 0003). */
+export const billingEvents = pgTable("billing_events", {
+	id: text("id").primaryKey(),
+	type: text("type").notNull(),
+	receivedAt: timestamptz("received_at").notNull().defaultNow(),
+});
+
 export const activityDaily = pgTable("activity_daily", {
 	day: text("day").primaryKey(),
 	comments: integer("comments").notNull().default(0),

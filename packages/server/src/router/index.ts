@@ -1,4 +1,5 @@
 import { account, plan, pricing } from "./account";
+import { billing } from "./billing";
 import { connections } from "./connections";
 import { dashboard } from "./dashboard";
 import { media, scan } from "./media";
@@ -10,6 +11,7 @@ import { tally, trail } from "./trail";
 
 export const router = {
 	account,
+	billing,
 	connections,
 	dashboard,
 	health,
