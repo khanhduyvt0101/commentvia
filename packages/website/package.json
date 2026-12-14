@@ -11,7 +11,7 @@
 		"i18n:status": "cd ../.. && i18next-cli --config packages/website/i18next.config.ts status",
 		"i18n:types": "cd ../.. && i18next-cli --config packages/website/i18next.config.ts types",
 		"typecheck": "tsc --noEmit -p tsconfig.json",
-		"build": "vite build && bun scripts/generate-seo.ts",
+		"build": "vite build && vite build --ssr src/entry-server.tsx --outDir build/ssr --emptyOutDir && bun scripts/generate-seo.ts",
 		"test": "bun test",
 		"bundle:check": "wrangler deploy --dry-run --env production --outdir build/worker",
 		"preview": "bun scripts/preview.ts",
