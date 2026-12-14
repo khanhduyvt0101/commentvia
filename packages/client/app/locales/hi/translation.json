@@ -1,12 +1,6 @@
 {
 	"account": {
-		"settings": "सेटिंग्स",
-		"signIn": "साइन इन",
 		"signOut": "साइन आउट"
-	},
-	"analytics": {
-		"body": "Real Meta और click events जुड़ने के बाद यह analytics route deeper attribution के लिए तैयार है।",
-		"title": "Analytics"
 	},
 	"auth": {
 		"body": "Keyword rules manage करने, product links connect करने और clicks देखने के लिए sign in करें।",
@@ -44,98 +38,244 @@
 		"SIGN_UP_ACTION": "Account बनाएं",
 		"SIGN_UP_DESCRIPTION": "Account बनाने के लिए जानकारी डालें"
 	},
+	"banner": {
+		"disconnected": "@{{handle}} को फिर से कनेक्ट करें। तब तक नए कमेंट का जवाब नहीं भेजा जा सकेगा।",
+		"held": "{{n}} कमेंट प्लान अपग्रेड का इंतज़ार कर रहे हैं। Instagram 7 दिन तक जवाब भेजने देता है।",
+		"keepPro": "Pro जारी रखें",
+		"reconnect": "Instagram फिर से कनेक्ट करें",
+		"seePlans": "प्लान देखें",
+		"sendThem": "अभी भेजें",
+		"trialEnding": "आपका Pro ट्रायल {{days}} दिन में खत्म होगा।",
+		"usage": "इस महीने {{limit}} में से {{used}} मुफ़्त DM इस्तेमाल हुए।"
+	},
 	"common": {
 		"appName": "CommentVia",
-		"language": "भाषा"
+		"language": "भाषा",
+		"loadError": "लोड नहीं हो सका।",
+		"tryAgain": "फिर से कोशिश करें"
 	},
-	"dashboard": {
-		"activity": {
-			"clicks": "Clicks",
-			"comments": "Comments",
-			"description": "Daily comments, DM sends और click follow-through.",
-			"dms": "DMs",
-			"title": "Comment to DM flow"
-		},
-		"badge": "30 दिन",
-		"dataNote": "Data typed oRPC dashboard procedure से आता है.",
-		"description": "Instagram comments से keyword rules, DM delivery और click intent track करें.",
-		"metricChangeSuffix": "previous period से",
-		"metrics": {
-			"activeRules": "Active rules",
-			"avgClickRate": "Avg click rate",
-			"dmsSent": "DMs sent",
-			"linkClicks": "Link clicks"
-		},
-		"queue": {
-			"comment": "Comment",
-			"description": "Public reply और private DM status.",
-			"title": "Recent replies"
+	"editor": {
+		"placeholder": "नियमों में बदलाव करने की पूरी सुविधा अगले अपडेट में आएगी।"
+	},
+	"empty": {
+		"home": {
+			"body": "एक पोस्ट, एक कीवर्ड और भेजने के लिए लिंक चुनें।",
+			"title": "अभी कोई नियम नहीं है। पहला नियम बनाने में करीब एक मिनट लगता है।"
 		},
 		"rules": {
-			"clickRate": "Click rate",
-			"description": "Delivered DMs और click rate से best automations.",
-			"keyword": "Keyword",
-			"rule": "Rule",
-			"sent": "Sent",
-			"status": "Status",
-			"title": "Top rules"
+			"body": "एक पोस्ट, एक कीवर्ड और भेजने के लिए लिंक चुनें।",
+			"title": "अभी कोई नियम नहीं है। पहला नियम बनाने में करीब एक मिनट लगता है।"
 		},
-		"title": "Reply automation command center"
+		"trail": {
+			"body": "मेल खाने वाला हर कमेंट और उसका नतीजा यहाँ दिखेगा।",
+			"title": "लोगों के कमेंट करते ही आपका लॉग अपडेट होगा।"
+		}
 	},
-	"days": {
-		"Fri": "शुक्र",
-		"Mon": "सोम",
-		"Sat": "शनि",
-		"Sun": "रवि",
-		"Thu": "गुरु",
-		"Tue": "मंगल",
-		"Wed": "बुध"
+	"home": {
+		"feed": {
+			"all": "लॉग खोलें",
+			"title": "लाइव लॉग"
+		},
+		"rules": {
+			"all": "सभी नियम",
+			"paused": "रोके गए",
+			"title": "आपके नियम",
+			"week": "7 दिनों में मेल खाए"
+		},
+		"tally": {
+			"delta": {
+				"30d": "उससे पहले के 30 दिनों की तुलना में {{delta}}",
+				"7d": "उससे पहले के 7 दिनों की तुलना में {{delta}}",
+				"today": "कल की तुलना में {{delta}}"
+			},
+			"matched": "कमेंट मेल खाए",
+			"range": {
+				"30d": "30 दिन",
+				"7d": "7 दिन",
+				"today": "आज"
+			},
+			"rangeLabel": "अवधि",
+			"title": "नियम से मेल खाने वाले कमेंट",
+			"zero": {
+				"30d": "पिछले 30 दिनों में कोई कमेंट मेल नहीं खाया।",
+				"7d": "पिछले 7 दिनों में कोई कमेंट मेल नहीं खाया।",
+				"today": "आज अब तक कोई कमेंट मेल नहीं खाया।"
+			}
+		},
+		"title": "होम",
+		"usage": {
+			"aria": "इस महीने इस्तेमाल हुए मुफ़्त DM",
+			"free": "मुफ़्त प्लान",
+			"label": "इस महीने {{limit}} में से {{used}} DM"
+		}
 	},
-	"footer": "CommentVia app React Router SPA mode, oRPC, Better Auth और Postgres इस्तेमाल करता है.",
-	"layout": {
-		"headerSubtitle": "Instagram automation dashboard",
-		"liveWorkspace": "Live workspace",
-		"metaBody": "Instagram connect करें, comments map करें और reply trail साफ रखें.",
-		"metaTitle": "Meta-ready setup",
-		"mobileDescription": "Comment-to-DM automations manage करें.",
-		"newRule": "New rule",
-		"openNavigation": "Navigation खोलें"
+	"onboarding": {
+		"connect": "Instagram कनेक्ट करें",
+		"rule": "अपना पहला नियम बनाएँ",
+		"skip": "अभी छोड़ें",
+		"title": "चलिए, आपका पहला लिंक भेजते हैं।"
 	},
-	"nav": {
-		"analytics": "Analytics",
-		"connections": "Connections",
-		"dashboard": "Dashboard",
-		"rules": "Rules"
+	"plan": {
+		"checkoutSoon": "भुगतान की सुविधा आने पर ऐप से प्लान अपग्रेड कर सकेंगे। आज कार्ड की ज़रूरत नहीं है।",
+		"month": "महीना",
+		"onFree": "आप मुफ़्त प्लान पर हैं।",
+		"seatsLeft": "शुरुआती कीमत · {{n}} जगहें बाकी",
+		"title": "प्लान",
+		"year": "साल"
 	},
-	"replies": {
-		"genericInbox": "Sent it to your inbox.",
-		"outfitLink": "Check your inbox. I sent the outfit link.",
-		"paintDetails": "Check DM. I shared the paint details."
+	"reason": {
+		"already_replied": "जवाब पहले ही मिल चुका है",
+		"connection_expired": "कनेक्शन की समयसीमा खत्म हो गई है। फिर से कनेक्ट करें",
+		"duplicate_commenter": "इस व्यक्ति को पहले ही भेजा जा चुका है",
+		"follow_check_unknown": "फ़ॉलो की पुष्टि नहीं हो सकी। फिर भी भेजा गया",
+		"instagram_error": "Instagram में गड़बड़ी",
+		"no_match": "कोई कीवर्ड मेल नहीं खाया",
+		"other": "कोई और वजह",
+		"own_comment": "आपका अपना कमेंट",
+		"rate_limited_retrying": "Instagram ने भेजने की रफ़्तार कम करने को कहा है। फिर से कोशिश हो रही है",
+		"rule_paused": "नियम रोका गया था"
 	},
-	"ruleNames": {
-		"Hair tools carousel": "Hair tools carousel",
-		"Outfit link on launch Reel": "Launch Reel outfit link",
-		"Studio wall color post": "Studio wall color post"
+	"rulesList": {
+		"keywords": "कीवर्ड",
+		"live": "चालू",
+		"liveCount": "{{limit}} में से {{live}} चालू",
+		"liveCountUnlimited": "{{live}} चालू",
+		"nextPost": "अगली पोस्ट",
+		"off": "बंद",
+		"opened": "खोले गए",
+		"sent": "भेजे गए",
+		"title": "नियम",
+		"today": "आज",
+		"toggle": "{{name}} चालू या बंद करें",
+		"toggleFailed": "नियम में बदलाव नहीं हो सका। फिर से कोशिश करें।"
 	},
-	"rules": {
-		"description": "Configured keywords, DM links और public replies.",
-		"keyword": "Keyword",
-		"name": "Name",
-		"publicReply": "Public reply",
-		"status": "Status",
-		"title": "Automation rules"
+	"segment": {
+		"failed": "नहीं भेजा जा सका",
+		"held": "रोककर रखा गया",
+		"opened": "खोला गया",
+		"other": "छोड़ा गया या समयसीमा खत्म",
+		"queued": "कतार में",
+		"sent": "भेजा गया"
 	},
-	"status": {
-		"active": "active",
-		"delivered": "delivered",
-		"failed": "failed",
-		"needs review": "needs review",
-		"paused": "paused",
-		"review": "review"
+	"shell": {
+		"accountMenu": "खाता मेन्यू",
+		"connections": "Instagram कनेक्शन",
+		"health": {
+			"broken": "फिर से कनेक्ट करना होगा",
+			"none": "कनेक्ट नहीं है",
+			"ok": "कनेक्ट है · @{{handle}}"
+		},
+		"nav": "मुख्य मेन्यू",
+		"newRule": "नया नियम",
+		"plan": {
+			"free": "मुफ़्त",
+			"pro": "Pro",
+			"trial": "Pro का ट्रायल · {{days}} दिन"
+		},
+		"tab": {
+			"account": "खाता",
+			"home": "होम",
+			"rules": "नियम",
+			"trail": "लॉग"
+		}
+	},
+	"statusLabel": {
+		"expired": "समयसीमा खत्म",
+		"failed": "नहीं भेजा जा सका",
+		"held": "रोककर रखा गया",
+		"opened": "खोला गया",
+		"queued": "कतार में",
+		"review": "जाँच ज़रूरी",
+		"sent": "भेजा गया",
+		"skipped": "छोड़ा गया",
+		"unknown": "पता नहीं"
+	},
+	"theme": {
+		"dark": "डार्क",
+		"light": "लाइट",
+		"system": "डिवाइस के अनुसार",
+		"title": "थीम"
 	},
 	"time": {
-		"13m ago": "13m पहले",
-		"2m ago": "2m पहले",
-		"8m ago": "8m पहले"
+		"days": "{{n}} दिन",
+		"hours": "{{n}} घं.",
+		"justNow": "अभी-अभी",
+		"minutes": "{{n}} मि."
+	},
+	"trail": {
+		"detail": {
+			"expired": "7 दिन से ज़्यादा हो गए हैं। अब Instagram पर जवाब नहीं भेज सकते",
+			"held": "अपग्रेड का इंतज़ार · {{days}} दिन बाकी",
+			"queued": "कतार में",
+			"queuedMinutes": "कतार में · करीब {{minutes}} मि.",
+			"queuedSoon": "कतार में · एक मिनट से कम"
+		},
+		"export": "CSV एक्सपोर्ट करें",
+		"filters": {
+			"all": "सभी",
+			"allRules": "सभी नियम",
+			"rule": "नियम",
+			"search": "यूज़रनेम से खोजें",
+			"searchPlaceholder": "@यूज़रनेम खोजें",
+			"status": "स्थिति"
+		},
+		"funnel": {
+			"matched": "नियम से मेल खाने वाले कमेंट",
+			"opened": "खोले गए",
+			"perRule": "हर नियम के हिसाब से",
+			"perRuleNote": "हर नियम के बनने के बाद का पूरा डेटा।",
+			"sent": "भेजे गए DM",
+			"taps": "लिंक पर टैप",
+			"title": "कमेंट से लिंक टैप तक"
+		},
+		"loading": "लोड हो रहा है…",
+		"locked": "{{days}} दिन से पुराने · Pro में 90 दिन का रिकॉर्ड रहता है",
+		"lockedShort": "Pro में 90 दिन का रिकॉर्ड रहता है।",
+		"more": "और दिखाएँ",
+		"newComments": "नए कमेंट: {{n}}",
+		"noResults": "इन फ़िल्टर से कोई नतीजा नहीं मिला।",
+		"noRule": "कोई नियम नहीं",
+		"sheet": {
+			"description": "इस कमेंट का क्या हुआ",
+			"dm": "DM भेजा गया",
+			"kind": {
+				"accent": "उच्चारण चिह्नों को नज़रअंदाज़ करके",
+				"exact": "बिल्कुल मेल खाया",
+				"typo": "टाइपिंग की छोटी गलती"
+			},
+			"notYet": "अभी नहीं",
+			"step": {
+				"commented": "कमेंट किया गया",
+				"matched": "कीवर्ड मेल खाया",
+				"opened": "खोला गया",
+				"queued": "कतार में",
+				"received": "मिला",
+				"sent": "DM भेजा गया"
+			},
+			"title": "कमेंट"
+		},
+		"subtitle": "मेल खाने वाले सभी कमेंट और उनके नतीजे · पिछले {{days}} दिन",
+		"title": "मैसेज भेजने का लॉग",
+		"view": {
+			"funnel": "फ़नल",
+			"label": "व्यू",
+			"list": "सूची"
+		}
+	},
+	"upgrade": {
+		"export": {
+			"body": "कमेंट करने वाले सभी लोगों की सूची डाउनलोड करें। इसमें स्थिति और लिंक टैप का समय भी होगा।",
+			"title": "CSV एक्सपोर्ट Pro में शामिल है"
+		},
+		"funnel": {
+			"body": "हर नियम के DM और लिंक पर टैप देखें।",
+			"title": "हर नियम का फ़नल Pro में शामिल है"
+		},
+		"notNow": "अभी नहीं",
+		"ruleLimit": {
+			"body": "कोई दूसरा नियम रोकें या बिना सीमा के नियम चालू रखने के लिए Pro लें।",
+			"title": "मुफ़्त प्लान में एक साथ {{limit}} नियम चालू रख सकते हैं"
+		},
+		"seePro": "Pro देखें"
 	}
 }

@@ -1,4 +1,5 @@
-import { useEffect } from "react";
+import { QueryClientProvider } from "@tanstack/react-query";
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import type { LinksFunction, MetaFunction } from "react-router";
 import {
@@ -13,7 +14,9 @@ import "./app.css";
 import { AppSupportChat } from "./components/support-chat";
 import "./i18n";
 import { getResolvedLanguage, languageDirections } from "./i18n";
+import { createQueryClient } from "./lib/query-client";
 import { captureException, initTelemetry } from "./lib/telemetry";
+import { themeBootScript } from "./lib/theme";
 
 initTelemetry();
 
@@ -22,7 +25,7 @@ export const meta: MetaFunction = () => [
 	{
 		name: "description",
 		content:
-			"Creator dashboard for Instagram comment automation, DM links, and rule analytics.",
+			"Every comment, accounted for: your comment-to-DM rules and Delivery Trail.",
 	},
 ];
 
@@ -40,7 +43,12 @@ export function Layout({ children }: { children: React.ReactNode }) {
 		>
 			<head>
 				<meta charSet="utf-8" />
-				<meta name="viewport" content="width=device-width, initial-scale=1" />
+				<meta
+					name="viewport"
+					content="width=device-width, initial-scale=1, viewport-fit=cover"
+				/>
+				{/* Theme before first paint (no flash); a static string, no user data. */}
+				<script dangerouslySetInnerHTML={{ __html: themeBootScript }} />
 				<Meta />
 				<Links />
 			</head>
@@ -57,6 +65,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
 
 export default function Root() {
 	const { i18n } = useTranslation();
+	const [queryClient] = useState(createQueryClient);
 
 	useEffect(() => {
 		const language = getResolvedLanguage();
@@ -64,7 +73,11 @@ export default function Root() {
 		document.documentElement.dir = languageDirections[language];
 	}, [i18n.language, i18n.resolvedLanguage]);
 
-	return <Outlet />;
+	return (
+		<QueryClientProvider client={queryClient}>
+			<Outlet />
+		</QueryClientProvider>
+	);
 }
 
 export function ErrorBoundary({ error }: { error: unknown }) {
@@ -83,7 +96,7 @@ export function ErrorBoundary({ error }: { error: unknown }) {
 	}
 
 	return (
-		<main className="grid min-h-screen place-items-center bg-background px-6">
+		<main className="grid min-h-dvh place-items-center bg-background px-6">
 			<div className="max-w-md rounded-lg border bg-card p-6 text-card-foreground shadow-sm">
 				<h1 className="font-heading text-2xl font-semibold">{title}</h1>
 				<p className="mt-2 text-sm text-muted-foreground">{message}</p>

@@ -1,12 +1,6 @@
 {
 	"account": {
-		"settings": "Paramètres",
-		"signIn": "Connexion",
 		"signOut": "Déconnexion"
-	},
-	"analytics": {
-		"body": "La page analytics est prête pour une attribution plus fine lorsque les événements Meta et clics réels seront connectés.",
-		"title": "Analytics"
 	},
 	"auth": {
 		"body": "Connectez-vous pour gérer les règles, relier les produits et voir quels commentaires génèrent des clics.",
@@ -44,98 +38,244 @@
 		"SIGN_UP_ACTION": "Créer un compte",
 		"SIGN_UP_DESCRIPTION": "Entrez vos informations pour créer un compte"
 	},
+	"banner": {
+		"disconnected": "Reconnectez @{{handle}} pour pouvoir répondre aux nouveaux commentaires.",
+		"held": "{{n}} commentaires attendent un changement d’offre. Instagram autorise les réponses pendant 7 jours.",
+		"keepPro": "Garder Pro",
+		"reconnect": "Reconnecter Instagram",
+		"seePlans": "Voir les offres",
+		"sendThem": "Les envoyer",
+		"trialEnding": "Votre essai Pro se termine dans {{days}} j.",
+		"usage": "Vous avez utilisé {{used}} DM gratuits sur {{limit}} ce mois-ci."
+	},
 	"common": {
 		"appName": "CommentVia",
-		"language": "Langue"
+		"language": "Langue",
+		"loadError": "Impossible de charger.",
+		"tryAgain": "Réessayer"
 	},
-	"dashboard": {
-		"activity": {
-			"clicks": "Clics",
-			"comments": "Commentaires",
-			"description": "Volume quotidien de commentaires, DMs et clics.",
-			"dms": "DMs",
-			"title": "Flux commentaire vers DM"
-		},
-		"badge": "Vue 30 jours",
-		"dataNote": "Les données viennent de la procédure oRPC typée.",
-		"description": "Suivez règles, DMs et intention de clic depuis vos commentaires Instagram.",
-		"metricChangeSuffix": "vs période précédente",
-		"metrics": {
-			"activeRules": "Règles actives",
-			"avgClickRate": "Taux moyen",
-			"dmsSent": "DMs envoyés",
-			"linkClicks": "Clics lien"
-		},
-		"queue": {
-			"comment": "Commentaire",
-			"description": "Réponse publique et statut du DM privé.",
-			"title": "Réponses récentes"
+	"editor": {
+		"placeholder": "L’éditeur de règles complet arrive dans la prochaine mise à jour."
+	},
+	"empty": {
+		"home": {
+			"body": "Choisissez une publication, un mot-clé et le lien à envoyer.",
+			"title": "Pas encore de règle. Créer la première prend environ une minute."
 		},
 		"rules": {
-			"clickRate": "Taux de clic",
-			"description": "Meilleures automatisations par DMs envoyés et taux de clic.",
-			"keyword": "Mot-clé",
-			"rule": "Règle",
-			"sent": "Envoyés",
-			"status": "Statut",
-			"title": "Top règles"
+			"body": "Choisissez une publication, un mot-clé et le lien à envoyer.",
+			"title": "Pas encore de règle. Créer la première prend environ une minute."
 		},
-		"title": "Centre de contrôle des réponses automatiques"
+		"trail": {
+			"body": "Retrouvez ici chaque commentaire correspondant et son résultat.",
+			"title": "Votre journal se remplit au fil des commentaires."
+		}
 	},
-	"days": {
-		"Fri": "Ven",
-		"Mon": "Lun",
-		"Sat": "Sam",
-		"Sun": "Dim",
-		"Thu": "Jeu",
-		"Tue": "Mar",
-		"Wed": "Mer"
+	"home": {
+		"feed": {
+			"all": "Ouvrir le journal",
+			"title": "Journal en direct"
+		},
+		"rules": {
+			"all": "Toutes les règles",
+			"paused": "en pause",
+			"title": "Vos règles",
+			"week": "correspondances en 7 jours"
+		},
+		"tally": {
+			"delta": {
+				"30d": "{{delta}} par rapport aux 30 jours précédents",
+				"7d": "{{delta}} par rapport aux 7 jours précédents",
+				"today": "{{delta}} par rapport à hier"
+			},
+			"matched": "commentaires correspondants",
+			"range": {
+				"30d": "30 jours",
+				"7d": "7 jours",
+				"today": "Aujourd’hui"
+			},
+			"rangeLabel": "Période",
+			"title": "Commentaires correspondants",
+			"zero": {
+				"30d": "Aucun commentaire correspondant ces 30 derniers jours.",
+				"7d": "Aucun commentaire correspondant ces 7 derniers jours.",
+				"today": "Aucun commentaire correspondant aujourd’hui pour l’instant."
+			}
+		},
+		"title": "Accueil",
+		"usage": {
+			"aria": "DM gratuits utilisés ce mois-ci",
+			"free": "Offre gratuite",
+			"label": "{{used}} DM sur {{limit}} ce mois-ci"
+		}
 	},
-	"footer": "L’app CommentVia utilise React Router SPA mode, oRPC, Better Auth et Postgres.",
-	"layout": {
-		"headerSubtitle": "Dashboard d’automatisation Instagram",
-		"liveWorkspace": "Workspace live",
-		"metaBody": "Connectez Instagram, mappez les commentaires et gardez un historique clair.",
-		"metaTitle": "Prêt pour Meta",
-		"mobileDescription": "Gérez les automatisations comment-to-DM.",
+	"onboarding": {
+		"connect": "Connecter Instagram",
+		"rule": "Créer votre première règle",
+		"skip": "Passer pour l’instant",
+		"title": "Envoyez votre premier lien."
+	},
+	"plan": {
+		"checkoutSoon": "Le changement d’offre dans l’appli sera disponible avec les paiements. Pas besoin de carte aujourd’hui.",
+		"month": "mois",
+		"onFree": "Vous utilisez l’offre gratuite.",
+		"seatsLeft": "Tarif de lancement · {{n}} places restantes",
+		"title": "Offre",
+		"year": "an"
+	},
+	"reason": {
+		"already_replied": "A déjà reçu une réponse",
+		"connection_expired": "Connexion expirée. Reconnectez-vous",
+		"duplicate_commenter": "Déjà envoyé à cette personne",
+		"follow_check_unknown": "Impossible de vérifier l’abonnement au compte. Envoi effectué",
+		"instagram_error": "Erreur Instagram",
+		"no_match": "Aucun mot-clé correspondant",
+		"other": "Autre raison",
+		"own_comment": "Votre propre commentaire",
+		"rate_limited_retrying": "Instagram a demandé de ralentir les envois. Nouvel essai en cours",
+		"rule_paused": "La règle était en pause"
+	},
+	"rulesList": {
+		"keywords": "Mots-clés",
+		"live": "Active",
+		"liveCount": "{{live}} actives sur {{limit}}",
+		"liveCountUnlimited": "{{live}} actives",
+		"nextPost": "Prochaine publication",
+		"off": "Désactivée",
+		"opened": "ouverts",
+		"sent": "envoyés",
+		"title": "Règles",
+		"today": "Aujourd’hui",
+		"toggle": "Activer ou désactiver {{name}}",
+		"toggleFailed": "Impossible de modifier cette règle. Réessayez."
+	},
+	"segment": {
+		"failed": "Échec",
+		"held": "En attente",
+		"opened": "Ouvert",
+		"other": "Ignoré ou expiré",
+		"queued": "En file d’attente",
+		"sent": "Envoyé"
+	},
+	"shell": {
+		"accountMenu": "Menu du compte",
+		"connections": "Connexion à Instagram",
+		"health": {
+			"broken": "Reconnexion nécessaire",
+			"none": "Non connecté",
+			"ok": "Connecté · @{{handle}}"
+		},
+		"nav": "Menu principal",
 		"newRule": "Nouvelle règle",
-		"openNavigation": "Ouvrir la navigation"
+		"plan": {
+			"free": "Gratuit",
+			"pro": "Pro",
+			"trial": "Essai Pro · {{days}} j"
+		},
+		"tab": {
+			"account": "Compte",
+			"home": "Accueil",
+			"rules": "Règles",
+			"trail": "Journal"
+		}
 	},
-	"nav": {
-		"analytics": "Analytics",
-		"connections": "Connexions",
-		"dashboard": "Dashboard",
-		"rules": "Règles"
+	"statusLabel": {
+		"expired": "Expiré",
+		"failed": "Échec",
+		"held": "En attente",
+		"opened": "Ouvert",
+		"queued": "En file d’attente",
+		"review": "À vérifier",
+		"sent": "Envoyé",
+		"skipped": "Ignoré",
+		"unknown": "Inconnu"
 	},
-	"replies": {
-		"genericInbox": "Sent it to your inbox.",
-		"outfitLink": "Check your inbox. I sent the outfit link.",
-		"paintDetails": "Check DM. I shared the paint details."
-	},
-	"ruleNames": {
-		"Hair tools carousel": "Carrousel outils cheveux",
-		"Outfit link on launch Reel": "Lien outfit sur le Reel de lancement",
-		"Studio wall color post": "Post couleur du mur studio"
-	},
-	"rules": {
-		"description": "Mots-clés, liens DM et réponses publiques configurés.",
-		"keyword": "Mot-clé",
-		"name": "Nom",
-		"publicReply": "Réponse publique",
-		"status": "Statut",
-		"title": "Règles d’automatisation"
-	},
-	"status": {
-		"active": "active",
-		"delivered": "livré",
-		"failed": "échoué",
-		"needs review": "à vérifier",
-		"paused": "pause",
-		"review": "revue"
+	"theme": {
+		"dark": "Sombre",
+		"light": "Clair",
+		"system": "Système",
+		"title": "Thème"
 	},
 	"time": {
-		"13m ago": "il y a 13 min",
-		"2m ago": "il y a 2 min",
-		"8m ago": "il y a 8 min"
+		"days": "{{n}} j",
+		"hours": "{{n}} h",
+		"justNow": "à l’instant",
+		"minutes": "{{n}} min"
+	},
+	"trail": {
+		"detail": {
+			"expired": "Plus de 7 jours se sont écoulés. Instagram ne permet plus de répondre",
+			"held": "En attente d’un changement d’offre · reste {{days}} j",
+			"queued": "En file d’attente",
+			"queuedMinutes": "En file d’attente · environ {{minutes}} min",
+			"queuedSoon": "En file d’attente · moins d’une minute"
+		},
+		"export": "Exporter en CSV",
+		"filters": {
+			"all": "Tous",
+			"allRules": "Toutes les règles",
+			"rule": "Règle",
+			"search": "Rechercher par nom d’utilisateur",
+			"searchPlaceholder": "Rechercher un @pseudo",
+			"status": "Statut"
+		},
+		"funnel": {
+			"matched": "Commentaires correspondants",
+			"opened": "Ouverts",
+			"perRule": "Par règle",
+			"perRuleNote": "Depuis la création de chaque règle.",
+			"sent": "DM envoyés",
+			"taps": "Clics sur les liens",
+			"title": "Du commentaire au clic"
+		},
+		"loading": "Chargement…",
+		"locked": "Il y a plus de {{days}} jours · Pro conserve 90 jours d’historique",
+		"lockedShort": "Pro conserve 90 jours d’historique.",
+		"more": "Afficher plus",
+		"newComments": "Nouveaux commentaires : {{n}}",
+		"noResults": "Aucun résultat avec ces filtres.",
+		"noRule": "Aucune règle",
+		"sheet": {
+			"description": "Ce qui s’est passé pour ce commentaire",
+			"dm": "DM envoyé",
+			"kind": {
+				"accent": "Accents ignorés",
+				"exact": "Exacte",
+				"typo": "Petite faute de frappe"
+			},
+			"notYet": "pas encore",
+			"step": {
+				"commented": "Publié",
+				"matched": "Mot-clé correspondant",
+				"opened": "Ouvert",
+				"queued": "En file d’attente",
+				"received": "Reçu",
+				"sent": "DM envoyé"
+			},
+			"title": "Commentaire"
+		},
+		"subtitle": "Chaque commentaire correspondant et son résultat · {{days}} derniers jours",
+		"title": "Journal des envois",
+		"view": {
+			"funnel": "Entonnoir",
+			"label": "Affichage",
+			"list": "Liste"
+		}
+	},
+	"upgrade": {
+		"export": {
+			"body": "Téléchargez la liste des personnes qui ont commenté, avec leur statut et l’heure du clic.",
+			"title": "L’export CSV est inclus dans Pro"
+		},
+		"funnel": {
+			"body": "Consultez les DM et les clics sur les liens pour chaque règle.",
+			"title": "L’entonnoir par règle est inclus dans Pro"
+		},
+		"notNow": "Plus tard",
+		"ruleLimit": {
+			"body": "Mettez une autre règle en pause ou passez à Pro pour activer autant de règles que vous voulez.",
+			"title": "L’offre gratuite permet d’activer {{limit}} règles à la fois"
+		},
+		"seePro": "Voir Pro"
 	}
 }
