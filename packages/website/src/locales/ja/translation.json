@@ -50,7 +50,7 @@
 		"statuses": {
 			"sent": "送信済み",
 			"opened": "開封済み",
-			"requests": "メッセージリクエスト"
+			"queued": "送信待ち"
 		}
 	},
 	"trail": {

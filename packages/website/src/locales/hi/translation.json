@@ -50,7 +50,7 @@
 		"statuses": {
 			"sent": "भेजा गया",
 			"opened": "खोला गया",
-			"requests": "Requests में"
+			"queued": "कतार में"
 		}
 	},
 	"trail": {

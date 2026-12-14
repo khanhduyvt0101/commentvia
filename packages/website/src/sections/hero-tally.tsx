@@ -1,4 +1,4 @@
-import { CircleCheck, Inbox, MailOpen, RotateCcw } from "lucide-react";
+import { CircleCheck, Clock, MailOpen, RotateCcw } from "lucide-react";
 import { type CSSProperties, useEffect, useRef, useState } from "react";
 import {
 	easeOutQuart,
@@ -21,12 +21,12 @@ const TOTAL = 1240;
 const POOL = 12;
 const COMMENTS = Math.floor((END - START) / STEP);
 
-type Status = "sent" | "opened" | "requests";
+type Status = "sent" | "opened" | "queued";
 const statusCycle: Status[] = [
 	"sent",
 	"opened",
 	"sent",
-	"requests",
+	"queued",
 	"sent",
 	"opened",
 	"sent",
@@ -42,7 +42,7 @@ const handles = [
 	"kai_•••",
 	"vee.•••",
 ];
-const StatusIcon = { sent: CircleCheck, opened: MailOpen, requests: Inbox };
+const StatusIcon = { sent: CircleCheck, opened: MailOpen, queued: Clock };
 const pick = <T,>(list: readonly T[], index: number) =>
 	list[index % list.length] as T;
 const row = (index: number) => ({

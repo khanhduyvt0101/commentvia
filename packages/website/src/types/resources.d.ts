@@ -128,7 +128,7 @@ export default interface Resources {
 			stageLabel: "Example: comments on a Reel turning into delivered DMs, every one ticked off in a ledger, while the price stays $15 a month.";
 			statuses: {
 				opened: "Opened";
-				requests: "In Requests";
+				queued: "In line";
 				sent: "Sent";
 			};
 			summary: "{{count}} comments · {{count}} accounted for · still $15";

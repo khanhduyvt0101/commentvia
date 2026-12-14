@@ -223,7 +223,7 @@ mark {
 	--status-fill: var(--ok);
 }
 [data-status="held"],
-[data-status="requests"] {
+[data-status="queued"] {
 	--status-ink: var(--held-ink);
 	--status-fill: var(--held);
 }

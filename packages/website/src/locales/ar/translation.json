@@ -50,7 +50,7 @@
 		"statuses": {
 			"sent": "أُرسلت",
 			"opened": "فُتحت",
-			"requests": "في الطلبات"
+			"queued": "في الانتظار"
 		}
 	},
 	"trail": {

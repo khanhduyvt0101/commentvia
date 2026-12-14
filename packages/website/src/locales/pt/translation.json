@@ -50,7 +50,7 @@
 		"statuses": {
 			"sent": "Enviada",
 			"opened": "Aberta",
-			"requests": "Em Solicitações"
+			"queued": "Na fila"
 		}
 	},
 	"trail": {

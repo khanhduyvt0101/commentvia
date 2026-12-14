@@ -50,7 +50,7 @@
 		"statuses": {
 			"sent": "Gesendet",
 			"opened": "Geöffnet",
-			"requests": "In Anfragen"
+			"queued": "In der Warteschlange"
 		}
 	},
 	"trail": {
