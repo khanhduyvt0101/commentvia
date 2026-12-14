@@ -14,6 +14,7 @@ import { CORSPlugin } from "@orpc/server/plugins";
 import { auth } from "./auth";
 import { deleteInstagramData, handleInstagramCallback } from "./connections";
 import { healthzResponse } from "./healthz";
+import { handleLinkTap } from "./links";
 import {
 	getPublicOrigins,
 	handleCommentAutomation,
@@ -23,6 +24,7 @@ import {
 } from "./meta";
 import { router } from "./router/index";
 import { supportChat } from "./support-chat";
+import { handleInstagramWebhook } from "./webhooks";
 
 const demoRules = [
 	keywordRuleSchema.parse({
@@ -150,6 +152,14 @@ export async function handleRequest(request: Request): Promise<Response> {
 
 	if (url.pathname === "/webhooks/instagram" && request.method === "GET") {
 		return verifyWebhookChallenge(url);
+	}
+
+	if (url.pathname === "/webhooks/instagram" && request.method === "POST") {
+		return handleInstagramWebhook(request);
+	}
+
+	if (url.pathname.startsWith("/l/") && request.method === "GET") {
+		return handleLinkTap(url.pathname.slice(3));
 	}
 
 	if (

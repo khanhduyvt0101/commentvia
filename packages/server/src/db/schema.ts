@@ -6,6 +6,7 @@ import {
 	jsonb,
 	pgEnum,
 	pgTable,
+	primaryKey,
 	text,
 	timestamp,
 	uniqueIndex,
@@ -31,6 +32,13 @@ export const igAccountStatus = pgEnum("ig_account_status", [
 	"disconnected",
 ]);
 
+export const sendJobKind = pgEnum("send_job_kind", [
+	"private_reply",
+	"link_message",
+	"follow_prompt",
+	"public_reply",
+]);
+
 const timestamptz = (name: string) =>
 	timestamp(name, { mode: "date", withTimezone: true });
 
@@ -51,6 +59,11 @@ export const igAccounts = pgTable(
 		tokenExpiresAt: timestamptz("token_expires_at"),
 		status: igAccountStatus("status").notNull().default("connected"),
 		lastWebhookAt: timestamptz("last_webhook_at"),
+		// Send pacing token bucket (`@commentvia/util` pacing: { tokens, updatedAt }); null = full burst (0002).
+		pacingState: jsonb("pacing_state").$type<{
+			tokens: number;
+			updatedAt: number;
+		}>(),
 		connectedAt: timestamptz("connected_at").notNull().defaultNow(),
 		updatedAt: timestamptz("updated_at")
 			.notNull()
@@ -106,6 +119,8 @@ export const keywordRules = pgTable(
 		inboxAssist: boolean("inbox_assist").notNull().default(false),
 		followersOnly: boolean("followers_only").notNull().default(false),
 		namePost: boolean("name_post").notNull().default(true),
+		// When a `next_post` rule was (re-)armed; null falls back to created_at (migration 0002).
+		armedAt: timestamptz("armed_at"),
 		createdAt: timestamp("created_at", {
 			mode: "date",
 			withTimezone: true,
@@ -132,9 +147,10 @@ export const replyEvents = pgTable(
 	"reply_events",
 	{
 		id: text("id").primaryKey(),
-		ruleId: text("rule_id")
-			.notNull()
-			.references(() => keywordRules.id, { onDelete: "cascade" }),
+		// Null for comments no rule matched (`skipped: no_match`, `own_comment`; migration 0002).
+		ruleId: text("rule_id").references(() => keywordRules.id, {
+			onDelete: "cascade",
+		}),
 		viewer: text("viewer").notNull(),
 		comment: text("comment").notNull(),
 		reply: text("reply").notNull(),
@@ -151,6 +167,8 @@ export const replyEvents = pgTable(
 		sentAt: timestamptz("sent_at"),
 		openedAt: timestamptz("opened_at"),
 		dmMessageId: text("dm_message_id"),
+		// Short code of the tracked link `/l/:code` (migration 0002).
+		linkCode: text("link_code"),
 		receivedAt: timestamp("received_at", {
 			mode: "date",
 			withTimezone: true,
@@ -169,7 +187,51 @@ export const replyEvents = pgTable(
 		index("reply_events_rule_id_idx").on(table.ruleId),
 		uniqueIndex("reply_events_comment_id_idx").on(table.commentId),
 		index("reply_events_ig_account_id_idx").on(table.igAccountId),
+		uniqueIndex("reply_events_link_code_idx").on(table.linkCode),
 	],
+);
+
+/**
+ * The send queue (migration 0002): one row per pending Instagram call. The worker (`src/worker.ts`) claims due rows
+ * with `FOR UPDATE SKIP LOCKED` and deletes them when done; `recipient_id` is the IGSID for link/follow messages.
+ */
+export const sendJobs = pgTable(
+	"send_jobs",
+	{
+		id: text("id").primaryKey(),
+		igAccountId: text("ig_account_id")
+			.notNull()
+			.references(() => igAccounts.id, { onDelete: "cascade" }),
+		replyEventId: text("reply_event_id")
+			.notNull()
+			.references(() => replyEvents.id, { onDelete: "cascade" }),
+		kind: sendJobKind("kind").notNull(),
+		recipientId: text("recipient_id"),
+		runAfter: timestamptz("run_after").notNull().defaultNow(),
+		attempts: integer("attempts").notNull().default(0),
+		lastError: text("last_error"),
+		lockedAt: timestamptz("locked_at"),
+		createdAt: timestamptz("created_at").notNull().defaultNow(),
+	},
+	(table) => [
+		index("send_jobs_run_after_idx").on(table.runAfter),
+		index("send_jobs_ig_account_id_idx").on(table.igAccountId),
+		index("send_jobs_reply_event_id_idx").on(table.replyEventId),
+	],
+);
+
+/** DMs sent per account per UTC month (`YYYY-MM`) for the Free cap; `forgiven_at` marks the one forgiven month. */
+export const usageMonthly = pgTable(
+	"usage_monthly",
+	{
+		igAccountId: text("ig_account_id")
+			.notNull()
+			.references(() => igAccounts.id, { onDelete: "cascade" }),
+		month: text("month").notNull(),
+		dmsSent: integer("dms_sent").notNull().default(0),
+		forgivenAt: timestamptz("forgiven_at"),
+	},
+	(table) => [primaryKey({ columns: [table.igAccountId, table.month] })],
 );
 
 export const activityDaily = pgTable("activity_daily", {
@@ -185,5 +247,6 @@ export type InsertReplyEvent = typeof replyEvents.$inferInsert;
 export type SelectReplyEvent = typeof replyEvents.$inferSelect;
 export type InsertIgAccount = typeof igAccounts.$inferInsert;
 export type SelectIgAccount = typeof igAccounts.$inferSelect;
+export type SelectSendJob = typeof sendJobs.$inferSelect;
 export type InsertActivityPoint = typeof activityDaily.$inferInsert;
 export type SelectActivityPoint = typeof activityDaily.$inferSelect;
