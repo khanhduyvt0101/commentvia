@@ -9,6 +9,7 @@
 	"exports": {
 		".": "./src/index.ts",
 		"./auth": "./src/auth.ts",
+		"./errors": "./src/errors.ts",
 		"./orpc": "./src/orpc.ts",
 		"./urls": "./src/urls.ts"
 	},

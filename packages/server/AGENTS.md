@@ -7,9 +7,16 @@ Bun HTTP server on Postgres 17 + Drizzle, run on the owner's Mac mini by the Lau
 - `src/app.ts`: every route (`/api/auth/*` better-auth, `/rpc` oRPC, `/health`, `/healthz`, `/meta/*`,
   `/webhooks/instagram*`, `/l/:code`, `/api/support/chat` support chat config). Paths and response shapes are a contract with Meta, Google and old clients: never rename.
 - Tenancy: every oRPC procedure that reads rules, events or connections (`dashboard`, `rules`, `metaConnection`,
-  `connections.list`) uses `authed` (`src/orpc.ts`: better-auth session from the request headers, else 401) and
-  filters by `user_id`. Rows with `user_id` null (old demo rows) are shown to nobody. `health`/`platformReadiness`
-  stay public.
+  `connections.list`, and the app's `rule.*`, `trail.*`, `tally.get`, `media.recent`, `scan.run`, `account.get`,
+  `plan.get`) uses `authed` (`src/orpc.ts`: better-auth session from the request headers, else 401) and filters by
+  `user_id` (events: `src/db/owned.ts` `ownedEvent`). Rows with `user_id` null (old demo rows) are shown to nobody.
+  `health`/`platformReadiness`/`pricing.foundingSeats` stay public (the last one with CORS for the website origin).
+- App API (T4, no migration): `src/rule-store.ts` (editor; Free limits as typed errors `rule_limit`/`pro_required`
+  from the contract's `appErrors`, thrown via `src/app-errors.ts`), `src/trail-store.ts` (Trail pages, retention
+  lock, CSV, Tally), `src/instagram-reads.ts` (post picker + dry-run scan through the injectable `src/graph.ts`
+  client; tests `setGraphClient(fake)`), `src/entitlements.ts` (`loadEntitlementInput`: the ONE place billing extends;
+  `countFoundingSeatsTaken` is a placeholder billing replaces), `src/account.ts`. No `scan.send` until the live
+  check in `docs/meta-behaviour.md`.
 - Instagram connection (Instagram API with Instagram Login, `docs/meta-behaviour.md`): `metaConnection` returns the
   instagram.com authorize URL with a session-bound single-use `state` (`oauth_states`); `/meta/oauth/callback`
   (`src/connections.ts`) exchanges the code for a 60-day token, encrypts it (`src/crypto.ts`, AES-256-GCM), upserts
@@ -60,6 +67,9 @@ Bun HTTP server on Postgres 17 + Drizzle, run on the owner's Mac mini by the Lau
 | Meta: webhook verify; Instagram callback stores an encrypted account for the signed-in user (fake Instagram), foreign/reused/unknown state rejected, no token in any answer; signed data deletion removes the account; keyword comment match | `test/meta.test.ts` |
 | Webhook: signature reject/accept, comment recorded once, own/no-match skips, Free cap send/forgiven/hold, next-post binding | `test/webhooks.test.ts` |
 | Send queue: private + public reply with the fake Graph client, pacing on a fake clock, auth/rate-limit errors, held release/expiry, `/l/:code`, Inbox Assist | `test/worker.test.ts` |
+| App rules: A never reads/changes B's rules; validation; Free 3 live rules = `rule_limit`; Pro-only fields = `pro_required` | `test/app-rules.test.ts` |
+| Trail/Tally: isolation, cursor pages, `no_match` hidden, Free rows > 7 days locked without content, CSV Pro only, no delta without a previous period | `test/app-trail.test.ts` |
+| Post picker + scan (fake Graph client, typed Instagram errors), account/plan entitlements, public founding seats + website CORS | `test/app-instagram.test.ts` |
 | Tokens: AES-256-GCM round trip, wrong key/tamper rejected; which tokens the daily job refreshes | `test/crypto.test.ts`, `test/token-refresh.test.ts` |
 
 `bun test` starts a throwaway Postgres cluster (`test/support/setup.ts`: Homebrew `postgresql@17`, `PG_BIN`, or
