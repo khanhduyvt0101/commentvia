@@ -141,6 +141,12 @@ if (workspacePackageDirs.includes("kit/core/watch/js")) {
 	await Bun.$`cp -r ${monorepoRoot}/kit/core/config/src ${bundle}/kit/core/config/src`;
 }
 
+// `@kit/support-chat/server` reads the first-touch cookies by relative path from kit/core/attribution (not a package).
+if (workspacePackageDirs.includes("kit/core/support-chat")) {
+	await mkdir(`${bundle}/kit/core/attribution`, { recursive: true });
+	await Bun.$`cp -r ${monorepoRoot}/kit/core/attribution/src ${bundle}/kit/core/attribution/src`;
+}
+
 await Bun.$`cp ${monorepoRoot}/bun.lock ${bundle}/bun.lock`;
 await Bun.$`bun install --lockfile-only`.cwd(bundle).quiet();
 await Bun.$`cp ${monorepoRoot}/tsconfig.base.json ${bundle}/tsconfig.base.json`;

@@ -10,6 +10,7 @@ import {
 	ScrollRestoration,
 } from "react-router";
 import "./app.css";
+import { AppSupportChat } from "./components/support-chat";
 import "./i18n";
 import { getResolvedLanguage, languageDirections } from "./i18n";
 import { captureException, initTelemetry } from "./lib/telemetry";
@@ -44,6 +45,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
 				<Links />
 			</head>
 			<body>
+				{/* Top of <body>: its early script paints the launcher before the rest of the page. */}
+				<AppSupportChat />
 				{children}
 				<ScrollRestoration />
 				<Scripts />

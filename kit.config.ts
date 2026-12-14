@@ -30,6 +30,8 @@ const verifyBuild = {
 };
 
 export default defineConfig({
+  // Support chat desk: gate step `support-chat:csp` checks that every header source (`public/_headers`) allows it.
+  supportDesk: "https://support.khanhduy.com",
   gates: {
     fast: [libTypecheck("contract"), libTypecheck("api-client"), utilTest],
     full: [

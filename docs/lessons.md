@@ -8,5 +8,7 @@ Rules: `kit/core/docs/standards/working-style.md` 21-25.
 - Pass better-auth-ui's `AuthUIProvider` a stable, navigate-once `navigate`/`replace` (`app/routes/auth.tsx`): its
   post-sign-in effect re-runs on every render and transition, and each run restarted the dashboard loader (a request
   loop that ended in "Failed to fetch" on real network latency; invisible on localhost and in dev mode).
+- Keep new <head> tags in `packages/website/scripts/generate-seo.ts` `preservedHeadAssets`: it rewrites every page's
+  <head> and drops any tag it does not list (the support chat early script vanished from the built pages).
 - After a DNS change, test the public host with `curl --resolve <host>:443:<edge ip>`: this Mac's resolver keeps the
   old record for its TTL (300 s here) and the local browser does too.
