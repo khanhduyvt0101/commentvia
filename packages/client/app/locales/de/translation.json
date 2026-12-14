@@ -77,7 +77,7 @@
 		"DONT_HAVE_AN_ACCOUNT": "Noch kein Konto?",
 		"EMAIL": "Email",
 		"EMAIL_INSTRUCTIONS": "Please enter a valid email address.",
-		"EMAIL_PLACEHOLDER": "m@example.com",
+		"EMAIL_PLACEHOLDER": "you@example.com",
 		"EMAIL_REQUIRED": "E-Mail ist erforderlich",
 		"FORGOT_PASSWORD": "Passwort vergessen",
 		"FORGOT_PASSWORD_ACTION": "Reset-Link senden",
@@ -111,7 +111,8 @@
 		"reconnect": "Instagram erneut verbinden",
 		"seePlans": "Tarife ansehen",
 		"sendThem": "Jetzt senden",
-		"trialEnding": "Dein Pro-Test endet in {{days}} T.",
+		"trialEnds_one": "Dein Pro-Test endet in {{count}} Tag.",
+		"trialEnds_other": "Dein Pro-Test endet in {{count}} Tagen.",
 		"usage": "Diesen Monat hast du {{used}} von {{limit}} kostenlosen DMs genutzt."
 	},
 	"common": {
@@ -331,7 +332,8 @@
 			"soonBody": "Die Prüfung durch Instagram ist fast abgeschlossen. Erstelle deine Regel schon jetzt. Sie bleibt pausiert, bis du dein Konto verbinden und sie aktivieren kannst.",
 			"soonTitle": "Instagram lässt sich bald verbinden",
 			"title": "Instagram verbinden",
-			"trial": "Dein 14-tägiger Pro-Test startet beim Verbinden. Ohne Karte."
+			"trial": "Dein 14-tägiger Pro-Test startet beim Verbinden. Ohne Karte.",
+			"willAsk": "Was CommentVia bei Instagram anfragt"
 		},
 		"continue": "Weiter",
 		"link": {
@@ -343,6 +345,7 @@
 			"placeholder": "https://"
 		},
 		"live": {
+			"captionLater": "Heb dir diese Zeile auf, bis deine Regel aktiv ist",
 			"captionTitle": "Füge diesen Satz zum Beitragstext hinzu",
 			"edit": "Regel bearbeiten",
 			"error": "Die Regel konnte nicht gespeichert werden.",
@@ -350,6 +353,8 @@
 			"keywords": "Antwortet auf {{keywords}}",
 			"listening": "Achtet auf Kommentare",
 			"paused": "Pausiert, bis Instagram verbunden ist",
+			"pausedNote": "Startet, sobald Instagram verbunden ist.",
+			"pausedShort": "Pausiert",
 			"saving": "Deine Regel wird gespeichert …",
 			"title": "Deine Regel ist aktiv",
 			"titlePaused": "Deine Regel ist bereit"
@@ -372,10 +377,11 @@
 		"rule": "Erste Regel erstellen",
 		"scan": {
 			"comments": "{{found}} passende Kommentare unter {{posts}} Beiträgen.",
+			"countOnly": "Das ist nur eine Zählung. CommentVia antwortet ab jetzt auf neue Kommentare.",
 			"day": "{{n}} am {{day}}",
 			"error": "Deine Kommentare konnten gerade nicht gelesen werden.",
 			"found": "{{people}} Personen haben in den letzten 7 Tagen {{keyword}} kommentiert.",
-			"fromNow": "Ab jetzt antwortet CommentVia auf neue Kommentare.",
+			"foundLabel": "Personen haben in den letzten 7 Tagen {{keyword}} kommentiert",
 			"post": "Beitrag",
 			"posts": "Wo kommentiert wurde",
 			"primary": "Für neue Kommentare einrichten",

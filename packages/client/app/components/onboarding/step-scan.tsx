@@ -1,5 +1,4 @@
 import type { ScanPayload } from "@commentvia/api-client";
-import { Clock } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { CaptionHelper } from "@/components/caption-helper";
@@ -91,23 +90,16 @@ export function StepScan({
 		<div className="grid gap-6">
 			<Title text={t("onboarding.scan.title")} />
 			<div className="grid items-start gap-4 md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
-				<section className="cv-card grid gap-4 p-5 sm:p-6">
-					<DigitRoll
-						className="text-[clamp(3.5rem,12vw,5.5rem)] leading-none font-[760] tracking-[-0.04em] text-ink"
-						locale={locale}
-						value={shown}
-					/>
-					<p className="text-lg leading-7 font-semibold text-ink">
-						{t("onboarding.scan.found", {
-							people: number.format(people),
-							keyword,
-						})}
-					</p>
-					<p className="text-sm text-ink-muted">
-						{t("onboarding.scan.comments", {
-							found: number.format(result.found),
-							posts: number.format(posts.length),
-						})}
+				<section className="cv-card grid gap-5 p-5 sm:p-6">
+					<p className="flex items-end gap-3">
+						<DigitRoll
+							className="shrink-0 text-[clamp(3.5rem,12vw,5rem)] leading-[0.9] font-[760] tracking-[-0.04em] text-ink"
+							locale={locale}
+							value={shown}
+						/>
+						<span className="pb-1 text-base leading-6 font-semibold text-ink sm:text-lg">
+							{t("onboarding.scan.foundLabel", { keyword })}
+						</span>
 					</p>
 					<figure className="grid gap-1.5">
 						<figcaption className="sr-only">
@@ -116,33 +108,18 @@ export function StepScan({
 						<ol className="grid h-20 grid-cols-7 gap-1.5">
 							{result.perDay.map((count, index) => {
 								const daysAgo = result.perDay.length - 1 - index;
-								const oldest = index === 0;
 								return (
 									<li
 										aria-label={t("onboarding.scan.day", {
 											n: number.format(count),
 											day: dayName(daysAgo),
 										})}
-										className={cn(
-											"relative flex flex-col justify-end overflow-hidden rounded-[8px] border",
-											oldest
-												? "border-held/60 bg-held/15"
-												: "border-line bg-paper",
-										)}
+										className="flex flex-col justify-end overflow-hidden rounded-[8px] border border-line bg-paper"
 										// biome-ignore lint/suspicious/noArrayIndexKey: one cell per day, fixed order.
 										key={index}
 									>
-										{oldest ? (
-											<Clock
-												aria-hidden
-												className="absolute start-1.5 top-1.5 size-3.5 text-held-ink"
-											/>
-										) : null}
 										<span
-											className={cn(
-												"block w-full",
-												oldest ? "bg-held" : "bg-brand-fill",
-											)}
+											className="block w-full bg-brand-fill"
 											style={{
 												height: count
 													? `${Math.max(10, (count / max) * 100)}%`
@@ -161,14 +138,23 @@ export function StepScan({
 							<span>{t("onboarding.scan.today")}</span>
 						</div>
 					</figure>
+					<p className="border-t border-line pt-4 text-sm leading-6 text-ink">
+						{t("onboarding.scan.countOnly")}
+					</p>
 				</section>
 				{posts.length ? (
 					<section
 						aria-label={t("onboarding.scan.posts")}
 						className="grid gap-2.5"
 					>
-						<h2 className="text-sm font-semibold text-ink-muted">
+						<h2 className="flex flex-wrap items-baseline justify-between gap-x-3 text-sm font-semibold text-ink">
 							{t("onboarding.scan.posts")}
+							<span className="font-medium text-ink-muted">
+								{t("onboarding.scan.comments", {
+									found: number.format(result.found),
+									posts: number.format(posts.length),
+								})}
+							</span>
 						</h2>
 						<ul className="grid gap-2.5">
 							{posts.map((post, index) => (
@@ -206,10 +192,7 @@ export function StepScan({
 					</section>
 				) : null}
 			</div>
-			<div className="grid gap-3">
-				<p className="text-sm font-medium text-ink">
-					{t("onboarding.scan.fromNow")}
-				</p>
+			<div className="sticky bottom-0 z-10 -mx-5 border-t border-line bg-paper/95 px-5 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))] backdrop-blur-md md:static md:mx-0 md:border-0 md:bg-transparent md:p-0">
 				<PrimaryButton
 					label={t("onboarding.scan.primary")}
 					onClick={onContinue}

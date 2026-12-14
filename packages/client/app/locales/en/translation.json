@@ -77,7 +77,7 @@
 		"DONT_HAVE_AN_ACCOUNT": "Don't have an account?",
 		"EMAIL": "Email",
 		"EMAIL_INSTRUCTIONS": "Please enter a valid email address.",
-		"EMAIL_PLACEHOLDER": "m@example.com",
+		"EMAIL_PLACEHOLDER": "you@example.com",
 		"EMAIL_REQUIRED": "Email address is required",
 		"FORGOT_PASSWORD": "Forgot Password",
 		"FORGOT_PASSWORD_ACTION": "Send reset link",
@@ -95,12 +95,12 @@
 		"RESET_PASSWORD": "Reset Password",
 		"RESET_PASSWORD_ACTION": "Save new password",
 		"RESET_PASSWORD_DESCRIPTION": "Enter your new password below",
-		"SIGN_IN": "Sign In",
-		"SIGN_IN_ACTION": "Login",
-		"SIGN_IN_DESCRIPTION": "Enter your email below to login to your account",
+		"SIGN_IN": "Sign in",
+		"SIGN_IN_ACTION": "Sign in",
+		"SIGN_IN_DESCRIPTION": "Use your email and password.",
 		"SIGN_IN_WITH": "Continue with",
 		"SIGN_OUT": "Sign Out",
-		"SIGN_UP": "Sign Up",
+		"SIGN_UP": "Sign up",
 		"SIGN_UP_ACTION": "Create an account",
 		"SIGN_UP_DESCRIPTION": "Enter your information to create an account"
 	},
@@ -111,7 +111,8 @@
 		"reconnect": "Reconnect Instagram",
 		"seePlans": "See plans",
 		"sendThem": "Send them",
-		"trialEnding": "Your Pro trial ends in {{days}} d.",
+		"trialEnds_one": "Your Pro trial ends in {{count}} day.",
+		"trialEnds_other": "Your Pro trial ends in {{count}} days.",
 		"usage": "{{used}} of {{limit}} free DMs used this month."
 	},
 	"common": {
@@ -331,7 +332,8 @@
 			"soonBody": "We're finishing Instagram's review. Build your rule now: it's saved paused, and you switch it on once you can connect.",
 			"soonTitle": "Instagram connection opens soon",
 			"title": "Connect Instagram",
-			"trial": "Your 14-day Pro trial starts when you connect. No card."
+			"trial": "Your 14-day Pro trial starts when you connect. No card.",
+			"willAsk": "What CommentVia will ask Instagram for"
 		},
 		"continue": "Continue",
 		"link": {
@@ -343,6 +345,7 @@
 			"placeholder": "https://"
 		},
 		"live": {
+			"captionLater": "Save this line for when your rule is on",
 			"captionTitle": "Add this line to your caption",
 			"edit": "Edit the rule",
 			"error": "Couldn't save the rule.",
@@ -350,6 +353,8 @@
 			"keywords": "Replies to {{keywords}}",
 			"listening": "Listening",
 			"paused": "Paused until Instagram is connected",
+			"pausedNote": "Turns on once Instagram is connected.",
+			"pausedShort": "Paused",
 			"saving": "Saving your rule…",
 			"title": "You're live",
 			"titlePaused": "Your rule is ready"
@@ -372,10 +377,11 @@
 		"rule": "Create your first rule",
 		"scan": {
 			"comments": "{{found}} matching comments on {{posts}} posts.",
+			"countOnly": "This is a count only. CommentVia replies to new comments from now on.",
 			"day": "{{n}} on {{day}}",
 			"error": "Couldn't read your comments just now.",
 			"found": "{{people}} people commented {{keyword}} in the last 7 days.",
-			"fromNow": "CommentVia replies to new comments from now on.",
+			"foundLabel": "people commented {{keyword}} in the last 7 days",
 			"post": "Post",
 			"posts": "Where they commented",
 			"primary": "Set it up for new comments",

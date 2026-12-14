@@ -77,7 +77,7 @@
 		"DONT_HAVE_AN_ACCOUNT": "Account नहीं है?",
 		"EMAIL": "Email",
 		"EMAIL_INSTRUCTIONS": "Please enter a valid email address.",
-		"EMAIL_PLACEHOLDER": "m@example.com",
+		"EMAIL_PLACEHOLDER": "you@example.com",
 		"EMAIL_REQUIRED": "Email जरूरी है",
 		"FORGOT_PASSWORD": "Password भूल गए",
 		"FORGOT_PASSWORD_ACTION": "Reset link भेजें",
@@ -111,7 +111,8 @@
 		"reconnect": "Instagram फिर से कनेक्ट करें",
 		"seePlans": "प्लान देखें",
 		"sendThem": "अभी भेजें",
-		"trialEnding": "आपका Pro ट्रायल {{days}} दिन में खत्म होगा।",
+		"trialEnds_one": "आपका Pro ट्रायल {{count}} दिन में खत्म होगा।",
+		"trialEnds_other": "आपका Pro ट्रायल {{count}} दिनों में खत्म होगा।",
 		"usage": "इस महीने {{limit}} में से {{used}} मुफ़्त DM इस्तेमाल हुए।"
 	},
 	"common": {
@@ -331,7 +332,8 @@
 			"soonBody": "Instagram की समीक्षा पूरी होने वाली है। अभी नियम बना लें। वह रुका रहेगा और खाता कनेक्ट होने पर आप उसे चालू कर सकेंगे।",
 			"soonTitle": "Instagram कनेक्शन जल्द उपलब्ध होगा",
 			"title": "Instagram कनेक्ट करें",
-			"trial": "कनेक्ट करते ही आपका 14 दिन का Pro ट्रायल शुरू होगा। कार्ड की ज़रूरत नहीं।"
+			"trial": "कनेक्ट करते ही आपका 14 दिन का Pro ट्रायल शुरू होगा। कार्ड की ज़रूरत नहीं।",
+			"willAsk": "CommentVia, Instagram से क्या माँगेगा"
 		},
 		"continue": "जारी रखें",
 		"link": {
@@ -343,6 +345,7 @@
 			"placeholder": "https://"
 		},
 		"live": {
+			"captionLater": "यह लाइन तब के लिए सेव करें जब आपका नियम चालू हो",
 			"captionTitle": "यह लाइन अपने कैप्शन में जोड़ें",
 			"edit": "नियम बदलें",
 			"error": "नियम सेव नहीं हो पाया।",
@@ -350,6 +353,8 @@
 			"keywords": "{{keywords}} पर जवाब देता है",
 			"listening": "कमेंट पर नज़र रख रहे हैं",
 			"paused": "Instagram कनेक्ट होने तक रुका है",
+			"pausedNote": "Instagram कनेक्ट होते ही चालू हो जाएगा।",
+			"pausedShort": "रुका हुआ",
 			"saving": "आपका नियम सेव हो रहा है…",
 			"title": "आपका नियम चालू है",
 			"titlePaused": "आपका नियम तैयार है"
@@ -372,10 +377,11 @@
 		"rule": "अपना पहला नियम बनाएँ",
 		"scan": {
 			"comments": "{{posts}} पोस्ट पर {{found}} कमेंट मैच हुए।",
+			"countOnly": "यह सिर्फ़ गिनती है। अब से CommentVia नए कमेंट्स का जवाब देगा।",
 			"day": "{{day}} को {{n}}",
 			"error": "अभी आपके कमेंट पढ़ नहीं पाए।",
 			"found": "पिछले 7 दिनों में {{people}} लोगों ने {{keyword}} कमेंट किया।",
-			"fromNow": "अब से CommentVia नए कमेंट का जवाब देगा।",
+			"foundLabel": "लोगों ने पिछले 7 दिनों में {{keyword}} कमेंट किया",
 			"post": "पोस्ट",
 			"posts": "किन पोस्ट पर कमेंट हुए",
 			"primary": "नए कमेंट के लिए सेट अप करें",

@@ -68,7 +68,7 @@ export function PlanToggle({
 							className={cn(
 								"h-11 rounded-[10px] px-2 text-sm font-semibold transition-colors duration-[var(--d-fast)]",
 								active
-									? "bg-raised text-ink shadow-[0_1px_2px_rgb(20_18_24/0.12)] ring-1 ring-line"
+									? "bg-raised text-ink shadow-[0_1px_2px_rgb(20_18_24/0.12)] ring-1 ring-line dark:bg-line"
 									: "text-ink-muted hover:text-ink",
 								tk.focus,
 							)}

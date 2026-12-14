@@ -77,7 +77,7 @@
 		"DONT_HAVE_AN_ACCOUNT": "Bạn chưa có tài khoản?",
 		"EMAIL": "Email",
 		"EMAIL_INSTRUCTIONS": "Vui lòng nhập địa chỉ email hợp lệ.",
-		"EMAIL_PLACEHOLDER": "m@example.com",
+		"EMAIL_PLACEHOLDER": "you@example.com",
 		"EMAIL_REQUIRED": "Bắt buộc phải có địa chỉ email",
 		"FORGOT_PASSWORD": "Quên mật khẩu",
 		"FORGOT_PASSWORD_ACTION": "Gửi liên kết đặt lại",
@@ -111,7 +111,8 @@
 		"reconnect": "Kết nối lại Instagram",
 		"seePlans": "Xem gói",
 		"sendThem": "Gửi ngay",
-		"trialEnding": "Bản dùng thử Pro kết thúc sau {{days}} ngày.",
+		"trialEnds_one": "Bản dùng thử Pro kết thúc sau {{count}} ngày.",
+		"trialEnds_other": "Bản dùng thử Pro kết thúc sau {{count}} ngày.",
 		"usage": "Đã dùng {{used}} / {{limit}} DM miễn phí tháng này."
 	},
 	"common": {
@@ -331,7 +332,8 @@
 			"soonBody": "Instagram sắp duyệt xong. Bạn có thể tạo quy tắc ngay. Quy tắc sẽ được lưu ở trạng thái tạm dừng để bạn bật sau khi kết nối.",
 			"soonTitle": "Sắp mở kết nối Instagram",
 			"title": "Kết nối Instagram",
-			"trial": "14 ngày dùng thử Pro bắt đầu khi bạn kết nối. Không cần thẻ."
+			"trial": "14 ngày dùng thử Pro bắt đầu khi bạn kết nối. Không cần thẻ.",
+			"willAsk": "CommentVia sẽ xin Instagram những quyền gì"
 		},
 		"continue": "Tiếp tục",
 		"link": {
@@ -343,6 +345,7 @@
 			"placeholder": "https://"
 		},
 		"live": {
+			"captionLater": "Lưu dòng này để dùng khi quy tắc được bật",
 			"captionTitle": "Thêm dòng này vào chú thích",
 			"edit": "Sửa quy tắc",
 			"error": "Không lưu được quy tắc.",
@@ -350,6 +353,8 @@
 			"keywords": "Phản hồi khi có {{keywords}}",
 			"listening": "Đang theo dõi",
 			"paused": "Tạm dừng đến khi kết nối Instagram",
+			"pausedNote": "Sẽ bật khi Instagram được kết nối.",
+			"pausedShort": "Tạm dừng",
 			"saving": "Đang lưu quy tắc…",
 			"title": "Quy tắc đang chạy",
 			"titlePaused": "Quy tắc đã sẵn sàng"
@@ -372,10 +377,11 @@
 		"rule": "Tạo quy tắc đầu tiên",
 		"scan": {
 			"comments": "Có {{found}} bình luận khớp trên {{posts}} bài viết.",
+			"countOnly": "Đây chỉ là số đếm. Từ bây giờ, CommentVia trả lời các bình luận mới.",
 			"day": "{{n}} vào {{day}}",
 			"error": "Hiện chưa đọc được bình luận của bạn.",
 			"found": "Có {{people}} người bình luận {{keyword}} trong 7 ngày qua.",
-			"fromNow": "Từ giờ, CommentVia sẽ phản hồi các bình luận mới.",
+			"foundLabel": "người đã bình luận {{keyword}} trong 7 ngày qua",
 			"post": "Bài viết",
 			"posts": "Bài có bình luận",
 			"primary": "Thiết lập cho bình luận mới",

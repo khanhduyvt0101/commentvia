@@ -40,7 +40,7 @@ export function BannerSlot() {
 			: banner.kind === "held"
 				? t("banner.held", { n: number.format(banner.n) })
 				: banner.kind === "trial"
-					? t("banner.trialEnding", { days: banner.days })
+					? t("banner.trialEnds", { count: banner.days })
 					: t("banner.usage", {
 							used: number.format(banner.used),
 							limit: number.format(banner.limit),
@@ -48,7 +48,10 @@ export function BannerSlot() {
 	const Icon =
 		tone === "fail" ? CircleX : tone === "held" ? Hourglass : Sparkles;
 	const actionClass = cn(
-		"inline-flex min-h-11 shrink-0 items-center font-semibold underline underline-offset-4",
+		"inline-flex h-11 shrink-0 items-center rounded-xl px-4 font-semibold",
+		tone === "fail" && "bg-fail-ink text-paper",
+		tone === "held" && "bg-held text-[#141218]",
+		tone === "accent" && tk.accentFill,
 		tk.focus,
 	);
 
@@ -64,7 +67,7 @@ export function BannerSlot() {
 		>
 			<Icon aria-hidden className="mt-3 size-4 shrink-0 sm:mt-0" />
 			{/* Phone: the action sits under the text so the message keeps the full width. */}
-			<div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-3">
+			<div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-3 gap-y-2 justify-end">
 				<p className="min-w-0 basis-full pt-2.5 font-medium sm:flex-1 sm:basis-auto sm:pt-0">
 					{text}
 				</p>

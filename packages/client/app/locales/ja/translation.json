@@ -77,7 +77,7 @@
 		"DONT_HAVE_AN_ACCOUNT": "アカウントがありませんか？",
 		"EMAIL": "Email",
 		"EMAIL_INSTRUCTIONS": "Please enter a valid email address.",
-		"EMAIL_PLACEHOLDER": "m@example.com",
+		"EMAIL_PLACEHOLDER": "you@example.com",
 		"EMAIL_REQUIRED": "メールアドレスは必須です",
 		"FORGOT_PASSWORD": "パスワードを忘れた",
 		"FORGOT_PASSWORD_ACTION": "リセットリンクを送信",
@@ -111,7 +111,8 @@
 		"reconnect": "Instagram を再連携",
 		"seePlans": "プランを見る",
 		"sendThem": "今すぐ送信",
-		"trialEnding": "Pro の無料体験はあと{{days}}日で終了します。",
+		"trialEnds_one": "Pro お試しはあと {{count}} 日で終了します。",
+		"trialEnds_other": "Pro お試しはあと {{count}} 日で終了します。",
 		"usage": "今月の無料 DM は{{limit}}件中{{used}}件を使用しました。"
 	},
 	"common": {
@@ -331,7 +332,8 @@
 			"soonBody": "Instagram の審査はまもなく完了します。先に作ったルールは一時停止の状態で保存され、接続後にオンにできます。",
 			"soonTitle": "まもなく Instagram に接続できます",
 			"title": "Instagram に接続",
-			"trial": "接続すると Pro の14日間お試しが始まります。カードは不要です。"
+			"trial": "接続すると Pro の14日間お試しが始まります。カードは不要です。",
+			"willAsk": "CommentVia が Instagram に求める権限"
 		},
 		"continue": "続ける",
 		"link": {
@@ -343,6 +345,7 @@
 			"placeholder": "https://"
 		},
 		"live": {
+			"captionLater": "ルールが有効になったら使えるよう、この一文を保存しておきましょう",
 			"captionTitle": "この一文をキャプションに追加",
 			"edit": "ルールを編集",
 			"error": "ルールを保存できませんでした。",
@@ -350,6 +353,8 @@
 			"keywords": "{{keywords}} に返信",
 			"listening": "コメントを確認中",
 			"paused": "Instagram に接続するまで一時停止",
+			"pausedNote": "Instagram を接続すると有効になります。",
+			"pausedShort": "一時停止中",
 			"saving": "ルールを保存しています…",
 			"title": "ルールが有効になりました",
 			"titlePaused": "ルールの準備ができました"
@@ -372,10 +377,11 @@
 		"rule": "最初のルールを作る",
 		"scan": {
 			"comments": "{{posts}}件の投稿に該当するコメントが{{found}}件ありました。",
+			"countOnly": "これは件数の集計のみです。今後の新しいコメントに CommentVia が返信します。",
 			"day": "{{day}}に{{n}}件",
 			"error": "コメントを読み込めませんでした。",
 			"found": "過去7日間に{{people}}人が「{{keyword}}」とコメントしました。",
-			"fromNow": "今後の新しいコメントには CommentVia が返信します。",
+			"foundLabel": "人が過去7日間に {{keyword}} とコメントしました",
 			"post": "投稿",
 			"posts": "コメントされた投稿",
 			"primary": "新しいコメントへの返信を設定",

@@ -113,7 +113,8 @@ export default interface Resources {
 			reconnect: "Reconnect Instagram";
 			seePlans: "See plans";
 			sendThem: "Send them";
-			trialEnding: "Your Pro trial ends in {{days}} d.";
+			trialEnds_one: "Your Pro trial ends in {{count}} day.";
+			trialEnds_other: "Your Pro trial ends in {{count}} days.";
 			usage: "{{used}} of {{limit}} free DMs used this month.";
 		};
 		common: {
@@ -334,6 +335,7 @@ export default interface Resources {
 				soonTitle: "Instagram connection opens soon";
 				title: "Connect Instagram";
 				trial: "Your 14-day Pro trial starts when you connect. No card.";
+				willAsk: "What CommentVia will ask Instagram for";
 			};
 			continue: "Continue";
 			link: {
@@ -345,6 +347,7 @@ export default interface Resources {
 				placeholder: "https://";
 			};
 			live: {
+				captionLater: "Save this line for when your rule is on";
 				captionTitle: "Add this line to your caption";
 				edit: "Edit the rule";
 				error: "Couldn't save the rule.";
@@ -352,6 +355,8 @@ export default interface Resources {
 				keywords: "Replies to {{keywords}}";
 				listening: "Listening";
 				paused: "Paused until Instagram is connected";
+				pausedNote: "Turns on once Instagram is connected.";
+				pausedShort: "Paused";
 				saving: "Saving your rule…";
 				title: "You're live";
 				titlePaused: "Your rule is ready";
@@ -374,10 +379,11 @@ export default interface Resources {
 			rule: "Create your first rule";
 			scan: {
 				comments: "{{found}} matching comments on {{posts}} posts.";
+				countOnly: "This is a count only. CommentVia replies to new comments from now on.";
 				day: "{{n}} on {{day}}";
 				error: "Couldn't read your comments just now.";
 				found: "{{people}} people commented {{keyword}} in the last 7 days.";
-				fromNow: "CommentVia replies to new comments from now on.";
+				foundLabel: "people commented {{keyword}} in the last 7 days";
 				post: "Post";
 				posts: "Where they commented";
 				primary: "Set it up for new comments";

@@ -77,7 +77,7 @@
 		"DONT_HAVE_AN_ACCOUNT": "还没有账号？",
 		"EMAIL": "Email",
 		"EMAIL_INSTRUCTIONS": "Please enter a valid email address.",
-		"EMAIL_PLACEHOLDER": "m@example.com",
+		"EMAIL_PLACEHOLDER": "you@example.com",
 		"EMAIL_REQUIRED": "邮箱为必填项",
 		"FORGOT_PASSWORD": "忘记密码",
 		"FORGOT_PASSWORD_ACTION": "发送重置链接",
@@ -111,7 +111,8 @@
 		"reconnect": "重新连接 Instagram",
 		"seePlans": "查看套餐",
 		"sendThem": "立即发送",
-		"trialEnding": "你的 Pro 试用还有 {{days}} 天结束。",
+		"trialEnds_one": "你的 Pro 试用将在 {{count}} 天后结束。",
+		"trialEnds_other": "你的 Pro 试用将在 {{count}} 天后结束。",
 		"usage": "本月已使用 {{used}} / {{limit}} 条免费 DM。"
 	},
 	"common": {
@@ -331,7 +332,8 @@
 			"soonBody": "Instagram 审核即将完成。你可以先创建规则，规则会暂停保存，连接后即可开启。",
 			"soonTitle": "即将开放 Instagram 连接",
 			"title": "连接 Instagram",
-			"trial": "连接后即可试用 Pro 14 天，无需绑卡。"
+			"trial": "连接后即可试用 Pro 14 天，无需绑卡。",
+			"willAsk": "CommentVia 会向 Instagram 申请哪些权限"
 		},
 		"continue": "继续",
 		"link": {
@@ -343,6 +345,7 @@
 			"placeholder": "https://"
 		},
 		"live": {
+			"captionLater": "保存这句文案，等规则开启后再用",
 			"captionTitle": "把这句话加到配文里",
 			"edit": "编辑规则",
 			"error": "无法保存规则。",
@@ -350,6 +353,8 @@
 			"keywords": "回复包含 {{keywords}} 的评论",
 			"listening": "正在监听评论",
 			"paused": "已暂停，等待连接 Instagram",
+			"pausedNote": "连接 Instagram 后自动开启。",
+			"pausedShort": "已暂停",
 			"saving": "正在保存规则…",
 			"title": "规则已开启",
 			"titlePaused": "规则已就绪"
@@ -372,10 +377,11 @@
 		"rule": "创建第一条规则",
 		"scan": {
 			"comments": "在 {{posts}} 篇帖子中找到 {{found}} 条匹配的评论。",
+			"countOnly": "这只是计数。从现在起，CommentVia 会回复新的评论。",
 			"day": "{{day}}有 {{n}} 条",
 			"error": "暂时无法读取你的评论。",
 			"found": "过去 7 天有 {{people}} 人评论了 {{keyword}}。",
-			"fromNow": "从现在起，CommentVia 会回复新评论。",
+			"foundLabel": "人在过去 7 天评论了 {{keyword}}",
 			"post": "帖子",
 			"posts": "评论所在的帖子",
 			"primary": "设置新评论回复",

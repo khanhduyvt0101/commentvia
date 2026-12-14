@@ -79,7 +79,7 @@
 		"DONT_HAVE_AN_ACCOUNT": "¿No tienes cuenta?",
 		"EMAIL": "Email",
 		"EMAIL_INSTRUCTIONS": "Please enter a valid email address.",
-		"EMAIL_PLACEHOLDER": "m@example.com",
+		"EMAIL_PLACEHOLDER": "you@example.com",
 		"EMAIL_REQUIRED": "El email es obligatorio",
 		"FORGOT_PASSWORD": "Olvidé mi contraseña",
 		"FORGOT_PASSWORD_ACTION": "Enviar enlace",
@@ -113,7 +113,9 @@
 		"reconnect": "Volver a conectar Instagram",
 		"seePlans": "Ver planes",
 		"sendThem": "Enviarlos",
-		"trialEnding": "Tu prueba de Pro termina en {{days}} d.",
+		"trialEnds_many": "Tu prueba Pro termina en {{count}} días.",
+		"trialEnds_one": "Tu prueba Pro termina en {{count}} día.",
+		"trialEnds_other": "Tu prueba Pro termina en {{count}} días.",
 		"usage": "Has usado {{used}} de {{limit}} DM gratis este mes."
 	},
 	"common": {
@@ -333,7 +335,8 @@
 			"soonBody": "Estamos terminando la revisión de Instagram. Crea tu regla ahora. Quedará en pausa y podrás activarla al conectar tu cuenta.",
 			"soonTitle": "Pronto podrás conectar Instagram",
 			"title": "Conecta Instagram",
-			"trial": "Tu prueba de Pro de 14 días empieza al conectar tu cuenta. Sin tarjeta."
+			"trial": "Tu prueba de Pro de 14 días empieza al conectar tu cuenta. Sin tarjeta.",
+			"willAsk": "Lo que CommentVia pedirá a Instagram"
 		},
 		"continue": "Continuar",
 		"link": {
@@ -345,6 +348,7 @@
 			"placeholder": "https://"
 		},
 		"live": {
+			"captionLater": "Guarda esta línea para cuando tu regla esté activa",
 			"captionTitle": "Añade esta frase al pie de foto",
 			"edit": "Editar regla",
 			"error": "No pudimos guardar la regla.",
@@ -352,6 +356,8 @@
 			"keywords": "Responde a {{keywords}}",
 			"listening": "Buscando coincidencias",
 			"paused": "En pausa hasta que conectes Instagram",
+			"pausedNote": "Se activa cuando conectes Instagram.",
+			"pausedShort": "En pausa",
 			"saving": "Guardando tu regla…",
 			"title": "Tu regla está activa",
 			"titlePaused": "Tu regla está lista"
@@ -374,10 +380,11 @@
 		"rule": "Crear tu primera regla",
 		"scan": {
 			"comments": "{{found}} comentarios coincidentes en {{posts}} publicaciones.",
+			"countOnly": "Esto es solo un recuento. CommentVia responde a los comentarios nuevos a partir de ahora.",
 			"day": "{{n}} el {{day}}",
 			"error": "Ahora mismo no pudimos leer tus comentarios.",
 			"found": "{{people}} personas comentaron {{keyword}} en los últimos 7 días.",
-			"fromNow": "A partir de ahora, CommentVia responde a los comentarios nuevos.",
+			"foundLabel": "personas comentaron {{keyword}} en los últimos 7 días",
 			"post": "Publicación",
 			"posts": "Dónde comentaron",
 			"primary": "Configurar para nuevos comentarios",

@@ -1,5 +1,5 @@
 import { appErrorOf } from "@commentvia/api-client";
-import { Check, Sparkles, X } from "lucide-react";
+import { Check, CircleX, Sparkles, X } from "lucide-react";
 import { Dialog } from "radix-ui";
 import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -55,10 +55,16 @@ export function UpgradeSheet() {
 				<Dialog.Overlay className="fixed inset-0 z-50 bg-[rgb(20_18_24/0.42)] data-[state=open]:animate-[cv-fade_var(--d-base)_var(--ease-out)]" />
 				<Dialog.Content
 					aria-describedby={undefined}
+					onOpenAutoFocus={(event) => {
+						// Focus the sheet itself, not the close button (no focus ring flash on open).
+						event.preventDefault();
+						(event.currentTarget as HTMLElement | null)?.focus();
+					}}
+					tabIndex={-1}
 					className={cn(
-						"fixed inset-x-0 bottom-0 z-50 max-h-[92dvh] overflow-y-auto rounded-t-[28px] border border-line bg-raised px-5 pt-3 pb-[calc(1.25rem+env(safe-area-inset-bottom))] text-ink shadow-[0_-18px_40px_-18px_rgb(20_18_24/0.3)] outline-none",
+						"fixed inset-x-0 bottom-0 z-50 max-h-[92dvh] overflow-y-auto rounded-t-[28px] border border-line bg-raised px-5 pt-3 pb-0 text-ink shadow-[0_-18px_40px_-18px_rgb(20_18_24/0.3)] outline-none",
 						"data-[state=open]:animate-[cv-sheet-up_var(--d-slow)_var(--ease-out)]",
-						"md:inset-x-auto md:start-1/2 md:top-1/2 md:bottom-auto md:w-[520px] md:-translate-x-1/2 md:-translate-y-1/2 md:rounded-[28px] md:px-7 md:pt-6 md:pb-7 md:data-[state=open]:animate-[cv-pop_var(--d-base)_var(--ease-out)] rtl:md:translate-x-1/2",
+						"md:inset-x-auto md:start-1/2 md:top-1/2 md:bottom-auto md:w-[520px] md:-translate-x-1/2 md:-translate-y-1/2 md:rounded-[28px] md:px-7 md:pt-6 md:pb-0 md:data-[state=open]:animate-[cv-pop_var(--d-base)_var(--ease-out)] rtl:md:translate-x-1/2",
 					)}
 				>
 					<div
@@ -206,7 +212,7 @@ function SheetBody() {
 				<h3 className="text-sm font-semibold text-ink">
 					{t("upgradeSheet.gainsTitle")}
 				</h3>
-				<ul className="grid gap-2">
+				<ul className="grid gap-1.5">
 					{gainsFor(moment, held).map((gain, index) => (
 						<li
 							className={cn(
@@ -229,11 +235,34 @@ function SheetBody() {
 				</ul>
 			</section>
 
-			<div className="grid gap-2">
+			<div className="sticky bottom-0 -mx-5 grid gap-2 border-t border-line bg-raised px-5 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))] md:-mx-7 md:px-7 md:pb-6">
+				{errorText ? (
+					<p
+						className={cn(
+							"flex items-start gap-2 rounded-xl px-3 py-2.5 text-sm leading-5",
+							code === "already_subscribed"
+								? "bg-paper text-ink"
+								: "bg-fail-ink/8 text-fail-ink",
+						)}
+						role="alert"
+					>
+						<CircleX aria-hidden className="mt-0.5 size-4 shrink-0" />
+						{errorText}
+					</p>
+				) : null}
+				{portal.isError ? (
+					<p
+						className="flex items-start gap-2 rounded-xl bg-fail-ink/8 px-3 py-2.5 text-sm text-fail-ink"
+						role="alert"
+					>
+						<CircleX aria-hidden className="mt-0.5 size-4 shrink-0" />
+						{t("upgradeSheet.error.portal")}
+					</p>
+				) : null}
 				{showManage ? (
 					<button
 						className={cn(
-							"inline-flex h-12 items-center justify-center rounded-[12px] px-5 text-sm font-semibold",
+							"inline-flex h-12 items-center justify-center rounded-[12px] px-5 text-sm font-semibold disabled:opacity-50",
 							tk.accentFill,
 							tk.focus,
 						)}
@@ -246,11 +275,13 @@ function SheetBody() {
 				) : (
 					<button
 						className={cn(
-							"inline-flex h-12 items-center justify-center rounded-[12px] px-5 text-[15px] font-semibold disabled:opacity-60",
+							"inline-flex h-12 items-center justify-center rounded-[12px] px-5 text-[15px] font-semibold disabled:opacity-50",
 							tk.accentFill,
 							tk.focus,
 						)}
-						disabled={!choice || checkout.isPending}
+						disabled={
+							!choice || checkout.isPending || code === "billing_unavailable"
+						}
 						onClick={startCheckout}
 						type="button"
 					>
@@ -259,22 +290,6 @@ function SheetBody() {
 							: t("upgradeSheet.cta")}
 					</button>
 				)}
-				{errorText ? (
-					<p
-						className={cn(
-							"text-sm leading-6",
-							code === "already_subscribed" ? "text-ink" : "text-fail-ink",
-						)}
-						role="alert"
-					>
-						{errorText}
-					</p>
-				) : null}
-				{portal.isError ? (
-					<p className="text-sm text-fail-ink" role="alert">
-						{t("upgradeSheet.error.portal")}
-					</p>
-				) : null}
 				{showManage ? null : (
 					<p className="text-center text-xs text-ink-muted">
 						{t("upgradeSheet.newTab")}

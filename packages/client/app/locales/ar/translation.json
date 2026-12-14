@@ -85,7 +85,7 @@
 		"DONT_HAVE_AN_ACCOUNT": "ليس لديك حساب؟",
 		"EMAIL": "Email",
 		"EMAIL_INSTRUCTIONS": "Please enter a valid email address.",
-		"EMAIL_PLACEHOLDER": "m@example.com",
+		"EMAIL_PLACEHOLDER": "you@example.com",
 		"EMAIL_REQUIRED": "البريد الإلكتروني مطلوب",
 		"FORGOT_PASSWORD": "نسيت كلمة المرور",
 		"FORGOT_PASSWORD_ACTION": "إرسال رابط إعادة التعيين",
@@ -119,7 +119,12 @@
 		"reconnect": "أعد ربط Instagram",
 		"seePlans": "عرض الخطط",
 		"sendThem": "أرسلها الآن",
-		"trialEnding": "الأيام المتبقية من تجربة Pro: {{days}}.",
+		"trialEnds_few": "تنتهي تجربة Pro بعد {{count}} أيام.",
+		"trialEnds_many": "تنتهي تجربة Pro بعد {{count}} يومًا.",
+		"trialEnds_one": "تنتهي تجربة Pro بعد يوم واحد.",
+		"trialEnds_other": "تنتهي تجربة Pro بعد {{count}} يوم.",
+		"trialEnds_two": "تنتهي تجربة Pro بعد يومين.",
+		"trialEnds_zero": "تنتهي تجربة Pro اليوم.",
 		"usage": "استخدمت {{used}} من أصل {{limit}} من رسائل DM المجانية هذا الشهر."
 	},
 	"common": {
@@ -339,7 +344,8 @@
 			"soonBody": "أوشكت مراجعة Instagram على الاكتمال. أنشئ قاعدتك الآن. ستُحفظ موقوفة مؤقتًا ويمكنك تفعيلها بعد ربط حسابك.",
 			"soonTitle": "ربط Instagram متاح قريبًا",
 			"title": "ربط Instagram",
-			"trial": "تبدأ تجربتك لـ Pro لمدة 14 يومًا عند ربط حسابك. لا حاجة إلى بطاقة."
+			"trial": "تبدأ تجربتك لـ Pro لمدة 14 يومًا عند ربط حسابك. لا حاجة إلى بطاقة.",
+			"willAsk": "ما الذي سيطلبه CommentVia من Instagram"
 		},
 		"continue": "متابعة",
 		"link": {
@@ -351,6 +357,7 @@
 			"placeholder": "https://"
 		},
 		"live": {
+			"captionLater": "احفظ هذا السطر لحين تشغيل قاعدتك",
 			"captionTitle": "أضف هذه العبارة إلى وصف المنشور",
 			"edit": "تعديل القاعدة",
 			"error": "تعذّر حفظ القاعدة.",
@@ -358,6 +365,8 @@
 			"keywords": "تردّ على {{keywords}}",
 			"listening": "جارٍ رصد التعليقات",
 			"paused": "متوقفة مؤقتًا حتى ربط Instagram",
+			"pausedNote": "تعمل بمجرد ربط Instagram.",
+			"pausedShort": "متوقفة مؤقتًا",
 			"saving": "جارٍ حفظ قاعدتك…",
 			"title": "قاعدتك مفعّلة",
 			"titlePaused": "قاعدتك جاهزة"
@@ -380,10 +389,11 @@
 		"rule": "أنشئ قاعدتك الأولى",
 		"scan": {
 			"comments": "عدد التعليقات المطابقة: {{found}} · عدد المنشورات: {{posts}}.",
+			"countOnly": "هذا عدّ فقط. يردّ CommentVia على التعليقات الجديدة من الآن فصاعدًا.",
 			"day": "{{n}} في {{day}}",
 			"error": "تعذّرت قراءة تعليقاتك الآن.",
 			"found": "عدد من كتبوا {{keyword}} في تعليق خلال آخر 7 أيام: {{people}}.",
-			"fromNow": "من الآن فصاعدًا، يردّ CommentVia على التعليقات الجديدة.",
+			"foundLabel": "شخصًا علّقوا بـ {{keyword}} خلال آخر 7 أيام",
 			"post": "منشور",
 			"posts": "المنشورات التي علّقوا عليها",
 			"primary": "الإعداد للتعليقات الجديدة",

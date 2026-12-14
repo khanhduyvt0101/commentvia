@@ -79,7 +79,7 @@
 		"DONT_HAVE_AN_ACCOUNT": "Não tem uma conta?",
 		"EMAIL": "Email",
 		"EMAIL_INSTRUCTIONS": "Please enter a valid email address.",
-		"EMAIL_PLACEHOLDER": "m@example.com",
+		"EMAIL_PLACEHOLDER": "you@example.com",
 		"EMAIL_REQUIRED": "Email é obrigatório",
 		"FORGOT_PASSWORD": "Esqueci a senha",
 		"FORGOT_PASSWORD_ACTION": "Enviar link",
@@ -113,7 +113,9 @@
 		"reconnect": "Reconectar Instagram",
 		"seePlans": "Ver planos",
 		"sendThem": "Enviar agora",
-		"trialEnding": "Seu teste do Pro termina em {{days}} d.",
+		"trialEnds_many": "Seu teste Pro termina em {{count}} dias.",
+		"trialEnds_one": "Seu teste Pro termina em {{count}} dia.",
+		"trialEnds_other": "Seu teste Pro termina em {{count}} dias.",
 		"usage": "Você usou {{used}} de {{limit}} DMs grátis neste mês."
 	},
 	"common": {
@@ -333,7 +335,8 @@
 			"soonBody": "A análise do Instagram está quase pronta. Crie sua regra agora. Ela fica em pausa até você conectar a conta e ativá-la.",
 			"soonTitle": "Em breve você poderá conectar o Instagram",
 			"title": "Conectar Instagram",
-			"trial": "Seu teste de 14 dias do Pro começa ao conectar a conta. Sem cartão."
+			"trial": "Seu teste de 14 dias do Pro começa ao conectar a conta. Sem cartão.",
+			"willAsk": "O que o CommentVia vai pedir ao Instagram"
 		},
 		"continue": "Continuar",
 		"link": {
@@ -345,6 +348,7 @@
 			"placeholder": "https://"
 		},
 		"live": {
+			"captionLater": "Guarde esta frase para quando sua regra estiver ativa",
 			"captionTitle": "Adicione esta frase à legenda",
 			"edit": "Editar regra",
 			"error": "Não foi possível salvar a regra.",
@@ -352,6 +356,8 @@
 			"keywords": "Responde a {{keywords}}",
 			"listening": "Monitorando comentários",
 			"paused": "Em pausa até conectar o Instagram",
+			"pausedNote": "Ativa assim que o Instagram for conectado.",
+			"pausedShort": "Pausada",
 			"saving": "Salvando sua regra…",
 			"title": "Sua regra está ativa",
 			"titlePaused": "Sua regra está pronta"
@@ -374,10 +380,11 @@
 		"rule": "Criar sua primeira regra",
 		"scan": {
 			"comments": "{{found}} comentários correspondentes em {{posts}} publicações.",
+			"countOnly": "Isto é só uma contagem. O CommentVia responde a comentários novos a partir de agora.",
 			"day": "{{n}} em {{day}}",
 			"error": "Não foi possível ler seus comentários agora.",
 			"found": "{{people}} pessoas comentaram {{keyword}} nos últimos 7 dias.",
-			"fromNow": "A partir de agora, o CommentVia responde aos novos comentários.",
+			"foundLabel": "pessoas comentaram {{keyword}} nos últimos 7 dias",
 			"post": "Publicação",
 			"posts": "Onde comentaram",
 			"primary": "Configurar para novos comentários",

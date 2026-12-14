@@ -7,7 +7,7 @@ import { PrimaryButton } from "./step-connect";
 
 /**
  * Step 4 (spec §5.1): the saved rule with a pulsing "Listening" dot (1.6 s; `.cv-pulse` stops under reduced motion),
- * or "Paused" when Instagram is not connected yet; the caption line to copy; "Go to Home".
+ * or "Paused" when Instagram is not connected yet; the caption line to copy (kept for later when paused); "Go to Home".
  */
 export function StepLive({
 	rule,
@@ -46,31 +46,34 @@ export function StepLive({
 				</div>
 			) : (
 				<article
-					className="cv-card grid gap-3 p-5"
+					className="cv-card grid gap-2.5 p-5"
 					style={{ viewTransitionName: `rule-${rule.id}` }}
 				>
-					<div className="flex items-center justify-between gap-3">
-						<h2 className="text-lg font-semibold tracking-[-0.01em] text-ink">
-							{rule.name}
-						</h2>
+					<span
+						className={cn(
+							"inline-flex h-7 w-fit items-center gap-2 rounded-full px-3 text-xs font-semibold whitespace-nowrap",
+							live ? "bg-ok/12 text-ok-ink" : "bg-held/15 text-held-ink",
+						)}
+					>
 						<span
+							aria-hidden
 							className={cn(
-								"inline-flex h-7 items-center gap-2 rounded-full px-3 text-xs font-semibold",
-								live ? "bg-ok/12 text-ok-ink" : "bg-held/15 text-held-ink",
+								"size-2 rounded-full",
+								live ? "cv-pulse bg-ok" : "bg-held",
 							)}
-						>
-							<span
-								aria-hidden
-								className={cn(
-									"size-2 rounded-full",
-									live ? "cv-pulse bg-ok" : "bg-held",
-								)}
-							/>
-							{live
-								? t("onboarding.live.listening")
-								: t("onboarding.live.paused")}
-						</span>
-					</div>
+						/>
+						{live
+							? t("onboarding.live.listening")
+							: t("onboarding.live.pausedShort")}
+					</span>
+					<h2 className="text-lg font-semibold tracking-[-0.01em] text-ink">
+						{rule.name}
+					</h2>
+					{live ? null : (
+						<p className="text-sm text-ink-muted">
+							{t("onboarding.live.pausedNote")}
+						</p>
+					)}
 					<p className="text-sm text-ink-muted">
 						{t("onboarding.live.keywords", {
 							keywords: rule.keywords.join(", "),
@@ -84,7 +87,9 @@ export function StepLive({
 			{rule ? (
 				<section className="grid gap-2">
 					<h2 className="text-sm font-semibold text-ink">
-						{t("onboarding.live.captionTitle")}
+						{live
+							? t("onboarding.live.captionTitle")
+							: t("onboarding.live.captionLater")}
 					</h2>
 					<CaptionHelper keyword={rule.keywords[0]} />
 				</section>

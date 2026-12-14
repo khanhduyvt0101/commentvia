@@ -55,19 +55,17 @@ export function StepConnect({
 		{ key: "messages", icon: Send },
 	] as const;
 
-	return (
-		<div className="grid gap-6">
-			<div className="grid gap-2">
-				<h1 className="text-[clamp(2rem,6vw,2.75rem)] leading-[1.04] font-[760] tracking-[-0.035em] text-ink">
-					{t("onboarding.connect.title")}
-				</h1>
-				<p className="text-base leading-7 text-ink-muted">
-					{t("onboarding.connect.body")}
-				</p>
-			</div>
+	const soon = !handle && !enabled;
+	const list = (
+		<section className="grid gap-2.5">
+			{soon ? (
+				<h2 className="text-sm font-semibold text-ink-muted">
+					{t("onboarding.connect.willAsk")}
+				</h2>
+			) : null}
 			<ul className="cv-card grid divide-y divide-line">
 				{permissions.map(({ key, icon: Icon }) => (
-					<li className="flex items-start gap-3 px-4 py-3.5 sm:px-5" key={key}>
+					<li className="flex items-start gap-3 px-4 py-3 sm:px-5" key={key}>
 						<span
 							className={cn(
 								"mt-0.5 grid size-8 shrink-0 place-items-center rounded-full",
@@ -83,11 +81,28 @@ export function StepConnect({
 					</li>
 				))}
 			</ul>
-			<p className="flex items-center gap-2 text-sm font-medium text-ink">
+			<p className="flex items-center gap-2 pt-1 text-sm font-medium text-ink">
 				<ShieldCheck aria-hidden className="size-4 shrink-0 text-ink-muted" />
 				{t("onboarding.connect.requirement")}
 			</p>
+		</section>
+	);
 
+	return (
+		<div className="grid gap-6">
+			<div className="grid gap-2">
+				<h1 className="text-[clamp(2rem,6vw,2.75rem)] leading-[1.04] font-[760] tracking-[-0.035em] text-ink">
+					{soon
+						? t("onboarding.connect.soonTitle")
+						: t("onboarding.connect.title")}
+				</h1>
+				{soon ? null : (
+					<p className="text-base leading-7 text-ink-muted">
+						{t("onboarding.connect.body")}
+					</p>
+				)}
+			</div>
+			{soon ? null : list}
 			{handle ? (
 				<div className="grid gap-3">
 					<p
@@ -124,19 +139,22 @@ export function StepConnect({
 					) : null}
 				</div>
 			) : (
-				<div className="grid gap-3 rounded-[20px] border border-held/40 bg-held/10 p-4 sm:p-5">
-					<p className="flex items-center gap-2 text-sm font-semibold text-held-ink">
-						<Clock aria-hidden className="size-4" />
-						{t("onboarding.connect.soonTitle")}
-					</p>
-					<p className="text-sm leading-6 text-ink">
-						{t("onboarding.connect.soonBody")}
-					</p>
-					<PrimaryButton
-						label={t("onboarding.connect.continuePaused")}
-						onClick={onContinue}
-					/>
-				</div>
+				<>
+					<div className="grid gap-4 rounded-[20px] border border-held/40 bg-held/10 p-4 sm:p-5">
+						<p className="flex items-start gap-2.5 text-[15px] leading-6 text-ink">
+							<Clock
+								aria-hidden
+								className="mt-1 size-4 shrink-0 text-held-ink"
+							/>
+							{t("onboarding.connect.soonBody")}
+						</p>
+						<PrimaryButton
+							label={t("onboarding.connect.continuePaused")}
+							onClick={onContinue}
+						/>
+					</div>
+					{list}
+				</>
 			)}
 		</div>
 	);

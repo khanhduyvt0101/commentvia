@@ -79,7 +79,7 @@
 		"DONT_HAVE_AN_ACCOUNT": "Pas encore de compte ?",
 		"EMAIL": "Email",
 		"EMAIL_INSTRUCTIONS": "Please enter a valid email address.",
-		"EMAIL_PLACEHOLDER": "m@example.com",
+		"EMAIL_PLACEHOLDER": "you@example.com",
 		"EMAIL_REQUIRED": "L’email est obligatoire",
 		"FORGOT_PASSWORD": "Mot de passe oublié",
 		"FORGOT_PASSWORD_ACTION": "Envoyer le lien",
@@ -113,7 +113,9 @@
 		"reconnect": "Reconnecter Instagram",
 		"seePlans": "Voir les offres",
 		"sendThem": "Les envoyer",
-		"trialEnding": "Votre essai Pro se termine dans {{days}} j.",
+		"trialEnds_many": "Votre essai Pro se termine dans {{count}} jours.",
+		"trialEnds_one": "Votre essai Pro se termine dans {{count}} jour.",
+		"trialEnds_other": "Votre essai Pro se termine dans {{count}} jours.",
 		"usage": "Vous avez utilisé {{used}} DM gratuits sur {{limit}} ce mois-ci."
 	},
 	"common": {
@@ -333,7 +335,8 @@
 			"soonBody": "La validation par Instagram touche à sa fin. Créez votre règle dès maintenant. Elle restera en pause et vous pourrez l’activer après avoir connecté votre compte.",
 			"soonTitle": "Connexion à Instagram bientôt disponible",
 			"title": "Connecter Instagram",
-			"trial": "Votre essai Pro de 14 jours commence à la connexion. Sans carte."
+			"trial": "Votre essai Pro de 14 jours commence à la connexion. Sans carte.",
+			"willAsk": "Ce que CommentVia demandera à Instagram"
 		},
 		"continue": "Continuer",
 		"link": {
@@ -345,6 +348,7 @@
 			"placeholder": "https://"
 		},
 		"live": {
+			"captionLater": "Gardez cette phrase pour quand votre règle sera active",
 			"captionTitle": "Ajoutez cette phrase à votre légende",
 			"edit": "Modifier la règle",
 			"error": "Impossible d’enregistrer la règle.",
@@ -352,6 +356,8 @@
 			"keywords": "Répond à {{keywords}}",
 			"listening": "À l’écoute des commentaires",
 			"paused": "En pause jusqu’à la connexion à Instagram",
+			"pausedNote": "S'active dès qu'Instagram est connecté.",
+			"pausedShort": "En pause",
 			"saving": "Enregistrement de votre règle…",
 			"title": "Votre règle est active",
 			"titlePaused": "Votre règle est prête"
@@ -374,10 +380,11 @@
 		"rule": "Créer votre première règle",
 		"scan": {
 			"comments": "{{found}} commentaires correspondants sur {{posts}} publications.",
+			"countOnly": "Ceci n'est qu'un décompte. CommentVia répond aux nouveaux commentaires à partir de maintenant.",
 			"day": "{{n}} le {{day}}",
 			"error": "Impossible de lire vos commentaires pour le moment.",
 			"found": "{{people}} personnes ont commenté « {{keyword}} » ces 7 derniers jours.",
-			"fromNow": "Désormais, CommentVia répond aux nouveaux commentaires.",
+			"foundLabel": "personnes ont commenté {{keyword}} ces 7 derniers jours",
 			"post": "Publication",
 			"posts": "Où les commentaires ont été publiés",
 			"primary": "Configurer pour les nouveaux commentaires",
