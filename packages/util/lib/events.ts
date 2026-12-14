@@ -28,4 +28,29 @@ export interface Events extends CoreEvents {
   housekeeping_finished: { verifications: number; sessions: number };
   /** Example event of the oRPC router (`server/lib/router.ts`). */
   note_added: {};
+  /** Money fact sent by the billing webhook only (tracking.md rule 3): a paid renewal. */
+  subscription_renewed: { order_id: string; amount_cents: number; currency: string };
+  /** Onboarding step reached (app `/onboarding`); `step` = `connect | scan | rule | test | done`. */
+  onboarding_step: { step: string };
+  /** Missed-comment scan finished; counts as `countBucket` codes, never raw numbers of a user. */
+  scan_completed: { found_bucket: CountBucket; expiring_bucket: CountBucket };
+  /** A rule was saved for the first time. */
+  rule_created: { has_next_post: boolean; inbox_assist: boolean };
+  /** The upgrade sheet opened; `moment` = `scan | held | rule_limit | inbox_assist | next_post | trail | plan`. */
+  upgrade_viewed: { moment: string };
+  /** Keyword Checker run (website); bucket of matched lines, never the text. */
+  keyword_checked: { result_bucket: CountBucket };
+  /** Delivery Trail CSV exported. */
+  trail_exported: {};
 }
+
+export type CountBucket = "0" | "1-9" | "10-49" | "50-199" | "200+";
+
+/** Coarse count for event properties (a user's exact numbers stay out of analytics). */
+export const countBucket = (count: number): CountBucket => {
+  if (!(count > 0)) return "0";
+  if (count < 10) return "1-9";
+  if (count < 50) return "10-49";
+  if (count < 200) return "50-199";
+  return "200+";
+};
