@@ -1,23 +1,19 @@
 import { authClient } from "@commentvia/api-client/auth";
 import {
-	BarChart3,
-	ChevronDown,
-	Home,
+	Check,
 	LogOut,
-	Menu,
-	MessageSquareReply,
+	Monitor,
+	Moon,
 	Plug,
-	Plus,
-	Settings,
-	ShieldCheck,
+	Sun,
+	UserRound,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { Link, NavLink, Outlet, redirect, useNavigate } from "react-router";
-import logoMarkUrl from "@/assets/commentvia-mark.png";
+import { Link, Outlet, redirect, useNavigate } from "react-router";
+import { Logo, PlanPill, Rail, TabBar } from "@/components/app-nav";
+import { BannerSlot } from "@/components/banner-slot";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 import {
 	DropdownMenu,
 	DropdownMenuContent,
@@ -27,24 +23,9 @@ import {
 	DropdownMenuSeparator,
 	DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { Separator } from "@/components/ui/separator";
+import { useAccount } from "@/lib/queries";
 import { identifyUser, resetUser } from "@/lib/telemetry";
-import {
-	Sheet,
-	SheetContent,
-	SheetDescription,
-	SheetHeader,
-	SheetTitle,
-	SheetTrigger,
-} from "@/components/ui/sheet";
-import { cn } from "@/lib/utils";
-
-const navItems = [
-	{ to: "/", labelKey: "nav.dashboard", icon: Home },
-	{ to: "/rules", labelKey: "nav.rules", icon: MessageSquareReply },
-	{ to: "/analytics", labelKey: "nav.analytics", icon: BarChart3 },
-	{ to: "/connections", labelKey: "nav.connections", icon: Plug },
-] as const;
+import { type ThemeChoice, useTheme } from "@/lib/theme";
 
 export async function clientLoader({ request }: { request: Request }) {
 	const session = await authClient.getSession();
@@ -59,199 +40,122 @@ export async function clientLoader({ request }: { request: Request }) {
 	return { user: session.data.user };
 }
 
-function Logo() {
-	return (
-		<Link className="flex items-center gap-2" to="/">
-			<img
-				alt=""
-				className="size-9 rounded-lg object-contain"
-				src={logoMarkUrl}
-			/>
-			<span className="font-heading text-lg font-semibold tracking-tight">
-				CommentVia
-			</span>
-		</Link>
-	);
-}
-
-function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
-	const { t } = useTranslation();
-
-	return (
-		<nav
-			className="flex flex-col gap-1"
-			aria-label={t("layout.openNavigation")}
-		>
-			{navItems.map((item) => (
-				<NavLink
-					className={({ isActive }) =>
-						cn(
-							"flex h-9 items-center gap-2 rounded-lg px-2.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground",
-							isActive && "bg-accent text-accent-foreground",
-						)
-					}
-					end={item.to === "/"}
-					key={item.to}
-					onClick={onNavigate}
-					to={item.to}
-				>
-					<item.icon data-icon="inline-start" />
-					{t(item.labelKey)}
-				</NavLink>
-			))}
-		</nav>
-	);
-}
-
-function Sidebar() {
-	const { t } = useTranslation();
-
-	return (
-		<aside className="hidden min-h-screen w-64 shrink-0 border-e bg-sidebar px-4 py-4 text-sidebar-foreground lg:flex lg:flex-col">
-			<Logo />
-			<div className="mt-7">
-				<SidebarNav />
-			</div>
-			<div className="mt-auto flex flex-col gap-3 rounded-lg border bg-background p-3">
-				<div className="flex items-center gap-2">
-					<ShieldCheck className="text-primary" data-icon="inline-start" />
-					<p className="text-sm font-medium">{t("layout.metaTitle")}</p>
-				</div>
-				<p className="text-xs leading-5 text-muted-foreground">
-					{t("layout.metaBody")}
-				</p>
-			</div>
-		</aside>
-	);
-}
+const themeIcons = { light: Sun, dark: Moon, system: Monitor } as const;
 
 function AccountMenu() {
 	const navigate = useNavigate();
 	const session = authClient.useSession();
 	const { t } = useTranslation();
+	const { choice, setChoice } = useTheme();
 	const user = session.data?.user;
-	const initials = user?.name
-		?.split(" ")
-		.map((part) => part[0])
-		.join("")
-		.slice(0, 2)
-		.toUpperCase();
-
-	if (!user) {
-		return (
-			<Button asChild>
-				<Link to="/auth/sign-in">{t("account.signIn")}</Link>
-			</Button>
-		);
-	}
+	const initials =
+		user?.name
+			?.split(" ")
+			.map((part) => part[0])
+			.join("")
+			.slice(0, 2)
+			.toUpperCase() || "CV";
 
 	return (
 		<DropdownMenu>
 			<DropdownMenuTrigger asChild>
-				<Button className="h-10 gap-2 px-2" variant="outline">
-					<Avatar size="sm">
-						<AvatarImage alt={user.name ?? user.email} src={user.image ?? ""} />
-						<AvatarFallback>{initials || "LR"}</AvatarFallback>
+				<button
+					aria-label={t("shell.accountMenu")}
+					className="grid size-11 place-items-center rounded-full"
+					type="button"
+				>
+					<Avatar>
+						<AvatarImage alt="" src={user?.image ?? ""} />
+						<AvatarFallback className="bg-brand-soft text-xs font-semibold text-ink">
+							{initials}
+						</AvatarFallback>
 					</Avatar>
-					<span className="hidden max-w-32 truncate sm:inline">
-						{user.name ?? user.email}
-					</span>
-					<ChevronDown data-icon="inline-end" />
-				</Button>
+				</button>
 			</DropdownMenuTrigger>
-			<DropdownMenuContent align="end" className="w-56">
+			<DropdownMenuContent align="end" className="w-60">
 				<DropdownMenuLabel>
-					<span className="block truncate">{user.email}</span>
+					<span className="block truncate text-ink">{user?.name}</span>
+					<span className="block truncate text-xs font-normal text-ink-muted">
+						{user?.email}
+					</span>
 				</DropdownMenuLabel>
 				<DropdownMenuSeparator />
 				<DropdownMenuGroup>
-					<DropdownMenuItem>
-						<Settings data-icon="inline-start" />
-						{t("account.settings")}
+					<DropdownMenuItem asChild>
+						<Link to="/account" viewTransition>
+							<UserRound data-icon="inline-start" />
+							{t("shell.tab.account")}
+						</Link>
 					</DropdownMenuItem>
-					<DropdownMenuItem
-						onSelect={async () => {
-							await authClient.signOut();
-							resetUser();
-							navigate("/auth/sign-in");
-						}}
-					>
-						<LogOut data-icon="inline-start" />
-						{t("account.signOut")}
+					<DropdownMenuItem asChild>
+						<Link to="/connections" viewTransition>
+							<Plug data-icon="inline-start" />
+							{t("shell.connections")}
+						</Link>
 					</DropdownMenuItem>
 				</DropdownMenuGroup>
+				<DropdownMenuSeparator />
+				<DropdownMenuLabel className="text-xs font-medium text-ink-muted">
+					{t("theme.title")}
+				</DropdownMenuLabel>
+				{(["light", "dark", "system"] as ThemeChoice[]).map((option) => {
+					const Icon = themeIcons[option];
+					return (
+						<DropdownMenuItem key={option} onSelect={() => setChoice(option)}>
+							<Icon data-icon="inline-start" />
+							{t(`theme.${option}`)}
+							{choice === option ? <Check className="ms-auto" /> : null}
+						</DropdownMenuItem>
+					);
+				})}
+				<DropdownMenuSeparator />
+				<DropdownMenuItem
+					onSelect={async () => {
+						await authClient.signOut();
+						resetUser();
+						void navigate("/auth/sign-in");
+					}}
+				>
+					<LogOut data-icon="inline-start" />
+					{t("account.signOut")}
+				</DropdownMenuItem>
 			</DropdownMenuContent>
 		</DropdownMenu>
 	);
 }
 
-function MobileNav() {
-	const { t } = useTranslation();
-
-	return (
-		<Sheet>
-			<SheetTrigger asChild>
-				<Button
-					aria-label={t("layout.openNavigation")}
-					size="icon"
-					variant="outline"
-				>
-					<Menu />
-				</Button>
-			</SheetTrigger>
-			<SheetContent className="w-80" side="left">
-				<SheetHeader>
-					<SheetTitle>
-						<Logo />
-					</SheetTitle>
-					<SheetDescription>{t("layout.mobileDescription")}</SheetDescription>
-				</SheetHeader>
-				<div className="px-4">
-					<SidebarNav />
-				</div>
-			</SheetContent>
-		</Sheet>
-	);
-}
-
+/**
+ * Signed-in shell (spec §4): phone/tablet = top bar + bottom tab bar with the raised "New rule" button; desktop
+ * (>= 1024 px) = left rail. One banner at a time above the page. `100dvh` (no `100vh`) for in-app browsers.
+ */
 export default function AppLayout() {
-	const { t } = useTranslation();
+	const account = useAccount();
 
 	return (
-		<div className="min-h-screen bg-muted/35">
-			<div className="flex min-h-screen">
-				<Sidebar />
-				<div className="flex min-w-0 flex-1 flex-col">
-					<header className="sticky top-0 z-30 flex h-16 items-center gap-3 border-b bg-background/90 px-4 backdrop-blur lg:px-6">
-						<div className="lg:hidden">
-							<MobileNav />
+		<div className="flex min-h-dvh bg-paper text-ink">
+			<Rail account={account.data} />
+			<div className="flex min-w-0 flex-1 flex-col">
+				<header className="sticky top-0 z-30 border-b border-line/70 bg-paper/85 px-4 pt-[env(safe-area-inset-top)] backdrop-blur-md lg:px-8">
+					{/* Same padding + max-width as <main>, so the top bar lines up with the content column. */}
+					<div className="mx-auto flex h-16 w-full max-w-[1120px] items-center gap-3">
+						<span className="lg:hidden">
+							<Logo compact />
+						</span>
+						<PlanPill account={account.data} />
+						<div className="ms-auto flex items-center gap-2">
+							<LanguageSwitcher />
+							<AccountMenu />
 						</div>
-						<div className="flex min-w-0 flex-1 items-center gap-3">
-							<Badge className="hidden sm:inline-flex" variant="secondary">
-								{t("layout.liveWorkspace")}
-							</Badge>
-							<p className="truncate text-sm text-muted-foreground">
-								{t("layout.headerSubtitle")}
-							</p>
-						</div>
-						<LanguageSwitcher />
-						<Button className="hidden sm:inline-flex">
-							<Plus data-icon="inline-start" />
-							{t("layout.newRule")}
-						</Button>
-						<AccountMenu />
-					</header>
-					<main className="flex-1 p-4 lg:p-6">
-						<div className="mx-auto flex max-w-7xl flex-col gap-6">
-							<Outlet />
-						</div>
-					</main>
-					<Separator />
-					<footer className="px-4 py-4 text-xs text-muted-foreground lg:px-6">
-						{t("footer")}
-					</footer>
-				</div>
+					</div>
+				</header>
+				<main className="flex-1 px-4 pt-4 pb-[calc(6rem+env(safe-area-inset-bottom))] lg:px-8 lg:pt-6 lg:pb-12">
+					<div className="mx-auto flex w-full max-w-[1120px] flex-col gap-6">
+						<BannerSlot />
+						<Outlet />
+					</div>
+				</main>
 			</div>
+			<TabBar />
 		</div>
 	);
 }

@@ -7,6 +7,12 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/*
+ * Design tokens (design-spec §2.1, §2.4). Colour values are the ones in `@commentvia/util/design-tokens`
+ * (`cssVariables(theme)`); `test/tokens.test.ts` checks this file declares every one of them.
+ * The shadcn variables are mapped onto these tokens. Note: the utility `bg-accent` (shadcn's hover surface) reads
+ * `--surface-hover`; the brand colour is `brand` (text), `brand-fill` and `brand-soft`.
+ */
 @theme inline {
 	--color-background: var(--background);
 	--color-foreground: var(--foreground);
@@ -20,8 +26,8 @@
 	--color-secondary-foreground: var(--secondary-foreground);
 	--color-muted: var(--muted);
 	--color-muted-foreground: var(--muted-foreground);
-	--color-accent: var(--accent);
-	--color-accent-foreground: var(--accent-foreground);
+	--color-accent: var(--surface-hover);
+	--color-accent-foreground: var(--ink);
 	--color-destructive: var(--destructive);
 	--color-border: var(--border);
 	--color-input: var(--input);
@@ -31,6 +37,23 @@
 	--color-chart-3: var(--chart-3);
 	--color-chart-4: var(--chart-4);
 	--color-chart-5: var(--chart-5);
+	--color-paper: var(--paper);
+	--color-raised: var(--raised);
+	--color-ink: var(--ink);
+	--color-ink-muted: var(--ink-muted);
+	--color-line: var(--line);
+	--color-brand: var(--accent);
+	--color-brand-fill: var(--accent-fill);
+	--color-brand-soft: var(--accent-soft);
+	--color-on-accent: var(--on-accent);
+	--color-ok: var(--ok);
+	--color-ok-ink: var(--ok-ink);
+	--color-ok-opened: var(--ok-opened);
+	--color-held: var(--held);
+	--color-held-ink: var(--held-ink);
+	--color-fail-ink: var(--fail-ink);
+	--color-queued: var(--queued);
+	--color-on-fill: var(--on-fill);
 	--radius-sm: calc(var(--radius) - 4px);
 	--radius-md: calc(var(--radius) - 2px);
 	--radius-lg: var(--radius);
@@ -52,73 +75,120 @@
 
 :root {
 	color-scheme: light;
-	--radius: 0.625rem;
-	--background: oklch(1 0 0);
-	--foreground: oklch(0.145 0 0);
-	--card: oklch(1 0 0);
-	--card-foreground: oklch(0.145 0 0);
-	--popover: oklch(1 0 0);
-	--popover-foreground: oklch(0.145 0 0);
-	--primary: oklch(0.518 0.253 323.949);
-	--primary-foreground: oklch(0.977 0.017 320.058);
-	--secondary: oklch(0.967 0.001 286.375);
-	--secondary-foreground: oklch(0.21 0.006 285.885);
-	--muted: oklch(0.97 0 0);
-	--muted-foreground: oklch(0.556 0 0);
-	--accent: oklch(0.97 0 0);
-	--accent-foreground: oklch(0.205 0 0);
-	--destructive: oklch(0.577 0.245 27.325);
-	--border: oklch(0.922 0 0);
-	--input: oklch(0.922 0 0);
-	--ring: oklch(0.708 0 0);
-	--chart-1: oklch(0.833 0.145 321.434);
-	--chart-2: oklch(0.667 0.295 322.15);
-	--chart-3: oklch(0.591 0.293 322.896);
-	--chart-4: oklch(0.518 0.253 323.949);
-	--chart-5: oklch(0.452 0.211 324.591);
-	--sidebar: oklch(0.985 0 0);
-	--sidebar-foreground: oklch(0.145 0 0);
-	--sidebar-primary: oklch(0.591 0.293 322.896);
-	--sidebar-primary-foreground: oklch(0.977 0.017 320.058);
-	--sidebar-accent: oklch(0.97 0 0);
-	--sidebar-accent-foreground: oklch(0.205 0 0);
-	--sidebar-border: oklch(0.922 0 0);
-	--sidebar-ring: oklch(0.708 0 0);
+	/* Spec tokens, light. */
+	--paper: #faf7f2;
+	--raised: #ffffff;
+	--ink: #141218;
+	--ink-muted: #6b6672;
+	--line: #e7e1d8;
+	--accent: #a800b7;
+	--accent-fill: #a800b7;
+	--on-accent: #ffffff;
+	--accent-soft: #f5ddf7;
+	--ok: #0f9b5f;
+	--ok-ink: #0b7a4b;
+	/* "Opened" fill: a darker green than sent (spec §5.2), derived, no new palette colour. */
+	--ok-opened: var(--ok-ink);
+	--held: #e8a317;
+	--held-ink: #8a5a00;
+	--fail-ink: #b42318;
+	--queued: #d9d3ca;
+	--on-fill: #141218;
+	--surface-hover: #f1ece4;
+	--card-shadow:
+		0 1px 0 rgb(20 18 24 / 0.04), 0 18px 40px -18px rgb(20 18 24 / 0.18);
+	--card-border: transparent;
+
+	/* Motion tokens (§2.4). */
+	--ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+	--ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+	--ease-pop: cubic-bezier(0.3, 1.4, 0.5, 1);
+	--d-fast: 160ms;
+	--d-base: 240ms;
+	--d-slow: 480ms;
+	--d-travel: 520ms;
+	--d-roll: 600ms;
+	--d-shimmer: 1.2s;
+
+	/* shadcn, mapped onto the tokens. */
+	--radius: 0.75rem;
+	--background: var(--paper);
+	--foreground: var(--ink);
+	--card: var(--raised);
+	--card-foreground: var(--ink);
+	--popover: var(--raised);
+	--popover-foreground: var(--ink);
+	--primary: #a800b7;
+	--primary-foreground: var(--on-accent);
+	--secondary: var(--surface-hover);
+	--secondary-foreground: var(--ink);
+	--muted: var(--surface-hover);
+	--muted-foreground: var(--ink-muted);
+	--destructive: var(--fail-ink);
+	--border: var(--line);
+	--input: var(--line);
+	--ring: var(--accent);
+	--chart-1: var(--ok);
+	--chart-2: var(--ok-ink);
+	--chart-3: var(--held);
+	--chart-4: var(--queued);
+	--chart-5: var(--fail-ink);
+	--sidebar: var(--raised);
+	--sidebar-foreground: var(--ink);
+	--sidebar-primary: var(--accent-fill);
+	--sidebar-primary-foreground: var(--on-accent);
+	--sidebar-accent: var(--accent-soft);
+	--sidebar-accent-foreground: var(--ink);
+	--sidebar-border: var(--line);
+	--sidebar-ring: var(--accent);
 }
 
+/* "Night studio". */
 .dark {
 	color-scheme: dark;
-	--background: oklch(0.145 0 0);
-	--foreground: oklch(0.985 0 0);
-	--card: oklch(0.205 0 0);
-	--card-foreground: oklch(0.985 0 0);
-	--popover: oklch(0.205 0 0);
-	--popover-foreground: oklch(0.985 0 0);
-	--primary: oklch(0.452 0.211 324.591);
-	--primary-foreground: oklch(0.977 0.017 320.058);
-	--secondary: oklch(0.274 0.006 286.033);
-	--secondary-foreground: oklch(0.985 0 0);
-	--muted: oklch(0.269 0 0);
-	--muted-foreground: oklch(0.708 0 0);
-	--accent: oklch(0.269 0 0);
-	--accent-foreground: oklch(0.985 0 0);
-	--destructive: oklch(0.704 0.191 22.216);
-	--border: oklch(1 0 0 / 10%);
-	--input: oklch(1 0 0 / 15%);
-	--ring: oklch(0.556 0 0);
-	--chart-1: oklch(0.833 0.145 321.434);
-	--chart-2: oklch(0.667 0.295 322.15);
-	--chart-3: oklch(0.591 0.293 322.896);
-	--chart-4: oklch(0.518 0.253 323.949);
-	--chart-5: oklch(0.452 0.211 324.591);
-	--sidebar: oklch(0.205 0 0);
-	--sidebar-foreground: oklch(0.985 0 0);
-	--sidebar-primary: oklch(0.667 0.295 322.15);
-	--sidebar-primary-foreground: oklch(0.977 0.017 320.058);
-	--sidebar-accent: oklch(0.269 0 0);
-	--sidebar-accent-foreground: oklch(0.985 0 0);
-	--sidebar-border: oklch(1 0 0 / 10%);
-	--sidebar-ring: oklch(0.556 0 0);
+	--paper: #0e0d12;
+	--raised: #1a1820;
+	--ink: #faf7f2;
+	--ink-muted: #a39faa;
+	--line: #2a2731;
+	--accent: #ea7bf4;
+	--accent-fill: #a800b7;
+	--on-accent: #ffffff;
+	--accent-soft: #4a1d52;
+	--ok: #3fd18c;
+	--ok-ink: #3fd18c;
+	/* Dark --ok and --ok-ink are the same green, so the opened fill is mixed toward the card. */
+	--ok-opened: color-mix(in oklab, var(--ok) 55%, var(--raised));
+	--held: #f2b544;
+	--held-ink: #f2b544;
+	--fail-ink: #ff8a80;
+	--queued: #3a3642;
+	--on-fill: #0e0d12;
+	--surface-hover: #24212b;
+	--card-shadow: none;
+	--card-border: var(--line);
+	--primary: #a800b7;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	:root {
+		--d-fast: 0.01ms;
+		--d-base: 0.01ms;
+		--d-slow: 0.01ms;
+		--d-travel: 0.01ms;
+		--d-roll: 0.01ms;
+	}
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		scroll-behavior: auto !important;
+	}
+	.cv-shimmer,
+	.cv-pulse {
+		animation: none !important;
+	}
 }
 
 @layer base {
@@ -134,13 +204,205 @@
 	body {
 		@apply antialiased bg-background text-foreground;
 		font-family:
-			Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
-			"Segoe UI", sans-serif;
+			"Inter Variable", Inter, ui-sans-serif, system-ui, -apple-system,
+			BlinkMacSystemFont, "Segoe UI", sans-serif;
+		font-weight: 420;
 		min-width: 320px;
+	}
+
+	/* Non-Latin locales: system fonts, no tight tracking (spec §2.2). */
+	html:is([lang="ar"], [lang="hi"], [lang="ja"], [lang="zh"]) body {
+		font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+		letter-spacing: 0;
+	}
+	html:is([lang="ar"], [lang="hi"], [lang="ja"], [lang="zh"]) body * {
+		letter-spacing: 0 !important;
 	}
 
 	button:not(:disabled),
 	[role="button"]:not(:disabled) {
 		cursor: pointer;
+	}
+
+	:focus-visible {
+		outline: 2px solid var(--accent);
+		outline-offset: 2px;
+	}
+}
+
+@layer components {
+	.cv-card {
+		background: var(--raised);
+		border: 1px solid var(--card-border);
+		border-radius: 20px;
+		box-shadow: var(--card-shadow);
+	}
+
+	.cv-num {
+		font-variant-numeric: tabular-nums;
+		unicode-bidi: isolate;
+	}
+
+	.cv-mark {
+		background: var(--accent-soft);
+		color: var(--ink);
+		border-radius: 4px;
+		padding: 0 2px;
+	}
+
+	.cv-skeleton {
+		background: var(--line);
+		border-radius: 10px;
+	}
+
+	.cv-shimmer {
+		background: linear-gradient(
+				90deg,
+				transparent 0%,
+				color-mix(in srgb, var(--raised) 55%, transparent) 50%,
+				transparent 100%
+			)
+			var(--line);
+		background-size: 200% 100%;
+		animation: cv-shimmer var(--d-shimmer) linear infinite;
+	}
+
+	.cv-pulse {
+		animation: cv-pulse 1.6s var(--ease-in-out) infinite;
+	}
+
+	.cv-scroll-x {
+		scrollbar-width: none;
+	}
+	.cv-scroll-x::-webkit-scrollbar {
+		display: none;
+	}
+
+	/* Digit roll (§5.2): a 0-9 strip per digit moved with translateY. */
+	.cv-digit {
+		display: inline-block;
+		height: 1em;
+		overflow: hidden;
+		line-height: 1;
+		vertical-align: top;
+	}
+	.cv-digit > span {
+		display: flex;
+		flex-direction: column;
+		transition: transform var(--d-roll) var(--ease-out);
+	}
+
+	/* Trail row entrance (§5.3). */
+	.cv-row-enter {
+		display: grid;
+		grid-template-rows: 1fr;
+		animation: cv-row-open var(--d-base) var(--ease-out) both;
+	}
+	.cv-row-enter > * {
+		min-height: 0;
+		overflow: hidden;
+	}
+	.cv-row-enter .cv-bubble {
+		animation: cv-fade var(--d-fast) var(--ease-out) both;
+	}
+	.cv-row-enter .cv-connector-line {
+		animation: cv-draw 320ms var(--ease-out) 120ms both;
+	}
+	.cv-row-enter .cv-dm-chip {
+		animation: cv-pop 200ms var(--ease-pop) 300ms both;
+	}
+	.cv-row-enter .cv-status-icon {
+		animation: cv-pop var(--d-base) var(--ease-pop) 360ms both;
+	}
+	.cv-connector-line {
+		stroke-dasharray: 1;
+		stroke-dashoffset: 0;
+	}
+	[dir="rtl"] .cv-connector {
+		scale: -1 1;
+	}
+
+	.cv-locked {
+		filter: blur(5px);
+		user-select: none;
+	}
+
+	.cv-tabbar {
+		padding-bottom: env(safe-area-inset-bottom);
+	}
+}
+
+@keyframes cv-shimmer {
+	from {
+		background-position: 100% 0;
+	}
+	to {
+		background-position: -100% 0;
+	}
+}
+
+@keyframes cv-pulse {
+	0%,
+	100% {
+		opacity: 1;
+		transform: scale(1);
+	}
+	50% {
+		opacity: 0.55;
+		transform: scale(1.25);
+	}
+}
+
+@keyframes cv-row-open {
+	from {
+		grid-template-rows: 0fr;
+		opacity: 0;
+	}
+	to {
+		grid-template-rows: 1fr;
+		opacity: 1;
+	}
+}
+
+@keyframes cv-fade {
+	from {
+		opacity: 0;
+	}
+	to {
+		opacity: 1;
+	}
+}
+
+@keyframes cv-draw {
+	from {
+		stroke-dashoffset: 1;
+	}
+	to {
+		stroke-dashoffset: 0;
+	}
+}
+
+@keyframes cv-pop {
+	from {
+		opacity: 0;
+		transform: scale(0.9);
+	}
+	to {
+		opacity: 1;
+		transform: scale(1);
+	}
+}
+
+/* Route crossfade (§4); progressive, a no-op where View Transitions are not supported. */
+::view-transition-old(root),
+::view-transition-new(root) {
+	animation-duration: var(--d-fast);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	::view-transition-group(*),
+	::view-transition-old(*),
+	::view-transition-new(*) {
+		animation: none !important;
 	}
 }

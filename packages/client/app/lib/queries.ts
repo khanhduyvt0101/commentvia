@@ -1,0 +1,162 @@
+/**
+ * TanStack Query hooks, one per API procedure the app reads (design-spec §5). Every number on screen comes from
+ * these; nothing is computed into existence. Live views (Home feed, Trail) poll every 10 s; TanStack pauses the
+ * interval while the tab is hidden (`refetchIntervalInBackground` is false by default).
+ */
+import type {
+	Rule,
+	RuleListPayload,
+	TallyPayload,
+	TrailListPayload,
+} from "@commentvia/api-client";
+import { orpc } from "@commentvia/api-client/orpc";
+import {
+	keepPreviousData,
+	useInfiniteQuery,
+	useMutation,
+	useQuery,
+	useQueryClient,
+} from "@tanstack/react-query";
+import { type TallyRange, utcOffsetMinutes } from "./format";
+
+export const LIVE_REFETCH_MS = 10_000;
+
+export type TrailFilter = {
+	status?: TrailListPayload["items"][number]["status"][];
+	ruleId?: string;
+	handle?: string;
+};
+
+export const queryKeys = {
+	account: ["account"] as const,
+	plan: ["plan"] as const,
+	connections: ["connections"] as const,
+	ruleList: ["rule", "list"] as const,
+	tally: (range: TallyRange) => ["tally", range] as const,
+	trailFeed: (limit: number) => ["trail", "feed", limit] as const,
+	trailList: (filter: TrailFilter) => ["trail", "list", filter] as const,
+	trailRow: (id: string) => ["trail", "row", id] as const,
+};
+
+export const useAccount = () =>
+	useQuery({
+		queryKey: queryKeys.account,
+		queryFn: () => orpc.account.get(),
+		staleTime: 30_000,
+	});
+
+export const usePlan = () =>
+	useQuery({ queryKey: queryKeys.plan, queryFn: () => orpc.plan.get() });
+
+export const useConnections = () =>
+	useQuery({
+		queryKey: queryKeys.connections,
+		queryFn: () => orpc.connections.list(),
+		staleTime: 30_000,
+	});
+
+export const useRuleList = () =>
+	useQuery({
+		queryKey: queryKeys.ruleList,
+		queryFn: () => orpc.rule.list({ utcOffsetMinutes: utcOffsetMinutes() }),
+	});
+
+export const useTally = (range: TallyRange, live = true) =>
+	useQuery<TallyPayload>({
+		queryKey: queryKeys.tally(range),
+		queryFn: () =>
+			orpc.tally.get({ range, utcOffsetMinutes: utcOffsetMinutes() }),
+		placeholderData: keepPreviousData,
+		refetchInterval: live ? LIVE_REFETCH_MS : false,
+	});
+
+/** Home's live feed: the latest rows, polled. */
+export const useTrailFeed = (limit = 20) =>
+	useQuery({
+		queryKey: queryKeys.trailFeed(limit),
+		queryFn: () => orpc.trail.list({ limit, includeNoMatch: false }),
+		refetchInterval: LIVE_REFETCH_MS,
+	});
+
+/** The Trail page: filtered, paged with a cursor, polled. */
+export const useTrailList = (filter: TrailFilter) =>
+	useInfiniteQuery({
+		queryKey: queryKeys.trailList(filter),
+		queryFn: ({ pageParam }) =>
+			orpc.trail.list({
+				...filter,
+				status: filter.status?.length ? filter.status : undefined,
+				handle: filter.handle || undefined,
+				cursor: pageParam,
+				limit: 30,
+				includeNoMatch: false,
+			}),
+		initialPageParam: undefined as string | undefined,
+		getNextPageParam: (last) => last.nextCursor ?? undefined,
+		placeholderData: keepPreviousData,
+		refetchInterval: LIVE_REFETCH_MS,
+	});
+
+export const useTrailRow = (id: string | null) =>
+	useQuery({
+		queryKey: queryKeys.trailRow(id ?? ""),
+		queryFn: () => orpc.trail.get({ id: id as string }),
+		enabled: Boolean(id),
+	});
+
+/** Live toggle with an optimistic flip; the caller handles `rule_limit` (inline upgrade card). */
+export const useSetRuleLive = () => {
+	const queryClient = useQueryClient();
+	return useMutation({
+		mutationFn: (input: { id: string; live: boolean }) =>
+			orpc.rule.setLive(input),
+		onMutate: async ({ id, live }) => {
+			await queryClient.cancelQueries({ queryKey: queryKeys.ruleList });
+			const previous = queryClient.getQueryData<RuleListPayload>(
+				queryKeys.ruleList,
+			);
+			if (previous) {
+				queryClient.setQueryData<RuleListPayload>(queryKeys.ruleList, {
+					...previous,
+					rules: previous.rules.map((rule) =>
+						rule.id === id ? { ...rule, live } : rule,
+					),
+					liveCount: previous.liveCount + (live ? 1 : -1),
+				});
+			}
+			return { previous };
+		},
+		onError: (_error, _input, context) => {
+			if (context?.previous) {
+				queryClient.setQueryData(queryKeys.ruleList, context.previous);
+			}
+		},
+		onSuccess: (rule: Rule) => {
+			queryClient.setQueryData<RuleListPayload>(queryKeys.ruleList, (old) =>
+				old
+					? {
+							...old,
+							rules: old.rules.map((item) =>
+								item.id === rule.id ? rule : item,
+							),
+						}
+					: old,
+			);
+		},
+		onSettled: () => {
+			void queryClient.invalidateQueries({ queryKey: queryKeys.ruleList });
+			void queryClient.invalidateQueries({ queryKey: ["tally"] });
+		},
+	});
+};
+
+export const useExportTrailCsv = () =>
+	useMutation({
+		mutationFn: (filter: TrailFilter) =>
+			orpc.trail.exportCsv({
+				status: filter.status?.length ? filter.status : undefined,
+				ruleId: filter.ruleId,
+				handle: filter.handle || undefined,
+				includeNoMatch: false,
+			}),
+	});

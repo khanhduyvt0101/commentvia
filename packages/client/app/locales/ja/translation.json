@@ -1,12 +1,6 @@
 {
 	"account": {
-		"settings": "設定",
-		"signIn": "サインイン",
 		"signOut": "サインアウト"
-	},
-	"analytics": {
-		"body": "実際の Meta とクリックイベントが接続されると、より深いアトリビューションに使えます。",
-		"title": "分析"
 	},
 	"auth": {
 		"body": "サインインしてキーワードルール、商品リンク、クリックにつながるコメントを管理します。",
@@ -44,98 +38,244 @@
 		"SIGN_UP_ACTION": "アカウント作成",
 		"SIGN_UP_DESCRIPTION": "情報を入力してアカウントを作成"
 	},
+	"banner": {
+		"disconnected": "@{{handle}} を再連携してください。それまでは新しいコメントに返信できません。",
+		"held": "{{n}}件のコメントがプランのアップグレード待ちです。Instagram で返信できるのは7日以内です。",
+		"keepPro": "Pro を継続",
+		"reconnect": "Instagram を再連携",
+		"seePlans": "プランを見る",
+		"sendThem": "今すぐ送信",
+		"trialEnding": "Pro の無料体験はあと{{days}}日で終了します。",
+		"usage": "今月の無料 DM は{{limit}}件中{{used}}件を使用しました。"
+	},
 	"common": {
 		"appName": "CommentVia",
-		"language": "言語"
+		"language": "言語",
+		"loadError": "読み込めませんでした。",
+		"tryAgain": "もう一度試す"
 	},
-	"dashboard": {
-		"activity": {
-			"clicks": "クリック",
-			"comments": "コメント",
-			"description": "日別コメント数、DM送信、クリック推移。",
-			"dms": "DM",
-			"title": "コメントからDMへの流れ"
-		},
-		"badge": "30日表示",
-		"dataNote": "データは型付き oRPC dashboard procedure から提供されます。",
-		"description": "Instagram コメントからキーワードルール、DM配信、クリック意図を追跡します。",
-		"metricChangeSuffix": "前期間比",
-		"metrics": {
-			"activeRules": "有効ルール",
-			"avgClickRate": "平均クリック率",
-			"dmsSent": "送信DM",
-			"linkClicks": "リンククリック"
-		},
-		"queue": {
-			"comment": "コメント",
-			"description": "公開返信とプライベートDMの状態。",
-			"title": "最近の返信"
+	"editor": {
+		"placeholder": "次のアップデートで、ルール編集機能がすべて使えるようになります。"
+	},
+	"empty": {
+		"home": {
+			"body": "投稿、キーワード、送信するリンクを選んでください。",
+			"title": "ルールはまだありません。最初のルールは約1分で作れます。"
 		},
 		"rules": {
-			"clickRate": "クリック率",
-			"description": "送信DMとクリック率で見た上位オートメーション。",
-			"keyword": "キーワード",
-			"rule": "ルール",
-			"sent": "送信",
-			"status": "状態",
-			"title": "上位ルール"
+			"body": "投稿、キーワード、送信するリンクを選んでください。",
+			"title": "ルールはまだありません。最初のルールは約1分で作れます。"
 		},
-		"title": "返信オートメーション管理センター"
+		"trail": {
+			"body": "条件に一致したコメントと処理結果がここに表示されます。",
+			"title": "コメントが届くとログに記録されます。"
+		}
 	},
-	"days": {
-		"Fri": "金",
-		"Mon": "月",
-		"Sat": "土",
-		"Sun": "日",
-		"Thu": "木",
-		"Tue": "火",
-		"Wed": "水"
+	"home": {
+		"feed": {
+			"all": "ログを開く",
+			"title": "リアルタイムログ"
+		},
+		"rules": {
+			"all": "すべてのルール",
+			"paused": "一時停止中",
+			"title": "あなたのルール",
+			"week": "件の一致（7日間）"
+		},
+		"tally": {
+			"delta": {
+				"30d": "前の30日間と比べて{{delta}}",
+				"7d": "前の7日間と比べて{{delta}}",
+				"today": "昨日と比べて{{delta}}"
+			},
+			"matched": "件の一致",
+			"range": {
+				"30d": "30日間",
+				"7d": "7日間",
+				"today": "今日"
+			},
+			"rangeLabel": "期間",
+			"title": "条件に一致したコメント",
+			"zero": {
+				"30d": "過去30日間に条件に一致したコメントはありません。",
+				"7d": "過去7日間に条件に一致したコメントはありません。",
+				"today": "今日はまだ条件に一致したコメントがありません。"
+			}
+		},
+		"title": "ホーム",
+		"usage": {
+			"aria": "今月使った無料 DM の件数",
+			"free": "無料プラン",
+			"label": "今月の DM は{{limit}}件中{{used}}件"
+		}
 	},
-	"footer": "CommentVia アプリは React Router SPA mode、oRPC、Better Auth、Postgres を使用しています。",
-	"layout": {
-		"headerSubtitle": "Instagram 自動化ダッシュボード",
-		"liveWorkspace": "ライブワークスペース",
-		"metaBody": "Instagram を接続し、コメントをマップし、返信履歴を見やすく保ちます。",
-		"metaTitle": "Meta-ready 設定",
-		"mobileDescription": "comment-to-DM 自動化を管理します。",
-		"newRule": "新規ルール",
-		"openNavigation": "ナビゲーションを開く"
+	"onboarding": {
+		"connect": "Instagram を連携",
+		"rule": "最初のルールを作る",
+		"skip": "今はスキップ",
+		"title": "最初のリンクを送ってみましょう。"
 	},
-	"nav": {
-		"analytics": "分析",
-		"connections": "接続",
-		"dashboard": "ダッシュボード",
-		"rules": "ルール"
+	"plan": {
+		"checkoutSoon": "決済機能の追加後、アプリからプランを変更できます。今はカード不要です。",
+		"month": "月",
+		"onFree": "無料プランを利用中です。",
+		"seatsLeft": "リリース記念価格 · 残り{{n}}枠",
+		"title": "プラン",
+		"year": "年"
 	},
-	"replies": {
-		"genericInbox": "Sent it to your inbox.",
-		"outfitLink": "Check your inbox. I sent the outfit link.",
-		"paintDetails": "Check DM. I shared the paint details."
+	"reason": {
+		"already_replied": "返信済み",
+		"connection_expired": "連携の有効期限が切れました。再連携してください",
+		"duplicate_commenter": "同じ人に送信済み",
+		"follow_check_unknown": "フォロー状況を確認できなかったため、そのまま送信しました",
+		"instagram_error": "Instagram のエラー",
+		"no_match": "一致するキーワードなし",
+		"other": "その他の理由",
+		"own_comment": "自分のコメント",
+		"rate_limited_retrying": "Instagram の送信制限に達しました。再試行中",
+		"rule_paused": "ルールは一時停止中でした"
 	},
-	"ruleNames": {
-		"Hair tools carousel": "ヘアツールのカルーセル",
-		"Outfit link on launch Reel": "ローンチ Reel の outfit リンク",
-		"Studio wall color post": "スタジオ壁色投稿"
+	"rulesList": {
+		"keywords": "キーワード",
+		"live": "有効",
+		"liveCount": "{{limit}}件中{{live}}件が有効",
+		"liveCountUnlimited": "{{live}}件が有効",
+		"nextPost": "次の投稿",
+		"off": "オフ",
+		"opened": "開封済み",
+		"sent": "送信済み",
+		"title": "ルール",
+		"today": "今日",
+		"toggle": "{{name}} のオン・オフを切り替える",
+		"toggleFailed": "ルールを変更できませんでした。もう一度お試しください。"
 	},
-	"rules": {
-		"description": "現在設定されているキーワード、DMリンク、公開返信。",
-		"keyword": "キーワード",
-		"name": "名前",
-		"publicReply": "公開返信",
-		"status": "状態",
-		"title": "自動化ルール"
-	},
-	"status": {
-		"active": "有効",
-		"delivered": "配信済み",
+	"segment": {
 		"failed": "失敗",
-		"needs review": "確認が必要",
-		"paused": "停止中",
-		"review": "レビュー"
+		"held": "保留中",
+		"opened": "開封済み",
+		"other": "スキップまたは期限切れ",
+		"queued": "送信待ち",
+		"sent": "送信済み"
+	},
+	"shell": {
+		"accountMenu": "アカウントメニュー",
+		"connections": "Instagram 連携",
+		"health": {
+			"broken": "再連携が必要",
+			"none": "未連携",
+			"ok": "連携済み · @{{handle}}"
+		},
+		"nav": "メインメニュー",
+		"newRule": "新しいルール",
+		"plan": {
+			"free": "無料",
+			"pro": "Pro",
+			"trial": "Pro 無料体験 · 残り{{days}}日"
+		},
+		"tab": {
+			"account": "アカウント",
+			"home": "ホーム",
+			"rules": "ルール",
+			"trail": "ログ"
+		}
+	},
+	"statusLabel": {
+		"expired": "期限切れ",
+		"failed": "失敗",
+		"held": "保留中",
+		"opened": "開封済み",
+		"queued": "送信待ち",
+		"review": "要確認",
+		"sent": "送信済み",
+		"skipped": "スキップ",
+		"unknown": "不明"
+	},
+	"theme": {
+		"dark": "ダーク",
+		"light": "ライト",
+		"system": "端末の設定に合わせる",
+		"title": "テーマ"
 	},
 	"time": {
-		"13m ago": "13分前",
-		"2m ago": "2分前",
-		"8m ago": "8分前"
+		"days": "{{n}}日",
+		"hours": "{{n}}時間",
+		"justNow": "たった今",
+		"minutes": "{{n}}分"
+	},
+	"trail": {
+		"detail": {
+			"expired": "7日を過ぎたため、Instagram では返信できません",
+			"held": "アップグレード待ち · 残り{{days}}日",
+			"queued": "送信待ち",
+			"queuedMinutes": "送信待ち · 約{{minutes}}分",
+			"queuedSoon": "送信待ち · 1分未満"
+		},
+		"export": "CSV をエクスポート",
+		"filters": {
+			"all": "すべて",
+			"allRules": "すべてのルール",
+			"rule": "ルール",
+			"search": "ユーザー名で検索",
+			"searchPlaceholder": "@ユーザー名を検索",
+			"status": "ステータス"
+		},
+		"funnel": {
+			"matched": "条件に一致したコメント",
+			"opened": "開封済み",
+			"perRule": "ルール別",
+			"perRuleNote": "各ルールを作成してからの累計です。",
+			"sent": "送信した DM",
+			"taps": "リンクのタップ数",
+			"title": "コメントからリンクのタップまで"
+		},
+		"loading": "読み込み中…",
+		"locked": "{{days}}日より前 · Pro なら90日分を保存",
+		"lockedShort": "Pro なら90日分の履歴を保存できます。",
+		"more": "もっと見る",
+		"newComments": "新しいコメント：{{n}}件",
+		"noResults": "この絞り込み条件に一致する結果はありません。",
+		"noRule": "ルールなし",
+		"sheet": {
+			"description": "このコメントの処理結果",
+			"dm": "DM 送信済み",
+			"kind": {
+				"accent": "アクセント記号を無視",
+				"exact": "完全一致",
+				"typo": "軽微な入力ミス"
+			},
+			"notYet": "まだ",
+			"step": {
+				"commented": "コメントあり",
+				"matched": "キーワード一致",
+				"opened": "開封済み",
+				"queued": "送信待ち",
+				"received": "受信済み",
+				"sent": "DM 送信済み"
+			},
+			"title": "コメント"
+		},
+		"subtitle": "条件に一致したコメントと処理結果 · 過去{{days}}日間",
+		"title": "配信ログ",
+		"view": {
+			"funnel": "ファネル",
+			"label": "表示",
+			"list": "一覧"
+		}
+	},
+	"upgrade": {
+		"export": {
+			"body": "コメントした人の一覧を、ステータスとリンクをタップした時刻付きでダウンロードできます。",
+			"title": "CSV エクスポートは Pro の機能です"
+		},
+		"funnel": {
+			"body": "ルールごとに DM やリンクのタップ数を確認できます。",
+			"title": "ルール別ファネルは Pro の機能です"
+		},
+		"notNow": "今はしない",
+		"ruleLimit": {
+			"body": "別のルールを一時停止するか、Pro に切り替えてルール数の上限をなくしましょう。",
+			"title": "無料プランで同時に有効にできるルールは{{limit}}件です"
+		},
+		"seePro": "Pro を見る"
 	}
 }

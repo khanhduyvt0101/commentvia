@@ -1,12 +1,6 @@
 {
 	"account": {
-		"settings": "Cài đặt",
-		"signIn": "Đăng nhập",
 		"signOut": "Đăng xuất"
-	},
-	"analytics": {
-		"body": "Tuyến analytics đã sẵn sàng cho phân bổ chuyên sâu hơn khi các sự kiện Meta thực và sự kiện nhấp được kết nối.",
-		"title": "Phân tích"
 	},
 	"auth": {
 		"body": "Đăng nhập để quản lý quy tắc từ khóa, kết nối liên kết sản phẩm và xem bình luận nào chuyển thành lượt nhấp.",
@@ -44,98 +38,244 @@
 		"SIGN_UP_ACTION": "Tạo tài khoản",
 		"SIGN_UP_DESCRIPTION": "Nhập thông tin của bạn để tạo tài khoản"
 	},
+	"banner": {
+		"disconnected": "@{{handle}} cần kết nối lại. Bình luận mới chưa thể được trả lời.",
+		"held": "{{n}} bình luận đang chờ nâng cấp. Instagram cho phép trả lời trong 7 ngày.",
+		"keepPro": "Giữ Pro",
+		"reconnect": "Kết nối lại Instagram",
+		"seePlans": "Xem gói",
+		"sendThem": "Gửi ngay",
+		"trialEnding": "Bản dùng thử Pro kết thúc sau {{days}} ngày.",
+		"usage": "Đã dùng {{used}} / {{limit}} DM miễn phí tháng này."
+	},
 	"common": {
 		"appName": "CommentVia",
-		"language": "Ngôn ngữ"
+		"language": "Ngôn ngữ",
+		"loadError": "Không tải được.",
+		"tryAgain": "Thử lại"
 	},
-	"dashboard": {
-		"activity": {
-			"clicks": "Lượt nhấp",
-			"comments": "Bình luận",
-			"description": "Lượng bình luận hằng ngày, lượt gửi DM và lượt nhấp tiếp theo.",
-			"dms": "DM",
-			"title": "Luồng từ bình luận đến DM"
-		},
-		"badge": "Chế độ xem 30 ngày",
-		"dataNote": "Dữ liệu được cung cấp thông qua procedure dashboard oRPC có kiểu.",
-		"description": "Theo dõi quy tắc từ khóa, việc gửi DM và ý định nhấp từ các bình luận Instagram của bạn.",
-		"metricChangeSuffix": "so với kỳ trước",
-		"metrics": {
-			"activeRules": "Quy tắc đang hoạt động",
-			"avgClickRate": "Tỷ lệ nhấp trung bình",
-			"dmsSent": "DM đã gửi",
-			"linkClicks": "Lượt nhấp liên kết"
-		},
-		"queue": {
-			"comment": "Bình luận",
-			"description": "Trả lời công khai kèm trạng thái DM riêng tư.",
-			"title": "Phản hồi gần đây"
+	"editor": {
+		"placeholder": "Trình sửa quy tắc đầy đủ có trong bản cập nhật tới."
+	},
+	"empty": {
+		"home": {
+			"body": "Chọn bài đăng, từ khóa và link cần gửi.",
+			"title": "Chưa có quy tắc nào. Quy tắc đầu tiên chỉ mất khoảng một phút."
 		},
 		"rules": {
-			"clickRate": "Tỷ lệ nhấp",
-			"description": "Các tự động hóa hiệu quả nhất theo số DM đã gửi thành công và tỷ lệ nhấp.",
-			"keyword": "Từ khóa",
-			"rule": "Quy tắc",
-			"sent": "Đã gửi",
-			"status": "Trạng thái",
-			"title": "Quy tắc hàng đầu"
+			"body": "Chọn bài đăng, từ khóa và link cần gửi.",
+			"title": "Chưa có quy tắc nào. Quy tắc đầu tiên chỉ mất khoảng một phút."
 		},
-		"title": "Trung tâm điều khiển tự động hóa phản hồi"
+		"trail": {
+			"body": "Mọi bình luận khớp sẽ hiện ở đây cùng với điều đã xảy ra.",
+			"title": "Nhật ký sẽ đầy dần khi mọi người bình luận."
+		}
 	},
-	"days": {
-		"Fri": "Th 6",
-		"Mon": "Th 2",
-		"Sat": "Th 7",
-		"Sun": "CN",
-		"Thu": "Th 5",
-		"Tue": "Th 3",
-		"Wed": "Th 4"
+	"home": {
+		"feed": {
+			"all": "Mở nhật ký",
+			"title": "Nhật ký trực tiếp"
+		},
+		"rules": {
+			"all": "Tất cả quy tắc",
+			"paused": "tạm dừng",
+			"title": "Quy tắc của bạn",
+			"week": "khớp trong 7 ngày"
+		},
+		"tally": {
+			"delta": {
+				"30d": "{{delta}} so với 30 ngày trước đó",
+				"7d": "{{delta}} so với 7 ngày trước đó",
+				"today": "{{delta}} so với hôm qua"
+			},
+			"matched": "bình luận khớp",
+			"range": {
+				"30d": "30 ngày",
+				"7d": "7 ngày",
+				"today": "Hôm nay"
+			},
+			"rangeLabel": "Khoảng thời gian",
+			"title": "Bình luận khớp",
+			"zero": {
+				"30d": "Chưa có bình luận nào khớp trong 30 ngày qua.",
+				"7d": "Chưa có bình luận nào khớp trong 7 ngày qua.",
+				"today": "Hôm nay chưa có bình luận nào khớp."
+			}
+		},
+		"title": "Trang chủ",
+		"usage": {
+			"aria": "DM miễn phí đã dùng tháng này",
+			"free": "Gói miễn phí",
+			"label": "{{used}} / {{limit}} DM tháng này"
+		}
 	},
-	"footer": "Ứng dụng CommentVia sử dụng chế độ React Router SPA, oRPC, Better Auth và Postgres.",
-	"layout": {
-		"headerSubtitle": "Bảng điều khiển tự động hóa Instagram",
-		"liveWorkspace": "Không gian làm việc trực tiếp",
-		"metaBody": "Kết nối Instagram, ánh xạ bình luận và luôn hiển thị chuỗi phản hồi.",
-		"metaTitle": "Thiết lập sẵn sàng cho Meta",
-		"mobileDescription": "Quản lý các tự động hóa từ bình luận đến DM.",
+	"onboarding": {
+		"connect": "Kết nối Instagram",
+		"rule": "Tạo quy tắc đầu tiên",
+		"skip": "Để sau",
+		"title": "Gửi link đầu tiên của bạn nào."
+	},
+	"plan": {
+		"checkoutSoon": "Nâng cấp ngay trong ứng dụng sẽ có cùng tính năng thanh toán. Hôm nay chưa cần thẻ.",
+		"month": "tháng",
+		"onFree": "Bạn đang dùng gói miễn phí.",
+		"seatsLeft": "Giá sáng lập · còn {{n}} suất",
+		"title": "Gói",
+		"year": "năm"
+	},
+	"reason": {
+		"already_replied": "Đã được trả lời",
+		"connection_expired": "Kết nối hết hạn: hãy kết nối lại",
+		"duplicate_commenter": "Cùng người, đã gửi rồi",
+		"follow_check_unknown": "Không kiểm tra được theo dõi: vẫn gửi",
+		"instagram_error": "Lỗi Instagram",
+		"no_match": "Không khớp từ khóa",
+		"other": "Lý do khác",
+		"own_comment": "Bình luận của bạn",
+		"rate_limited_retrying": "Instagram yêu cầu gửi chậm lại: đang thử lại",
+		"rule_paused": "Quy tắc đang tạm dừng"
+	},
+	"rulesList": {
+		"keywords": "Từ khóa",
+		"live": "Đang chạy",
+		"liveCount": "{{live}} / {{limit}} đang chạy",
+		"liveCountUnlimited": "{{live}} đang chạy",
+		"nextPost": "Bài tiếp theo",
+		"off": "Tắt",
+		"opened": "đã mở",
+		"sent": "đã gửi",
+		"title": "Quy tắc",
+		"today": "Hôm nay",
+		"toggle": "Bật hoặc tắt {{name}}",
+		"toggleFailed": "Không đổi được quy tắc này. Thử lại."
+	},
+	"segment": {
+		"failed": "Lỗi",
+		"held": "Đang giữ",
+		"opened": "Đã mở",
+		"other": "Bỏ qua hoặc hết hạn",
+		"queued": "Đang chờ",
+		"sent": "Đã gửi"
+	},
+	"shell": {
+		"accountMenu": "Menu tài khoản",
+		"connections": "Kết nối Instagram",
+		"health": {
+			"broken": "Cần kết nối lại",
+			"none": "Chưa kết nối",
+			"ok": "Đã kết nối · @{{handle}}"
+		},
+		"nav": "Chính",
 		"newRule": "Quy tắc mới",
-		"openNavigation": "Mở điều hướng"
+		"plan": {
+			"free": "Miễn phí",
+			"pro": "Pro",
+			"trial": "Dùng thử Pro · {{days}} ngày"
+		},
+		"tab": {
+			"account": "Tài khoản",
+			"home": "Trang chủ",
+			"rules": "Quy tắc",
+			"trail": "Nhật ký"
+		}
 	},
-	"nav": {
-		"analytics": "Phân tích",
-		"connections": "Kết nối",
-		"dashboard": "Bảng điều khiển",
-		"rules": "Quy tắc"
+	"statusLabel": {
+		"expired": "Hết hạn",
+		"failed": "Lỗi",
+		"held": "Đang giữ",
+		"opened": "Đã mở",
+		"queued": "Đang chờ",
+		"review": "Cần xem lại",
+		"sent": "Đã gửi",
+		"skipped": "Bỏ qua",
+		"unknown": "Không rõ"
 	},
-	"replies": {
-		"genericInbox": "Sent it to your inbox.",
-		"outfitLink": "Check your inbox. I sent the outfit link.",
-		"paintDetails": "Check DM. I shared the paint details."
-	},
-	"ruleNames": {
-		"Hair tools carousel": "Carousel dụng cụ làm tóc",
-		"Outfit link on launch Reel": "Liên kết trang phục trên Reel ra mắt",
-		"Studio wall color post": "Bài đăng màu tường studio"
-	},
-	"rules": {
-		"description": "Từ khóa, liên kết DM và phản hồi công khai hiện đã được cấu hình.",
-		"keyword": "Từ khóa",
-		"name": "Tên",
-		"publicReply": "Trả lời công khai",
-		"status": "Trạng thái",
-		"title": "Quy tắc tự động hóa"
-	},
-	"status": {
-		"active": "đang hoạt động",
-		"delivered": "đã gửi",
-		"failed": "thất bại",
-		"needs review": "cần xem xét",
-		"paused": "đã tạm dừng",
-		"review": "xem xét"
+	"theme": {
+		"dark": "Tối",
+		"light": "Sáng",
+		"system": "Theo hệ thống",
+		"title": "Giao diện"
 	},
 	"time": {
-		"13m ago": "13 phút trước",
-		"2m ago": "2 phút trước",
-		"8m ago": "8 phút trước"
+		"days": "{{n}} ngày",
+		"hours": "{{n}} giờ",
+		"justNow": "vừa xong",
+		"minutes": "{{n}} phút"
+	},
+	"trail": {
+		"detail": {
+			"expired": "Quá 7 ngày: Instagram không cho trả lời nữa",
+			"held": "Chờ nâng cấp · còn {{days}} ngày",
+			"queued": "Đang chờ",
+			"queuedMinutes": "Đang chờ · khoảng {{minutes}} phút",
+			"queuedSoon": "Đang chờ · dưới một phút"
+		},
+		"export": "Xuất CSV",
+		"filters": {
+			"all": "Tất cả",
+			"allRules": "Tất cả quy tắc",
+			"rule": "Quy tắc",
+			"search": "Tìm theo tên",
+			"searchPlaceholder": "Tìm @tên",
+			"status": "Trạng thái"
+		},
+		"funnel": {
+			"matched": "Bình luận khớp",
+			"opened": "Đã mở",
+			"perRule": "Theo quy tắc",
+			"perRuleNote": "Toàn thời gian, từ khi tạo quy tắc.",
+			"sent": "DM đã gửi",
+			"taps": "Lượt nhấn link",
+			"title": "Từ bình luận đến lượt nhấn"
+		},
+		"loading": "Đang tải…",
+		"locked": "Cũ hơn {{days}} ngày · Pro lưu 90 ngày",
+		"lockedShort": "Pro lưu lịch sử 90 ngày.",
+		"more": "Xem thêm",
+		"newComments": "Bình luận mới: {{n}}",
+		"noResults": "Không có kết quả với bộ lọc này.",
+		"noRule": "Không có quy tắc",
+		"sheet": {
+			"description": "Điều đã xảy ra với bình luận này",
+			"dm": "DM đã gửi",
+			"kind": {
+				"accent": "Bỏ qua dấu",
+				"exact": "Chính xác",
+				"typo": "Lỗi gõ nhỏ"
+			},
+			"notYet": "chưa",
+			"step": {
+				"commented": "Đã bình luận",
+				"matched": "Khớp từ khóa",
+				"opened": "Đã mở",
+				"queued": "Đang chờ",
+				"received": "Đã nhận",
+				"sent": "Đã gửi DM"
+			},
+			"title": "Bình luận"
+		},
+		"subtitle": "Mọi bình luận khớp và điều đã xảy ra · {{days}} ngày gần nhất",
+		"title": "Nhật ký gửi",
+		"view": {
+			"funnel": "Phễu",
+			"label": "Chế độ xem",
+			"list": "Danh sách"
+		}
+	},
+	"upgrade": {
+		"export": {
+			"body": "Tải về mọi người bình luận kèm trạng thái và thời điểm nhấn.",
+			"title": "Xuất CSV có trong Pro"
+		},
+		"funnel": {
+			"body": "Xem DM và lượt nhấn link của từng quy tắc.",
+			"title": "Phễu theo quy tắc có trong Pro"
+		},
+		"notNow": "Để sau",
+		"ruleLimit": {
+			"body": "Tạm dừng một quy tắc khác, hoặc dùng Pro để không giới hạn.",
+			"title": "Gói miễn phí chạy tối đa {{limit}} quy tắc cùng lúc"
+		},
+		"seePro": "Xem Pro"
 	}
 }

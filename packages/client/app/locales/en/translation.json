@@ -1,12 +1,6 @@
 {
 	"account": {
-		"settings": "Settings",
-		"signIn": "Sign in",
 		"signOut": "Sign out"
-	},
-	"analytics": {
-		"body": "The analytics route is ready for deeper attribution once real Meta and click events are connected.",
-		"title": "Analytics"
 	},
 	"auth": {
 		"body": "Sign in to manage keyword rules, connect product links, and see which comments turn into clicks.",
@@ -44,98 +38,244 @@
 		"SIGN_UP_ACTION": "Create an account",
 		"SIGN_UP_DESCRIPTION": "Enter your information to create an account"
 	},
+	"banner": {
+		"disconnected": "@{{handle}} needs reconnecting. New comments can't be answered until then.",
+		"held": "{{n}} comments are waiting for an upgrade. Instagram allows a reply for 7 days.",
+		"keepPro": "Keep Pro",
+		"reconnect": "Reconnect Instagram",
+		"seePlans": "See plans",
+		"sendThem": "Send them",
+		"trialEnding": "Your Pro trial ends in {{days}} d.",
+		"usage": "{{used}} of {{limit}} free DMs used this month."
+	},
 	"common": {
 		"appName": "CommentVia",
-		"language": "Language"
+		"language": "Language",
+		"loadError": "Couldn't load this.",
+		"tryAgain": "Try again"
 	},
-	"dashboard": {
-		"activity": {
-			"clicks": "Clicks",
-			"comments": "Comments",
-			"description": "Daily comment volume, DM sends, and click follow-through.",
-			"dms": "DMs",
-			"title": "Comment to DM flow"
-		},
-		"badge": "30 day view",
-		"dataNote": "Data is served through the typed oRPC dashboard procedure.",
-		"description": "Track keyword rules, DM delivery, and click intent from your Instagram comments.",
-		"metricChangeSuffix": "vs previous period",
-		"metrics": {
-			"activeRules": "Active rules",
-			"avgClickRate": "Avg click rate",
-			"dmsSent": "DMs sent",
-			"linkClicks": "Link clicks"
-		},
-		"queue": {
-			"comment": "Comment",
-			"description": "Public reply plus private DM status.",
-			"title": "Recent replies"
+	"editor": {
+		"placeholder": "The full rule editor arrives in the next update."
+	},
+	"empty": {
+		"home": {
+			"body": "Pick a post, a keyword and the link to send.",
+			"title": "No rules yet. Your first one takes about a minute."
 		},
 		"rules": {
-			"clickRate": "Click rate",
-			"description": "Best performing automations by delivered DMs and click rate.",
-			"keyword": "Keyword",
-			"rule": "Rule",
-			"sent": "Sent",
-			"status": "Status",
-			"title": "Top rules"
+			"body": "Pick a post, a keyword and the link to send.",
+			"title": "No rules yet. Your first one takes about a minute."
 		},
-		"title": "Reply automation command center"
+		"trail": {
+			"body": "Every matched comment shows up here with what happened to it.",
+			"title": "Your Trail fills up as people comment."
+		}
 	},
-	"days": {
-		"Fri": "Fri",
-		"Mon": "Mon",
-		"Sat": "Sat",
-		"Sun": "Sun",
-		"Thu": "Thu",
-		"Tue": "Tue",
-		"Wed": "Wed"
+	"home": {
+		"feed": {
+			"all": "Open Trail",
+			"title": "Live Trail"
+		},
+		"rules": {
+			"all": "All rules",
+			"paused": "paused",
+			"title": "Your rules",
+			"week": "matched in 7 days"
+		},
+		"tally": {
+			"delta": {
+				"30d": "{{delta}} vs the 30 days before",
+				"7d": "{{delta}} vs the 7 days before",
+				"today": "{{delta}} vs yesterday"
+			},
+			"matched": "comments matched",
+			"range": {
+				"30d": "30 days",
+				"7d": "7 days",
+				"today": "Today"
+			},
+			"rangeLabel": "Period",
+			"title": "Comments matched",
+			"zero": {
+				"30d": "No comments matched in the last 30 days.",
+				"7d": "No comments matched in the last 7 days.",
+				"today": "No comments matched today yet."
+			}
+		},
+		"title": "Home",
+		"usage": {
+			"aria": "Free DMs used this month",
+			"free": "Free plan",
+			"label": "{{used}} of {{limit}} DMs this month"
+		}
 	},
-	"footer": "CommentVia app uses React Router SPA mode, oRPC, Better Auth, and Postgres.",
-	"layout": {
-		"headerSubtitle": "Instagram automation dashboard",
-		"liveWorkspace": "Live workspace",
-		"metaBody": "Connect Instagram, map comments, and keep the reply trail visible.",
-		"metaTitle": "Meta-ready setup",
-		"mobileDescription": "Manage comment-to-DM automations.",
+	"onboarding": {
+		"connect": "Connect Instagram",
+		"rule": "Create your first rule",
+		"skip": "Skip for now",
+		"title": "Let's get your first link out."
+	},
+	"plan": {
+		"checkoutSoon": "Upgrading from the app arrives with billing. No card needed today.",
+		"month": "month",
+		"onFree": "You're on the free plan.",
+		"seatsLeft": "Founding price · {{n}} seats left",
+		"title": "Plan",
+		"year": "year"
+	},
+	"reason": {
+		"already_replied": "Already got a reply",
+		"connection_expired": "Connection expired: reconnect",
+		"duplicate_commenter": "Same person, already sent",
+		"follow_check_unknown": "Follow check unavailable: sent anyway",
+		"instagram_error": "Instagram error",
+		"no_match": "No keyword matched",
+		"other": "Other reason",
+		"own_comment": "Your own comment",
+		"rate_limited_retrying": "Instagram asked us to slow down: retrying",
+		"rule_paused": "Rule was paused"
+	},
+	"rulesList": {
+		"keywords": "Keywords",
+		"live": "Live",
+		"liveCount": "{{live}} of {{limit}} live",
+		"liveCountUnlimited": "{{live}} live",
+		"nextPost": "Next post",
+		"off": "Off",
+		"opened": "opened",
+		"sent": "sent",
+		"title": "Rules",
+		"today": "Today",
+		"toggle": "Turn {{name}} on or off",
+		"toggleFailed": "Couldn't change this rule. Try again."
+	},
+	"segment": {
+		"failed": "Failed",
+		"held": "Held",
+		"opened": "Opened",
+		"other": "Skipped or expired",
+		"queued": "In line",
+		"sent": "Sent"
+	},
+	"shell": {
+		"accountMenu": "Account menu",
+		"connections": "Instagram connection",
+		"health": {
+			"broken": "Needs reconnect",
+			"none": "Not connected",
+			"ok": "Connected · @{{handle}}"
+		},
+		"nav": "Main",
 		"newRule": "New rule",
-		"openNavigation": "Open navigation"
+		"plan": {
+			"free": "Free",
+			"pro": "Pro",
+			"trial": "Pro trial · {{days}} d"
+		},
+		"tab": {
+			"account": "Account",
+			"home": "Home",
+			"rules": "Rules",
+			"trail": "Trail"
+		}
 	},
-	"nav": {
-		"analytics": "Analytics",
-		"connections": "Connections",
-		"dashboard": "Dashboard",
-		"rules": "Rules"
+	"statusLabel": {
+		"expired": "Expired",
+		"failed": "Failed",
+		"held": "Held",
+		"opened": "Opened",
+		"queued": "In line",
+		"review": "Needs review",
+		"sent": "Sent",
+		"skipped": "Skipped",
+		"unknown": "Unknown"
 	},
-	"replies": {
-		"genericInbox": "Sent it to your inbox.",
-		"outfitLink": "Check your inbox. I sent the outfit link.",
-		"paintDetails": "Check DM. I shared the paint details."
-	},
-	"ruleNames": {
-		"Hair tools carousel": "Hair tools carousel",
-		"Outfit link on launch Reel": "Outfit link on launch Reel",
-		"Studio wall color post": "Studio wall color post"
-	},
-	"rules": {
-		"description": "Keywords, DM links, and public replies currently configured.",
-		"keyword": "Keyword",
-		"name": "Name",
-		"publicReply": "Public reply",
-		"status": "Status",
-		"title": "Automation rules"
-	},
-	"status": {
-		"active": "active",
-		"delivered": "delivered",
-		"failed": "failed",
-		"needs review": "needs review",
-		"paused": "paused",
-		"review": "review"
+	"theme": {
+		"dark": "Dark",
+		"light": "Light",
+		"system": "System",
+		"title": "Theme"
 	},
 	"time": {
-		"13m ago": "13m ago",
-		"2m ago": "2m ago",
-		"8m ago": "8m ago"
+		"days": "{{n}} d",
+		"hours": "{{n}} h",
+		"justNow": "just now",
+		"minutes": "{{n}} min"
+	},
+	"trail": {
+		"detail": {
+			"expired": "Older than 7 days: Instagram no longer allows a reply",
+			"held": "Waiting for an upgrade · {{days}} d left",
+			"queued": "In line",
+			"queuedMinutes": "In line · about {{minutes}} min",
+			"queuedSoon": "In line · under a minute"
+		},
+		"export": "Export CSV",
+		"filters": {
+			"all": "All",
+			"allRules": "All rules",
+			"rule": "Rule",
+			"search": "Search by handle",
+			"searchPlaceholder": "Search @handle",
+			"status": "Status"
+		},
+		"funnel": {
+			"matched": "Comments matched",
+			"opened": "Opened",
+			"perRule": "Per rule",
+			"perRuleNote": "All time, since each rule was created.",
+			"sent": "DMs sent",
+			"taps": "Link taps",
+			"title": "From comment to tap"
+		},
+		"loading": "Loading…",
+		"locked": "Older than {{days}} days · Pro keeps 90 days",
+		"lockedShort": "Pro keeps 90 days of history.",
+		"more": "Show more",
+		"newComments": "New comments: {{n}}",
+		"noResults": "Nothing matches these filters.",
+		"noRule": "No rule",
+		"sheet": {
+			"description": "What happened to this comment",
+			"dm": "DM sent",
+			"kind": {
+				"accent": "Accent-insensitive",
+				"exact": "Exact",
+				"typo": "Small typo"
+			},
+			"notYet": "not yet",
+			"step": {
+				"commented": "Commented",
+				"matched": "Keyword matched",
+				"opened": "Opened",
+				"queued": "In line",
+				"received": "Received",
+				"sent": "DM sent"
+			},
+			"title": "Comment"
+		},
+		"subtitle": "Every matched comment and what happened to it · last {{days}} days",
+		"title": "Delivery Trail",
+		"view": {
+			"funnel": "Funnel",
+			"label": "View",
+			"list": "List"
+		}
+	},
+	"upgrade": {
+		"export": {
+			"body": "Download every commenter with their status and tap time.",
+			"title": "CSV export is part of Pro"
+		},
+		"funnel": {
+			"body": "See DMs and link taps for each rule.",
+			"title": "Per-rule funnel is part of Pro"
+		},
+		"notNow": "Not now",
+		"ruleLimit": {
+			"body": "Pause another rule, or go Pro for unlimited live rules.",
+			"title": "The free plan runs {{limit}} live rules at once"
+		},
+		"seePro": "See Pro"
 	}
 }
