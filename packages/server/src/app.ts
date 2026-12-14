@@ -82,13 +82,20 @@ const withCors = (response: Response, request: Request) => {
 	});
 };
 
+const isPublicRpcPath = (pathname: string) =>
+	pathname.startsWith("/rpc/pricing/");
+
 const rpcHandler = new RPCHandler(router, {
 	plugins: [
 		new CORSPlugin({
 			allowHeaders: ["content-type", "authorization"],
 			allowMethods: ["GET", "POST", "OPTIONS"],
 			credentials: true,
-			origin: appOrigin,
+			// The website may call only the public `pricing.*` procedures; everything else answers the app alone.
+			origin: (origin, { request }) =>
+				origin === websiteOrigin && isPublicRpcPath(request.url.pathname)
+					? websiteOrigin
+					: appOrigin,
 		}),
 	],
 });
