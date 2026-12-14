@@ -21,7 +21,6 @@ const libTypecheck = (name: string) => ({
   inputs: [`packages/${name}/**`, ...shared],
 });
 const utilTest = { id: "util:test", run: "bun test", cwd: "packages/util", inputs: ["packages/util/**"] };
-const websiteTest = { id: "website:test", run: "bun test", cwd: "packages/website", inputs: websiteInputs };
 // The production bundle check the old CI ran: no localhost origin, the production URLs present.
 const verifyBuild = {
   id: "verify:build",
@@ -32,7 +31,7 @@ const verifyBuild = {
 
 export default defineConfig({
   gates: {
-    fast: [libTypecheck("contract"), libTypecheck("api-client"), utilTest, websiteTest],
+    fast: [libTypecheck("contract"), libTypecheck("api-client"), utilTest],
     full: [
       {
         id: "typecheck",
@@ -42,7 +41,6 @@ export default defineConfig({
       libTypecheck("contract"),
       libTypecheck("api-client"),
       utilTest,
-      websiteTest,
       verifyBuild,
     ],
     deploy: [verifyBuild],
@@ -51,6 +49,8 @@ export default defineConfig({
       "web:server:build": { outputs: ["packages/server/dist"] },
       "web:website:build": { outputs: ["packages/website/dist"] },
       "web:client:build": { outputs: ["packages/client/build/client"] },
+      // The pack's website test step (kit 0.2.6) runs the website's own tests; it also reads the shared packages.
+      "web:website:test": { inputs: websiteInputs },
       // The deploy plan of the website + app Workers lives in the website package (the API is not a Worker).
       "web:deploy:plan": {
         run: "bun scripts/deploy.ts production --dry-run",
