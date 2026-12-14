@@ -179,6 +179,36 @@ export const useSetRuleLive = () => {
 	});
 };
 
+/** Missed-comment scan (onboarding step 3): a dry-run count, nothing is sent. */
+export const useScan = () =>
+	useMutation({
+		mutationFn: (keywords: string[]) => orpc.scan.run({ keywords }),
+	});
+
+/** Creates a rule and refreshes the lists that show it. */
+export const useCreateRule = () => {
+	const queryClient = useQueryClient();
+	return useMutation({
+		mutationFn: (input: Parameters<typeof orpc.rule.create>[0]) =>
+			orpc.rule.create(input),
+		onSuccess: () => {
+			void queryClient.invalidateQueries({ queryKey: queryKeys.ruleList });
+			void queryClient.invalidateQueries({ queryKey: ["tally"] });
+		},
+	});
+};
+
+/** Secure checkout for a paid plan; returns the hosted checkout URL (opened in a new tab by the caller). */
+export const useCheckout = () =>
+	useMutation({
+		mutationFn: (plan: "pro_monthly" | "pro_yearly" | "pro_founding_yearly") =>
+			orpc.billing.checkout({ plan }),
+	});
+
+/** "Manage billing": the billing portal URL. */
+export const usePortal = () =>
+	useMutation({ mutationFn: () => orpc.billing.portal() });
+
 export const useExportTrailCsv = () =>
 	useMutation({
 		mutationFn: (filter: TrailFilter) =>

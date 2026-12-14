@@ -2,9 +2,75 @@
 	"account": {
 		"signOut": "Abmelden"
 	},
+	"accountPage": {
+		"data": {
+			"delete": "Deine Daten löschen",
+			"export": "Kopie deiner Daten anfordern",
+			"privacy": "Datenschutzerklärung",
+			"title": "Deine Daten"
+		},
+		"help": {
+			"body": "Fragen zu einer Regel, zu Instagram oder zu deinem Tarif? Unser Support-Team antwortet dir persönlich.",
+			"cta": "Support kontaktieren",
+			"title": "Brauchst du Hilfe?"
+		},
+		"instagram": "Instagram",
+		"loadError": "Dein Tarif konnte nicht geladen werden. Lade die Seite neu und versuche es erneut.",
+		"manage": "Verwalten",
+		"noInstagram": "Kein Instagram-Konto verbunden",
+		"plan": {
+			"billingFailed": "Die Abrechnung ließ sich nicht öffnen. Versuch es noch einmal.",
+			"billingNone": "Noch nichts zu verwalten: Dieses Konto hat keinen Kauf.",
+			"billingUnavailable": "Die Abrechnung ist gerade nicht verfügbar. Versuch es später noch einmal.",
+			"days_one": "{{count}} Tag",
+			"days_other": "{{count}} Tage",
+			"dms": "Direktnachrichten pro Monat",
+			"endsOn": "Gekündigt: Pro bleibt bis {{date}} aktiv.",
+			"export": "Trichter je Regel und CSV-Export",
+			"free": "Gratis-Tarif",
+			"inboxAssist": "Postfach-Assistent",
+			"included": "Enthalten",
+			"liveRules": "Aktive Regeln",
+			"manageBilling": "Abrechnung verwalten",
+			"nextPost": "Regeln für den nächsten Beitrag",
+			"noBranding": "Ohne „gesendet mit CommentVia“",
+			"notIncluded": "Nicht enthalten",
+			"pro": "Pro-Tarif",
+			"reason": {
+				"comp": "Pro geht aufs Haus.",
+				"free": "Dauerhaft gratis: 3 aktive Regeln und 1.000 Direktnachrichten pro Monat.",
+				"owner": "Das Inhaberkonto hat immer Pro.",
+				"subscription": "Pro-Abo.",
+				"trial_one": "Pro-Testphase: noch {{count}} Tag.",
+				"trial_other": "Pro-Testphase: noch {{count}} Tage."
+			},
+			"renews": "Verlängert sich am {{date}}.",
+			"rewind": "Nachversand für 7 Tage",
+			"trail": "Versandverlauf",
+			"unlimited": "Unbegrenzt",
+			"usage": "Diesen Monat: {{sent}} von {{limit}} Direktnachrichten",
+			"usageUnlimited": "Diesen Monat: {{sent}} Direktnachrichten",
+			"variants": "Varianten der öffentlichen Antwort"
+		},
+		"preferences": "Einstellungen",
+		"profile": "Profil",
+		"theme": {
+			"dark": "Dunkel",
+			"label": "Design",
+			"light": "Hell",
+			"system": "System"
+		},
+		"title": "Konto"
+	},
 	"auth": {
 		"body": "Melde dich an, um Keyword-Regeln zu verwalten, Produktlinks zu verbinden und Klick-Kommentare zu sehen.",
-		"title": "Bringe deine Instagram-Antworten in einen klaren Workspace."
+		"points": {
+			"one": "Verschickt deinen Link, sobald jemand dein Stichwort kommentiert.",
+			"three": "Ein Festpreis, auch wenn ein Reel viral geht.",
+			"two": "Zeigt dir, was mit jedem Kommentar passiert ist."
+		},
+		"title": "Bringe deine Instagram-Antworten in einen klaren Workspace.",
+		"trial": "Teste Pro 14 Tage lang ab deiner ersten Verbindung mit Instagram. Ohne Karte."
 	},
 	"authUi": {
 		"ALREADY_HAVE_AN_ACCOUNT": "Schon ein Konto?",
@@ -53,6 +119,41 @@
 		"language": "Sprache",
 		"loadError": "Konnte nicht geladen werden.",
 		"tryAgain": "Erneut versuchen"
+	},
+	"connectionsPage": {
+		"connect": "Instagram verbinden",
+		"connectedLast": "Verbunden · letzter Kommentar empfangen {{when}}",
+		"connectedNow": "Instagram ist verbunden.",
+		"connectedWaiting": "Verbunden · wartet auf den ersten Kommentar",
+		"description": "CommentVia liest Kommentare und sendet Direktnachrichten über dein professionelles Instagram-Konto.",
+		"disconnect": "Verbindung trennen",
+		"disconnectNote": "Entferne CommentVia unter „Apps und Websites“ in Instagram, um die Verbindung zu trennen. Deine Regeln werden sofort gestoppt.",
+		"errors": {
+			"account_in_use": "Dieses Instagram-Konto ist schon mit einem anderen CommentVia-Konto verbunden.",
+			"denied": "Instagram hat den Zugriff nicht erlaubt. Versuche es erneut und erteile alle Berechtigungen.",
+			"exchange_failed": "Instagram hat die Verbindung abgelehnt. Bitte versuche es erneut.",
+			"invalid_request": "Instagram hat unvollständig geantwortet. Bitte versuche es erneut.",
+			"invalid_state": "Der Verbindungslink ist abgelaufen oder wurde schon verwendet. Bitte versuche es erneut.",
+			"not_configured": "Die Verbindung mit Instagram ist noch nicht verfügbar.",
+			"signed_out": "Deine Sitzung ist beim Verbinden abgelaufen. Melde dich an und versuche es erneut.",
+			"subscribe_failed": "Instagram hat Kommentar-Updates für dieses Konto nicht aktiviert. Bitte versuche es erneut.",
+			"unknown": "Die Verbindung mit Instagram wurde nicht abgeschlossen. Bitte versuche es erneut."
+		},
+		"igBody": "Je CommentVia-Konto kann ein professionelles Instagram-Konto verbunden werden.",
+		"loadError": "Verbindungen konnten nicht geladen werden. Lade die Seite neu und versuche es erneut.",
+		"none": "Es ist noch kein Instagram-Konto verbunden. Verbinde dein professionelles Konto, um Beiträge auszuwählen und Direktnachrichten zu senden.",
+		"notAvailable": "Du kannst Instagram bald verbinden.",
+		"permissions": "Was CommentVia tun darf",
+		"reconnect": "Erneut verbinden",
+		"renews": "Der Zugriff wird automatisch verlängert, das nächste Mal bis zum {{date}}.",
+		"renewsNoDate": "Der Zugriff wird automatisch verlängert.",
+		"review": "Details zur App-Prüfung",
+		"status": {
+			"connected": "Verbunden",
+			"disconnected": "Getrennt",
+			"needs_reconnect": "Erneut verbinden"
+		},
+		"title": "Verbindungen"
 	},
 	"editor": {
 		"back": "Regeln",
@@ -213,9 +314,123 @@
 		}
 	},
 	"onboarding": {
-		"connect": "Instagram verbinden",
+		"back": "Zurück",
+		"connect": {
+			"body": "CommentVia bittet Instagram um drei Berechtigungen. Dafür sind sie da:",
+			"button": "Weiter mit Instagram",
+			"connected": "Verbunden als @{{handle}}",
+			"continuePaused": "Regel erstellen (pausiert)",
+			"error": "Instagram konnte nicht verbunden werden. Versuch es erneut oder erstelle die Regel und verbinde dein Konto später.",
+			"perm": {
+				"basic": "Dein professionelles Instagram-Konto erkennen und den Verbindungsstatus anzeigen.",
+				"comments": "Kommentare lesen und verwalten, um deine Stichwörter zu erkennen und öffentlich zu antworten.",
+				"messages": "Eine private Antwort mit deinem Link senden, wenn jemand dein Stichwort kommentiert."
+			},
+			"redirecting": "Instagram wird geöffnet …",
+			"requirement": "Du brauchst ein professionelles Konto (Creator oder Business).",
+			"soonBody": "Die Prüfung durch Instagram ist fast abgeschlossen. Erstelle deine Regel schon jetzt. Sie bleibt pausiert, bis du dein Konto verbinden und sie aktivieren kannst.",
+			"soonTitle": "Instagram lässt sich bald verbinden",
+			"title": "Instagram verbinden",
+			"trial": "Dein 14-tägiger Pro-Test startet beim Verbinden. Ohne Karte."
+		},
+		"continue": "Weiter",
+		"link": {
+			"hint": "Dein Shop, Rezept oder deine Produktseite. Der Link beginnt mit https://",
+			"label": "Link zum Versenden",
+			"linkHttps": "Verwende einen Link, der mit https:// beginnt.",
+			"linkInvalid": "Der Link sieht ungültig aus.",
+			"linkRequired": "Füge den Link hinzu, den du verschicken willst.",
+			"placeholder": "https://"
+		},
+		"live": {
+			"captionTitle": "Füge diesen Satz zum Beitragstext hinzu",
+			"edit": "Regel bearbeiten",
+			"error": "Die Regel konnte nicht gespeichert werden.",
+			"home": "Zur Startseite",
+			"keywords": "Antwortet auf {{keywords}}",
+			"listening": "Achtet auf Kommentare",
+			"paused": "Pausiert, bis Instagram verbunden ist",
+			"saving": "Deine Regel wird gespeichert …",
+			"title": "Deine Regel ist aktiv",
+			"titlePaused": "Deine Regel ist bereit"
+		},
+		"niche": {
+			"affiliate": "Affiliate-Angebote",
+			"body": "Wir schlagen dir eine passende Regel vor. Den Text kannst du später frei ändern.",
+			"digital": "Digitale Produkte",
+			"other": "Etwas anderes",
+			"outfits": "Mode und Beauty",
+			"recipes": "Rezepte",
+			"title": "Welche Links teilst du?"
+		},
+		"preview": {
+			"dm": "DM",
+			"keywords": "Stichwörter",
+			"replies": "Öffentliche Antwort"
+		},
+		"progress": "Schritt {{n}} von {{total}}",
 		"rule": "Erste Regel erstellen",
+		"scan": {
+			"comments": "{{found}} passende Kommentare unter {{posts}} Beiträgen.",
+			"day": "{{n}} am {{day}}",
+			"error": "Deine Kommentare konnten gerade nicht gelesen werden.",
+			"found": "{{people}} Personen haben in den letzten 7 Tagen {{keyword}} kommentiert.",
+			"fromNow": "Ab jetzt antwortet CommentVia auf neue Kommentare.",
+			"post": "Beitrag",
+			"posts": "Wo kommentiert wurde",
+			"primary": "Für neue Kommentare einrichten",
+			"running": "Kommentare der letzten 7 Tage werden gelesen …",
+			"skip": "Schritt überspringen",
+			"timeline": "Passende Kommentare pro Tag in den letzten 7 Tagen",
+			"title": "Kommentare der letzten 7 Tage",
+			"today": "Heute",
+			"weekAgo": "Vor 7 Tagen",
+			"zeroBody": "In den letzten 7 Tagen hat niemand {{keyword}} kommentiert. Füge diesen Satz zum Text deines nächsten Beitrags hinzu, damit jeder Kommentar den Link erhält.",
+			"zeroTitle": "Für deinen nächsten Beitrag ist alles bereit"
+		},
 		"skip": "Vorerst überspringen",
+		"template": {
+			"affiliate": {
+				"dm": "Hier ist das Angebot, von dem ich erzählt habe 👇 (Affiliate-Link)",
+				"keywords": "LINK, ANGEBOT",
+				"name": "Link zum Angebot",
+				"reply1": "Verschickt! Schau in deine DMs 💌",
+				"reply2": "Hab dir das Angebot gerade geschickt!",
+				"reply3": "Ist jetzt in deinen DMs ✨"
+			},
+			"digital": {
+				"dm": "Hier kannst du es dir holen 👇",
+				"keywords": "LINK, ANLEITUNG",
+				"name": "Link zum Produkt",
+				"reply1": "Verschickt! Schau in deine DMs 💌",
+				"reply2": "Hab dir den Link gerade geschickt!",
+				"reply3": "Ist jetzt in deinen DMs ✨"
+			},
+			"other": {
+				"dm": "Hier ist der Link, nach dem du gefragt hast 👇",
+				"keywords": "LINK, VERWEIS",
+				"name": "Link per DM",
+				"reply1": "Verschickt! Schau in deine DMs 💌",
+				"reply2": "Hab’s dir gerade geschickt!",
+				"reply3": "Ist jetzt in deinen DMs ✨"
+			},
+			"outfits": {
+				"dm": "Hier sind die Links zu allem, was ich trage 💌",
+				"keywords": "LINK, KLEIDUNG",
+				"name": "Links zum Outfit",
+				"reply1": "Verschickt! Schau in deine DMs 💌",
+				"reply2": "Hab’s dir gerade geschickt!",
+				"reply3": "Ist jetzt in deinen DMs ✨"
+			},
+			"recipes": {
+				"dm": "Hier ist das ganze Rezept 🍝 Guten Appetit!",
+				"keywords": "LINK, REZEPT",
+				"name": "Link zum Rezept",
+				"reply1": "Rezept verschickt! Schau in deine DMs 💌",
+				"reply2": "Hab dir das Rezept gerade geschickt!",
+				"reply3": "Ist jetzt in deinen DMs ✨"
+			}
+		},
 		"title": "Sende deinen ersten Link."
 	},
 	"plan": {
@@ -225,6 +440,40 @@
 		"seatsLeft": "Einführungspreis · noch {{n}} Plätze",
 		"title": "Tarif",
 		"year": "Jahr"
+	},
+	"preview": {
+		"aboutPost": "Zu „{{post}}…“:",
+		"branding": "gesendet mit CommentVia",
+		"caption": "Vorschau. Die Darstellung auf Instagram kann leicht abweichen.",
+		"commentPlaceholder": "Hier erscheint der Kommentar",
+		"dmPlaceholder": "Hier erscheint deine Nachricht",
+		"followersNote": "Wer dir noch nicht folgt, wird gebeten, zuerst {{handle}} zu folgen.",
+		"linkPlaceholder": "Dein Link",
+		"messages": "Nachrichten",
+		"post": "Dein Beitrag",
+		"tapButton": "Schick mir den Link",
+		"variantN": "Variante {{n}} anzeigen",
+		"variants": "Varianten der öffentlichen Antwort",
+		"viewer": "Betrachter",
+		"viewerHandle": "a.follower",
+		"you": "@you"
+	},
+	"pro": {
+		"badge": "Pro",
+		"close": "Schließen",
+		"inbox_assist": {
+			"body": "Mit Pro enthält die Direktnachricht den Button „Schick mir den Link“. Beim Antippen öffnet sich der Chat und der Link landet im Postfach. Du kannst ihn auch nur an deine Follower senden.",
+			"title": "Der Postfach-Assistent ist Teil von Pro"
+		},
+		"next_post": {
+			"body": "Mit Pro kannst du die Regel jetzt einrichten. Sobald dein nächster Beitrag oder dein nächstes Reel online ist, wird die Regel aktiv.",
+			"title": "Regeln für den nächsten Beitrag sind Teil von Pro"
+		},
+		"rule_limit": {
+			"body": "Mit Pro kannst du beliebig viele Regeln aktivieren. Deine Regel wurde gespeichert und pausiert. Aktiviere sie nach dem Upgrade oder pausiere zuerst eine andere Regel.",
+			"title": "Im Gratis-Tarif sind 3 Regeln gleichzeitig aktiv"
+		},
+		"seePlans": "Pro-Tarife ansehen"
 	},
 	"reason": {
 		"already_replied": "Bereits beantwortet",
@@ -273,7 +522,8 @@
 		"plan": {
 			"free": "Kostenlos",
 			"pro": "Pro",
-			"trial": "Pro testen · {{days}} T."
+			"trial_one": "Pro-Test · {{count}} Tag",
+			"trial_other": "Pro-Test · {{count}} Tage"
 		},
 		"tab": {
 			"account": "Konto",
@@ -381,133 +631,63 @@
 		},
 		"seePro": "Pro ansehen"
 	},
-	"accountPage": {
-		"data": {
-			"delete": "Deine Daten löschen",
-			"export": "Kopie deiner Daten anfordern",
-			"privacy": "Datenschutzerklärung",
-			"title": "Deine Daten"
-		},
-		"help": {
-			"body": "Fragen zu einer Regel, zu Instagram oder zu deinem Tarif? Unser Support-Team antwortet dir persönlich.",
-			"cta": "Support kontaktieren",
-			"title": "Brauchst du Hilfe?"
-		},
-		"instagram": "Instagram",
-		"loadError": "Dein Tarif konnte nicht geladen werden. Lade die Seite neu und versuche es erneut.",
-		"manage": "Verwalten",
-		"noInstagram": "Kein Instagram-Konto verbunden",
-		"plan": {
-			"billingFailed": "Die Abrechnung ließ sich nicht öffnen. Versuch es noch einmal.",
-			"billingNone": "Noch nichts zu verwalten: Dieses Konto hat keinen Kauf.",
-			"billingUnavailable": "Die Abrechnung ist gerade nicht verfügbar. Versuch es später noch einmal.",
-			"days_one": "{{count}} Tag",
-			"days_other": "{{count}} Tage",
-			"dms": "Direktnachrichten pro Monat",
-			"endsOn": "Gekündigt: Pro bleibt bis {{date}} aktiv.",
-			"export": "Trichter je Regel und CSV-Export",
-			"free": "Gratis-Tarif",
-			"inboxAssist": "Postfach-Assistent",
-			"included": "Enthalten",
-			"liveRules": "Aktive Regeln",
-			"manageBilling": "Abrechnung verwalten",
-			"nextPost": "Regeln für den nächsten Beitrag",
-			"noBranding": "Ohne „gesendet mit CommentVia“",
-			"notIncluded": "Nicht enthalten",
-			"pro": "Pro-Tarif",
-			"reason": {
-				"comp": "Pro geht aufs Haus.",
-				"free": "Dauerhaft gratis: 3 aktive Regeln und 1.000 Direktnachrichten pro Monat.",
-				"owner": "Das Inhaberkonto hat immer Pro.",
-				"subscription": "Pro-Abo.",
-				"trial_one": "Pro-Testphase: noch {{count}} Tag.",
-				"trial_other": "Pro-Testphase: noch {{count}} Tage."
-			},
-			"renews": "Verlängert sich am {{date}}.",
-			"rewind": "Nachversand für 7 Tage",
-			"trail": "Versandverlauf",
-			"unlimited": "Unbegrenzt",
-			"usage": "Diesen Monat: {{sent}} von {{limit}} Direktnachrichten",
-			"usageUnlimited": "Diesen Monat: {{sent}} Direktnachrichten",
-			"variants": "Varianten der öffentlichen Antwort"
-		},
-		"preferences": "Einstellungen",
-		"profile": "Profil",
-		"theme": {
-			"dark": "Dunkel",
-			"label": "Design",
-			"light": "Hell",
-			"system": "System"
-		},
-		"title": "Konto"
-	},
-	"connectionsPage": {
-		"connect": "Instagram verbinden",
-		"connectedLast": "Verbunden · letzter Kommentar empfangen {{when}}",
-		"connectedNow": "Instagram ist verbunden.",
-		"connectedWaiting": "Verbunden · wartet auf den ersten Kommentar",
-		"description": "CommentVia liest Kommentare und sendet Direktnachrichten über dein professionelles Instagram-Konto.",
-		"disconnect": "Verbindung trennen",
-		"disconnectNote": "Entferne CommentVia unter „Apps und Websites“ in Instagram, um die Verbindung zu trennen. Deine Regeln werden sofort gestoppt.",
-		"errors": {
-			"account_in_use": "Dieses Instagram-Konto ist schon mit einem anderen CommentVia-Konto verbunden.",
-			"denied": "Instagram hat den Zugriff nicht erlaubt. Versuche es erneut und erteile alle Berechtigungen.",
-			"exchange_failed": "Instagram hat die Verbindung abgelehnt. Bitte versuche es erneut.",
-			"invalid_request": "Instagram hat unvollständig geantwortet. Bitte versuche es erneut.",
-			"invalid_state": "Der Verbindungslink ist abgelaufen oder wurde schon verwendet. Bitte versuche es erneut.",
-			"not_configured": "Die Verbindung mit Instagram ist noch nicht verfügbar.",
-			"signed_out": "Deine Sitzung ist beim Verbinden abgelaufen. Melde dich an und versuche es erneut.",
-			"subscribe_failed": "Instagram hat Kommentar-Updates für dieses Konto nicht aktiviert. Bitte versuche es erneut.",
-			"unknown": "Die Verbindung mit Instagram wurde nicht abgeschlossen. Bitte versuche es erneut."
-		},
-		"igBody": "Je CommentVia-Konto kann ein professionelles Instagram-Konto verbunden werden.",
-		"loadError": "Verbindungen konnten nicht geladen werden. Lade die Seite neu und versuche es erneut.",
-		"none": "Es ist noch kein Instagram-Konto verbunden. Verbinde dein professionelles Konto, um Beiträge auszuwählen und Direktnachrichten zu senden.",
-		"notAvailable": "Du kannst Instagram bald verbinden.",
-		"permissions": "Was CommentVia tun darf",
-		"reconnect": "Erneut verbinden",
-		"renews": "Der Zugriff wird automatisch verlängert, das nächste Mal bis zum {{date}}.",
-		"renewsNoDate": "Der Zugriff wird automatisch verlängert.",
-		"review": "Details zur App-Prüfung",
-		"status": {
-			"connected": "Verbunden",
-			"disconnected": "Getrennt",
-			"needs_reconnect": "Erneut verbinden"
-		},
-		"title": "Verbindungen"
-	},
-	"preview": {
-		"aboutPost": "Zu „{{post}}…“:",
-		"branding": "gesendet mit CommentVia",
-		"caption": "Vorschau. Die Darstellung auf Instagram kann leicht abweichen.",
-		"commentPlaceholder": "Hier erscheint der Kommentar",
-		"dmPlaceholder": "Hier erscheint deine Nachricht",
-		"followersNote": "Wer dir noch nicht folgt, wird gebeten, zuerst {{handle}} zu folgen.",
-		"linkPlaceholder": "Dein Link",
-		"messages": "Nachrichten",
-		"post": "Dein Beitrag",
-		"tapButton": "Schick mir den Link",
-		"variantN": "Variante {{n}} anzeigen",
-		"variants": "Varianten der öffentlichen Antwort",
-		"viewer": "Betrachter",
-		"viewerHandle": "a.follower",
-		"you": "@you"
-	},
-	"pro": {
-		"badge": "Pro",
+	"upgradeSheet": {
 		"close": "Schließen",
-		"inbox_assist": {
-			"body": "Mit Pro enthält die Direktnachricht den Button „Schick mir den Link“. Beim Antippen öffnet sich der Chat und der Link landet im Postfach. Du kannst ihn auch nur an deine Follower senden.",
-			"title": "Der Postfach-Assistent ist Teil von Pro"
+		"cta": "Weiter zur sicheren Zahlung",
+		"current": "Du nutzt Pro. Danke!",
+		"done": {
+			"body": "Deine Regeln und DMs sind jetzt unbegrenzt.",
+			"cta": "Fertig",
+			"title": "Du nutzt jetzt Pro"
 		},
-		"next_post": {
-			"body": "Mit Pro kannst du die Regel jetzt einrichten. Sobald dein nächster Beitrag oder dein nächstes Reel online ist, wird die Regel aktiv.",
-			"title": "Regeln für den nächsten Beitrag sind Teil von Pro"
+		"error": {
+			"already_subscribed": "Du hast bereits Pro.",
+			"billing_unavailable": "Die Zahlung ist noch nicht verfügbar. Dein Testzeitraum und dein Free-Tarif laufen weiter.",
+			"founding_sold_out": "Die Plätze fürs Gründungsabo sind gerade ausgegangen. Monats- und Jahresabo sind weiterhin verfügbar.",
+			"generic": "Die Zahlungsseite wurde nicht geöffnet. Versuch es erneut.",
+			"portal": "Die Abrechnung lässt sich gerade nicht öffnen. Versuch es in einer Minute erneut."
 		},
-		"rule_limit": {
-			"body": "Mit Pro kannst du beliebig viele Regeln aktivieren. Deine Regel wurde gespeichert und pausiert. Aktiviere sie nach dem Upgrade oder pausiere zuerst eine andere Regel.",
-			"title": "Im Gratis-Tarif sind 3 Regeln gleichzeitig aktiv"
+		"foundingKept": "Gründungspreis für die Dauer deines Abos",
+		"foundingNote": "Gründungspreis für die Dauer deines Abos · noch {{n}} Plätze frei",
+		"gain": {
+			"branding": "Ohne den Hinweis „Gesendet mit CommentVia“",
+			"dms": "Unbegrenzte DMs in sicherem Versandtempo",
+			"held": "Jetzt {{n}} wartende DMs senden",
+			"inboxAssist": "Postfach-Assistent: Links landen im Postfach der Empfänger",
+			"nextPost": "Regeln für den nächsten Beitrag: vor dem Veröffentlichen einrichten",
+			"rules": "Unbegrenzt aktive Regeln",
+			"trail": "90 Tage Versandverlauf, Funnel und CSV-Export"
 		},
-		"seePlans": "Pro-Tarife ansehen"
+		"gainsTitle": "Mit Pro",
+		"last7": "Deine letzten 7 Tage",
+		"line": {
+			"held": "{{n}} warten auf Pro",
+			"matched": "{{n}} passende Kommentare",
+			"sent": "{{n}} DMs verschickt"
+		},
+		"manageBilling": "Abrechnung verwalten",
+		"newTab": "Öffnet sich in einem neuen Tab. Du kannst unter „Abrechnung verwalten“ jederzeit kündigen.",
+		"opening": "Sichere Zahlungsseite wird geöffnet …",
+		"per": {
+			"month": "/ Monat",
+			"year": "/ Jahr"
+		},
+		"plan": {
+			"founding": "Gründungsabo",
+			"label": "Abrechnungszeitraum",
+			"monthly": "Monatlich",
+			"yearly": "Jährlich"
+		},
+		"subtitle": "Unbegrenzt DMs und Regeln zum Festpreis.",
+		"timeout": {
+			"body": "Wir schicken dir eine E-Mail, sobald dein Abo aktiv ist. Du kannst dieses Fenster schließen.",
+			"title": "Fast geschafft"
+		},
+		"title": "Zu Pro wechseln",
+		"waiting": {
+			"body": "Das dauert nach der Zahlung ein paar Sekunden.",
+			"title": "Dein Upgrade wird bestätigt …"
+		},
+		"yearlyNote": "= {{price}} / Monat · {{n}} Monate gratis"
 	}
 }

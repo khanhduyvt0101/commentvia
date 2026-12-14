@@ -13,7 +13,7 @@ import { DmPreview, type PreviewData } from "@/components/dm-preview";
 import { KeywordChips } from "@/components/keyword-chips";
 import { KeywordTester } from "@/components/keyword-tester";
 import { PostPicker } from "@/components/post-picker";
-import { type UpgradeMoment, UpgradePrompt } from "@/components/pro-badge";
+import { UpgradePrompt } from "@/components/pro-badge";
 import { ReplyVariants } from "@/components/reply-variants";
 import { ToggleRow } from "@/components/toggle-row";
 import {
@@ -30,6 +30,8 @@ import { queryKeys, useAccount, useRecentMedia, useRule } from "@/lib/queries";
 import { track } from "@/lib/telemetry";
 import { tk } from "@/lib/tokens";
 import { cn } from "@/lib/utils";
+import type { UpgradeMoment } from "@/lib/plan-sheet";
+import { useUpgrade } from "@/lib/upgrade";
 
 const momentOf = (feature: unknown): UpgradeMoment | null => {
 	if (feature === "next_post") return "next_post";
@@ -51,7 +53,7 @@ function Editor({ rule, id }: { rule?: Rule; id?: string }) {
 	);
 	const [showErrors, setShowErrors] = useState(false);
 	const [serverError, setServerError] = useState<string | null>(null);
-	const [upgrade, setUpgrade] = useState<UpgradeMoment | null>(null);
+	const openUpgrade = useUpgrade();
 	const location = useLocation();
 	const savedPaused = Boolean(
 		(location.state as { savedPaused?: boolean } | null)?.savedPaused,
@@ -102,7 +104,7 @@ function Editor({ rule, id }: { rule?: Rule; id?: string }) {
 			const appError = appErrorOf(error);
 			if (appError?.code === "pro_required") {
 				const moment = momentOf(appError.data.feature);
-				if (moment) setUpgrade(moment);
+				if (moment) openUpgrade(moment);
 				setServerError(t("editor.errors.proRequired"));
 				return;
 			}
@@ -151,10 +153,6 @@ function Editor({ rule, id }: { rule?: Rule; id?: string }) {
 	const preview = (
 		<DmPreview data={previewData} onVariantChange={setVariantIndex} />
 	);
-	const prompt = (moment: UpgradeMoment) =>
-		upgrade === moment ? (
-			<UpgradePrompt moment={moment} onClose={() => setUpgrade(null)} />
-		) : null;
 	const saveLabel = save.isPending ? t("editor.saving") : t("editor.save");
 
 	return (
@@ -211,7 +209,7 @@ function Editor({ rule, id }: { rule?: Rule; id?: string }) {
 								mediaId={form.mediaId}
 								nextPost={form.nextPost}
 								nextPostLocked={!plan.nextPostRules}
-								onLocked={() => setUpgrade("next_post")}
+								onLocked={() => openUpgrade("next_post")}
 								onNextPost={(nextPost) => set({ nextPost })}
 								onSelect={(item) => {
 									setPicked(item);
@@ -224,7 +222,6 @@ function Editor({ rule, id }: { rule?: Rule; id?: string }) {
 							/>
 						</div>
 						<FieldError id="where-error" message={message(errors.where)} />
-						{prompt("next_post")}
 					</Section>
 
 					<Section
@@ -302,9 +299,8 @@ function Editor({ rule, id }: { rule?: Rule; id?: string }) {
 								}}
 								form={form}
 								inboxAssistLocked={!plan.inboxAssist}
-								onLocked={() => setUpgrade("inbox_assist")}
+								onLocked={() => openUpgrade("inbox_assist")}
 								set={set}
-								upgrade={prompt("inbox_assist")}
 							/>
 						</div>
 					</Section>

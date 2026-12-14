@@ -1,9 +1,7 @@
-import { getDefaultWebsiteBaseUrl } from "@commentvia/util";
 import { Sparkles, X } from "lucide-react";
-import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
-import { track } from "@/lib/telemetry";
 import { tk } from "@/lib/tokens";
+import { useUpgrade } from "@/lib/upgrade";
 import { cn } from "@/lib/utils";
 
 /** Small "Pro" label next to a Pro-only control (pricing.md §3 moment 4: visible, labelled). */
@@ -27,8 +25,8 @@ export function ProBadge({ className }: { className?: string }) {
 export type UpgradeMoment = "inbox_assist" | "next_post" | "rule_limit";
 
 /**
- * Inline upgrade prompt shown instead of toggling a Pro control on a Free plan. Placeholder until the upgrade sheet
- * (T7-G3, design-spec §5.7) exists: it explains what the viewer gets and links to the plans.
+ * Inline note shown instead of toggling a Pro control on a Free plan: it explains what the viewer gets and opens the
+ * upgrade sheet (design-spec §5.7) in place.
  */
 export function UpgradePrompt({
 	moment,
@@ -40,10 +38,7 @@ export function UpgradePrompt({
 	className?: string;
 }) {
 	const { t } = useTranslation();
-
-	useEffect(() => {
-		track("upgrade_viewed", { moment });
-	}, [moment]);
+	const openUpgrade = useUpgrade();
 
 	return (
 		<div
@@ -64,18 +59,17 @@ export function UpgradePrompt({
 			<p className={cn("text-sm leading-6", tk.ink)}>
 				{t(`pro.${moment}.body`)}
 			</p>
-			<a
+			<button
 				className={cn(
 					"inline-flex h-11 w-fit items-center rounded-[12px] px-4 text-sm font-semibold",
 					tk.accentFill,
 					tk.focus,
 				)}
-				href={`${getDefaultWebsiteBaseUrl()}/#pricing`}
-				rel="noreferrer"
-				target="_blank"
+				onClick={() => openUpgrade(moment)}
+				type="button"
 			>
 				{t("pro.seePlans")}
-			</a>
+			</button>
 			{onClose ? (
 				<button
 					aria-label={t("pro.close")}

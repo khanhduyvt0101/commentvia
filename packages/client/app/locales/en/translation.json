@@ -2,9 +2,75 @@
 	"account": {
 		"signOut": "Sign out"
 	},
+	"accountPage": {
+		"data": {
+			"delete": "Delete your data",
+			"export": "Request a copy of your data",
+			"privacy": "Privacy policy",
+			"title": "Your data"
+		},
+		"help": {
+			"body": "Questions about a rule, Instagram or your plan: a real person answers.",
+			"cta": "Talk to a human",
+			"title": "Need help?"
+		},
+		"instagram": "Instagram",
+		"loadError": "Your plan couldn't be loaded. Refresh to try again.",
+		"manage": "Manage",
+		"noInstagram": "No Instagram account connected",
+		"plan": {
+			"billingFailed": "Billing couldn't open. Try again.",
+			"billingNone": "Nothing to manage yet: there's no purchase on this account.",
+			"billingUnavailable": "Billing is not available right now. Try again later.",
+			"days_one": "{{count}} day",
+			"days_other": "{{count}} days",
+			"dms": "DMs a month",
+			"endsOn": "Cancelled: Pro stays until {{date}}.",
+			"export": "Per-rule funnel and CSV",
+			"free": "Free plan",
+			"inboxAssist": "Inbox Assist",
+			"included": "Included",
+			"liveRules": "Live rules",
+			"manageBilling": "Manage billing",
+			"nextPost": "Next-post rules",
+			"noBranding": "No \"sent with CommentVia\" line",
+			"notIncluded": "Not included",
+			"pro": "Pro plan",
+			"reason": {
+				"comp": "Pro, on the house.",
+				"free": "Free forever: 3 live rules and 1,000 DMs a month.",
+				"owner": "Owner account: always Pro.",
+				"subscription": "Pro subscription.",
+				"trial_one": "Pro trial: {{count}} day left.",
+				"trial_other": "Pro trial: {{count}} days left."
+			},
+			"renews": "Renews on {{date}}.",
+			"rewind": "Rewind 7",
+			"trail": "Delivery Trail history",
+			"unlimited": "Unlimited",
+			"usage": "{{sent}} of {{limit}} DMs this month",
+			"usageUnlimited": "{{sent}} DMs this month",
+			"variants": "Public reply variants"
+		},
+		"preferences": "Preferences",
+		"profile": "Profile",
+		"theme": {
+			"dark": "Dark",
+			"label": "Theme",
+			"light": "Light",
+			"system": "System"
+		},
+		"title": "Account"
+	},
 	"auth": {
 		"body": "Sign in to manage keyword rules, connect product links, and see which comments turn into clicks.",
-		"title": "Bring your Instagram replies into one clean workspace."
+		"points": {
+			"one": "Sends your link the moment someone comments your keyword.",
+			"three": "One flat price. A viral Reel never changes it.",
+			"two": "Shows what happened to every comment."
+		},
+		"title": "Bring your Instagram replies into one clean workspace.",
+		"trial": "14-day Pro trial from your first Instagram connection. No card."
 	},
 	"authUi": {
 		"ALREADY_HAVE_AN_ACCOUNT": "Already have an account?",
@@ -53,6 +119,41 @@
 		"language": "Language",
 		"loadError": "Couldn't load this.",
 		"tryAgain": "Try again"
+	},
+	"connectionsPage": {
+		"connect": "Connect Instagram",
+		"connectedLast": "Connected · last comment received {{when}}",
+		"connectedNow": "Instagram is connected.",
+		"connectedWaiting": "Connected · waiting for the first comment",
+		"description": "CommentVia reads comments and sends DMs through your Instagram professional account.",
+		"disconnect": "Disconnect",
+		"disconnectNote": "To disconnect, remove CommentVia under Instagram's Apps and websites; your rules stop at once.",
+		"errors": {
+			"account_in_use": "This Instagram account is already connected to another CommentVia account.",
+			"denied": "Instagram did not grant access. Try again and allow every permission.",
+			"exchange_failed": "Instagram refused the connection. Please try again.",
+			"invalid_request": "Instagram sent an incomplete answer. Please try again.",
+			"invalid_state": "That connection link expired or was already used. Please try again.",
+			"not_configured": "Instagram connections are not available yet.",
+			"signed_out": "Your session ended during the connection. Sign in and try again.",
+			"subscribe_failed": "Instagram did not turn on comment updates for this account. Please try again.",
+			"unknown": "The Instagram connection did not finish. Please try again."
+		},
+		"igBody": "One Instagram professional account per CommentVia account.",
+		"loadError": "Connections couldn't be loaded. Refresh to try again.",
+		"none": "No Instagram account connected yet. Connect your professional account to pick posts and send DMs.",
+		"notAvailable": "Instagram connections open soon.",
+		"permissions": "What CommentVia may do",
+		"reconnect": "Reconnect",
+		"renews": "Access renews automatically (next by {{date}}).",
+		"renewsNoDate": "Access renews automatically.",
+		"review": "Details for app review",
+		"status": {
+			"connected": "Connected",
+			"disconnected": "Disconnected",
+			"needs_reconnect": "Needs reconnect"
+		},
+		"title": "Connections"
 	},
 	"editor": {
 		"back": "Rules",
@@ -213,9 +314,123 @@
 		}
 	},
 	"onboarding": {
-		"connect": "Connect Instagram",
+		"back": "Back",
+		"connect": {
+			"body": "CommentVia asks Instagram for three permissions. Here is what each one is for:",
+			"button": "Continue with Instagram",
+			"connected": "Connected as @{{handle}}",
+			"continuePaused": "Build the rule (paused)",
+			"error": "Instagram didn't connect. Try again, or build the rule and connect later.",
+			"perm": {
+				"basic": "Identify your Instagram professional account and show whether it's connected.",
+				"comments": "Read and manage comments, so your keywords are spotted and the public reply is posted.",
+				"messages": "Send the private reply with your link after someone comments your keyword."
+			},
+			"redirecting": "Opening Instagram…",
+			"requirement": "Needs a Professional (Creator or Business) account.",
+			"soonBody": "We're finishing Instagram's review. Build your rule now: it's saved paused, and you switch it on once you can connect.",
+			"soonTitle": "Instagram connection opens soon",
+			"title": "Connect Instagram",
+			"trial": "Your 14-day Pro trial starts when you connect. No card."
+		},
+		"continue": "Continue",
+		"link": {
+			"hint": "Your shop, recipe or product page. It starts with https://",
+			"label": "The link people get",
+			"linkHttps": "Use a link that starts with https://",
+			"linkInvalid": "That link doesn't look right.",
+			"linkRequired": "Add the link people should get.",
+			"placeholder": "https://"
+		},
+		"live": {
+			"captionTitle": "Add this line to your caption",
+			"edit": "Edit the rule",
+			"error": "Couldn't save the rule.",
+			"home": "Go to Home",
+			"keywords": "Replies to {{keywords}}",
+			"listening": "Listening",
+			"paused": "Paused until Instagram is connected",
+			"saving": "Saving your rule…",
+			"title": "You're live",
+			"titlePaused": "Your rule is ready"
+		},
+		"niche": {
+			"affiliate": "Affiliate deals",
+			"body": "We'll start you with a rule that fits. You can change every word later.",
+			"digital": "Digital products",
+			"other": "Something else",
+			"outfits": "Outfits & beauty",
+			"recipes": "Recipes",
+			"title": "What do you share links for?"
+		},
+		"preview": {
+			"dm": "DM",
+			"keywords": "Keywords",
+			"replies": "Public reply"
+		},
+		"progress": "Step {{n}} of {{total}}",
 		"rule": "Create your first rule",
+		"scan": {
+			"comments": "{{found}} matching comments on {{posts}} posts.",
+			"day": "{{n}} on {{day}}",
+			"error": "Couldn't read your comments just now.",
+			"found": "{{people}} people commented {{keyword}} in the last 7 days.",
+			"fromNow": "CommentVia replies to new comments from now on.",
+			"post": "Post",
+			"posts": "Where they commented",
+			"primary": "Set it up for new comments",
+			"running": "Reading the last 7 days of comments…",
+			"skip": "Skip this step",
+			"timeline": "Matching comments per day, last 7 days",
+			"title": "Comments from the last 7 days",
+			"today": "Today",
+			"weekAgo": "7 days ago",
+			"zeroBody": "No one commented {{keyword}} in the last 7 days. Put this line in your next caption and every comment gets the link.",
+			"zeroTitle": "Your next post is covered"
+		},
 		"skip": "Skip for now",
+		"template": {
+			"affiliate": {
+				"dm": "Here's the deal I mentioned 👇 (affiliate link)",
+				"keywords": "DEAL, LINK",
+				"name": "Deal link",
+				"reply1": "Sent! Check your DMs 💌",
+				"reply2": "Just sent you the deal!",
+				"reply3": "It's in your DMs ✨"
+			},
+			"digital": {
+				"dm": "Here's the link to get it 👇",
+				"keywords": "GUIDE, LINK",
+				"name": "Product link",
+				"reply1": "Sent! Check your DMs 💌",
+				"reply2": "Just sent you the link!",
+				"reply3": "It's in your DMs ✨"
+			},
+			"other": {
+				"dm": "Here's the link you asked for 👇",
+				"keywords": "LINK",
+				"name": "Link in DM",
+				"reply1": "Sent! Check your DMs 💌",
+				"reply2": "Just sent it to you!",
+				"reply3": "It's in your DMs ✨"
+			},
+			"outfits": {
+				"dm": "Here are the links to everything I'm wearing 💌",
+				"keywords": "LINK, OUTFIT",
+				"name": "Outfit links",
+				"reply1": "Sent! Check your DMs 💌",
+				"reply2": "Just sent it to you!",
+				"reply3": "In your DMs now ✨"
+			},
+			"recipes": {
+				"dm": "Here's the full recipe 🍝 Enjoy!",
+				"keywords": "RECIPE, LINK",
+				"name": "Recipe link",
+				"reply1": "Recipe sent! Check your DMs 💌",
+				"reply2": "Just sent you the recipe!",
+				"reply3": "It's in your DMs ✨"
+			}
+		},
 		"title": "Let's get your first link out."
 	},
 	"plan": {
@@ -225,6 +440,40 @@
 		"seatsLeft": "Founding price · {{n}} seats left",
 		"title": "Plan",
 		"year": "year"
+	},
+	"preview": {
+		"aboutPost": "About \"{{post}}…\":",
+		"branding": "sent with CommentVia",
+		"caption": "Preview. Instagram's own look may differ slightly.",
+		"commentPlaceholder": "Their comment shows here",
+		"dmPlaceholder": "Your message shows here",
+		"followersNote": "Non-followers are asked to follow {{handle}} first.",
+		"linkPlaceholder": "Your link",
+		"messages": "Messages",
+		"post": "Your post",
+		"tapButton": "Send me the link",
+		"variantN": "Show variant {{n}}",
+		"variants": "Public reply variants",
+		"viewer": "Viewer",
+		"viewerHandle": "a.follower",
+		"you": "@you"
+	},
+	"pro": {
+		"badge": "Pro",
+		"close": "Close",
+		"inbox_assist": {
+			"body": "With Pro, the DM shows a \"Send me the link\" button. Tapping it opens the conversation, so your link lands in their inbox, and you can send it only to people who follow you.",
+			"title": "Inbox Assist is part of Pro"
+		},
+		"next_post": {
+			"body": "With Pro, you set up the rule now and it attaches itself to your next post or Reel the moment it goes live.",
+			"title": "Next-post rules are part of Pro"
+		},
+		"rule_limit": {
+			"body": "Pro runs as many rules as you like. Your rule is saved and paused, nothing is lost: turn it on after upgrading, or pause another rule first.",
+			"title": "Free keeps 3 rules live"
+		},
+		"seePlans": "See Pro plans"
 	},
 	"reason": {
 		"already_replied": "Already got a reply",
@@ -273,7 +522,8 @@
 		"plan": {
 			"free": "Free",
 			"pro": "Pro",
-			"trial": "Pro trial · {{days}} d"
+			"trial_one": "Pro trial · {{count}} day",
+			"trial_other": "Pro trial · {{count}} days"
 		},
 		"tab": {
 			"account": "Account",
@@ -381,133 +631,63 @@
 		},
 		"seePro": "See Pro"
 	},
-	"accountPage": {
-		"data": {
-			"delete": "Delete your data",
-			"export": "Request a copy of your data",
-			"privacy": "Privacy policy",
-			"title": "Your data"
-		},
-		"help": {
-			"body": "Questions about a rule, Instagram or your plan: a real person answers.",
-			"cta": "Talk to a human",
-			"title": "Need help?"
-		},
-		"instagram": "Instagram",
-		"loadError": "Your plan couldn't be loaded. Refresh to try again.",
-		"manage": "Manage",
-		"noInstagram": "No Instagram account connected",
-		"plan": {
-			"billingFailed": "Billing couldn't open. Try again.",
-			"billingNone": "Nothing to manage yet: there's no purchase on this account.",
-			"billingUnavailable": "Billing is not available right now. Try again later.",
-			"days_one": "{{count}} day",
-			"days_other": "{{count}} days",
-			"dms": "DMs a month",
-			"endsOn": "Cancelled: Pro stays until {{date}}.",
-			"export": "Per-rule funnel and CSV",
-			"free": "Free plan",
-			"inboxAssist": "Inbox Assist",
-			"included": "Included",
-			"liveRules": "Live rules",
-			"manageBilling": "Manage billing",
-			"nextPost": "Next-post rules",
-			"noBranding": "No \"sent with CommentVia\" line",
-			"notIncluded": "Not included",
-			"pro": "Pro plan",
-			"reason": {
-				"comp": "Pro, on the house.",
-				"free": "Free forever: 3 live rules and 1,000 DMs a month.",
-				"owner": "Owner account: always Pro.",
-				"subscription": "Pro subscription.",
-				"trial_one": "Pro trial: {{count}} day left.",
-				"trial_other": "Pro trial: {{count}} days left."
-			},
-			"renews": "Renews on {{date}}.",
-			"rewind": "Rewind 7",
-			"trail": "Delivery Trail history",
-			"unlimited": "Unlimited",
-			"usage": "{{sent}} of {{limit}} DMs this month",
-			"usageUnlimited": "{{sent}} DMs this month",
-			"variants": "Public reply variants"
-		},
-		"preferences": "Preferences",
-		"profile": "Profile",
-		"theme": {
-			"dark": "Dark",
-			"label": "Theme",
-			"light": "Light",
-			"system": "System"
-		},
-		"title": "Account"
-	},
-	"connectionsPage": {
-		"connect": "Connect Instagram",
-		"connectedLast": "Connected · last comment received {{when}}",
-		"connectedNow": "Instagram is connected.",
-		"connectedWaiting": "Connected · waiting for the first comment",
-		"description": "CommentVia reads comments and sends DMs through your Instagram professional account.",
-		"disconnect": "Disconnect",
-		"disconnectNote": "To disconnect, remove CommentVia under Instagram's Apps and websites; your rules stop at once.",
-		"errors": {
-			"account_in_use": "This Instagram account is already connected to another CommentVia account.",
-			"denied": "Instagram did not grant access. Try again and allow every permission.",
-			"exchange_failed": "Instagram refused the connection. Please try again.",
-			"invalid_request": "Instagram sent an incomplete answer. Please try again.",
-			"invalid_state": "That connection link expired or was already used. Please try again.",
-			"not_configured": "Instagram connections are not available yet.",
-			"signed_out": "Your session ended during the connection. Sign in and try again.",
-			"subscribe_failed": "Instagram did not turn on comment updates for this account. Please try again.",
-			"unknown": "The Instagram connection did not finish. Please try again."
-		},
-		"igBody": "One Instagram professional account per CommentVia account.",
-		"loadError": "Connections couldn't be loaded. Refresh to try again.",
-		"none": "No Instagram account connected yet. Connect your professional account to pick posts and send DMs.",
-		"notAvailable": "Instagram connections open soon.",
-		"permissions": "What CommentVia may do",
-		"reconnect": "Reconnect",
-		"renews": "Access renews automatically (next by {{date}}).",
-		"renewsNoDate": "Access renews automatically.",
-		"review": "Details for app review",
-		"status": {
-			"connected": "Connected",
-			"disconnected": "Disconnected",
-			"needs_reconnect": "Needs reconnect"
-		},
-		"title": "Connections"
-	},
-	"preview": {
-		"aboutPost": "About \"{{post}}…\":",
-		"branding": "sent with CommentVia",
-		"caption": "Preview. Instagram's own look may differ slightly.",
-		"commentPlaceholder": "Their comment shows here",
-		"dmPlaceholder": "Your message shows here",
-		"followersNote": "Non-followers are asked to follow {{handle}} first.",
-		"linkPlaceholder": "Your link",
-		"messages": "Messages",
-		"post": "Your post",
-		"tapButton": "Send me the link",
-		"variantN": "Show variant {{n}}",
-		"variants": "Public reply variants",
-		"viewer": "Viewer",
-		"viewerHandle": "a.follower",
-		"you": "@you"
-	},
-	"pro": {
-		"badge": "Pro",
+	"upgradeSheet": {
 		"close": "Close",
-		"inbox_assist": {
-			"body": "With Pro, the DM shows a \"Send me the link\" button. Tapping it opens the conversation, so your link lands in their inbox, and you can send it only to people who follow you.",
-			"title": "Inbox Assist is part of Pro"
+		"cta": "Continue to secure checkout",
+		"current": "You're on Pro. Thank you!",
+		"done": {
+			"body": "Every rule and DM is unlimited now.",
+			"cta": "Done",
+			"title": "You're on Pro"
 		},
-		"next_post": {
-			"body": "With Pro, you set up the rule now and it attaches itself to your next post or Reel the moment it goes live.",
-			"title": "Next-post rules are part of Pro"
+		"error": {
+			"already_subscribed": "You already have Pro.",
+			"billing_unavailable": "Checkout isn't available yet. Your trial and Free plan keep working.",
+			"founding_sold_out": "The founding seats just ran out. Monthly and yearly are still open.",
+			"generic": "Checkout didn't open. Try again.",
+			"portal": "Billing can't open right now. Try again in a minute."
 		},
-		"rule_limit": {
-			"body": "Pro runs as many rules as you like. Your rule is saved and paused, nothing is lost: turn it on after upgrading, or pause another rule first.",
-			"title": "Free keeps 3 rules live"
+		"foundingKept": "Founding price, kept while you stay subscribed",
+		"foundingNote": "Founding price, kept while you stay subscribed · {{n}} seats left",
+		"gain": {
+			"branding": "No “Sent with CommentVia” line",
+			"dms": "Unlimited DMs, safely paced",
+			"held": "Send your {{n}} held DMs now",
+			"inboxAssist": "Inbox Assist: links land in their inbox",
+			"nextPost": "Next-post rules: set up before you publish",
+			"rules": "Unlimited live rules",
+			"trail": "90 days of Delivery Trail, funnel and CSV export"
 		},
-		"seePlans": "See Pro plans"
+		"gainsTitle": "With Pro",
+		"last7": "Your last 7 days",
+		"line": {
+			"held": "{{n}} held, waiting for Pro",
+			"matched": "{{n}} comments matched",
+			"sent": "{{n}} DMs sent"
+		},
+		"manageBilling": "Manage billing",
+		"newTab": "Opens in a new tab. Cancel anytime in Manage billing.",
+		"opening": "Opening secure checkout…",
+		"per": {
+			"month": "/ month",
+			"year": "/ year"
+		},
+		"plan": {
+			"founding": "Founding",
+			"label": "Billing period",
+			"monthly": "Monthly",
+			"yearly": "Yearly"
+		},
+		"subtitle": "Unlimited DMs and rules at one flat price.",
+		"timeout": {
+			"body": "We'll email you when it's active. You can close this; there's nothing else to do.",
+			"title": "Almost there"
+		},
+		"title": "Go Pro",
+		"waiting": {
+			"body": "This takes a few seconds after checkout.",
+			"title": "Confirming your upgrade…"
+		},
+		"yearlyNote": "= {{price}} / month · {{n}} months free"
 	}
 }

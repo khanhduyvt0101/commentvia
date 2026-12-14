@@ -1,7 +1,7 @@
 import { ArrowRight } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Link } from "react-router";
+import { Link, useLocation, useNavigate } from "react-router";
 import { EmptyState } from "@/components/empty-state";
 import { RuleChips } from "@/components/rule-chips";
 import { TallyCard } from "@/components/tally-card";
@@ -11,6 +11,10 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { UsageMeter } from "@/components/usage-meter";
 import { getResolvedLanguage } from "@/i18n";
 import type { TallyRange } from "@/lib/format";
+import {
+	ONBOARDING_DISMISSED_KEY,
+	shouldShowOnboarding,
+} from "@/lib/onboarding";
 import { useAccount, useRuleList, useTally, useTrailFeed } from "@/lib/queries";
 
 export const meta = () => [{ title: "Home · CommentVia" }];
@@ -27,6 +31,18 @@ export default function HomeRoute() {
 	const feed = useTrailFeed(20);
 
 	const noRules = rules.data?.rules.length === 0;
+	const location = useLocation();
+	const navigate = useNavigate();
+	const ruleCount = rules.data?.rules.length;
+
+	// New users go through onboarding until they have a rule or skip it (spec §5.1); `/plan` (Home + sheet) never.
+	useEffect(() => {
+		if (location.pathname !== "/") return;
+		const dismissed = localStorage.getItem(ONBOARDING_DISMISSED_KEY) === "1";
+		if (shouldShowOnboarding(ruleCount, dismissed)) {
+			void navigate("/onboarding", { replace: true });
+		}
+	}, [location.pathname, ruleCount, navigate]);
 	const rows = feed.data?.items ?? [];
 
 	return (

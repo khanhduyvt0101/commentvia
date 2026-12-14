@@ -1,22 +1,14 @@
 import { Sparkles } from "lucide-react";
-import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
-import { Link } from "react-router";
-import { track } from "@/lib/telemetry";
+import type { UpgradeMoment } from "@/lib/plan-sheet";
+import { useUpgrade } from "@/lib/upgrade";
 import { cn } from "@/lib/utils";
 
-export type UpgradeMoment =
-	| "rule_limit"
-	| "trail"
-	| "held"
-	| "plan"
-	| "next_post"
-	| "inbox_assist"
-	| "scan";
+export type { UpgradeMoment };
 
 /**
- * Inline upgrade card shown in place of an error at a paywall moment (spec §5.4, §5.7). Placeholder for the real
- * upgrade sheet (T7-G3): it links to `/plan`. Sends `upgrade_viewed` once per mount.
+ * Inline upgrade card shown in place of an error at a paywall moment (spec §5.4, §5.7), leading to the
+ * upgrade sheet: its button opens the sheet in place (the sheet sends `upgrade_viewed`).
  */
 export function UpgradePrompt({
 	moment,
@@ -32,10 +24,7 @@ export function UpgradePrompt({
 	onDismiss?: () => void;
 }) {
 	const { t } = useTranslation();
-
-	useEffect(() => {
-		track("upgrade_viewed", { moment });
-	}, [moment]);
+	const openUpgrade = useUpgrade();
 
 	return (
 		<div
@@ -62,13 +51,13 @@ export function UpgradePrompt({
 						{t("upgrade.notNow")}
 					</button>
 				) : null}
-				<Link
-					className="inline-flex h-11 items-center rounded-xl bg-brand-fill px-4 text-sm font-semibold text-on-accent"
-					to={`/plan?moment=${moment}`}
-					viewTransition
+				<button
+					className="inline-flex h-11 items-center rounded-xl bg-brand-fill px-4 text-sm font-semibold text-on-accent outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-paper"
+					onClick={() => openUpgrade(moment)}
+					type="button"
 				>
 					{t("upgrade.seePro")}
-				</Link>
+				</button>
 			</div>
 		</div>
 	);

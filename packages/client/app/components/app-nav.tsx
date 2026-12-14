@@ -10,6 +10,7 @@ import {
 import { useTranslation } from "react-i18next";
 import { Link, NavLink } from "react-router";
 import logoMarkUrl from "@/assets/commentvia-mark.png";
+import { useUpgrade } from "@/lib/upgrade";
 import { dynKey } from "@/lib/i18n-keys";
 import { cn } from "@/lib/utils";
 
@@ -22,30 +23,34 @@ export const navItems: NavItem[] = [
 	{ to: "/account", key: "account", icon: UserRound },
 ];
 
-/** "Free", "Pro", or "Pro trial · 9 days" from the account's entitlements. */
+/** "Free", "Pro", or "Pro trial · 9 days" from the account's entitlements; opens the upgrade sheet. */
 export function PlanPill({ account }: { account: AccountPayload | undefined }) {
 	const { t } = useTranslation();
-	if (!account) return <span className="h-6 w-14 rounded-full bg-line/70" />;
+	const openUpgrade = useUpgrade();
+	if (!account) return <span className="h-7 w-16 rounded-full bg-line/70" />;
 	const { entitlements } = account;
 	const label =
 		entitlements.tier === "free"
 			? t("shell.plan.free")
 			: entitlements.reason === "trial"
-				? t("shell.plan.trial", { days: entitlements.trialDaysLeft })
+				? t("shell.plan.trial", { count: entitlements.trialDaysLeft })
 				: t("shell.plan.pro");
 	return (
-		<Link
+		<button
 			className={cn(
-				"inline-flex h-7 items-center rounded-full px-3 text-xs font-semibold",
+				"inline-flex h-7 items-center rounded-full px-3 text-xs font-semibold whitespace-nowrap outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-paper",
 				entitlements.tier === "free"
 					? "bg-line/70 text-ink"
-					: "bg-brand-fill text-on-accent",
+					: entitlements.reason === "trial"
+						? "bg-brand-soft text-ink ring-1 ring-brand/25"
+						: "bg-brand-fill text-on-accent",
 			)}
-			to="/plan"
-			viewTransition
+			data-plan-pill
+			onClick={() => openUpgrade("plan")}
+			type="button"
 		>
 			{label}
-		</Link>
+		</button>
 	);
 }
 
@@ -59,7 +64,7 @@ export function Logo({ compact = false }: { compact?: boolean }) {
 		>
 			<img
 				alt=""
-				className="size-9 rounded-xl object-contain"
+				className="size-9 object-contain"
 				height={36}
 				src={logoMarkUrl}
 				width={36}
