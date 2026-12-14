@@ -1,4 +1,4 @@
-import en from "./locales/en/translation.json";
+import type en from "./locales/en/translation.json";
 
 export const supportedLanguages = [
 	"en",
@@ -55,12 +55,13 @@ export const languageDirections: Record<Language, "ltr" | "rtl"> = {
 	zh: "ltr",
 };
 
-// Each locale's copy is its own chunk: a page loads only its language (the landing JS budget is 90 kB gzip).
-// English is bundled (the type source and the fallback).
+// Each locale's copy is its own chunk, English too: a page loads only its language (landing JS budget 90 kB gzip).
+// Every locale file has the same keys as English (`bun run i18n:status`), so there is no runtime fallback.
 const loaders: Record<
-	Exclude<Language, "en">,
+	Language,
 	() => Promise<{ default: WebsiteTranslation }>
 > = {
+	en: () => import("./locales/en/translation.json"),
 	ar: () => import("./locales/ar/translation.json"),
 	de: () => import("./locales/de/translation.json"),
 	es: () => import("./locales/es/translation.json"),
@@ -72,16 +73,18 @@ const loaders: Record<
 	zh: () => import("./locales/zh/translation.json"),
 };
 
-const loaded: Partial<Record<Language, WebsiteTranslation>> = { en };
+const loaded: Partial<Record<Language, WebsiteTranslation>> = {};
 
 /** Loads a language's copy once; render only after it resolved (`content` is synchronous). */
 export async function loadLanguage(language: Language): Promise<void> {
-	if (loaded[language] || language === "en") return;
-	loaded[language] = (await loaders[language]()).default;
+	loaded[language] ??= (await loaders[language]()).default;
 }
 
+/** The copy of a loaded language (`loadLanguage` first; the page and the switcher always do). */
 export function content(language: Language): WebsiteTranslation {
-	return loaded[language] ?? en;
+	const copy = loaded[language] ?? loaded.en;
+	if (!copy) throw new Error(`Website copy for "${language}" is not loaded`);
+	return copy;
 }
 
 /** `{{name}}` placeholders, the i18next syntax the locale files use. */
@@ -99,8 +102,16 @@ export function fill(
 const storageKey = "commentvia-website-language";
 const listeners = new Set<(language: Language) => void>();
 
-const matchLanguage = (value: string | null | undefined): Language | undefined =>
-	value ? supportedLanguages.find((language) => value.toLowerCase() === language || value.toLowerCase().startsWith(`${language}-`)) : undefined;
+const matchLanguage = (
+	value: string | null | undefined,
+): Language | undefined =>
+	value
+		? supportedLanguages.find(
+				(language) =>
+					value.toLowerCase() === language ||
+					value.toLowerCase().startsWith(`${language}-`),
+			)
+		: undefined;
 
 /** The saved choice, else the browser's language, else English (used where the path has no language). */
 export function detectLanguage(): Language {
@@ -123,7 +134,9 @@ export function changeLanguage(language: Language): void {
 	for (const listener of listeners) listener(language);
 }
 
-export function onLanguageChange(listener: (language: Language) => void): () => void {
+export function onLanguageChange(
+	listener: (language: Language) => void,
+): () => void {
 	listeners.add(listener);
 	return () => listeners.delete(listener);
 }

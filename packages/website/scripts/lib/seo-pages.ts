@@ -1,4 +1,8 @@
-import { getDefaultWebsiteBaseUrl, trimTrailingSlash } from "@commentvia/util/urls";
+import { plans } from "@commentvia/util/plans";
+import {
+	getDefaultWebsiteBaseUrl,
+	trimTrailingSlash,
+} from "@commentvia/util/urls";
 import { pageMeta } from "../../src/page-meta";
 import type { SubPage } from "../../src/site";
 import ar from "../../src/locales/ar/translation.json";
@@ -105,6 +109,18 @@ function alternates(page: PageSlug) {
 	return links.join("\n\t\t");
 }
 
+// The public plans (Free, Pro monthly, Pro yearly) from @commentvia/util; the founding offer is limited, not listed.
+function offers() {
+	return plans
+		.filter((plan) => !plan.founding)
+		.map((plan) => ({
+			"@type": "Offer",
+			name: plan.interval ? `${plan.name} (${plan.interval}ly)` : plan.name,
+			price: (plan.priceCents / 100).toFixed(0),
+			priceCurrency: "USD",
+		}));
+}
+
 function jsonLd(language: Language, page: PageSlug) {
 	if (page) {
 		return {
@@ -150,10 +166,7 @@ function jsonLd(language: Language, page: PageSlug) {
 				description: getDescription(language, page),
 				url: absoluteUrl(language, page),
 				image: ogImageUrl,
-				offers: [
-					{ "@type": "Offer", name: "Free", price: "0", priceCurrency: "USD" },
-					{ "@type": "Offer", name: "Pro", price: "15", priceCurrency: "USD" },
-				],
+				offers: offers(),
 			},
 		],
 	};

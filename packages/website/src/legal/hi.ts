@@ -1,4 +1,4 @@
-// Moved verbatim from app.tsx (legal text must not change).
+// Legal text: Meta and Google reviews read these pages; change wording only on purpose, URLs never move.
 import type { LegalDocuments } from "./types";
 
 export const hi: LegalDocuments = {
@@ -6,7 +6,7 @@ export const hi: LegalDocuments = {
 		title: "गोपनीयता नीति",
 		description:
 			"CommentVia वेबसाइट और ऐप के लिए CommentVia जानकारी कैसे एकत्र करता है, उसका उपयोग, साझा, संग्रहण और सुरक्षा कैसे करता है।",
-		lastUpdated: "14 दिसंबर, 2026",
+		lastUpdated: "15 दिसंबर, 2026",
 		intro: [
 			"यह गोपनीयता नीति बताती है कि जब आप हमारी वेबसाइट पर जाते हैं, खाता बनाते हैं, creator-commerce workflows कनेक्ट करते हैं, या हमारे comment-to-DM automation tools का उपयोग करते हैं, तो CommentVia जानकारी कैसे एकत्र करता है और उसका उपयोग कैसे करता है।",
 			"हमने यह सूचना इसलिए लिखी है ताकि हम जिन जानकारी श्रेणियों को संभालते हैं, उनका उपयोग करने के कारण, जिन सेवाओं पर हम निर्भर करते हैं, और आपके लिए उपलब्ध विकल्पों के बारे में स्पष्ट रहें।",
@@ -21,6 +21,43 @@ export const hi: LegalDocuments = {
 					"उपयोग और डिवाइस जानकारी, जैसे log data, browser type, approximate region, देखे गए पेज, feature interactions, diagnostic events, और cookie या समान technology identifiers।",
 					"भुगतान और सदस्यता जानकारी, यदि paid plans सक्षम हैं, जैसे plan, billing status, invoices, और payment processor references। हम पूरे कार्ड नंबर संग्रहीत नहीं करते।",
 					"सहायता संचार, जैसे वे संदेश जो आप हमें भेजते हैं, वे attachments जिन्हें आप उपलब्ध कराना चुनते हैं, और संबंधित troubleshooting context।",
+				],
+			},
+			{
+				title: "Instagram डेटा",
+				body: [
+					"जब आप एक Instagram professional अकाउंट जोड़ते हैं, तो CommentVia Instagram के आधिकारिक API का उपयोग करता है, उन्हीं permissions के साथ जिन्हें आप Instagram की अपनी consent screen पर मंज़ूर करते हैं। हम सिर्फ़ वही जानकारी लेते हैं जो आपके कीवर्ड नियमों के लिए ज़रूरी है।",
+				],
+				items: [
+					"आपका Instagram अकाउंट: अकाउंट ID, username, प्रोफ़ाइल फ़ोटो, अकाउंट का प्रकार, आपकी दी गई permissions, और expiry date के साथ एक access token। token को स्टोर करने से पहले encrypt किया जाता है और यह कभी किसी को नहीं दिखाया जाता।",
+					"आपकी पोस्ट: आपकी हाल की पोस्ट और Reels के ID, thumbnails और links, ताकि आप चुन सकें कि कोई नियम किस पोस्ट पर लागू हो।",
+					"आपकी पोस्ट पर कमेंट: जब कोई आपकी पोस्ट पर कमेंट करता है, तो Instagram हमें comment ID, कमेंट का text, post ID, समय, और कमेंट करने वाले का Instagram-scoped ID और username भेजता है। हम कमेंट को आपके नियमों से मिलाते हैं।",
+					"आपकी ओर से भेजे गए मैसेज: मैच होने वाले कमेंट के लिए भेजा गया private reply और public reply, उनके message ID, delivery status, और क्या व्यक्ति ने जवाब दिया या लिंक खोला।",
+					"हम आपकी दूसरी Instagram बातचीत नहीं पढ़ते, कमेंट करने वालों की username और Instagram-scoped ID के अलावा कोई प्रोफ़ाइल जानकारी नहीं लेते, और ऐसे किसी को मैसेज नहीं करते जिसने आपका कीवर्ड कमेंट नहीं किया।",
+				],
+			},
+			{
+				title: "हम Instagram डेटा का उपयोग कैसे करते हैं",
+				body: [
+					"हम Instagram डेटा का उपयोग सिर्फ़ आपके बनाए नियम चलाने के लिए करते हैं: कमेंट मैच करना, हर कमेंट पर Instagram की अनुमति वाला एक private reply भेजना, आपका public reply पोस्ट करना, और आपके Delivery Trail और आँकड़ों में दिखाना कि क्या हुआ। हम इसे बेचते नहीं, विज्ञापन के लिए उपयोग नहीं करते, कमेंट करने वालों की प्रोफ़ाइल नहीं बनाते, दूसरे स्रोतों के डेटा से नहीं जोड़ते, और AI models को train करने के लिए उपयोग नहीं करते। हम इसे सिर्फ़ Instagram (आपके जवाब भेजने के लिए) और उन service providers के साथ साझा करते हैं जो गोपनीयता और data-protection शर्तों के तहत हमारे लिए CommentVia चलाते हैं।",
+				],
+			},
+			{
+				title: "हम Instagram डेटा कितने समय तक रखते हैं",
+				items: [
+					"Delivery Trail की पंक्तियाँ (कमेंट, कमेंट करने वाला, स्टेटस) फ़्री प्लान में 7 दिन और Pro में 90 दिन दिखती हैं। हर कमेंट और delivery record कमेंट के 90 दिन बाद स्थायी रूप से delete कर दिया जाता है, चाहे आपका प्लान कोई भी हो।",
+					'अपग्रेड का इंतज़ार कर रहे कमेंट ("रोके गए") 7 दिन बाद expire हो जाते हैं, क्योंकि उसके बाद Instagram private reply की अनुमति नहीं देता।',
+					"आपका access token तब तक रखा जाता है जब तक अकाउंट जुड़ा है, और disconnect करते ही delete कर दिया जाता है।",
+					'बिना निजी डेटा वाली गिनतियाँ (जैसे "मार्च में 120 कमेंट मैच हुए") आपके आँकड़ों के लिए रखी जा सकती हैं।',
+				],
+			},
+			{
+				title: "Instagram डिस्कनेक्ट करना और डेटा हटाना",
+				items: [
+					"CommentVia → Connections में disconnect करें: हम access token तुरंत delete कर देते हैं और नए कमेंट प्रोसेस करना बंद कर देते हैं। आपके नियम और Trail तब तक रहते हैं जब तक आप उन्हें delete न करें या वे 90 दिन की सीमा तक न पहुँचें।",
+					"Instagram से CommentVia हटाएँ (Instagram → Settings → Apps and websites): Instagram हमें सूचित करता है और हम आपका token और उस अकाउंट से जुड़ा सारा Instagram डेटा delete कर देते हैं, और Instagram को अनुरोध का एक confirmation code देते हैं।",
+					"सब कुछ हटाएँ: [डेटा हटाने के निर्देश](https://commentvia.com/hi/data-deletion/) देखें या khanhduyvt0101@gmail.com पर email करें। हम 30 दिनों के अंदर deletion पूरा करते हैं; backups अपने सामान्य चक्र में overwrite हो जाते हैं।",
+					"अगर आपने किसी क्रिएटर की पोस्ट पर कमेंट किया है और चाहते हैं कि आपके कमेंट का डेटा CommentVia से हटाया जाए, तो अपने Instagram username के साथ khanhduyvt0101@gmail.com पर email करें; हम 30 दिनों के अंदर उसे delete कर देंगे। आपका कमेंट Instagram पर बना रहता है; उसे वहाँ से सिर्फ़ क्रिएटर या आप हटा सकते हैं।",
 				],
 			},
 			{
@@ -56,13 +93,14 @@ export const hi: LegalDocuments = {
 			{
 				title: "लाइव चैट",
 				body: [
-					"इस website और CommentVia app में मौजूद chat तब तक कुछ नहीं भेजता जब तक आप उसमें लिखते नहीं। जब आप लिखते हैं, तो आपके messages, आपके द्वारा दिया गया email address और आपके द्वारा attach की गई कोई भी files, photos या voice messages CommentVia के support desk में संग्रहीत किए जाते हैं; attachments Cloudflare R2 में संग्रहीत किए जाते हैं। जल्दी जवाब देने के लिए, आपके messages का text Google Gemini (Vertex AI) को भेजा जाता है, जो CommentVia के public documentation से जवाब का draft बनाता है या जवाब लिखता है; जिन सवालों का जवाब वह नहीं दे सकता, वे developer के पास जाते हैं, जो हर conversation पढ़ सकता है। Chats किसी और के साथ share नहीं किए जाते और analytics या advertising के लिए उपयोग नहीं किए जाते। Conversations और attachments तब तक रखे जाते हैं जब तक आप हमसे उन्हें delete करने के लिए नहीं कहते (कोई automatic deletion नहीं है; desk की एकमात्र backup copy हर रात बदली जाती है)। Chat इस browser की cookies और local storage में एक session identifier रखता है ताकि लौटने पर आपकी conversation जारी रहे; 180 दिनों तक उपयोग न होने पर session समाप्त हो जाता है। किसी conversation को delete करवाने के लिए chat में कहें या khanhduyvt0101@gmail.com पर email करें। Chat software AGPL-3.0 के तहत open source है; इसका source code [support.khanhduy.com](https://support.khanhduy.com/static/public/licenses.html) पर उपलब्ध है।",
+					"इस website और CommentVia app में मौजूद chat तब तक कुछ नहीं भेजता जब तक आप उसमें लिखते नहीं। जब आप लिखते हैं, तो आपके messages, आपके द्वारा दिया गया email address और आपके द्वारा attach की गई कोई भी files, photos या voice messages CommentVia के support desk में संग्रहीत किए जाते हैं; attachments हमारे file storage provider के पास संग्रहीत किए जाते हैं। जल्दी जवाब देने के लिए, आपके messages का text एक AI model provider को भेजा जाता है, जिसका model CommentVia के public documentation से जवाब का draft बनाता है या जवाब लिखता है; जिन सवालों का जवाब वह नहीं दे सकता, वे developer के पास जाते हैं, जो हर conversation पढ़ सकता है। Chats किसी और के साथ share नहीं किए जाते और analytics या advertising के लिए उपयोग नहीं किए जाते। Conversations और attachments तब तक रखे जाते हैं जब तक आप हमसे उन्हें delete करने के लिए नहीं कहते (कोई automatic deletion नहीं है; desk की एकमात्र backup copy हर रात बदली जाती है)। Chat इस browser की cookies और local storage में एक session identifier रखता है ताकि लौटने पर आपकी conversation जारी रहे; 180 दिनों तक उपयोग न होने पर session समाप्त हो जाता है। किसी conversation को delete करवाने के लिए chat में कहें या khanhduyvt0101@gmail.com पर email करें। Chat software AGPL-3.0 के तहत open source है; इसका source code [support.khanhduy.com](https://support.khanhduy.com/static/public/licenses.html) पर उपलब्ध है।",
 				],
 			},
 			{
 				title: "संग्रहण अवधि",
 				body: [
 					"हम जानकारी को सेवा प्रदान करने, कानूनी obligations का पालन करने, disputes हल करने, सुरक्षा बनाए रखने, और agreements लागू करने के लिए जितनी देर आवश्यक हो उतनी देर रखते हैं। जब जानकारी की आवश्यकता नहीं रहती, तो जहाँ व्यावहारिक हो हम उसे delete, de-identify, या aggregate कर देते हैं।",
+					"Instagram डेटा पर ऊपर “हम Instagram डेटा कितने समय तक रखते हैं” में दी गई विशिष्ट अवधियाँ लागू होती हैं।",
 				],
 			},
 			{
@@ -78,6 +116,7 @@ export const hi: LegalDocuments = {
 					"आपके location के आधार पर, आपको कुछ processing के बारे में जानने, access करने, correct करने, delete करने, restrict करने, object करने, port करने, या opt out करने के अधिकार हो सकते हैं।",
 					"California निवासी एकत्र की गई personal information की categories, sources, purposes, disclosures के बारे में जानकारी का अनुरोध कर सकते हैं, और जहाँ लागू हो correction या deletion का अनुरोध कर सकते हैं।",
 					"European Economic Area, United Kingdom, और समान क्षेत्रों के users के पास legal bases, supervisory authority complaints, और international transfers से संबंधित अधिकार भी हो सकते हैं।",
+					"Instagram डेटा: ऊपर “Instagram डिस्कनेक्ट करना और डेटा हटाना” देखें।",
 				],
 			},
 			{
@@ -187,12 +226,20 @@ export const hi: LegalDocuments = {
 		title: "डेटा हटाने के निर्देश",
 		description:
 			"CommentVia अकाउंट, Meta, Instagram, Facebook और Google कनेक्शन डेटा हटाने का अनुरोध कैसे करें।",
-		lastUpdated: "28 जून, 2026",
+		lastUpdated: "15 दिसंबर, 2026",
 		intro: [
 			"आप किसी भी समय अपने CommentVia अकाउंट डेटा और कनेक्टेड प्लेटफ़ॉर्म डेटा को हटाने का अनुरोध कर सकते हैं।",
 			"यह पेज Meta App Review, Google OAuth सत्यापन और उन यूज़र्स के लिए प्रदान किया गया है जो कनेक्टेड Instagram, Facebook या Google अकाउंट से जुड़े डेटा को हटाना चाहते हैं।",
 		],
 		sections: [
+			{
+				title: "खुद हटाएँ",
+				items: [
+					"Disconnect: CommentVia में Connections खोलें और अकाउंट disconnect करें। हम उसका access token तुरंत delete कर देते हैं और नए कमेंट प्रोसेस करना बंद कर देते हैं।",
+					"Instagram से CommentVia हटाएँ: Instagram में Settings → Apps and websites पर जाएँ और CommentVia हटाएँ। Instagram हमें सूचित करता है और हम आपका token और उस अकाउंट से जुड़ा सारा Instagram डेटा delete कर देते हैं।",
+					"अपने CommentVia अकाउंट सहित सब कुछ हटाने के लिए, नीचे “हटाने का अनुरोध कैसे करें” देखें।",
+				],
+			},
 			{
 				title: "हटाने का अनुरोध कैसे करें",
 				items: [
@@ -207,6 +254,12 @@ export const hi: LegalDocuments = {
 					"जहां कानूनी रूप से अनुमति हो, अकाउंट प्रोफ़ाइल जानकारी, वर्कस्पेस प्राथमिकताएं, सेशन और प्रमाणीकरण रिकॉर्ड।",
 					"CommentVia द्वारा स्टोर किए गए कनेक्टेड Instagram, Facebook और Google अकाउंट आइडेंटिफ़ायर और टोकन।",
 					"आपके वर्कस्पेस से जुड़े ऑटोमेशन नियम, पोस्ट URL, कीवर्ड, सार्वजनिक जवाब, DM लिंक डेस्टिनेशन और संबंधित एनालिटिक्स।",
+				],
+			},
+			{
+				title: "अगर आपने किसी क्रिएटर की पोस्ट पर कमेंट किया है",
+				body: [
+					"अगर आपने CommentVia इस्तेमाल करने वाले किसी क्रिएटर की पोस्ट पर कमेंट किया है और चाहते हैं कि आपके कमेंट का डेटा CommentVia से हटाया जाए, तो अपने Instagram username के साथ khanhduyvt0101@gmail.com पर email करें; हम 30 दिनों के अंदर उसे delete कर देंगे। आपका कमेंट Instagram पर बना रहता है; उसे वहाँ से सिर्फ़ क्रिएटर या आप हटा सकते हैं।",
 				],
 			},
 			{

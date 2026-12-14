@@ -1,291 +1,291 @@
 {
 	"meta": {
-		"title": "CommentVia: Instagram comment-to-DM, every comment accounted for",
-		"description": "CommentVia DMs your link when someone comments your keyword on Instagram, and shows you what happened to every comment. Free plan; Pro is one flat price."
+		"title": "CommentVia：Instagram のコメントから DM へ、すべてのコメントを記録",
+		"description": "Instagram でキーワードがコメントされると、CommentVia があなたのリンクを DM で送り、すべてのコメントがどうなったかを見せます。無料プランあり、Pro は定額です。"
 	},
 	"nav": {
-		"how": "How it works",
-		"checker": "Keyword checker",
-		"pricing": "Pricing",
-		"faq": "FAQ",
-		"signIn": "Sign in",
-		"getStarted": "Start free",
-		"language": "Language",
-		"menu": "Menu",
-		"closeMenu": "Close menu",
-		"theme": "Switch theme",
-		"home": "CommentVia home",
-		"main": "Main navigation"
+		"how": "仕組み",
+		"checker": "キーワードチェッカー",
+		"pricing": "料金",
+		"faq": "よくある質問",
+		"signIn": "ログイン",
+		"getStarted": "無料で始める",
+		"language": "言語",
+		"menu": "メニュー",
+		"closeMenu": "メニューを閉じる",
+		"theme": "テーマを切り替え",
+		"home": "CommentVia ホーム",
+		"main": "メインナビゲーション"
 	},
 	"common": {
-		"example": "Example",
+		"example": "例",
 		"pro": "Pro"
 	},
 	"hero": {
-		"kicker": "Comment-to-DM for Instagram creators",
-		"title": "Every comment. Accounted for.",
-		"body": "Someone comments your keyword, CommentVia DMs them your link in seconds, and shows you what happened to every single comment. One flat price, even when a Reel takes off.",
-		"replay": "Watch it run",
+		"kicker": "Instagram クリエイターのためのコメント DM 自動送信",
+		"title": "すべてのコメントを、取りこぼさない。",
+		"body": "キーワードがコメントされると、CommentVia が数秒でリンクを DM で届け、ひとつひとつのコメントがどうなったかを見せます。リールがバズっても料金は定額のまま。",
+		"replay": "動きを見る",
 		"proofs": [
-			"Free plan, no card",
-			"No per-contact fees",
-			"Built on Instagram's official API"
+			"無料プラン、カード不要",
+			"連絡先ごとの課金なし",
+			"Instagram 公式 API を使用"
 		],
-		"stageLabel": "Example: comments on a Reel turning into delivered DMs, every one ticked off in a ledger, while the price stays $15 a month.",
-		"comments": "comments",
-		"accounted": "accounted for",
+		"stageLabel": "例：リールへのコメントが配信済みの DM になり、一件ずつ台帳にチェックが入る。料金は月額 $15 のまま。",
+		"comments": "件のコメント",
+		"accounted": "件処理済み",
 		"price": "$15",
-		"perMonth": "/ month",
-		"billLine": "per-contact pricing (illustration)",
-		"summary": "{{count}} comments · {{count}} accounted for · still $15",
-		"keyword": "link",
+		"perMonth": "/ 月",
+		"billLine": "連絡先ごとの課金（イメージ）",
+		"summary": "コメント {{count}} 件 · 処理済み {{count}} 件 · 料金は $15 のまま",
+		"keyword": "リンク",
 		"sampleComments": [
-			["", "link", " please 🙏"],
-			["", "LINK", "!!"],
-			["need the ", "link", " 😍"],
-			["", "Link", "?"],
-			["", "link", " link link"],
-			["can I get the ", "link", "?"]
+			["", "リンク", "ください🙏"],
+			["", "リンク", "！！"],
+			["", "リンク", "ほしいです 😍"],
+			["", "リンク", "は？"],
+			["", "リンク", "リンクリンク"],
+			["", "リンク", "もらえますか？"]
 		],
 		"statuses": {
-			"sent": "Sent",
-			"opened": "Opened",
-			"requests": "In Requests"
+			"sent": "送信済み",
+			"opened": "開封済み",
+			"requests": "メッセージリクエスト"
 		}
 	},
 	"trail": {
 		"kicker": "Delivery Trail",
-		"title": "Where did my DMs go?",
-		"body": "Other tools tell you a DM was sent. CommentVia tells you what happened to every comment, and why.",
+		"title": "DM はどこへ行った？",
+		"body": "ほかのツールは DM を送ったことしか教えてくれません。CommentVia はすべてのコメントがどうなったか、その理由まで教えます。",
 		"steps": [
-			"Pick a post or Reel and a keyword.",
-			"People comment it. Each one gets your link by DM.",
-			"Every comment lands in your Trail with its status and the reason."
+			"投稿またはリールとキーワードを選びます。",
+			"みんながコメントすると、一人ひとりにリンクが DM で届きます。",
+			"すべてのコメントがステータスと理由つきで Trail に記録されます。"
 		],
-		"hint": "Tap a row to see its timeline.",
+		"hint": "行をタップするとタイムラインが見られます。",
 		"rows": [
 			{
-				"comment": ["", "link", " please 😍"],
+				"comment": ["", "リンク", "ください 😍"],
 				"status": "sent",
-				"label": "Sent",
-				"reason": "DM delivered 2 s after the comment"
+				"label": "送信済み",
+				"reason": "コメントの 2 秒後に DM を配信"
 			},
 			{
-				"comment": ["", "LINK", "!!"],
+				"comment": ["", "リンク", "！！"],
 				"status": "opened",
-				"label": "Opened",
-				"reason": "Tapped the link"
+				"label": "開封済み",
+				"reason": "リンクをタップ"
 			},
 			{
-				"comment": ["can I get the ", "link", "?"],
+				"comment": ["", "リンク", "もらえますか？"],
 				"status": "held",
-				"label": "Held",
-				"reason": "Free plan limit reached · 5 days left to send"
+				"label": "保留中",
+				"reason": "無料プランの上限に到達 · 送信まで残り 5 日"
 			},
 			{
-				"comment": ["", "link", " for the jacket"],
+				"comment": ["ジャケットの", "リンク", ""],
 				"status": "skipped",
-				"label": "Skipped",
-				"reason": "Older than 7 days: Instagram no longer allows a reply"
+				"label": "スキップ",
+				"reason": "7 日以上前：Instagram では返信できません"
 			},
 			{
-				"comment": ["", "linkk", " pls"],
+				"comment": ["", "りんく", "ください"],
 				"status": "failed",
-				"label": "Failed",
-				"reason": "Connection expired: reconnect Instagram"
+				"label": "失敗",
+				"reason": "接続の期限切れ：Instagram を再接続してください"
 			}
 		],
 		"timeline": {
-			"received": "Comment received",
-			"matched": "Keyword matched",
-			"queued": "Queued",
-			"sent": "DM sent",
-			"opened": "Link opened",
-			"held": "Held until you upgrade",
-			"expired": "Too old to reply",
-			"failed": "Instagram refused: connection expired"
+			"received": "コメントを受信",
+			"matched": "キーワードに一致",
+			"queued": "送信待ち",
+			"sent": "DM を送信",
+			"opened": "リンクを開封",
+			"held": "アップグレードまで保留",
+			"expired": "古すぎて返信できません",
+			"failed": "Instagram が拒否：接続の期限切れ"
 		}
 	},
 	"safety": {
-		"kicker": "Safe by default",
-		"title": "Built to keep your account out of trouble",
-		"body": "Every plan, Free included, gets the safety features. They follow Instagram's own rules for automated messages.",
+		"kicker": "最初から安全",
+		"title": "アカウントをトラブルから守る設計",
+		"body": "無料プランを含むすべてのプランに安全機能があります。自動メッセージに関する Instagram のルールに沿っています。",
 		"pacing": {
-			"title": "Paced sending",
-			"body": "DMs go out at a calm, steady pace and slow down by themselves if Instagram asks.",
-			"meter": "well under Instagram's hourly limit"
+			"title": "ペースを守った送信",
+			"body": "DM は落ち着いた一定のペースで送られ、Instagram から求められると自動で減速します。",
+			"meter": "Instagram の 1 時間あたりの上限を大きく下回るペース"
 		},
 		"replies": {
-			"title": "Replies that don't repeat",
-			"body": "Rotate up to 3 public replies (10 on Pro), so your comments never look like a bot wrote them.",
+			"title": "同じにならない返信",
+			"body": "公開返信を最大 3 件（Pro は 10 件）ローテーションするので、コメント欄がボットのように見えません。",
 			"bubbles": [
-				"Sent! Check your DMs 💌",
-				"Just sent it to you ✨",
-				"It's in your inbox. Don't follow me yet? Look in Requests 💌"
+				"送りました！DM を見てね 💌",
+				"いま送ったよ ✨",
+				"受信箱に届いています。まだフォローしていない人はメッセージリクエストを見てね 💌"
 			]
 		},
 		"requests": {
-			"title": "Lands where they'll see it",
-			"body": "People who don't follow you get DMs in Requests. CommentVia tells them where to look.",
-			"dm": "Here's the link you asked for 💌",
-			"button": "Tap to get the link"
+			"title": "見てもらえる場所に届く",
+			"body": "フォローしていない人にはメッセージリクエストに DM が届きます。CommentVia がどこを見ればいいか伝えます。",
+			"dm": "リクエストいただいたリンクです 💌",
+			"button": "タップしてリンクを受け取る"
 		}
 	},
 	"checker": {
-		"kicker": "Forgiving keywords",
-		"title": "Typo-proof keywords",
-		"body": "Caps, emoji, plurals, accents and small typos still get your link. Try a keyword: this runs the same matcher CommentVia uses.",
-		"keywordLabel": "Keyword",
-		"defaultKeyword": "recipe",
+		"kicker": "柔軟なキーワード",
+		"title": "打ち間違いに強いキーワード",
+		"body": "大文字小文字、絵文字、複数形、アクセント、小さな打ち間違いでもリンクが届きます。キーワードを試してみてください。CommentVia と同じ判定ロジックで動いています。",
+		"keywordLabel": "キーワード",
+		"defaultKeyword": "レシピ",
 		"samples": [
-			"Recipe please!",
-			"RECIPE 😍😍",
-			"recipes?",
-			"recpie pls",
-			"récipe for this?",
-			"what pan is that?"
+			"レシピください！",
+			"レシピ😍😍",
+			"レシピ希望です",
+			"れしぴ ください",
+			"このレシピ教えて",
+			"このフライパンどこの？"
 		],
-		"count": "{{matched}} of {{total}} would get your link",
+		"count": "{{total}} 件中 {{matched}} 件にリンクが届きます",
 		"kinds": {
-			"exact": "Exact",
-			"accent": "Accent",
-			"typo": "Typo",
-			"none": "No match"
+			"exact": "完全一致",
+			"accent": "アクセント",
+			"typo": "打ち間違い",
+			"none": "一致なし"
 		},
-		"open": "Open the full Keyword Checker"
+		"open": "キーワードチェッカーを開く"
 	},
 	"checkerPage": {
-		"metaTitle": "Free Instagram Keyword Checker",
-		"metaDescription": "Paste your comment-to-DM keywords and real comments. See which comments would get your link, with typos, plurals and accents handled. Runs in your browser.",
-		"title": "Instagram Keyword Checker",
-		"body": "Paste your keywords and some comments. See which ones would get your link, and why. It runs in your browser: nothing you type is sent anywhere.",
-		"keywordsLabel": "Keywords",
-		"keywordsPlaceholder": "Type a keyword, press Enter",
-		"removeKeyword": "Remove {{keyword}}",
-		"commentsLabel": "Comments, one per line (up to 200)",
-		"accent": "Ignore accents",
-		"typo": "Allow small typos",
-		"copy": "Copy link",
-		"copied": "Link copied",
-		"empty": "Add a keyword and paste a few comments to see who would get your link.",
-		"rulesTitle": "How matching works",
+		"metaTitle": "無料の Instagram キーワードチェッカー",
+		"metaDescription": "コメント DM のキーワードと実際のコメントを貼り付けて、どのコメントにリンクが届くかを確認。打ち間違い、複数形、アクセントにも対応。ブラウザ内で動作します。",
+		"title": "Instagram キーワードチェッカー",
+		"body": "キーワードといくつかのコメントを貼り付けてください。どれにリンクが届くか、その理由がわかります。ブラウザ内で動作し、入力した内容はどこにも送信されません。",
+		"keywordsLabel": "キーワード",
+		"keywordsPlaceholder": "キーワードを入力して Enter",
+		"removeKeyword": "{{keyword}} を削除",
+		"commentsLabel": "コメント（1 行に 1 件、最大 200 件）",
+		"accent": "アクセントを無視",
+		"typo": "小さな打ち間違いを許可",
+		"copy": "リンクをコピー",
+		"copied": "リンクをコピーしました",
+		"empty": "キーワードを追加してコメントを貼り付けると、誰にリンクが届くかがわかります。",
+		"rulesTitle": "判定の仕組み",
 		"rules": [
-			"Whole words only: “link” never matches “blink”.",
-			"Caps, emoji and punctuation are ignored; plurals count.",
-			"Accents are ignored only when your keyword has none, so words that differ by a tone mark stay apart.",
-			"One-letter typos count for Latin-script keywords of 5 letters or more.",
-			"Chinese, Japanese and Thai match inside the text; Arabic and Hindi match exactly."
+			"ラテン文字は単語単位で一致：「link」は「blink」に一致しません。",
+			"大文字小文字、絵文字、句読点は無視し、複数形も一致とみなします。",
+			"アクセントはキーワードにアクセントがない場合のみ無視するので、声調記号だけが違う単語は区別されます。",
+			"1 文字の打ち間違いは、5 文字以上のラテン文字キーワードで一致とみなします。",
+			"中国語、日本語、タイ語は文中で一致し、アラビア語とヒンディー語は完全一致です。"
 		],
-		"cta": "Set it up for your next post"
+		"cta": "次の投稿で設定する"
 	},
 	"rewind": {
-		"kicker": "Pro · included in the trial",
-		"title": "Missed comments? Rewind 7",
-		"body": "Posted before you set it up? CommentVia finds the people who already asked, up to 7 days back, and sends them the link.",
-		"count": "people asked for the link in the last 7 days",
-		"expiring": "Oldest day: last chance today",
-		"days": "Last 7 days, oldest on the left",
-		"rule": "Instagram allows one private reply per comment, within 7 days of the comment."
+		"kicker": "Pro · トライアルに含まれます",
+		"title": "コメントを逃した？ Rewind 7",
+		"body": "設定する前に投稿してしまった？ CommentVia が最大 7 日前までさかのぼって、すでにリクエストした人を見つけ、リンクを送ります。",
+		"count": "人が過去 7 日間にリンクをリクエスト",
+		"expiring": "いちばん古い日：今日が最後のチャンス",
+		"days": "過去 7 日間（左がいちばん古い日）",
+		"rule": "Instagram では、1 件のコメントにつき 1 回、コメントから 7 日以内に限りプライベート返信ができます。"
 	},
 	"pricing": {
-		"title": "One flat price. Even when a Reel takes off.",
-		"body": "Start free. Upgrade when you need more. A viral post never changes your bill.",
-		"monthly": "Monthly",
-		"yearly": "Yearly",
-		"yearlySave": "2 months free",
-		"billing": "Billing period",
+		"title": "定額料金。リールがバズっても。",
+		"body": "無料で始めて、必要になったらアップグレード。バズった投稿で請求額が変わることはありません。",
+		"monthly": "月払い",
+		"yearly": "年払い",
+		"yearlySave": "2 か月分お得",
+		"billing": "請求期間",
 		"free": {
-			"name": "Free",
-			"tagline": "For your first rules",
-			"period": "forever",
+			"name": "無料",
+			"tagline": "最初のルールに",
+			"period": "ずっと無料",
 			"features": [
-				"1 Instagram account",
-				"{{rules}} live rules",
-				"{{dms}} DMs a month",
-				"Forgiving keywords",
-				"Full Delivery Trail, last {{days}} days",
-				"Safe pacing",
-				"Rotating public replies"
+				"Instagram アカウント 1 件",
+				"有効なルール {{rules}} 件",
+				"月 {{dms}} 件の DM",
+				"柔軟なキーワード",
+				"Delivery Trail 全記録（直近 {{days}} 日）",
+				"安全なペース配信",
+				"ローテーションする公開返信"
 			],
-			"cta": "Start free"
+			"cta": "無料で始める"
 		},
 		"pro": {
 			"name": "Pro",
-			"ribbon": "Recommended",
-			"tagline": "For creators who post every week",
-			"perMonth": "/ month",
-			"perYear": "/ year",
-			"yearlyNote": "That's {{price}} a month",
+			"ribbon": "おすすめ",
+			"tagline": "毎週投稿するクリエイターに",
+			"perMonth": "/ 月",
+			"perYear": "/ 年",
+			"yearlyNote": "月あたり {{price}}",
 			"features": [
-				"Everything in Free",
-				"Unlimited DMs, sent at a safe pace",
-				"Unlimited rules",
+				"無料プランのすべて",
+				"DM 無制限（安全なペースで送信）",
+				"ルール無制限",
 				"Rewind 7",
-				"Next-post rules",
-				"Tap-to-get-link and follow check",
-				"{{days}}-day Delivery Trail",
-				"Funnel and CSV export",
-				"No CommentVia line in your DMs"
+				"次の投稿ルール",
+				"タップでリンク受け取りとフォロー確認",
+				"{{days}} 日間の Delivery Trail",
+				"ファネルと CSV エクスポート",
+				"DM に CommentVia の署名なし"
 			],
-			"cta": "Try Pro free for 14 days",
-			"note": "No card. Starts when you connect Instagram."
+			"cta": "Pro を 14 日間無料で試す",
+			"note": "カード不要。Instagram を接続した時点で開始します。"
 		},
-		"founding": "Founding price: {{price}}/year for the first {{limit}} creators. {{left}} seats left.",
+		"founding": "創業価格：先着 {{limit}} 名のクリエイターは {{price}}/年。残り {{left}} 枠。",
 		"chart": {
-			"title": "What a viral month costs",
-			"flat": "CommentVia: same price at 100 or 100,000 comments",
-			"steps": "per-contact pricing (illustration)",
-			"axis": "comments in a month"
+			"title": "バズった月にかかる費用",
+			"flat": "CommentVia：コメント 100 件でも 100,000 件でも同じ料金",
+			"steps": "連絡先ごとの課金（イメージ）",
+			"axis": "月間コメント数"
 		}
 	},
 	"faq": {
-		"title": "Questions creators ask first",
+		"title": "クリエイターが最初に聞くこと",
 		"items": [
 			[
-				"What happens if I go over 1,000 DMs?",
-				"Your first month over the limit is sent in full. After that, matching comments wait up to 7 days for you to upgrade. Nothing is dropped silently and you never get an extra bill."
+				"DM が 1,000 件を超えたらどうなりますか？",
+				"上限を超えた最初の月はすべて送信されます。その後は、一致したコメントがアップグレードまで最大 7 日間待機します。黙って捨てられることはなく、追加請求もありません。"
 			],
 			[
-				"Will you ever charge me more automatically?",
-				"No. There are no per-contact fees and no overage charges. Your price only changes if you change your plan."
+				"勝手に追加料金がかかることはありますか？",
+				"ありません。連絡先ごとの課金も超過料金もありません。料金が変わるのはプランを変更したときだけです。"
 			],
 			[
-				"Can I cancel?",
-				"Yes, in the app, at any time. Pro stays on until the end of the period you paid for."
+				"解約できますか？",
+				"はい、アプリからいつでも解約できます。Pro は支払い済みの期間が終わるまで使えます。"
 			],
 			[
-				"Will this get my account blocked?",
-				"CommentVia uses Instagram's official API, never your password, and sends at a calm pace well under Instagram's hourly limit, with rotating public replies."
+				"アカウントがブロックされませんか？",
+				"CommentVia は Instagram の公式 API を使い、パスワードは一切使いません。Instagram の 1 時間あたりの上限を大きく下回る落ち着いたペースで送信し、公開返信もローテーションします。"
 			],
 			[
-				"Why do some people get the DM in Requests?",
-				"Instagram puts messages from accounts someone doesn't follow in their Requests. CommentVia's public reply tells them where to look, and your Delivery Trail shows who opened it."
+				"DM がメッセージリクエストに届く人がいるのはなぜ？",
+				"Instagram は、フォローしていないアカウントからのメッセージをメッセージリクエストに入れます。CommentVia の公開返信がどこを見ればいいかを伝え、Delivery Trail で誰が開いたかがわかります。"
 			],
 			[
-				"Can it DM people who commented before I set it up?",
-				"Instagram allows one private reply per comment, within 7 days of the comment. Rewind 7 (Pro, included in the trial) looks back over that window and sends your link to the people who asked."
+				"設定前にコメントした人にも DM できますか？",
+				"Instagram では、1 件のコメントにつき 1 回、コメントから 7 日以内に限りプライベート返信ができます。Rewind 7（Pro、トライアルに含まれます）がその期間をさかのぼり、リクエストした人にリンクを送ります。"
 			],
 			[
-				"Does it work in my language?",
-				"Yes. Keywords match in any language: accents and small typos are handled for Latin scripts, and Arabic, Chinese, Hindi, Japanese and Thai match exactly."
+				"日本語でも使えますか？",
+				"はい。キーワードはどの言語でも使えます。ラテン文字ではアクセントや小さな打ち間違いに対応し、アラビア語、中国語、ヒンディー語、日本語、タイ語は完全一致で判定します。"
 			],
 			[
-				"What should my caption say?",
-				"A clear call to action works best, like: Comment LINK and I'll DM it to you."
+				"キャプションには何と書けばいい？",
+				"はっきりした呼びかけがいちばん効果的です。例：「リンク」とコメントしてくれたら DM で送ります。"
 			]
 		]
 	},
 	"cta": {
-		"title": "Your next Reel, accounted for.",
-		"body": "Start on the free plan. No card needed."
+		"title": "次のリールも、すべてのコメントを取りこぼさない。",
+		"body": "無料プランから始めましょう。カードは不要です。"
 	},
 	"footer": {
-		"theme": "Theme",
-		"system": "System",
-		"light": "Light",
-		"dark": "Dark",
-		"tagline": "Comment-to-DM for Instagram creators. Every comment, accounted for.",
-		"legal": "Legal links",
-		"product": "Product"
+		"theme": "テーマ",
+		"system": "システム",
+		"light": "ライト",
+		"dark": "ダーク",
+		"tagline": "Instagram クリエイターのためのコメント DM 自動送信。すべてのコメントを、取りこぼさない。",
+		"legal": "法的情報",
+		"product": "プロダクト"
 	}
 }

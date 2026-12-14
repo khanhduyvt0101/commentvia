@@ -1,291 +1,291 @@
 {
 	"meta": {
-		"title": "CommentVia: Instagram comment-to-DM, every comment accounted for",
-		"description": "CommentVia DMs your link when someone comments your keyword on Instagram, and shows you what happened to every comment. Free plan; Pro is one flat price."
+		"title": "CommentVia: do comentário à DM no Instagram, cada comentário registrado",
+		"description": "O CommentVia envia o seu link por DM quando alguém comenta a sua palavra-chave no Instagram e mostra o que aconteceu com cada comentário. Plano grátis; o Pro tem preço fixo."
 	},
 	"nav": {
-		"how": "How it works",
-		"checker": "Keyword checker",
-		"pricing": "Pricing",
-		"faq": "FAQ",
-		"signIn": "Sign in",
-		"getStarted": "Start free",
-		"language": "Language",
+		"how": "Como funciona",
+		"checker": "Verificador de palavras-chave",
+		"pricing": "Preços",
+		"faq": "Perguntas",
+		"signIn": "Entrar",
+		"getStarted": "Comece grátis",
+		"language": "Idioma",
 		"menu": "Menu",
-		"closeMenu": "Close menu",
-		"theme": "Switch theme",
-		"home": "CommentVia home",
-		"main": "Main navigation"
+		"closeMenu": "Fechar menu",
+		"theme": "Mudar tema",
+		"home": "Página inicial do CommentVia",
+		"main": "Navegação principal"
 	},
 	"common": {
-		"example": "Example",
+		"example": "Exemplo",
 		"pro": "Pro"
 	},
 	"hero": {
-		"kicker": "Comment-to-DM for Instagram creators",
-		"title": "Every comment. Accounted for.",
-		"body": "Someone comments your keyword, CommentVia DMs them your link in seconds, and shows you what happened to every single comment. One flat price, even when a Reel takes off.",
-		"replay": "Watch it run",
+		"kicker": "Do comentário à DM para criadores do Instagram",
+		"title": "Cada comentário. Registrado.",
+		"body": "Alguém comenta a sua palavra-chave, o CommentVia envia o seu link por DM em segundos e mostra o que aconteceu com cada comentário. Um preço fixo, mesmo quando um Reel viraliza.",
+		"replay": "Veja funcionando",
 		"proofs": [
-			"Free plan, no card",
-			"No per-contact fees",
-			"Built on Instagram's official API"
+			"Plano grátis, sem cartão",
+			"Sem cobrança por contato",
+			"Usa a API oficial do Instagram"
 		],
-		"stageLabel": "Example: comments on a Reel turning into delivered DMs, every one ticked off in a ledger, while the price stays $15 a month.",
-		"comments": "comments",
-		"accounted": "accounted for",
+		"stageLabel": "Exemplo: comentários num Reel virando DMs entregues, cada um marcado num registro, enquanto o preço continua $15 por mês.",
+		"comments": "comentários",
+		"accounted": "registrados",
 		"price": "$15",
-		"perMonth": "/ month",
-		"billLine": "per-contact pricing (illustration)",
-		"summary": "{{count}} comments · {{count}} accounted for · still $15",
+		"perMonth": "/ mês",
+		"billLine": "preço por contato (ilustração)",
+		"summary": "{{count}} comentários · {{count}} registrados · ainda $15",
 		"keyword": "link",
 		"sampleComments": [
-			["", "link", " please 🙏"],
+			["", "link", " por favor 🙏"],
 			["", "LINK", "!!"],
-			["need the ", "link", " 😍"],
+			["quero o ", "link", " 😍"],
 			["", "Link", "?"],
 			["", "link", " link link"],
-			["can I get the ", "link", "?"]
+			["me manda o ", "link", "?"]
 		],
 		"statuses": {
-			"sent": "Sent",
-			"opened": "Opened",
-			"requests": "In Requests"
+			"sent": "Enviada",
+			"opened": "Aberta",
+			"requests": "Em Solicitações"
 		}
 	},
 	"trail": {
 		"kicker": "Delivery Trail",
-		"title": "Where did my DMs go?",
-		"body": "Other tools tell you a DM was sent. CommentVia tells you what happened to every comment, and why.",
+		"title": "Para onde foram as minhas DMs?",
+		"body": "Outras ferramentas dizem que uma DM foi enviada. O CommentVia diz o que aconteceu com cada comentário, e por quê.",
 		"steps": [
-			"Pick a post or Reel and a keyword.",
-			"People comment it. Each one gets your link by DM.",
-			"Every comment lands in your Trail with its status and the reason."
+			"Escolha uma publicação ou Reel e uma palavra-chave.",
+			"As pessoas comentam. Cada uma recebe o seu link por DM.",
+			"Cada comentário entra no seu Trail com o status e o motivo."
 		],
-		"hint": "Tap a row to see its timeline.",
+		"hint": "Toque numa linha para ver a linha do tempo.",
 		"rows": [
 			{
-				"comment": ["", "link", " please 😍"],
+				"comment": ["", "link", " por favor 😍"],
 				"status": "sent",
-				"label": "Sent",
-				"reason": "DM delivered 2 s after the comment"
+				"label": "Enviada",
+				"reason": "DM entregue 2 s depois do comentário"
 			},
 			{
 				"comment": ["", "LINK", "!!"],
 				"status": "opened",
-				"label": "Opened",
-				"reason": "Tapped the link"
+				"label": "Aberta",
+				"reason": "Tocou no link"
 			},
 			{
-				"comment": ["can I get the ", "link", "?"],
+				"comment": ["me manda o ", "link", "?"],
 				"status": "held",
-				"label": "Held",
-				"reason": "Free plan limit reached · 5 days left to send"
+				"label": "Retida",
+				"reason": "Limite do plano grátis atingido · faltam 5 dias para enviar"
 			},
 			{
-				"comment": ["", "link", " for the jacket"],
+				"comment": ["", "link", " da jaqueta"],
 				"status": "skipped",
-				"label": "Skipped",
-				"reason": "Older than 7 days: Instagram no longer allows a reply"
+				"label": "Ignorada",
+				"reason": "Mais de 7 dias: o Instagram já não permite responder"
 			},
 			{
-				"comment": ["", "linkk", " pls"],
+				"comment": ["", "linkk", " pfv"],
 				"status": "failed",
-				"label": "Failed",
-				"reason": "Connection expired: reconnect Instagram"
+				"label": "Falhou",
+				"reason": "Conexão expirada: reconecte o Instagram"
 			}
 		],
 		"timeline": {
-			"received": "Comment received",
-			"matched": "Keyword matched",
-			"queued": "Queued",
-			"sent": "DM sent",
-			"opened": "Link opened",
-			"held": "Held until you upgrade",
-			"expired": "Too old to reply",
-			"failed": "Instagram refused: connection expired"
+			"received": "Comentário recebido",
+			"matched": "Palavra-chave encontrada",
+			"queued": "Na fila",
+			"sent": "DM enviada",
+			"opened": "Link aberto",
+			"held": "Retida até você fazer upgrade",
+			"expired": "Antigo demais para responder",
+			"failed": "O Instagram recusou: conexão expirada"
 		}
 	},
 	"safety": {
-		"kicker": "Safe by default",
-		"title": "Built to keep your account out of trouble",
-		"body": "Every plan, Free included, gets the safety features. They follow Instagram's own rules for automated messages.",
+		"kicker": "Seguro por padrão",
+		"title": "Feito para manter a sua conta longe de problemas",
+		"body": "Todos os planos, inclusive o grátis, têm os recursos de segurança. Eles seguem as próprias regras do Instagram para mensagens automáticas.",
 		"pacing": {
-			"title": "Paced sending",
-			"body": "DMs go out at a calm, steady pace and slow down by themselves if Instagram asks.",
-			"meter": "well under Instagram's hourly limit"
+			"title": "Envio no ritmo certo",
+			"body": "As DMs saem num ritmo calmo e constante e desaceleram sozinhas se o Instagram pedir.",
+			"meter": "bem abaixo do limite por hora do Instagram"
 		},
 		"replies": {
-			"title": "Replies that don't repeat",
-			"body": "Rotate up to 3 public replies (10 on Pro), so your comments never look like a bot wrote them.",
+			"title": "Respostas que não se repetem",
+			"body": "Alterne até 3 respostas públicas (10 no Pro), para que os seus comentários nunca pareçam escritos por um robô.",
 			"bubbles": [
-				"Sent! Check your DMs 💌",
-				"Just sent it to you ✨",
-				"It's in your inbox. Don't follow me yet? Look in Requests 💌"
+				"Enviado! Confira as suas DMs 💌",
+				"Acabei de te mandar ✨",
+				"Já está na sua caixa. Ainda não me segue? Veja em Solicitações 💌"
 			]
 		},
 		"requests": {
-			"title": "Lands where they'll see it",
-			"body": "People who don't follow you get DMs in Requests. CommentVia tells them where to look.",
-			"dm": "Here's the link you asked for 💌",
-			"button": "Tap to get the link"
+			"title": "Chega onde a pessoa vai ver",
+			"body": "Quem não segue você recebe as DMs em Solicitações. O CommentVia diz onde procurar.",
+			"dm": "Aqui está o link que você pediu 💌",
+			"button": "Toque para receber o link"
 		}
 	},
 	"checker": {
-		"kicker": "Forgiving keywords",
-		"title": "Typo-proof keywords",
-		"body": "Caps, emoji, plurals, accents and small typos still get your link. Try a keyword: this runs the same matcher CommentVia uses.",
-		"keywordLabel": "Keyword",
-		"defaultKeyword": "recipe",
+		"kicker": "Palavras-chave flexíveis",
+		"title": "Palavras-chave à prova de erros",
+		"body": "Maiúsculas, emojis, plurais, acentos e pequenos erros de digitação também recebem o seu link. Teste uma palavra-chave: isto usa o mesmo comparador do CommentVia.",
+		"keywordLabel": "Palavra-chave",
+		"defaultKeyword": "receita",
 		"samples": [
-			"Recipe please!",
-			"RECIPE 😍😍",
-			"recipes?",
-			"recpie pls",
-			"récipe for this?",
-			"what pan is that?"
+			"Receita, por favor!",
+			"RECEITA 😍😍",
+			"receitas?",
+			"reseita pfv",
+			"recéita disso?",
+			"que panela é essa?"
 		],
-		"count": "{{matched}} of {{total}} would get your link",
+		"count": "{{matched}} de {{total}} receberiam o seu link",
 		"kinds": {
-			"exact": "Exact",
-			"accent": "Accent",
-			"typo": "Typo",
-			"none": "No match"
+			"exact": "Exata",
+			"accent": "Acento",
+			"typo": "Erro",
+			"none": "Sem correspondência"
 		},
-		"open": "Open the full Keyword Checker"
+		"open": "Abrir o verificador completo"
 	},
 	"checkerPage": {
-		"metaTitle": "Free Instagram Keyword Checker",
-		"metaDescription": "Paste your comment-to-DM keywords and real comments. See which comments would get your link, with typos, plurals and accents handled. Runs in your browser.",
-		"title": "Instagram Keyword Checker",
-		"body": "Paste your keywords and some comments. See which ones would get your link, and why. It runs in your browser: nothing you type is sent anywhere.",
-		"keywordsLabel": "Keywords",
-		"keywordsPlaceholder": "Type a keyword, press Enter",
-		"removeKeyword": "Remove {{keyword}}",
-		"commentsLabel": "Comments, one per line (up to 200)",
-		"accent": "Ignore accents",
-		"typo": "Allow small typos",
-		"copy": "Copy link",
-		"copied": "Link copied",
-		"empty": "Add a keyword and paste a few comments to see who would get your link.",
-		"rulesTitle": "How matching works",
+		"metaTitle": "Verificador grátis de palavras-chave do Instagram",
+		"metaDescription": "Cole as suas palavras-chave de comentário para DM e comentários reais. Veja quais comentários receberiam o seu link, com erros, plurais e acentos considerados. Funciona no seu navegador.",
+		"title": "Verificador de palavras-chave do Instagram",
+		"body": "Cole as suas palavras-chave e alguns comentários. Veja quais receberiam o seu link, e por quê. Funciona no seu navegador: nada do que você digita é enviado.",
+		"keywordsLabel": "Palavras-chave",
+		"keywordsPlaceholder": "Digite uma palavra-chave e pressione Enter",
+		"removeKeyword": "Remover {{keyword}}",
+		"commentsLabel": "Comentários, um por linha (até 200)",
+		"accent": "Ignorar acentos",
+		"typo": "Permitir pequenos erros",
+		"copy": "Copiar link",
+		"copied": "Link copiado",
+		"empty": "Adicione uma palavra-chave e cole alguns comentários para ver quem receberia o seu link.",
+		"rulesTitle": "Como a correspondência funciona",
 		"rules": [
-			"Whole words only: “link” never matches “blink”.",
-			"Caps, emoji and punctuation are ignored; plurals count.",
-			"Accents are ignored only when your keyword has none, so words that differ by a tone mark stay apart.",
-			"One-letter typos count for Latin-script keywords of 5 letters or more.",
-			"Chinese, Japanese and Thai match inside the text; Arabic and Hindi match exactly."
+			"Só palavras inteiras: “link” nunca corresponde a “blink”.",
+			"Maiúsculas, emojis e pontuação são ignorados; plurais contam.",
+			"Os acentos só são ignorados quando a sua palavra-chave não tem nenhum, assim palavras que diferem por um acento não se misturam.",
+			"Erros de uma letra contam para palavras-chave em alfabeto latino com 5 letras ou mais.",
+			"Chinês, japonês e tailandês correspondem dentro do texto; árabe e hindi correspondem exatamente."
 		],
-		"cta": "Set it up for your next post"
+		"cta": "Configure para a sua próxima publicação"
 	},
 	"rewind": {
-		"kicker": "Pro · included in the trial",
-		"title": "Missed comments? Rewind 7",
-		"body": "Posted before you set it up? CommentVia finds the people who already asked, up to 7 days back, and sends them the link.",
-		"count": "people asked for the link in the last 7 days",
-		"expiring": "Oldest day: last chance today",
-		"days": "Last 7 days, oldest on the left",
-		"rule": "Instagram allows one private reply per comment, within 7 days of the comment."
+		"kicker": "Pro · incluído no teste",
+		"title": "Comentários perdidos? Rewind 7",
+		"body": "Publicou antes de configurar? O CommentVia encontra quem já pediu, até 7 dias atrás, e envia o link.",
+		"count": "pessoas pediram o link nos últimos 7 dias",
+		"expiring": "Dia mais antigo: hoje é a última chance",
+		"days": "Últimos 7 dias, o mais antigo à esquerda",
+		"rule": "O Instagram permite uma resposta privada por comentário, em até 7 dias após o comentário."
 	},
 	"pricing": {
-		"title": "One flat price. Even when a Reel takes off.",
-		"body": "Start free. Upgrade when you need more. A viral post never changes your bill.",
-		"monthly": "Monthly",
-		"yearly": "Yearly",
-		"yearlySave": "2 months free",
-		"billing": "Billing period",
+		"title": "Um preço fixo. Mesmo quando um Reel viraliza.",
+		"body": "Comece grátis. Faça upgrade quando precisar de mais. Uma publicação viral nunca muda a sua conta.",
+		"monthly": "Mensal",
+		"yearly": "Anual",
+		"yearlySave": "2 meses grátis",
+		"billing": "Período de cobrança",
 		"free": {
-			"name": "Free",
-			"tagline": "For your first rules",
-			"period": "forever",
+			"name": "Grátis",
+			"tagline": "Para as suas primeiras regras",
+			"period": "para sempre",
 			"features": [
-				"1 Instagram account",
-				"{{rules}} live rules",
-				"{{dms}} DMs a month",
-				"Forgiving keywords",
-				"Full Delivery Trail, last {{days}} days",
-				"Safe pacing",
-				"Rotating public replies"
+				"1 conta do Instagram",
+				"{{rules}} regras ativas",
+				"{{dms}} DMs por mês",
+				"Palavras-chave flexíveis",
+				"Delivery Trail completo, últimos {{days}} dias",
+				"Envio seguro no ritmo certo",
+				"Respostas públicas alternadas"
 			],
-			"cta": "Start free"
+			"cta": "Comece grátis"
 		},
 		"pro": {
 			"name": "Pro",
-			"ribbon": "Recommended",
-			"tagline": "For creators who post every week",
-			"perMonth": "/ month",
-			"perYear": "/ year",
-			"yearlyNote": "That's {{price}} a month",
+			"ribbon": "Recomendado",
+			"tagline": "Para quem publica toda semana",
+			"perMonth": "/ mês",
+			"perYear": "/ ano",
+			"yearlyNote": "Dá {{price}} por mês",
 			"features": [
-				"Everything in Free",
-				"Unlimited DMs, sent at a safe pace",
-				"Unlimited rules",
+				"Tudo do plano Grátis",
+				"DMs ilimitadas, enviadas num ritmo seguro",
+				"Regras ilimitadas",
 				"Rewind 7",
-				"Next-post rules",
-				"Tap-to-get-link and follow check",
-				"{{days}}-day Delivery Trail",
-				"Funnel and CSV export",
-				"No CommentVia line in your DMs"
+				"Regras para a próxima publicação",
+				"Toque para receber o link e verificação de seguidor",
+				"Delivery Trail de {{days}} dias",
+				"Funil e exportação CSV",
+				"Sem a linha do CommentVia nas suas DMs"
 			],
-			"cta": "Try Pro free for 14 days",
-			"note": "No card. Starts when you connect Instagram."
+			"cta": "Teste o Pro grátis por 14 dias",
+			"note": "Sem cartão. Começa quando você conecta o Instagram."
 		},
-		"founding": "Founding price: {{price}}/year for the first {{limit}} creators. {{left}} seats left.",
+		"founding": "Preço fundador: {{price}}/ano para os primeiros {{limit}} criadores. Restam {{left}} vagas.",
 		"chart": {
-			"title": "What a viral month costs",
-			"flat": "CommentVia: same price at 100 or 100,000 comments",
-			"steps": "per-contact pricing (illustration)",
-			"axis": "comments in a month"
+			"title": "Quanto custa um mês viral",
+			"flat": "CommentVia: o mesmo preço com 100 ou 100.000 comentários",
+			"steps": "preço por contato (ilustração)",
+			"axis": "comentários num mês"
 		}
 	},
 	"faq": {
-		"title": "Questions creators ask first",
+		"title": "O que os criadores perguntam primeiro",
 		"items": [
 			[
-				"What happens if I go over 1,000 DMs?",
-				"Your first month over the limit is sent in full. After that, matching comments wait up to 7 days for you to upgrade. Nothing is dropped silently and you never get an extra bill."
+				"O que acontece se eu passar de 1.000 DMs?",
+				"O seu primeiro mês acima do limite é enviado por completo. Depois disso, os comentários correspondentes esperam até 7 dias para você fazer upgrade. Nada é descartado em silêncio e você nunca recebe uma cobrança extra."
 			],
 			[
-				"Will you ever charge me more automatically?",
-				"No. There are no per-contact fees and no overage charges. Your price only changes if you change your plan."
+				"Vocês vão me cobrar mais automaticamente?",
+				"Não. Não há cobrança por contato nem por excedente. O seu preço só muda se você mudar de plano."
 			],
 			[
-				"Can I cancel?",
-				"Yes, in the app, at any time. Pro stays on until the end of the period you paid for."
+				"Posso cancelar?",
+				"Sim, no app, a qualquer momento. O Pro continua ativo até o fim do período pago."
 			],
 			[
-				"Will this get my account blocked?",
-				"CommentVia uses Instagram's official API, never your password, and sends at a calm pace well under Instagram's hourly limit, with rotating public replies."
+				"Isso pode bloquear a minha conta?",
+				"O CommentVia usa a API oficial do Instagram, nunca a sua senha, e envia num ritmo calmo, bem abaixo do limite por hora do Instagram, com respostas públicas alternadas."
 			],
 			[
-				"Why do some people get the DM in Requests?",
-				"Instagram puts messages from accounts someone doesn't follow in their Requests. CommentVia's public reply tells them where to look, and your Delivery Trail shows who opened it."
+				"Por que algumas pessoas recebem a DM em Solicitações?",
+				"O Instagram coloca em Solicitações as mensagens de contas que a pessoa não segue. A resposta pública do CommentVia diz onde procurar, e o seu Delivery Trail mostra quem abriu."
 			],
 			[
-				"Can it DM people who commented before I set it up?",
-				"Instagram allows one private reply per comment, within 7 days of the comment. Rewind 7 (Pro, included in the trial) looks back over that window and sends your link to the people who asked."
+				"Dá para enviar DM a quem comentou antes de eu configurar?",
+				"O Instagram permite uma resposta privada por comentário, em até 7 dias após o comentário. O Rewind 7 (Pro, incluído no teste) revisa esse período e envia o seu link a quem pediu."
 			],
 			[
-				"Does it work in my language?",
-				"Yes. Keywords match in any language: accents and small typos are handled for Latin scripts, and Arabic, Chinese, Hindi, Japanese and Thai match exactly."
+				"Funciona no meu idioma?",
+				"Sim. As palavras-chave funcionam em qualquer idioma: acentos e pequenos erros são tratados em alfabetos latinos, e árabe, chinês, hindi, japonês e tailandês correspondem exatamente."
 			],
 			[
-				"What should my caption say?",
-				"A clear call to action works best, like: Comment LINK and I'll DM it to you."
+				"O que a minha legenda deve dizer?",
+				"Uma chamada clara funciona melhor, por exemplo: Comente LINK que eu te mando por DM."
 			]
 		]
 	},
 	"cta": {
-		"title": "Your next Reel, accounted for.",
-		"body": "Start on the free plan. No card needed."
+		"title": "O seu próximo Reel, registrado.",
+		"body": "Comece no plano grátis. Sem cartão."
 	},
 	"footer": {
-		"theme": "Theme",
-		"system": "System",
-		"light": "Light",
-		"dark": "Dark",
-		"tagline": "Comment-to-DM for Instagram creators. Every comment, accounted for.",
-		"legal": "Legal links",
-		"product": "Product"
+		"theme": "Tema",
+		"system": "Sistema",
+		"light": "Claro",
+		"dark": "Escuro",
+		"tagline": "Do comentário à DM para criadores do Instagram. Cada comentário, registrado.",
+		"legal": "Links legais",
+		"product": "Produto"
 	}
 }

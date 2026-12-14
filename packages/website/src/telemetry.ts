@@ -1,29 +1,51 @@
 /**
- * The telemetry seam of the website: the only file here that imports the telemetry SDK (kit watch, self-hosted).
+ * The telemetry seam of the website: the only file the app imports for telemetry (kit watch, self-hosted).
+ * The SDK itself (`./telemetry-kit.ts`) is a separate chunk loaded after the page's load event and an idle moment,
+ * so it stays off the landing page's critical path; calls made before it arrives are queued and replayed.
  * Sends only from a production build (`VITE_APP_ENV=production` + ingest key + host, baked in by
  * `scripts/deploy.ts`) on commentvia.com or www; a no-op everywhere else. Do Not Track is respected.
  * Rules: kit/core/docs/standards/tracking.md.
  */
 import type { Events } from "@commentvia/util/events";
-import { hostsFor } from "@commentvia/util/hosts";
-import { product } from "@commentvia/util/product";
-import { initKit, track as kitTrack } from "@kit/watch/kit/browser";
 import type { Track } from "@kit/watch/kit/events";
 
-export { captureHandled } from "@kit/watch/kit/browser";
+type Kit = typeof import("./telemetry-kit");
 
-export const track: Track<Events> = kitTrack;
+let kit: Kit | undefined;
+const queue: Array<(loaded: Kit) => void> = [];
+
+function whenLoaded(call: (loaded: Kit) => void): void {
+	if (kit) call(kit);
+	else queue.push(call);
+}
+
+export const track: Track<Events> = ((...args: unknown[]) =>
+	whenLoaded((loaded) =>
+		(loaded.track as (...rest: unknown[]) => void)(...args),
+	)) as Track<Events>;
+
+export function captureHandled(
+	...args: Parameters<Kit["captureHandled"]>
+): void {
+	whenLoaded((loaded) => loaded.captureHandled(...args));
+}
 
 /** Page views, uncaught errors and web vitals; replay stays off. Call once, in the browser. */
 export function initTelemetry(): void {
-	const { website } = hostsFor({ kind: "production" });
-	initKit({
-		productId: product.id,
-		key: import.meta.env.VITE_WATCH_KEY,
-		host: import.meta.env.VITE_WATCH_HOST,
-		release: import.meta.env.VITE_APP_RELEASE,
-		environment: import.meta.env.VITE_APP_ENV,
-		service: "web",
-		productionOrigins: [website, website.replace("://", "://www.")],
-	});
+	const load = () => {
+		void import("./telemetry-kit").then((loaded) => {
+			loaded.start();
+			kit = loaded;
+			for (const call of queue.splice(0)) call(loaded);
+		});
+	};
+	const idle = () => {
+		if ("requestIdleCallback" in window) {
+			window.requestIdleCallback(load, { timeout: 4000 });
+		} else {
+			setTimeout(load, 1500);
+		}
+	};
+	if (document.readyState === "complete") idle();
+	else window.addEventListener("load", idle, { once: true });
 }

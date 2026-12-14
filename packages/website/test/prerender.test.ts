@@ -5,9 +5,12 @@ import { content } from "../src/i18n";
 import { legalDocuments } from "../src/legal";
 import { legalTitles } from "../src/legal/titles";
 import {
+	getTitle,
 	type PageSlug,
 	pages,
 	renderHtml,
+	siteUrl,
+	sitemapXml,
 	supportedLanguages,
 } from "../scripts/lib/seo-pages";
 
@@ -28,7 +31,8 @@ const text = (value: string) =>
 		.replaceAll("&amp;", "&")
 		.replaceAll("&#x27;", "'")
 		.replaceAll("&quot;", '"');
-const h1 = (page: string) => text(page.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1] ?? "");
+const h1 = (page: string) =>
+	text(page.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1] ?? "");
 
 beforeAll(async () => {
 	for (const language of supportedLanguages) {
@@ -56,11 +60,53 @@ for (const language of supportedLanguages) {
 			expect(legalTitles[language][page]).toBe(document?.title ?? "missing");
 			expect(out).toContain(`href="/${language}/privacy"`);
 		}
+		// Public copy never names infrastructure vendors; the privacy page points to the data-deletion page.
+		const privacy = html(language, "privacy");
+		expect(privacy).not.toMatch(/Cloudflare|Gemini|Vertex/);
+		expect(privacy).toContain(
+			`https://commentvia.com/${language}/data-deletion/`,
+		);
+	});
+
+	test(`${language}: website copy has exactly the English keys`, () => {
+		const shape = (value: unknown): unknown =>
+			Array.isArray(value)
+				? value.map(shape)
+				: value && typeof value === "object"
+					? Object.fromEntries(
+							Object.entries(value).map(([key, item]) => [key, shape(item)]),
+						)
+					: typeof value;
+		expect(shape(content(language))).toEqual(shape(content("en")));
 	});
 
 	test(`${language}: keyword checker page is prerendered`, () => {
 		const out = html(language, "keyword-checker");
 		expect(h1(out)).toBe(content(language).checkerPage.title);
 		expect(out).toContain(`href="/${language}/data-deletion"`);
+		expect(out).toContain(
+			`<link rel="canonical" href="${siteUrl}/${language}/keyword-checker/" />`,
+		);
+		expect(out).toContain(
+			`hreflang="x-default" href="${siteUrl}/en/keyword-checker/"`,
+		);
+		const title = getTitle(language, "keyword-checker");
+		expect(title).not.toBe(getTitle(language, ""));
+		expect(out).toContain(`<title>${title.replaceAll("&", "&amp;")}</title>`);
 	});
 }
+
+test("sitemap lists every page in every language, including the keyword checker", () => {
+	const sitemap = sitemapXml();
+	for (const language of supportedLanguages) {
+		for (const page of [
+			"",
+			"keyword-checker/",
+			"privacy/",
+			"terms/",
+			"data-deletion/",
+		]) {
+			expect(sitemap).toContain(`<loc>${siteUrl}/${language}/${page}</loc>`);
+		}
+	}
+});

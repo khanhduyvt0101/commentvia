@@ -1,4 +1,4 @@
-// Moved verbatim from app.tsx (legal text must not change).
+// Legal text: Meta and Google reviews read these pages; change wording only on purpose, URLs never move.
 import type { LegalDocuments } from "./types";
 
 export const en: LegalDocuments = {
@@ -6,7 +6,7 @@ export const en: LegalDocuments = {
 		title: "Privacy Policy",
 		description:
 			"How CommentVia collects, uses, shares, retains, and protects information for the CommentVia website and app.",
-		lastUpdated: "December 14, 2026",
+		lastUpdated: "December 15, 2026",
 		intro: [
 			"This Privacy Policy explains how CommentVia collects and uses information when you visit our website, create an account, connect creator-commerce workflows, or use our comment-to-DM automation tools.",
 			"We wrote this notice to be clear about the categories of information we handle, the reasons we use it, the services we rely on, and the choices available to you.",
@@ -21,6 +21,43 @@ export const en: LegalDocuments = {
 					"Usage and device information, such as log data, browser type, approximate region, pages viewed, feature interactions, diagnostic events, and cookie or similar technology identifiers.",
 					"Payment and subscription information, if paid plans are enabled, such as plan, billing status, invoices, and payment processor references. We do not store full card numbers.",
 					"Support communications, such as messages you send us, attachments you choose to provide, and related troubleshooting context.",
+				],
+			},
+			{
+				title: "Instagram Data",
+				body: [
+					"When you connect an Instagram professional account, CommentVia uses Instagram's official API with the permissions you approve on Instagram's own consent screen. We collect only what your keyword rules need.",
+				],
+				items: [
+					"Your Instagram account: account ID, username, profile picture, account type, the permissions you granted, and an access token with its expiry date. The token is encrypted before it is stored and is never shown to anyone.",
+					"Your posts: IDs, thumbnails and links of your recent posts and Reels, so you can choose which post a rule applies to.",
+					"Comments on your posts: when someone comments on your post, Instagram sends us the comment ID, the comment text, the post ID, the time, and the commenter's Instagram-scoped ID and username. We check the comment against your rules.",
+					"Messages we send for you: the private reply and public reply sent for a matching comment, their message IDs, the delivery status, and whether the person replied or opened the link.",
+					"We do not read your other Instagram conversations, we do not collect commenters' profiles beyond their username and Instagram-scoped ID, and we never message anyone who did not comment your keyword.",
+				],
+			},
+			{
+				title: "How We Use Instagram Data",
+				body: [
+					"We use Instagram data only to run the rules you create: to match comments, send the one private reply Instagram allows per comment, post your public reply, and show you what happened in your Delivery Trail and statistics. We do not sell it, use it for advertising, build profiles of the people who comment, combine it with data from other sources, or use it to train AI models. We share it only with Instagram (to send your replies) and with service providers that run CommentVia for us under confidentiality and data-protection terms.",
+				],
+			},
+			{
+				title: "How Long We Keep Instagram Data",
+				items: [
+					"Delivery Trail rows (comment, commenter, status) are visible for 7 days on the Free plan and 90 days on Pro. Every comment and delivery record is permanently deleted 90 days after the comment, whatever your plan.",
+					'Comments waiting for an upgrade ("held") expire after 7 days, because Instagram does not allow a private reply after that.',
+					"Your access token is kept while the account is connected and deleted as soon as you disconnect.",
+					'Counts without personal data (for example "120 comments matched in March") may be kept for your statistics.',
+				],
+			},
+			{
+				title: "Disconnecting and Deleting Instagram Data",
+				items: [
+					"Disconnect in CommentVia → Connections: we delete the access token at once and stop processing new comments. Your rules and Trail stay until you delete them or they reach the 90-day limit.",
+					"Remove CommentVia from Instagram (Instagram → Settings → Apps and websites): Instagram notifies us and we delete your token and all Instagram data linked to that account, and give Instagram a confirmation code for the request.",
+					"Delete everything: follow the [data deletion instructions](https://commentvia.com/en/data-deletion/) or email khanhduyvt0101@gmail.com. We complete deletion within 30 days; backups are overwritten on their normal cycle.",
+					"If you commented on a creator's post and want your comment data removed from CommentVia, email khanhduyvt0101@gmail.com with your Instagram username; we delete it within 30 days. Your comment itself stays on Instagram; only the creator or you can remove it there.",
 				],
 			},
 			{
@@ -56,13 +93,14 @@ export const en: LegalDocuments = {
 			{
 				title: "Live Chat",
 				body: [
-					"The chat on this website and in the CommentVia app sends nothing until you write in it. When you do, your messages, the email address you give and any files, photos or voice messages you attach are stored in CommentVia's support desk; attachments are stored in Cloudflare R2. To answer quickly, the text of your messages is sent to Google Gemini (Vertex AI), which drafts or writes an answer from CommentVia's public documentation; questions it cannot answer go to the developer, who can read every conversation. Chats are not shared with anyone else and are not used for analytics or advertising. Conversations and attachments are kept until you ask us to delete them (there is no automatic deletion; the desk's single backup copy is replaced every night). The chat keeps a session identifier in this browser's cookies and local storage so your conversation continues when you come back; the session ends after 180 days without use. To have a conversation deleted, ask in the chat or email khanhduyvt0101@gmail.com. The chat software is open source under the AGPL-3.0; its source code is available at [support.khanhduy.com](https://support.khanhduy.com/static/public/licenses.html).",
+					"The chat on this website and in the CommentVia app sends nothing until you write in it. When you do, your messages, the email address you give and any files, photos or voice messages you attach are stored in CommentVia's support desk; attachments are stored with our file storage provider. To answer quickly, the text of your messages is sent to an AI model provider, whose model drafts or writes an answer from CommentVia's public documentation; questions it cannot answer go to the developer, who can read every conversation. Chats are not shared with anyone else and are not used for analytics or advertising. Conversations and attachments are kept until you ask us to delete them (there is no automatic deletion; the desk's single backup copy is replaced every night). The chat keeps a session identifier in this browser's cookies and local storage so your conversation continues when you come back; the session ends after 180 days without use. To have a conversation deleted, ask in the chat or email khanhduyvt0101@gmail.com. The chat software is open source under the AGPL-3.0; its source code is available at [support.khanhduy.com](https://support.khanhduy.com/static/public/licenses.html).",
 				],
 			},
 			{
 				title: "Retention",
 				body: [
 					"We keep information for as long as needed to provide the service, comply with legal obligations, resolve disputes, maintain security, and enforce agreements. When information is no longer needed, we delete, de-identify, or aggregate it where practical.",
+					"Instagram data follows the specific periods in “How Long We Keep Instagram Data” above.",
 				],
 			},
 			{
@@ -78,6 +116,7 @@ export const en: LegalDocuments = {
 					"Depending on your location, you may have rights to know, access, correct, delete, restrict, object, port, or opt out of certain processing.",
 					"California residents may request information about categories of personal information collected, sources, purposes, disclosures, and may request correction or deletion where applicable.",
 					"European Economic Area, United Kingdom, and similar-region users may also have rights related to legal bases, supervisory authority complaints, and international transfers.",
+					"Instagram data: see “Disconnecting and Deleting Instagram Data” above.",
 				],
 			},
 			{
@@ -187,12 +226,20 @@ export const en: LegalDocuments = {
 		title: "Data Deletion Instructions",
 		description:
 			"How to request deletion of CommentVia account, Meta, Instagram, Facebook, and Google connection data.",
-		lastUpdated: "June 28, 2026",
+		lastUpdated: "December 15, 2026",
 		intro: [
 			"You can request deletion of your CommentVia account data and connected platform data at any time.",
 			"This page is provided for Meta App Review, Google OAuth verification, and users who want to remove data associated with connected Instagram, Facebook, or Google accounts.",
 		],
 		sections: [
+			{
+				title: "Delete It Yourself",
+				items: [
+					"Disconnect: in CommentVia, open Connections and disconnect the account. We delete its access token at once and stop processing new comments.",
+					"Remove CommentVia from Instagram: in Instagram, go to Settings → Apps and websites and remove CommentVia. Instagram notifies us and we delete your token and all Instagram data linked to that account.",
+					"To delete everything, including your CommentVia account, follow “How to Request Deletion” below.",
+				],
+			},
 			{
 				title: "How to Request Deletion",
 				items: [
@@ -207,6 +254,12 @@ export const en: LegalDocuments = {
 					"Account profile information, workspace preferences, sessions, and authentication records where legally permitted.",
 					"Connected Instagram, Facebook, and Google account identifiers and tokens stored by CommentVia.",
 					"Automation rules, post URLs, keywords, public replies, DM link destinations, and related analytics associated with your workspace.",
+				],
+			},
+			{
+				title: "If You Commented on a Creator's Post",
+				body: [
+					"If you commented on the post of a creator who uses CommentVia and want your comment data removed from CommentVia, email khanhduyvt0101@gmail.com with your Instagram username; we delete it within 30 days. Your comment itself stays on Instagram; only the creator or you can remove it there.",
 				],
 			},
 			{

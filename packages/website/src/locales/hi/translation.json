@@ -1,291 +1,291 @@
 {
 	"meta": {
-		"title": "CommentVia: Instagram comment-to-DM, every comment accounted for",
-		"description": "CommentVia DMs your link when someone comments your keyword on Instagram, and shows you what happened to every comment. Free plan; Pro is one flat price."
+		"title": "CommentVia: Instagram कमेंट से DM, हर कमेंट का हिसाब",
+		"description": "जब कोई Instagram पर आपका कीवर्ड कमेंट करता है, CommentVia उसे आपका लिंक DM करता है और दिखाता है कि हर कमेंट का क्या हुआ। फ़्री प्लान; Pro एक तय कीमत पर।"
 	},
 	"nav": {
-		"how": "How it works",
-		"checker": "Keyword checker",
-		"pricing": "Pricing",
-		"faq": "FAQ",
-		"signIn": "Sign in",
-		"getStarted": "Start free",
-		"language": "Language",
-		"menu": "Menu",
-		"closeMenu": "Close menu",
-		"theme": "Switch theme",
-		"home": "CommentVia home",
-		"main": "Main navigation"
+		"how": "यह कैसे काम करता है",
+		"checker": "कीवर्ड चेकर",
+		"pricing": "कीमत",
+		"faq": "सवाल-जवाब",
+		"signIn": "साइन इन",
+		"getStarted": "मुफ़्त शुरू करें",
+		"language": "भाषा",
+		"menu": "मेन्यू",
+		"closeMenu": "मेन्यू बंद करें",
+		"theme": "थीम बदलें",
+		"home": "CommentVia होम",
+		"main": "मुख्य नेविगेशन"
 	},
 	"common": {
-		"example": "Example",
+		"example": "उदाहरण",
 		"pro": "Pro"
 	},
 	"hero": {
-		"kicker": "Comment-to-DM for Instagram creators",
-		"title": "Every comment. Accounted for.",
-		"body": "Someone comments your keyword, CommentVia DMs them your link in seconds, and shows you what happened to every single comment. One flat price, even when a Reel takes off.",
-		"replay": "Watch it run",
+		"kicker": "Instagram क्रिएटर्स के लिए कमेंट-टू-DM",
+		"title": "हर कमेंट। पूरा हिसाब।",
+		"body": "कोई आपका कीवर्ड कमेंट करता है, CommentVia कुछ ही सेकंड में उसे आपका लिंक DM करता है और दिखाता है कि हर एक कमेंट का क्या हुआ। एक तय कीमत, चाहे Reel वायरल हो जाए।",
+		"replay": "चलता हुआ देखें",
 		"proofs": [
-			"Free plan, no card",
-			"No per-contact fees",
-			"Built on Instagram's official API"
+			"फ़्री प्लान, कार्ड नहीं चाहिए",
+			"प्रति-कॉन्टैक्ट कोई शुल्क नहीं",
+			"Instagram के आधिकारिक API पर बना"
 		],
-		"stageLabel": "Example: comments on a Reel turning into delivered DMs, every one ticked off in a ledger, while the price stays $15 a month.",
-		"comments": "comments",
-		"accounted": "accounted for",
+		"stageLabel": "उदाहरण: एक Reel के कमेंट डिलीवर हुए DM बनते हैं, हर एक बही में टिक होता है, और कीमत $15 महीना ही रहती है।",
+		"comments": "कमेंट",
+		"accounted": "का हिसाब",
 		"price": "$15",
-		"perMonth": "/ month",
-		"billLine": "per-contact pricing (illustration)",
-		"summary": "{{count}} comments · {{count}} accounted for · still $15",
-		"keyword": "link",
+		"perMonth": "/ महीना",
+		"billLine": "प्रति-कॉन्टैक्ट कीमत (उदाहरण)",
+		"summary": "{{count}} कमेंट · {{count}} का हिसाब · अब भी $15",
+		"keyword": "लिंक",
 		"sampleComments": [
-			["", "link", " please 🙏"],
-			["", "LINK", "!!"],
-			["need the ", "link", " 😍"],
-			["", "Link", "?"],
-			["", "link", " link link"],
-			["can I get the ", "link", "?"]
+			["", "लिंक", " प्लीज़ 🙏"],
+			["", "लिंक", "!!"],
+			["", "लिंक", " चाहिए 😍"],
+			["", "लिंक", "?"],
+			["", "लिंक", " लिंक लिंक"],
+			["क्या ", "लिंक", " मिलेगा?"]
 		],
 		"statuses": {
-			"sent": "Sent",
-			"opened": "Opened",
-			"requests": "In Requests"
+			"sent": "भेजा गया",
+			"opened": "खोला गया",
+			"requests": "Requests में"
 		}
 	},
 	"trail": {
 		"kicker": "Delivery Trail",
-		"title": "Where did my DMs go?",
-		"body": "Other tools tell you a DM was sent. CommentVia tells you what happened to every comment, and why.",
+		"title": "मेरे DM कहाँ गए?",
+		"body": "दूसरे टूल बस बताते हैं कि DM भेजा गया। CommentVia बताता है कि हर कमेंट का क्या हुआ, और क्यों।",
 		"steps": [
-			"Pick a post or Reel and a keyword.",
-			"People comment it. Each one gets your link by DM.",
-			"Every comment lands in your Trail with its status and the reason."
+			"एक पोस्ट या Reel और एक कीवर्ड चुनें।",
+			"लोग उसे कमेंट करते हैं। हर किसी को आपका लिंक DM में मिलता है।",
+			"हर कमेंट अपने स्टेटस और वजह के साथ आपके Trail में आता है।"
 		],
-		"hint": "Tap a row to see its timeline.",
+		"hint": "टाइमलाइन देखने के लिए किसी लाइन पर टैप करें।",
 		"rows": [
 			{
-				"comment": ["", "link", " please 😍"],
+				"comment": ["", "लिंक", " प्लीज़ 😍"],
 				"status": "sent",
-				"label": "Sent",
-				"reason": "DM delivered 2 s after the comment"
+				"label": "भेजा गया",
+				"reason": "कमेंट के 2 सेकंड बाद DM पहुँचा"
 			},
 			{
-				"comment": ["", "LINK", "!!"],
+				"comment": ["", "लिंक", "!!"],
 				"status": "opened",
-				"label": "Opened",
-				"reason": "Tapped the link"
+				"label": "खोला गया",
+				"reason": "लिंक पर टैप किया"
 			},
 			{
-				"comment": ["can I get the ", "link", "?"],
+				"comment": ["क्या ", "लिंक", " मिलेगा?"],
 				"status": "held",
-				"label": "Held",
-				"reason": "Free plan limit reached · 5 days left to send"
+				"label": "रोका गया",
+				"reason": "फ़्री प्लान की सीमा पूरी · भेजने के लिए 5 दिन बाकी"
 			},
 			{
-				"comment": ["", "link", " for the jacket"],
+				"comment": ["जैकेट का ", "लिंक", ""],
 				"status": "skipped",
-				"label": "Skipped",
-				"reason": "Older than 7 days: Instagram no longer allows a reply"
+				"label": "छोड़ा गया",
+				"reason": "7 दिन से पुराना: Instagram अब जवाब की अनुमति नहीं देता"
 			},
 			{
-				"comment": ["", "linkk", " pls"],
+				"comment": ["", "लिंकक", " प्लीज़"],
 				"status": "failed",
-				"label": "Failed",
-				"reason": "Connection expired: reconnect Instagram"
+				"label": "विफल",
+				"reason": "कनेक्शन की अवधि खत्म: Instagram फिर से जोड़ें"
 			}
 		],
 		"timeline": {
-			"received": "Comment received",
-			"matched": "Keyword matched",
-			"queued": "Queued",
-			"sent": "DM sent",
-			"opened": "Link opened",
-			"held": "Held until you upgrade",
-			"expired": "Too old to reply",
-			"failed": "Instagram refused: connection expired"
+			"received": "कमेंट मिला",
+			"matched": "कीवर्ड मिला",
+			"queued": "कतार में",
+			"sent": "DM भेजा गया",
+			"opened": "लिंक खोला गया",
+			"held": "अपग्रेड तक रोका गया",
+			"expired": "जवाब देने के लिए बहुत पुराना",
+			"failed": "Instagram ने मना किया: कनेक्शन की अवधि खत्म"
 		}
 	},
 	"safety": {
-		"kicker": "Safe by default",
-		"title": "Built to keep your account out of trouble",
-		"body": "Every plan, Free included, gets the safety features. They follow Instagram's own rules for automated messages.",
+		"kicker": "शुरू से सुरक्षित",
+		"title": "आपके अकाउंट को मुसीबत से दूर रखने के लिए बना",
+		"body": "हर प्लान में, फ़्री में भी, सुरक्षा फ़ीचर मिलते हैं। ये ऑटोमेटेड मैसेज के लिए Instagram के अपने नियमों का पालन करते हैं।",
 		"pacing": {
-			"title": "Paced sending",
-			"body": "DMs go out at a calm, steady pace and slow down by themselves if Instagram asks.",
-			"meter": "well under Instagram's hourly limit"
+			"title": "संतुलित रफ़्तार से भेजना",
+			"body": "DM शांत, स्थिर रफ़्तार से जाते हैं और Instagram के कहने पर अपने आप धीमे हो जाते हैं।",
+			"meter": "Instagram की प्रति घंटा सीमा से काफ़ी नीचे"
 		},
 		"replies": {
-			"title": "Replies that don't repeat",
-			"body": "Rotate up to 3 public replies (10 on Pro), so your comments never look like a bot wrote them.",
+			"title": "जवाब जो दोहराते नहीं",
+			"body": "3 तक पब्लिक जवाब बारी-बारी से इस्तेमाल करें (Pro में 10), ताकि आपके कमेंट कभी बॉट जैसे न लगें।",
 			"bubbles": [
-				"Sent! Check your DMs 💌",
-				"Just sent it to you ✨",
-				"It's in your inbox. Don't follow me yet? Look in Requests 💌"
+				"भेज दिया! अपने DM देखें 💌",
+				"अभी आपको भेजा ✨",
+				"आपके इनबॉक्स में है। मुझे फ़ॉलो नहीं करते? Requests में देखें 💌"
 			]
 		},
 		"requests": {
-			"title": "Lands where they'll see it",
-			"body": "People who don't follow you get DMs in Requests. CommentVia tells them where to look.",
-			"dm": "Here's the link you asked for 💌",
-			"button": "Tap to get the link"
+			"title": "वहाँ पहुँचे जहाँ वे देखें",
+			"body": "जो आपको फ़ॉलो नहीं करते, उन्हें DM Requests में मिलते हैं। CommentVia उन्हें बताता है कि कहाँ देखना है।",
+			"dm": "यह रहा आपका माँगा हुआ लिंक 💌",
+			"button": "लिंक पाने के लिए टैप करें"
 		}
 	},
 	"checker": {
-		"kicker": "Forgiving keywords",
-		"title": "Typo-proof keywords",
-		"body": "Caps, emoji, plurals, accents and small typos still get your link. Try a keyword: this runs the same matcher CommentVia uses.",
-		"keywordLabel": "Keyword",
-		"defaultKeyword": "recipe",
+		"kicker": "लचीले कीवर्ड",
+		"title": "टाइपो से न डरने वाले कीवर्ड",
+		"body": "कैपिटल, इमोजी, बहुवचन, एक्सेंट और छोटी टाइपो पर भी आपका लिंक मिलता है। कोई कीवर्ड आज़माएँ: यहाँ वही मैचर चलता है जो CommentVia इस्तेमाल करता है।",
+		"keywordLabel": "कीवर्ड",
+		"defaultKeyword": "रेसिपी",
 		"samples": [
-			"Recipe please!",
-			"RECIPE 😍😍",
-			"recipes?",
-			"recpie pls",
-			"récipe for this?",
-			"what pan is that?"
+			"रेसिपी प्लीज़!",
+			"रेसिपी 😍😍",
+			"रेसिपी चाहिए",
+			"रसिपी भेजो",
+			"क्या रेसिपी मिलेगी?",
+			"ये पैन कौन सा है?"
 		],
-		"count": "{{matched}} of {{total}} would get your link",
+		"count": "{{total}} में से {{matched}} को आपका लिंक मिलेगा",
 		"kinds": {
-			"exact": "Exact",
-			"accent": "Accent",
-			"typo": "Typo",
-			"none": "No match"
+			"exact": "सटीक",
+			"accent": "एक्सेंट",
+			"typo": "टाइपो",
+			"none": "मैच नहीं"
 		},
-		"open": "Open the full Keyword Checker"
+		"open": "पूरा कीवर्ड चेकर खोलें"
 	},
 	"checkerPage": {
-		"metaTitle": "Free Instagram Keyword Checker",
-		"metaDescription": "Paste your comment-to-DM keywords and real comments. See which comments would get your link, with typos, plurals and accents handled. Runs in your browser.",
-		"title": "Instagram Keyword Checker",
-		"body": "Paste your keywords and some comments. See which ones would get your link, and why. It runs in your browser: nothing you type is sent anywhere.",
-		"keywordsLabel": "Keywords",
-		"keywordsPlaceholder": "Type a keyword, press Enter",
-		"removeKeyword": "Remove {{keyword}}",
-		"commentsLabel": "Comments, one per line (up to 200)",
-		"accent": "Ignore accents",
-		"typo": "Allow small typos",
-		"copy": "Copy link",
-		"copied": "Link copied",
-		"empty": "Add a keyword and paste a few comments to see who would get your link.",
-		"rulesTitle": "How matching works",
+		"metaTitle": "मुफ़्त Instagram कीवर्ड चेकर",
+		"metaDescription": "अपने कमेंट-टू-DM कीवर्ड और असली कमेंट पेस्ट करें। देखें किन कमेंट को आपका लिंक मिलेगा, टाइपो, बहुवचन और एक्सेंट के साथ। आपके ब्राउज़र में चलता है।",
+		"title": "Instagram कीवर्ड चेकर",
+		"body": "अपने कीवर्ड और कुछ कमेंट पेस्ट करें। देखें किन्हें आपका लिंक मिलेगा, और क्यों। यह आपके ब्राउज़र में चलता है: आप जो लिखते हैं वह कहीं नहीं भेजा जाता।",
+		"keywordsLabel": "कीवर्ड",
+		"keywordsPlaceholder": "कीवर्ड लिखें, Enter दबाएँ",
+		"removeKeyword": "{{keyword}} हटाएँ",
+		"commentsLabel": "कमेंट, हर लाइन में एक (200 तक)",
+		"accent": "एक्सेंट को नज़रअंदाज़ करें",
+		"typo": "छोटी टाइपो की अनुमति दें",
+		"copy": "लिंक कॉपी करें",
+		"copied": "लिंक कॉपी हो गया",
+		"empty": "कीवर्ड जोड़ें और कुछ कमेंट पेस्ट करें, फिर देखें किसे आपका लिंक मिलेगा।",
+		"rulesTitle": "मैचिंग कैसे काम करती है",
 		"rules": [
-			"Whole words only: “link” never matches “blink”.",
-			"Caps, emoji and punctuation are ignored; plurals count.",
-			"Accents are ignored only when your keyword has none, so words that differ by a tone mark stay apart.",
-			"One-letter typos count for Latin-script keywords of 5 letters or more.",
-			"Chinese, Japanese and Thai match inside the text; Arabic and Hindi match exactly."
+			"सिर्फ़ पूरे शब्द: “link” कभी “blink” से मैच नहीं होता।",
+			"कैपिटल, इमोजी और विराम चिह्न नज़रअंदाज़ होते हैं; बहुवचन गिना जाता है।",
+			"एक्सेंट तभी नज़रअंदाज़ होते हैं जब आपके कीवर्ड में कोई एक्सेंट न हो, ताकि सिर्फ़ टोन मार्क से अलग शब्द अलग रहें।",
+			"5 या ज़्यादा अक्षरों वाले लैटिन-लिपि कीवर्ड में एक अक्षर की टाइपो गिनी जाती है।",
+			"चीनी, जापानी और थाई टेक्स्ट के अंदर मैच होते हैं; अरबी और हिंदी सटीक मैच होते हैं।"
 		],
-		"cta": "Set it up for your next post"
+		"cta": "अपनी अगली पोस्ट के लिए सेट करें"
 	},
 	"rewind": {
-		"kicker": "Pro · included in the trial",
-		"title": "Missed comments? Rewind 7",
-		"body": "Posted before you set it up? CommentVia finds the people who already asked, up to 7 days back, and sends them the link.",
-		"count": "people asked for the link in the last 7 days",
-		"expiring": "Oldest day: last chance today",
-		"days": "Last 7 days, oldest on the left",
-		"rule": "Instagram allows one private reply per comment, within 7 days of the comment."
+		"kicker": "Pro · ट्रायल में शामिल",
+		"title": "कमेंट छूट गए? Rewind 7",
+		"body": "सेट करने से पहले पोस्ट कर दी? CommentVia 7 दिन पीछे तक उन लोगों को ढूँढता है जिन्होंने पहले ही माँगा था, और उन्हें लिंक भेजता है।",
+		"count": "लोगों ने पिछले 7 दिनों में लिंक माँगा",
+		"expiring": "सबसे पुराना दिन: आज आख़िरी मौका",
+		"days": "पिछले 7 दिन, सबसे पुराना बाईं ओर",
+		"rule": "Instagram हर कमेंट पर एक प्राइवेट जवाब की अनुमति देता है, कमेंट के 7 दिनों के अंदर।"
 	},
 	"pricing": {
-		"title": "One flat price. Even when a Reel takes off.",
-		"body": "Start free. Upgrade when you need more. A viral post never changes your bill.",
-		"monthly": "Monthly",
-		"yearly": "Yearly",
-		"yearlySave": "2 months free",
-		"billing": "Billing period",
+		"title": "एक तय कीमत। चाहे Reel वायरल हो जाए।",
+		"body": "मुफ़्त शुरू करें। ज़रूरत हो तो अपग्रेड करें। वायरल पोस्ट से आपका बिल कभी नहीं बदलता।",
+		"monthly": "मासिक",
+		"yearly": "वार्षिक",
+		"yearlySave": "2 महीने मुफ़्त",
+		"billing": "बिलिंग अवधि",
 		"free": {
-			"name": "Free",
-			"tagline": "For your first rules",
-			"period": "forever",
+			"name": "फ़्री",
+			"tagline": "आपके पहले नियमों के लिए",
+			"period": "हमेशा के लिए",
 			"features": [
-				"1 Instagram account",
-				"{{rules}} live rules",
-				"{{dms}} DMs a month",
-				"Forgiving keywords",
-				"Full Delivery Trail, last {{days}} days",
-				"Safe pacing",
-				"Rotating public replies"
+				"1 Instagram अकाउंट",
+				"{{rules}} सक्रिय नियम",
+				"हर महीने {{dms}} DM",
+				"लचीले कीवर्ड",
+				"पूरा Delivery Trail, पिछले {{days}} दिन",
+				"सुरक्षित रफ़्तार",
+				"बारी-बारी से पब्लिक जवाब"
 			],
-			"cta": "Start free"
+			"cta": "मुफ़्त शुरू करें"
 		},
 		"pro": {
 			"name": "Pro",
-			"ribbon": "Recommended",
-			"tagline": "For creators who post every week",
-			"perMonth": "/ month",
-			"perYear": "/ year",
-			"yearlyNote": "That's {{price}} a month",
+			"ribbon": "सुझाया गया",
+			"tagline": "हर हफ़्ते पोस्ट करने वाले क्रिएटर्स के लिए",
+			"perMonth": "/ महीना",
+			"perYear": "/ साल",
+			"yearlyNote": "यानी {{price}} महीना",
 			"features": [
-				"Everything in Free",
-				"Unlimited DMs, sent at a safe pace",
-				"Unlimited rules",
+				"फ़्री का सब कुछ",
+				"असीमित DM, सुरक्षित रफ़्तार से",
+				"असीमित नियम",
 				"Rewind 7",
-				"Next-post rules",
-				"Tap-to-get-link and follow check",
-				"{{days}}-day Delivery Trail",
-				"Funnel and CSV export",
-				"No CommentVia line in your DMs"
+				"अगली पोस्ट के नियम",
+				"टैप करके लिंक पाएँ और फ़ॉलो चेक",
+				"{{days}} दिन का Delivery Trail",
+				"फ़नल और CSV एक्सपोर्ट",
+				"आपके DM में CommentVia की लाइन नहीं"
 			],
-			"cta": "Try Pro free for 14 days",
-			"note": "No card. Starts when you connect Instagram."
+			"cta": "Pro 14 दिन मुफ़्त आज़माएँ",
+			"note": "कार्ड नहीं चाहिए। Instagram जोड़ने पर शुरू होता है।"
 		},
-		"founding": "Founding price: {{price}}/year for the first {{limit}} creators. {{left}} seats left.",
+		"founding": "फ़ाउंडिंग कीमत: पहले {{limit}} क्रिएटर्स के लिए {{price}}/साल। {{left}} सीटें बाकी।",
 		"chart": {
-			"title": "What a viral month costs",
-			"flat": "CommentVia: same price at 100 or 100,000 comments",
-			"steps": "per-contact pricing (illustration)",
-			"axis": "comments in a month"
+			"title": "एक वायरल महीने की कीमत",
+			"flat": "CommentVia: 100 या 100,000 कमेंट पर एक ही कीमत",
+			"steps": "प्रति-कॉन्टैक्ट कीमत (उदाहरण)",
+			"axis": "एक महीने में कमेंट"
 		}
 	},
 	"faq": {
-		"title": "Questions creators ask first",
+		"title": "क्रिएटर्स सबसे पहले क्या पूछते हैं",
 		"items": [
 			[
-				"What happens if I go over 1,000 DMs?",
-				"Your first month over the limit is sent in full. After that, matching comments wait up to 7 days for you to upgrade. Nothing is dropped silently and you never get an extra bill."
+				"अगर मैं 1,000 DM से ऊपर चला जाऊँ तो?",
+				"सीमा से ऊपर का आपका पहला महीना पूरा भेजा जाता है। उसके बाद मैच होने वाले कमेंट आपके अपग्रेड का 7 दिन तक इंतज़ार करते हैं। कुछ भी चुपचाप नहीं छूटता और आपको कभी अतिरिक्त बिल नहीं मिलता।"
 			],
 			[
-				"Will you ever charge me more automatically?",
-				"No. There are no per-contact fees and no overage charges. Your price only changes if you change your plan."
+				"क्या आप कभी अपने आप ज़्यादा चार्ज करेंगे?",
+				"नहीं। कोई प्रति-कॉन्टैक्ट शुल्क या ओवरेज चार्ज नहीं है। कीमत तभी बदलती है जब आप प्लान बदलते हैं।"
 			],
 			[
-				"Can I cancel?",
-				"Yes, in the app, at any time. Pro stays on until the end of the period you paid for."
+				"क्या मैं रद्द कर सकता हूँ?",
+				"हाँ, ऐप में, कभी भी। Pro आपकी भुगतान की गई अवधि के अंत तक चालू रहता है।"
 			],
 			[
-				"Will this get my account blocked?",
-				"CommentVia uses Instagram's official API, never your password, and sends at a calm pace well under Instagram's hourly limit, with rotating public replies."
+				"क्या इससे मेरा अकाउंट ब्लॉक होगा?",
+				"CommentVia Instagram का आधिकारिक API इस्तेमाल करता है, आपका पासवर्ड कभी नहीं, और Instagram की प्रति घंटा सीमा से काफ़ी नीचे शांत रफ़्तार से भेजता है, बारी-बारी से पब्लिक जवाबों के साथ।"
 			],
 			[
-				"Why do some people get the DM in Requests?",
-				"Instagram puts messages from accounts someone doesn't follow in their Requests. CommentVia's public reply tells them where to look, and your Delivery Trail shows who opened it."
+				"कुछ लोगों को DM Requests में क्यों मिलता है?",
+				"Instagram उन अकाउंट के मैसेज Requests में रखता है जिन्हें व्यक्ति फ़ॉलो नहीं करता। CommentVia का पब्लिक जवाब उन्हें बताता है कि कहाँ देखना है, और आपका Delivery Trail दिखाता है कि किसने खोला।"
 			],
 			[
-				"Can it DM people who commented before I set it up?",
-				"Instagram allows one private reply per comment, within 7 days of the comment. Rewind 7 (Pro, included in the trial) looks back over that window and sends your link to the people who asked."
+				"क्या यह उन लोगों को DM कर सकता है जिन्होंने सेटअप से पहले कमेंट किया?",
+				"Instagram हर कमेंट पर एक प्राइवेट जवाब की अनुमति देता है, कमेंट के 7 दिनों के अंदर। Rewind 7 (Pro, ट्रायल में शामिल) उस अवधि में पीछे देखकर माँगने वालों को आपका लिंक भेजता है।"
 			],
 			[
-				"Does it work in my language?",
-				"Yes. Keywords match in any language: accents and small typos are handled for Latin scripts, and Arabic, Chinese, Hindi, Japanese and Thai match exactly."
+				"क्या यह मेरी भाषा में काम करता है?",
+				"हाँ। कीवर्ड किसी भी भाषा में मैच होते हैं: लैटिन लिपि में एक्सेंट और छोटी टाइपो संभाली जाती हैं, और अरबी, चीनी, हिंदी, जापानी और थाई सटीक मैच होते हैं।"
 			],
 			[
-				"What should my caption say?",
-				"A clear call to action works best, like: Comment LINK and I'll DM it to you."
+				"मेरे कैप्शन में क्या लिखा हो?",
+				"साफ़ कॉल टू एक्शन सबसे अच्छा काम करता है, जैसे: LINK कमेंट करें, मैं आपको DM कर दूँगा।"
 			]
 		]
 	},
 	"cta": {
-		"title": "Your next Reel, accounted for.",
-		"body": "Start on the free plan. No card needed."
+		"title": "आपकी अगली Reel, हर कमेंट का हिसाब।",
+		"body": "फ़्री प्लान से शुरू करें। कार्ड नहीं चाहिए।"
 	},
 	"footer": {
-		"theme": "Theme",
-		"system": "System",
-		"light": "Light",
-		"dark": "Dark",
-		"tagline": "Comment-to-DM for Instagram creators. Every comment, accounted for.",
-		"legal": "Legal links",
-		"product": "Product"
+		"theme": "थीम",
+		"system": "सिस्टम",
+		"light": "लाइट",
+		"dark": "डार्क",
+		"tagline": "Instagram क्रिएटर्स के लिए कमेंट-टू-DM। हर कमेंट का हिसाब।",
+		"legal": "कानूनी लिंक",
+		"product": "प्रोडक्ट"
 	}
 }

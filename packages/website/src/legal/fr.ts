@@ -1,4 +1,4 @@
-// Moved verbatim from app.tsx (legal text must not change).
+// Legal text: Meta and Google reviews read these pages; change wording only on purpose, URLs never move.
 import type { LegalDocuments } from "./types";
 
 export const fr: LegalDocuments = {
@@ -6,7 +6,7 @@ export const fr: LegalDocuments = {
 		title: "Politique de confidentialité",
 		description:
 			"Comment CommentVia collecte, utilise, partage, conserve et protège les informations pour le site web et l’application CommentVia.",
-		lastUpdated: "14 décembre 2026",
+		lastUpdated: "15 décembre 2026",
 		intro: [
 			"Cette Politique de confidentialité explique comment CommentVia collecte et utilise les informations lorsque vous visitez notre site web, créez un compte, connectez des workflows de creator-commerce ou utilisez nos outils d’automatisation du commentaire au DM.",
 			"Nous avons rédigé cet avis afin d’expliquer clairement les catégories d’informations que nous traitons, les raisons pour lesquelles nous les utilisons, les services sur lesquels nous nous appuyons et les choix qui s’offrent à vous.",
@@ -21,6 +21,43 @@ export const fr: LegalDocuments = {
 					"Informations d’utilisation et d’appareil, telles que les données de journal, le type de navigateur, la région approximative, les pages consultées, les interactions avec les fonctionnalités, les événements de diagnostic et les identifiants de cookies ou de technologies similaires.",
 					"Informations de paiement et d’abonnement, si des offres payantes sont activées, telles que l’offre, le statut de facturation, les factures et les références du prestataire de paiement. Nous ne stockons pas les numéros de carte complets.",
 					"Communications avec le support, telles que les messages que vous nous envoyez, les pièces jointes que vous choisissez de fournir et le contexte de dépannage associé.",
+				],
+			},
+			{
+				title: "Données Instagram",
+				body: [
+					"Lorsque vous connectez un compte professionnel Instagram, CommentVia utilise l'API officielle d'Instagram avec les autorisations que vous approuvez sur l'écran de consentement d'Instagram. Nous ne collectons que ce dont vos règles de mots-clés ont besoin.",
+				],
+				items: [
+					"Votre compte Instagram : identifiant du compte, nom d'utilisateur, photo de profil, type de compte, les autorisations accordées et un jeton d'accès avec sa date d'expiration. Le jeton est chiffré avant d'être stocké et n'est jamais montré à personne.",
+					"Vos publications : identifiants, miniatures et liens de vos publications et Reels récents, pour que vous puissiez choisir la publication à laquelle une règle s'applique.",
+					"Les commentaires sur vos publications : quand quelqu'un commente votre publication, Instagram nous envoie l'identifiant du commentaire, son texte, l'identifiant de la publication, l'heure, ainsi que l'identifiant propre à Instagram et le nom d'utilisateur de l'auteur. Nous comparons le commentaire à vos règles.",
+					"Les messages que nous envoyons pour vous : la réponse privée et la réponse publique envoyées pour un commentaire reconnu, leurs identifiants de message, le statut de livraison et si la personne a répondu ou ouvert le lien.",
+					"Nous ne lisons pas vos autres conversations Instagram, nous ne collectons pas le profil des auteurs de commentaires au-delà de leur nom d'utilisateur et de leur identifiant propre à Instagram, et nous n'écrivons jamais à quelqu'un qui n'a pas commenté votre mot-clé.",
+				],
+			},
+			{
+				title: "Comment nous utilisons les données Instagram",
+				body: [
+					"Nous utilisons les données Instagram uniquement pour exécuter les règles que vous créez : reconnaître les commentaires, envoyer l'unique réponse privée qu'Instagram autorise par commentaire, publier votre réponse publique et vous montrer ce qui s'est passé dans votre Delivery Trail et vos statistiques. Nous ne les vendons pas, ne les utilisons pas pour la publicité, ne créons pas de profils des personnes qui commentent, ne les combinons pas avec des données d'autres sources et ne les utilisons pas pour entraîner des modèles d'IA. Nous ne les partageons qu'avec Instagram (pour envoyer vos réponses) et avec les prestataires qui font fonctionner CommentVia pour nous, sous des engagements de confidentialité et de protection des données.",
+				],
+			},
+			{
+				title: "Durée de conservation des données Instagram",
+				items: [
+					"Les lignes du Delivery Trail (commentaire, auteur, statut) sont visibles 7 jours avec l'offre Gratuit et 90 jours avec Pro. Chaque commentaire et chaque enregistrement de livraison est définitivement supprimé 90 jours après le commentaire, quelle que soit votre offre.",
+					"Les commentaires en attente d'un passage à Pro (« en attente ») expirent après 7 jours, car Instagram n'autorise plus de réponse privée au-delà.",
+					"Votre jeton d'accès est conservé tant que le compte est connecté et supprimé dès que vous le déconnectez.",
+					"Des totaux sans données personnelles (par exemple « 120 commentaires reconnus en mars ») peuvent être conservés pour vos statistiques.",
+				],
+			},
+			{
+				title: "Déconnecter et supprimer les données Instagram",
+				items: [
+					"Déconnectez dans CommentVia → Connexions : nous supprimons immédiatement le jeton d'accès et arrêtons de traiter les nouveaux commentaires. Vos règles et votre Trail restent jusqu'à ce que vous les supprimiez ou qu'ils atteignent la limite de 90 jours.",
+					"Retirez CommentVia d'Instagram (Instagram → Paramètres → Apps et sites web) : Instagram nous prévient et nous supprimons votre jeton et toutes les données Instagram liées à ce compte, puis donnons à Instagram un code de confirmation de la demande.",
+					"Tout supprimer : suivez les [instructions de suppression des données](https://commentvia.com/fr/data-deletion/) ou écrivez à khanhduyvt0101@gmail.com. Nous terminons la suppression sous 30 jours ; les sauvegardes sont écrasées selon leur cycle normal.",
+					"Si vous avez commenté la publication d'un créateur et souhaitez que les données de votre commentaire soient supprimées de CommentVia, écrivez à khanhduyvt0101@gmail.com en indiquant votre nom d'utilisateur Instagram ; nous les supprimons sous 30 jours. Votre commentaire reste sur Instagram ; seuls le créateur ou vous pouvez l'y supprimer.",
 				],
 			},
 			{
@@ -56,13 +93,14 @@ export const fr: LegalDocuments = {
 			{
 				title: "Chat en direct",
 				body: [
-					"Le chat de ce site et de l'application CommentVia n'envoie rien tant que vous n'y écrivez pas. Lorsque vous écrivez, vos messages, l'adresse e-mail que vous indiquez et les fichiers, photos ou messages vocaux que vous joignez sont stockés dans le service d'assistance de CommentVia ; les pièces jointes sont stockées dans Cloudflare R2. Pour répondre rapidement, le texte de vos messages est envoyé à Google Gemini (Vertex AI), qui rédige un brouillon de réponse ou une réponse à partir de la documentation publique de CommentVia ; les questions auxquelles il ne peut pas répondre sont transmises au développeur, qui peut lire chaque conversation. Les conversations ne sont partagées avec personne d'autre et ne servent ni à l'analyse ni à la publicité. Les conversations et les pièces jointes sont conservées jusqu'à ce que vous nous demandiez de les supprimer (il n'y a pas de suppression automatique ; l'unique copie de sauvegarde du service d'assistance est remplacée chaque nuit). Le chat conserve un identifiant de session dans les cookies et le stockage local de ce navigateur afin que votre conversation reprenne à votre retour ; la session prend fin après 180 jours sans utilisation. Pour faire supprimer une conversation, demandez-le dans le chat ou écrivez à khanhduyvt0101@gmail.com. Le logiciel du chat est open source sous licence AGPL-3.0 ; son code source est disponible sur [support.khanhduy.com](https://support.khanhduy.com/static/public/licenses.html).",
+					"Le chat de ce site et de l'application CommentVia n'envoie rien tant que vous n'y écrivez pas. Lorsque vous écrivez, vos messages, l'adresse e-mail que vous indiquez et les fichiers, photos ou messages vocaux que vous joignez sont stockés dans le service d'assistance de CommentVia ; les pièces jointes sont stockées chez notre prestataire de stockage de fichiers. Pour répondre rapidement, le texte de vos messages est envoyé à un fournisseur de modèles d'IA, dont le modèle rédige un brouillon de réponse ou une réponse à partir de la documentation publique de CommentVia ; les questions auxquelles il ne peut pas répondre sont transmises au développeur, qui peut lire chaque conversation. Les conversations ne sont partagées avec personne d'autre et ne servent ni à l'analyse ni à la publicité. Les conversations et les pièces jointes sont conservées jusqu'à ce que vous nous demandiez de les supprimer (il n'y a pas de suppression automatique ; l'unique copie de sauvegarde du service d'assistance est remplacée chaque nuit). Le chat conserve un identifiant de session dans les cookies et le stockage local de ce navigateur afin que votre conversation reprenne à votre retour ; la session prend fin après 180 jours sans utilisation. Pour faire supprimer une conversation, demandez-le dans le chat ou écrivez à khanhduyvt0101@gmail.com. Le logiciel du chat est open source sous licence AGPL-3.0 ; son code source est disponible sur [support.khanhduy.com](https://support.khanhduy.com/static/public/licenses.html).",
 				],
 			},
 			{
 				title: "Conservation",
 				body: [
 					"Nous conservons les informations aussi longtemps que nécessaire pour fournir le service, respecter les obligations légales, résoudre les litiges, maintenir la sécurité et faire appliquer les accords. Lorsque les informations ne sont plus nécessaires, nous les supprimons, les anonymisons ou les agrégeons lorsque cela est possible.",
+					"Les données Instagram suivent les durées précises indiquées dans « Durée de conservation des données Instagram » ci-dessus.",
 				],
 			},
 			{
@@ -78,6 +116,7 @@ export const fr: LegalDocuments = {
 					"Selon votre lieu de résidence, vous pouvez disposer de droits vous permettant de connaître, d’accéder, de corriger, de supprimer, de limiter, de vous opposer, de transférer ou de refuser certains traitements.",
 					"Les résidents de Californie peuvent demander des informations sur les catégories d’informations personnelles collectées, les sources, les finalités, les divulgations, et peuvent demander une correction ou une suppression lorsque cela s’applique.",
 					"Les utilisateurs de l’Espace économique européen, du Royaume-Uni et de régions similaires peuvent également disposer de droits liés aux bases légales, aux réclamations auprès d’une autorité de contrôle et aux transferts internationaux.",
+					"Données Instagram : voir « Déconnecter et supprimer les données Instagram » ci-dessus.",
 				],
 			},
 			{
@@ -187,12 +226,20 @@ export const fr: LegalDocuments = {
 		title: "Instructions de suppression des données",
 		description:
 			"Comment demander la suppression des données de votre compte CommentVia et des connexions Meta, Instagram, Facebook et Google.",
-		lastUpdated: "28 juin 2026",
+		lastUpdated: "15 décembre 2026",
 		intro: [
 			"Vous pouvez demander la suppression des données de votre compte CommentVia et des données de plateformes connectées à tout moment.",
 			"Cette page est fournie pour l’examen de l’application par Meta, la vérification Google OAuth et les utilisateurs qui souhaitent supprimer les données associées à des comptes Instagram, Facebook ou Google connectés.",
 		],
 		sections: [
+			{
+				title: "Supprimer vous-même",
+				items: [
+					"Déconnecter : dans CommentVia, ouvrez Connexions et déconnectez le compte. Nous supprimons immédiatement son jeton d'accès et arrêtons de traiter les nouveaux commentaires.",
+					"Retirer CommentVia d'Instagram : dans Instagram, allez dans Paramètres → Apps et sites web et retirez CommentVia. Instagram nous prévient et nous supprimons votre jeton et toutes les données Instagram liées à ce compte.",
+					"Pour tout supprimer, y compris votre compte CommentVia, suivez « Comment demander la suppression » ci-dessous.",
+				],
+			},
 			{
 				title: "Comment demander la suppression",
 				items: [
@@ -207,6 +254,12 @@ export const fr: LegalDocuments = {
 					"Les informations de profil du compte, les préférences de l’espace de travail, les sessions et les enregistrements d’authentification lorsque la loi le permet.",
 					"Les identifiants et jetons des comptes Instagram, Facebook et Google connectés stockés par CommentVia.",
 					"Les règles d’automatisation, les URL de publications, les mots-clés, les réponses publiques, les destinations de liens DM et les analyses associées à votre espace de travail.",
+				],
+			},
+			{
+				title: "Si vous avez commenté la publication d'un créateur",
+				body: [
+					"Si vous avez commenté la publication d'un créateur qui utilise CommentVia et souhaitez que les données de votre commentaire soient supprimées de CommentVia, écrivez à khanhduyvt0101@gmail.com en indiquant votre nom d'utilisateur Instagram ; nous les supprimons sous 30 jours. Votre commentaire reste sur Instagram ; seuls le créateur ou vous pouvez l'y supprimer.",
 				],
 			},
 			{

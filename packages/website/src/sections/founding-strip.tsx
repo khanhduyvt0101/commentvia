@@ -2,11 +2,14 @@ import { useEffect, useState } from "react";
 import { fill, type Language, type WebsiteTranslation } from "../i18n";
 import { apiBaseUrl, formatNumber } from "../site";
 
-// Seats left come from the API at runtime, never baked in. Until the public endpoint exists (or on any error,
-// 404 or zero seats) the strip stays hidden.
+// Seats left come from the API at runtime, never baked in; on any error, 404 or zero seats the strip stays hidden.
+// The public endpoint is not in packages/contract yet (T4 adds `pricing.foundingSeats`): until it is, set this to
+// `true` together with that route, so the site does not call a missing route on every visit.
+const foundingSeatsRouteExists = false;
 const foundingSeatsUrl = `${apiBaseUrl}/rpc/pricing/foundingSeats`;
 
 async function fetchSeatsLeft(signal: AbortSignal): Promise<number | null> {
+	if (!foundingSeatsRouteExists) return null;
 	try {
 		const response = await fetch(foundingSeatsUrl, {
 			method: "POST",

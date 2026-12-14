@@ -1,291 +1,287 @@
 {
 	"meta": {
-		"title": "CommentVia: Instagram comment-to-DM, every comment accounted for",
-		"description": "CommentVia DMs your link when someone comments your keyword on Instagram, and shows you what happened to every comment. Free plan; Pro is one flat price."
+		"title": "CommentVia：Instagram 评论自动私信，每条评论都有着落",
+		"description": "有人在 Instagram 评论你的关键词时，CommentVia 会把你的链接私信给对方，并告诉你每条评论的结果。提供免费版；Pro 版一口价。"
 	},
 	"nav": {
-		"how": "How it works",
-		"checker": "Keyword checker",
-		"pricing": "Pricing",
-		"faq": "FAQ",
-		"signIn": "Sign in",
-		"getStarted": "Start free",
-		"language": "Language",
-		"menu": "Menu",
-		"closeMenu": "Close menu",
-		"theme": "Switch theme",
-		"home": "CommentVia home",
-		"main": "Main navigation"
+		"how": "工作原理",
+		"checker": "关键词检测",
+		"pricing": "价格",
+		"faq": "常见问题",
+		"signIn": "登录",
+		"getStarted": "免费开始",
+		"language": "语言",
+		"menu": "菜单",
+		"closeMenu": "关闭菜单",
+		"theme": "切换主题",
+		"home": "CommentVia 首页",
+		"main": "主导航"
 	},
 	"common": {
-		"example": "Example",
+		"example": "示例",
 		"pro": "Pro"
 	},
 	"hero": {
-		"kicker": "Comment-to-DM for Instagram creators",
-		"title": "Every comment. Accounted for.",
-		"body": "Someone comments your keyword, CommentVia DMs them your link in seconds, and shows you what happened to every single comment. One flat price, even when a Reel takes off.",
-		"replay": "Watch it run",
-		"proofs": [
-			"Free plan, no card",
-			"No per-contact fees",
-			"Built on Instagram's official API"
-		],
-		"stageLabel": "Example: comments on a Reel turning into delivered DMs, every one ticked off in a ledger, while the price stays $15 a month.",
-		"comments": "comments",
-		"accounted": "accounted for",
+		"kicker": "为 Instagram 创作者打造的评论转私信",
+		"title": "每条评论，都有着落。",
+		"body": "有人评论你的关键词，CommentVia 几秒内把链接私信给对方，并告诉你每一条评论的结果。一口价，Reel 爆了也不涨价。",
+		"replay": "看它运行",
+		"proofs": ["免费版，无需绑卡", "不按联系人收费", "基于 Instagram 官方 API"],
+		"stageLabel": "示例：Reel 下的评论变成已送达的私信，每一条都在清单上打勾，而价格始终是每月 $15。",
+		"comments": "条评论",
+		"accounted": "已处理",
 		"price": "$15",
-		"perMonth": "/ month",
-		"billLine": "per-contact pricing (illustration)",
-		"summary": "{{count}} comments · {{count}} accounted for · still $15",
-		"keyword": "link",
+		"perMonth": "/ 月",
+		"billLine": "按联系人计费（示意）",
+		"summary": "{{count}} 条评论 · {{count}} 条已处理 · 仍是 $15",
+		"keyword": "链接",
 		"sampleComments": [
-			["", "link", " please 🙏"],
-			["", "LINK", "!!"],
-			["need the ", "link", " 😍"],
-			["", "Link", "?"],
-			["", "link", " link link"],
-			["can I get the ", "link", "?"]
+			["求", "链接", "🙏"],
+			["", "链接", "！！"],
+			["想要", "链接", " 😍"],
+			["有", "链接", "吗？"],
+			["", "链接", "链接链接"],
+			["能发我", "链接", "吗？"]
 		],
 		"statuses": {
-			"sent": "Sent",
-			"opened": "Opened",
-			"requests": "In Requests"
+			"sent": "已发送",
+			"opened": "已打开",
+			"requests": "在消息请求中"
 		}
 	},
 	"trail": {
 		"kicker": "Delivery Trail",
-		"title": "Where did my DMs go?",
-		"body": "Other tools tell you a DM was sent. CommentVia tells you what happened to every comment, and why.",
+		"title": "我的私信去哪了？",
+		"body": "别的工具只告诉你私信已发送。CommentVia 告诉你每条评论发生了什么，以及原因。",
 		"steps": [
-			"Pick a post or Reel and a keyword.",
-			"People comment it. Each one gets your link by DM.",
-			"Every comment lands in your Trail with its status and the reason."
+			"选择一条帖子或 Reel，再设一个关键词。",
+			"大家评论关键词，每个人都会收到你的链接私信。",
+			"每条评论都会进入你的 Trail，附带状态和原因。"
 		],
-		"hint": "Tap a row to see its timeline.",
+		"hint": "点一行查看它的时间线。",
 		"rows": [
 			{
-				"comment": ["", "link", " please 😍"],
+				"comment": ["求", "链接", " 😍"],
 				"status": "sent",
-				"label": "Sent",
-				"reason": "DM delivered 2 s after the comment"
+				"label": "已发送",
+				"reason": "评论后 2 秒送达私信"
 			},
 			{
-				"comment": ["", "LINK", "!!"],
+				"comment": ["", "链接", "！！"],
 				"status": "opened",
-				"label": "Opened",
-				"reason": "Tapped the link"
+				"label": "已打开",
+				"reason": "点击了链接"
 			},
 			{
-				"comment": ["can I get the ", "link", "?"],
+				"comment": ["能发我", "链接", "吗？"],
 				"status": "held",
-				"label": "Held",
-				"reason": "Free plan limit reached · 5 days left to send"
+				"label": "暂存",
+				"reason": "已达免费版上限 · 还剩 5 天可发送"
 			},
 			{
-				"comment": ["", "link", " for the jacket"],
+				"comment": ["外套的", "链接", ""],
 				"status": "skipped",
-				"label": "Skipped",
-				"reason": "Older than 7 days: Instagram no longer allows a reply"
+				"label": "已跳过",
+				"reason": "超过 7 天：Instagram 不再允许回复"
 			},
 			{
-				"comment": ["", "linkk", " pls"],
+				"comment": ["求", "连接", ""],
 				"status": "failed",
-				"label": "Failed",
-				"reason": "Connection expired: reconnect Instagram"
+				"label": "失败",
+				"reason": "连接已过期：请重新连接 Instagram"
 			}
 		],
 		"timeline": {
-			"received": "Comment received",
-			"matched": "Keyword matched",
-			"queued": "Queued",
-			"sent": "DM sent",
-			"opened": "Link opened",
-			"held": "Held until you upgrade",
-			"expired": "Too old to reply",
-			"failed": "Instagram refused: connection expired"
+			"received": "收到评论",
+			"matched": "匹配关键词",
+			"queued": "排队中",
+			"sent": "私信已发送",
+			"opened": "链接已打开",
+			"held": "暂存，等你升级",
+			"expired": "时间太久，无法回复",
+			"failed": "Instagram 拒绝：连接已过期"
 		}
 	},
 	"safety": {
-		"kicker": "Safe by default",
-		"title": "Built to keep your account out of trouble",
-		"body": "Every plan, Free included, gets the safety features. They follow Instagram's own rules for automated messages.",
+		"kicker": "默认安全",
+		"title": "让你的账号远离麻烦",
+		"body": "所有方案（包括免费版）都有安全功能，遵循 Instagram 自己的自动消息规则。",
 		"pacing": {
-			"title": "Paced sending",
-			"body": "DMs go out at a calm, steady pace and slow down by themselves if Instagram asks.",
-			"meter": "well under Instagram's hourly limit"
+			"title": "匀速发送",
+			"body": "私信以平稳的节奏发出，Instagram 要求时会自动放慢。",
+			"meter": "远低于 Instagram 每小时上限"
 		},
 		"replies": {
-			"title": "Replies that don't repeat",
-			"body": "Rotate up to 3 public replies (10 on Pro), so your comments never look like a bot wrote them.",
+			"title": "不重复的回复",
+			"body": "最多轮换 3 条公开回复（Pro 为 10 条），你的评论区永远不会像机器人在回。",
 			"bubbles": [
-				"Sent! Check your DMs 💌",
-				"Just sent it to you ✨",
-				"It's in your inbox. Don't follow me yet? Look in Requests 💌"
+				"已发送！看看私信 💌",
+				"刚发给你啦 ✨",
+				"已在你的收件箱。还没关注我？去消息请求里看看 💌"
 			]
 		},
 		"requests": {
-			"title": "Lands where they'll see it",
-			"body": "People who don't follow you get DMs in Requests. CommentVia tells them where to look.",
-			"dm": "Here's the link you asked for 💌",
-			"button": "Tap to get the link"
+			"title": "送到对方看得见的地方",
+			"body": "没关注你的人会在消息请求中收到私信。CommentVia 会告诉他们去哪里找。",
+			"dm": "这是你要的链接 💌",
+			"button": "点击获取链接"
 		}
 	},
 	"checker": {
-		"kicker": "Forgiving keywords",
-		"title": "Typo-proof keywords",
-		"body": "Caps, emoji, plurals, accents and small typos still get your link. Try a keyword: this runs the same matcher CommentVia uses.",
-		"keywordLabel": "Keyword",
-		"defaultKeyword": "recipe",
+		"kicker": "宽容的关键词",
+		"title": "不怕打错的关键词",
+		"body": "大小写、表情、复数、重音符号和小的拼写错误都能拿到你的链接。试一个关键词：这里运行的是和 CommentVia 相同的匹配规则。",
+		"keywordLabel": "关键词",
+		"defaultKeyword": "链接",
 		"samples": [
-			"Recipe please!",
-			"RECIPE 😍😍",
-			"recipes?",
-			"recpie pls",
-			"récipe for this?",
-			"what pan is that?"
+			"求链接！",
+			"链接 😍😍",
+			"想要链接",
+			"能发我链接吗？",
+			"求连接",
+			"这个锅在哪买？"
 		],
-		"count": "{{matched}} of {{total}} would get your link",
+		"count": "{{total}} 条中有 {{matched}} 条会收到你的链接",
 		"kinds": {
-			"exact": "Exact",
-			"accent": "Accent",
-			"typo": "Typo",
-			"none": "No match"
+			"exact": "完全匹配",
+			"accent": "重音",
+			"typo": "拼写错误",
+			"none": "未匹配"
 		},
-		"open": "Open the full Keyword Checker"
+		"open": "打开完整的关键词检测工具"
 	},
 	"checkerPage": {
-		"metaTitle": "Free Instagram Keyword Checker",
-		"metaDescription": "Paste your comment-to-DM keywords and real comments. See which comments would get your link, with typos, plurals and accents handled. Runs in your browser.",
-		"title": "Instagram Keyword Checker",
-		"body": "Paste your keywords and some comments. See which ones would get your link, and why. It runs in your browser: nothing you type is sent anywhere.",
-		"keywordsLabel": "Keywords",
-		"keywordsPlaceholder": "Type a keyword, press Enter",
-		"removeKeyword": "Remove {{keyword}}",
-		"commentsLabel": "Comments, one per line (up to 200)",
-		"accent": "Ignore accents",
-		"typo": "Allow small typos",
-		"copy": "Copy link",
-		"copied": "Link copied",
-		"empty": "Add a keyword and paste a few comments to see who would get your link.",
-		"rulesTitle": "How matching works",
+		"metaTitle": "免费的 Instagram 关键词检测工具",
+		"metaDescription": "粘贴你的评论转私信关键词和真实评论，看看哪些评论会收到你的链接，拼写错误、复数和重音都会处理。在浏览器中运行。",
+		"title": "Instagram 关键词检测",
+		"body": "粘贴你的关键词和一些评论，看看哪些会收到你的链接，以及原因。全部在你的浏览器中运行：你输入的内容不会发送到任何地方。",
+		"keywordsLabel": "关键词",
+		"keywordsPlaceholder": "输入关键词，按回车",
+		"removeKeyword": "移除 {{keyword}}",
+		"commentsLabel": "评论，每行一条（最多 200 条）",
+		"accent": "忽略重音符号",
+		"typo": "允许小的拼写错误",
+		"copy": "复制链接",
+		"copied": "链接已复制",
+		"empty": "添加一个关键词并粘贴几条评论，看看谁会收到你的链接。",
+		"rulesTitle": "匹配规则",
 		"rules": [
-			"Whole words only: “link” never matches “blink”.",
-			"Caps, emoji and punctuation are ignored; plurals count.",
-			"Accents are ignored only when your keyword has none, so words that differ by a tone mark stay apart.",
-			"One-letter typos count for Latin-script keywords of 5 letters or more.",
-			"Chinese, Japanese and Thai match inside the text; Arabic and Hindi match exactly."
+			"拉丁字母只匹配完整单词：“link” 不会匹配 “blink”。",
+			"忽略大小写、表情和标点；复数也算。",
+			"只有关键词本身不带重音时才忽略重音，因此只差一个声调符号的词不会混淆。",
+			"5 个字母及以上的拉丁字母关键词允许一个字母的拼写错误。",
+			"中文、日文和泰文在文本内部匹配；阿拉伯文和印地文需完全匹配。"
 		],
-		"cta": "Set it up for your next post"
+		"cta": "为你的下一条帖子设置"
 	},
 	"rewind": {
-		"kicker": "Pro · included in the trial",
-		"title": "Missed comments? Rewind 7",
-		"body": "Posted before you set it up? CommentVia finds the people who already asked, up to 7 days back, and sends them the link.",
-		"count": "people asked for the link in the last 7 days",
-		"expiring": "Oldest day: last chance today",
-		"days": "Last 7 days, oldest on the left",
-		"rule": "Instagram allows one private reply per comment, within 7 days of the comment."
+		"kicker": "Pro · 试用期内可用",
+		"title": "错过了评论？Rewind 7",
+		"body": "设置之前就发帖了？CommentVia 会找到最近 7 天内已经求链接的人，并把链接发给他们。",
+		"count": "人在过去 7 天里求过链接",
+		"expiring": "最早的一天：今天是最后机会",
+		"days": "过去 7 天，最早的在左边",
+		"rule": "Instagram 允许对每条评论私信回复一次，且须在评论后 7 天内。"
 	},
 	"pricing": {
-		"title": "One flat price. Even when a Reel takes off.",
-		"body": "Start free. Upgrade when you need more. A viral post never changes your bill.",
-		"monthly": "Monthly",
-		"yearly": "Yearly",
-		"yearlySave": "2 months free",
-		"billing": "Billing period",
+		"title": "一口价。Reel 爆了也不涨。",
+		"body": "免费开始，需要更多时再升级。爆款帖子永远不会改变你的账单。",
+		"monthly": "按月",
+		"yearly": "按年",
+		"yearlySave": "送 2 个月",
+		"billing": "计费周期",
 		"free": {
-			"name": "Free",
-			"tagline": "For your first rules",
-			"period": "forever",
+			"name": "免费版",
+			"tagline": "适合你的第一批规则",
+			"period": "永久",
 			"features": [
-				"1 Instagram account",
-				"{{rules}} live rules",
-				"{{dms}} DMs a month",
-				"Forgiving keywords",
-				"Full Delivery Trail, last {{days}} days",
-				"Safe pacing",
-				"Rotating public replies"
+				"1 个 Instagram 账号",
+				"{{rules}} 条生效规则",
+				"每月 {{dms}} 条私信",
+				"宽容的关键词",
+				"完整 Delivery Trail，最近 {{days}} 天",
+				"安全匀速发送",
+				"轮换公开回复"
 			],
-			"cta": "Start free"
+			"cta": "免费开始"
 		},
 		"pro": {
 			"name": "Pro",
-			"ribbon": "Recommended",
-			"tagline": "For creators who post every week",
-			"perMonth": "/ month",
-			"perYear": "/ year",
-			"yearlyNote": "That's {{price}} a month",
+			"ribbon": "推荐",
+			"tagline": "适合每周都发帖的创作者",
+			"perMonth": "/ 月",
+			"perYear": "/ 年",
+			"yearlyNote": "相当于每月 {{price}}",
 			"features": [
-				"Everything in Free",
-				"Unlimited DMs, sent at a safe pace",
-				"Unlimited rules",
+				"包含免费版全部功能",
+				"私信不限量，安全匀速发送",
+				"规则不限量",
 				"Rewind 7",
-				"Next-post rules",
-				"Tap-to-get-link and follow check",
-				"{{days}}-day Delivery Trail",
-				"Funnel and CSV export",
-				"No CommentVia line in your DMs"
+				"下一条帖子规则",
+				"点击获取链接与关注检查",
+				"{{days}} 天 Delivery Trail",
+				"转化漏斗与 CSV 导出",
+				"私信中不带 CommentVia 署名"
 			],
-			"cta": "Try Pro free for 14 days",
-			"note": "No card. Starts when you connect Instagram."
+			"cta": "免费试用 Pro 14 天",
+			"note": "无需绑卡。连接 Instagram 后开始计算。"
 		},
-		"founding": "Founding price: {{price}}/year for the first {{limit}} creators. {{left}} seats left.",
+		"founding": "创始价：前 {{limit}} 位创作者 {{price}}/年。还剩 {{left}} 个名额。",
 		"chart": {
-			"title": "What a viral month costs",
-			"flat": "CommentVia: same price at 100 or 100,000 comments",
-			"steps": "per-contact pricing (illustration)",
-			"axis": "comments in a month"
+			"title": "爆款的一个月要花多少钱",
+			"flat": "CommentVia：100 条或 100,000 条评论都是同一个价",
+			"steps": "按联系人计费（示意）",
+			"axis": "每月评论数"
 		}
 	},
 	"faq": {
-		"title": "Questions creators ask first",
+		"title": "创作者最先问的问题",
 		"items": [
 			[
-				"What happens if I go over 1,000 DMs?",
-				"Your first month over the limit is sent in full. After that, matching comments wait up to 7 days for you to upgrade. Nothing is dropped silently and you never get an extra bill."
+				"超过 1,000 条私信会怎样？",
+				"超出上限的第一个月会全部照常发送。之后，匹配的评论最多等待 7 天，等你升级。不会悄悄丢掉任何评论，也绝不会多收你的钱。"
 			],
 			[
-				"Will you ever charge me more automatically?",
-				"No. There are no per-contact fees and no overage charges. Your price only changes if you change your plan."
+				"你们会自动多收费吗？",
+				"不会。没有按联系人收费，也没有超额费用。只有你更换方案，价格才会变。"
 			],
 			[
-				"Can I cancel?",
-				"Yes, in the app, at any time. Pro stays on until the end of the period you paid for."
+				"可以取消吗？",
+				"可以，随时在应用里取消。Pro 会保留到你已付费周期结束。"
 			],
 			[
-				"Will this get my account blocked?",
-				"CommentVia uses Instagram's official API, never your password, and sends at a calm pace well under Instagram's hourly limit, with rotating public replies."
+				"这会让我的账号被封吗？",
+				"CommentVia 使用 Instagram 官方 API，从不需要你的密码，并以远低于 Instagram 每小时上限的平稳节奏发送，还会轮换公开回复。"
 			],
 			[
-				"Why do some people get the DM in Requests?",
-				"Instagram puts messages from accounts someone doesn't follow in their Requests. CommentVia's public reply tells them where to look, and your Delivery Trail shows who opened it."
+				"为什么有些人在消息请求里收到私信？",
+				"Instagram 会把未关注账号发来的消息放进消息请求。CommentVia 的公开回复会告诉他们去哪里找，你的 Delivery Trail 会显示谁打开了。"
 			],
 			[
-				"Can it DM people who commented before I set it up?",
-				"Instagram allows one private reply per comment, within 7 days of the comment. Rewind 7 (Pro, included in the trial) looks back over that window and sends your link to the people who asked."
+				"能给我设置之前评论的人发私信吗？",
+				"Instagram 允许对每条评论私信回复一次，且须在评论后 7 天内。Rewind 7（Pro，试用期内可用）会回看这段时间，把链接发给求过的人。"
 			],
 			[
-				"Does it work in my language?",
-				"Yes. Keywords match in any language: accents and small typos are handled for Latin scripts, and Arabic, Chinese, Hindi, Japanese and Thai match exactly."
+				"支持我的语言吗？",
+				"支持。关键词适用于任何语言：拉丁字母会处理重音和小的拼写错误，阿拉伯文、中文、印地文、日文和泰文则完全匹配。"
 			],
 			[
-				"What should my caption say?",
-				"A clear call to action works best, like: Comment LINK and I'll DM it to you."
+				"帖子文案该怎么写？",
+				"清晰的行动号召效果最好，比如：评论「链接」，我私信发给你。"
 			]
 		]
 	},
 	"cta": {
-		"title": "Your next Reel, accounted for.",
-		"body": "Start on the free plan. No card needed."
+		"title": "你的下一条 Reel，每条评论都有着落。",
+		"body": "从免费版开始，无需绑卡。"
 	},
 	"footer": {
-		"theme": "Theme",
-		"system": "System",
-		"light": "Light",
-		"dark": "Dark",
-		"tagline": "Comment-to-DM for Instagram creators. Every comment, accounted for.",
-		"legal": "Legal links",
-		"product": "Product"
+		"theme": "主题",
+		"system": "跟随系统",
+		"light": "浅色",
+		"dark": "深色",
+		"tagline": "为 Instagram 创作者打造的评论转私信。每条评论，都有着落。",
+		"legal": "法律链接",
+		"product": "产品"
 	}
 }
