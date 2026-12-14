@@ -1,0 +1,117 @@
+/* Keyword Checker: inline (spec §3.5) and the full page */
+.checker {
+	display: grid;
+	grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+	gap: clamp(32px, 5vw, 72px);
+	align-items: center;
+}
+
+.checker-copy {
+	display: grid;
+	gap: 18px;
+	justify-items: start;
+}
+
+.checker-box {
+	display: grid;
+	gap: 18px;
+	padding: 22px;
+}
+
+.field {
+	display: grid;
+	gap: 8px;
+	font-size: 14px;
+	font-weight: 620;
+}
+
+.field input,
+.field textarea,
+.chip-input {
+	width: 100%;
+	min-height: 48px;
+	padding: 10px 14px;
+	border: 1px solid var(--line);
+	border-radius: var(--r-control);
+	background: var(--paper);
+	font-size: 16px;
+	font-weight: 450;
+}
+
+.field textarea {
+	min-height: 220px;
+	resize: vertical;
+	line-height: 1.55;
+}
+
+.checker-count {
+	font-size: 15px;
+	font-weight: 650;
+	font-variant-numeric: tabular-nums;
+}
+
+.checker-results {
+	display: grid;
+	gap: 10px;
+}
+
+.checker-results ul {
+	display: grid;
+	gap: 6px;
+}
+
+.checker-line {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	min-height: 44px;
+	padding: 8px 12px;
+	border-radius: 12px;
+	background: var(--paper);
+	font-size: 15px;
+}
+
+.checker-text {
+	overflow-wrap: anywhere;
+}
+
+.checker-line mark {
+	background: var(--accent-soft);
+	color: var(--ink);
+	font-weight: 650;
+}
+
+.checker-chip {
+	flex: none;
+	padding: 3px 10px;
+	border-radius: 999px;
+	font-size: 13px;
+	font-weight: 650;
+	border: 1px solid currentColor;
+	color: var(--ok-ink);
+}
+
+.checker-line[data-kind="accent"] .checker-chip,
+.checker-line[data-kind="typo"] .checker-chip {
+	color: var(--accent);
+}
+
+.checker-line[data-kind="none"] {
+	color: var(--ink-muted);
+}
+
+.checker-line[data-kind="none"] .checker-chip {
+	border-color: var(--line);
+	color: var(--ink-muted);
+}
+
+[dir="rtl"] .flip-rtl {
+	scale: -1 1;
+}
+
+@media (max-width: 1023px) {
+	.checker {
+		grid-template-columns: 1fr;
+	}
+}

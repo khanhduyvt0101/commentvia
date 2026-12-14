@@ -1,116 +1,291 @@
 {
+	"meta": {
+		"title": "CommentVia: Instagram comment-to-DM, every comment accounted for",
+		"description": "CommentVia DMs your link when someone comments your keyword on Instagram, and shows you what happened to every comment. Free plan; Pro is one flat price."
+	},
 	"nav": {
-		"how": "Cách hoạt động",
-		"useCases": "Trường hợp sử dụng",
-		"pricing": "Bảng giá",
-		"faq": "Câu hỏi thường gặp",
-		"signIn": "Đăng nhập",
-		"getStarted": "Bắt đầu",
-		"language": "Ngôn ngữ",
+		"how": "How it works",
+		"checker": "Keyword checker",
+		"pricing": "Pricing",
+		"faq": "FAQ",
+		"signIn": "Sign in",
+		"getStarted": "Start free",
+		"language": "Language",
 		"menu": "Menu",
-		"closeMenu": "Đóng menu"
+		"closeMenu": "Close menu",
+		"theme": "Switch theme",
+		"home": "CommentVia home",
+		"main": "Main navigation"
+	},
+	"common": {
+		"example": "Example",
+		"pro": "Pro"
 	},
 	"hero": {
-		"title": "Biến bình luận Instagram thành liên kết DM tức thì",
-		"body": "Người xem bình luận một từ khóa như outfit, hair hoặc paint — CommentVia sẽ gửi ngay cho họ một DM kèm liên kết sản phẩm của bạn.",
+		"kicker": "Comment-to-DM for Instagram creators",
+		"title": "Every comment. Accounted for.",
+		"body": "Someone comments your keyword, CommentVia DMs them your link in seconds, and shows you what happened to every single comment. One flat price, even when a Reel takes off.",
+		"replay": "Watch it run",
 		"proofs": [
-			"Tự động 100%",
-			"Gửi DM tức thì",
-			"Nhiều lượt lưu, nhấp chuột & doanh số hơn"
+			"Free plan, no card",
+			"No per-contact fees",
+			"Built on Instagram's official API"
 		],
-		"replyAccount": "yourusername",
-		"replyText": "Kiểm tra hộp thư của bạn"
+		"stageLabel": "Example: comments on a Reel turning into delivered DMs, every one ticked off in a ledger, while the price stays $15 a month.",
+		"comments": "comments",
+		"accounted": "accounted for",
+		"price": "$15",
+		"perMonth": "/ month",
+		"billLine": "per-contact pricing (illustration)",
+		"summary": "{{count}} comments · {{count}} accounted for · still $15",
+		"keyword": "link",
+		"sampleComments": [
+			["", "link", " please 🙏"],
+			["", "LINK", "!!"],
+			["need the ", "link", " 😍"],
+			["", "Link", "?"],
+			["", "link", " link link"],
+			["can I get the ", "link", "?"]
+		],
+		"statuses": {
+			"sent": "Sent",
+			"opened": "Opened",
+			"requests": "In Requests"
+		}
 	},
-	"workflow": {
-		"title": "Thiết lập luồng từ bình luận đến DM trong vài phút",
-		"body": "Những công cụ tốt nhất cho nhà sáng tạo luôn rút ngắn hành trình: chọn bài đăng, khớp bình luận, gửi đúng liên kết, rồi theo dõi nội dung nào chuyển đổi.",
+	"trail": {
+		"kicker": "Delivery Trail",
+		"title": "Where did my DMs go?",
+		"body": "Other tools tell you a DM was sent. CommentVia tells you what happened to every comment, and why.",
 		"steps": [
-			["Tạo một quy tắc", "Kết nối bài đăng hoặc Reel đang thu hút sự chú ý."],
-			[
-				"Khớp ý định",
-				"Dùng các từ khóa như outfit, link, recipe, size, price hoặc paint."
-			],
-			[
-				"Trả lời riêng tư",
-				"Nhắc người bình luận kiểm tra hộp thư và gửi liên kết mua sắm."
+			"Pick a post or Reel and a keyword.",
+			"People comment it. Each one gets your link by DM.",
+			"Every comment lands in your Trail with its status and the reason."
+		],
+		"hint": "Tap a row to see its timeline.",
+		"rows": [
+			{
+				"comment": ["", "link", " please 😍"],
+				"status": "sent",
+				"label": "Sent",
+				"reason": "DM delivered 2 s after the comment"
+			},
+			{
+				"comment": ["", "LINK", "!!"],
+				"status": "opened",
+				"label": "Opened",
+				"reason": "Tapped the link"
+			},
+			{
+				"comment": ["can I get the ", "link", "?"],
+				"status": "held",
+				"label": "Held",
+				"reason": "Free plan limit reached · 5 days left to send"
+			},
+			{
+				"comment": ["", "link", " for the jacket"],
+				"status": "skipped",
+				"label": "Skipped",
+				"reason": "Older than 7 days: Instagram no longer allows a reply"
+			},
+			{
+				"comment": ["", "linkk", " pls"],
+				"status": "failed",
+				"label": "Failed",
+				"reason": "Connection expired: reconnect Instagram"
+			}
+		],
+		"timeline": {
+			"received": "Comment received",
+			"matched": "Keyword matched",
+			"queued": "Queued",
+			"sent": "DM sent",
+			"opened": "Link opened",
+			"held": "Held until you upgrade",
+			"expired": "Too old to reply",
+			"failed": "Instagram refused: connection expired"
+		}
+	},
+	"safety": {
+		"kicker": "Safe by default",
+		"title": "Built to keep your account out of trouble",
+		"body": "Every plan, Free included, gets the safety features. They follow Instagram's own rules for automated messages.",
+		"pacing": {
+			"title": "Paced sending",
+			"body": "DMs go out at a calm, steady pace and slow down by themselves if Instagram asks.",
+			"meter": "well under Instagram's hourly limit"
+		},
+		"replies": {
+			"title": "Replies that don't repeat",
+			"body": "Rotate up to 3 public replies (10 on Pro), so your comments never look like a bot wrote them.",
+			"bubbles": [
+				"Sent! Check your DMs 💌",
+				"Just sent it to you ✨",
+				"It's in your inbox. Don't follow me yet? Look in Requests 💌"
 			]
-		]
+		},
+		"requests": {
+			"title": "Lands where they'll see it",
+			"body": "People who don't follow you get DMs in Requests. CommentVia tells them where to look.",
+			"dm": "Here's the link you asked for 💌",
+			"button": "Tap to get the link"
+		}
 	},
-	"useCases": {
-		"title": "Dành cho nhà sáng tạo bán hàng qua bình luận",
-		"items": [
-			[
-				"Ra mắt sản phẩm thời trang",
-				"Biến các bình luận về outfit, size và link thành liên kết sản phẩm riêng tư."
-			],
-			[
-				"Hướng dẫn làm đẹp",
-				"Gửi danh sách sản phẩm khi người theo dõi hỏi về hair, brush hoặc shade."
-			],
-			[
-				"Sản phẩm số",
-				"Gửi hướng dẫn, mẫu, preset hoặc lead magnet chỉ từ một từ khóa."
-			]
-		]
+	"checker": {
+		"kicker": "Forgiving keywords",
+		"title": "Typo-proof keywords",
+		"body": "Caps, emoji, plurals, accents and small typos still get your link. Try a keyword: this runs the same matcher CommentVia uses.",
+		"keywordLabel": "Keyword",
+		"defaultKeyword": "recipe",
+		"samples": [
+			"Recipe please!",
+			"RECIPE 😍😍",
+			"recipes?",
+			"recpie pls",
+			"récipe for this?",
+			"what pan is that?"
+		],
+		"count": "{{matched}} of {{total}} would get your link",
+		"kinds": {
+			"exact": "Exact",
+			"accent": "Accent",
+			"typo": "Typo",
+			"none": "No match"
+		},
+		"open": "Open the full Keyword Checker"
 	},
-	"analytics": {
-		"title": "Biết bình luận nào chuyển thành lượt nhấp",
-		"body": "Theo dõi quy tắc đang hoạt động, từ khóa đã khớp, DM đã gửi và lượt nhấp liên kết để mỗi caption ngày càng hiệu quả hơn.",
-		"stats": [
-			["1,234", "Bình luận đã khớp"],
-			["892", "DM đã gửi"],
-			["38%", "Tỷ lệ nhấp"]
-		]
+	"checkerPage": {
+		"metaTitle": "Free Instagram Keyword Checker",
+		"metaDescription": "Paste your comment-to-DM keywords and real comments. See which comments would get your link, with typos, plurals and accents handled. Runs in your browser.",
+		"title": "Instagram Keyword Checker",
+		"body": "Paste your keywords and some comments. See which ones would get your link, and why. It runs in your browser: nothing you type is sent anywhere.",
+		"keywordsLabel": "Keywords",
+		"keywordsPlaceholder": "Type a keyword, press Enter",
+		"removeKeyword": "Remove {{keyword}}",
+		"commentsLabel": "Comments, one per line (up to 200)",
+		"accent": "Ignore accents",
+		"typo": "Allow small typos",
+		"copy": "Copy link",
+		"copied": "Link copied",
+		"empty": "Add a keyword and paste a few comments to see who would get your link.",
+		"rulesTitle": "How matching works",
+		"rules": [
+			"Whole words only: “link” never matches “blink”.",
+			"Caps, emoji and punctuation are ignored; plurals count.",
+			"Accents are ignored only when your keyword has none, so words that differ by a tone mark stay apart.",
+			"One-letter typos count for Latin-script keywords of 5 letters or more.",
+			"Chinese, Japanese and Thai match inside the text; Arabic and Hindi match exactly."
+		],
+		"cta": "Set it up for your next post"
 	},
-	"trust": {
-		"title": "Được thiết kế theo quy trình chính thức của Meta",
-		"body": "Sử dụng tài khoản thử nghiệm trong khi xây dựng. Với SaaS công khai, hãy yêu cầu Meta App Review và Advanced Access cho quyền truy cập bình luận và nhắn tin trên Instagram.",
-		"items": [
-			"Tài khoản Creator hoặc Business",
-			"Facebook Page đã kết nối",
-			"Sự kiện webhook bình luận",
-			"Quyền trả lời riêng tư / nhắn tin"
-		]
+	"rewind": {
+		"kicker": "Pro · included in the trial",
+		"title": "Missed comments? Rewind 7",
+		"body": "Posted before you set it up? CommentVia finds the people who already asked, up to 7 days back, and sends them the link.",
+		"count": "people asked for the link in the last 7 days",
+		"expiring": "Oldest day: last chance today",
+		"days": "Last 7 days, oldest on the left",
+		"rule": "Instagram allows one private reply per comment, within 7 days of the comment."
 	},
 	"pricing": {
-		"title": "Bảng giá đơn giản cho quy tắc đầu tiên",
-		"body": "Bắt đầu với một tự động hóa, chứng minh hiệu quả quy trình, rồi mở rộng sang nhiều bài đăng và chiến dịch hơn.",
-		"plan": "Creator",
-		"price": "$19",
-		"period": "/tháng",
-		"features": [
-			"Không giới hạn từ khóa",
-			"Quy tắc cho bài đăng Instagram và Reel",
-			"Xem trước DM tự động",
-			"Phân tích cơ bản"
-		]
+		"title": "One flat price. Even when a Reel takes off.",
+		"body": "Start free. Upgrade when you need more. A viral post never changes your bill.",
+		"monthly": "Monthly",
+		"yearly": "Yearly",
+		"yearlySave": "2 months free",
+		"billing": "Billing period",
+		"free": {
+			"name": "Free",
+			"tagline": "For your first rules",
+			"period": "forever",
+			"features": [
+				"1 Instagram account",
+				"{{rules}} live rules",
+				"{{dms}} DMs a month",
+				"Forgiving keywords",
+				"Full Delivery Trail, last {{days}} days",
+				"Safe pacing",
+				"Rotating public replies"
+			],
+			"cta": "Start free"
+		},
+		"pro": {
+			"name": "Pro",
+			"ribbon": "Recommended",
+			"tagline": "For creators who post every week",
+			"perMonth": "/ month",
+			"perYear": "/ year",
+			"yearlyNote": "That's {{price}} a month",
+			"features": [
+				"Everything in Free",
+				"Unlimited DMs, sent at a safe pace",
+				"Unlimited rules",
+				"Rewind 7",
+				"Next-post rules",
+				"Tap-to-get-link and follow check",
+				"{{days}}-day Delivery Trail",
+				"Funnel and CSV export",
+				"No CommentVia line in your DMs"
+			],
+			"cta": "Try Pro free for 14 days",
+			"note": "No card. Starts when you connect Instagram."
+		},
+		"founding": "Founding price: {{price}}/year for the first {{limit}} creators. {{left}} seats left.",
+		"chart": {
+			"title": "What a viral month costs",
+			"flat": "CommentVia: same price at 100 or 100,000 comments",
+			"steps": "per-contact pricing (illustration)",
+			"axis": "comments in a month"
+		}
 	},
 	"faq": {
-		"title": "Những câu hỏi creator thường hỏi trước tiên",
+		"title": "Questions creators ask first",
 		"items": [
 			[
-				"Công cụ này có thay thế link trong bio của tôi không?",
-				"Không. Công cụ sẽ gửi riêng đúng link đó khi có người hỏi trong bình luận."
+				"What happens if I go over 1,000 DMs?",
+				"Your first month over the limit is sent in full. After that, matching comments wait up to 7 days for you to upgrade. Nothing is dropped silently and you never get an extra bill."
 			],
 			[
-				"Tôi có thể dùng trước khi được Meta phê duyệt không?",
-				"Bạn có thể thử nghiệm cục bộ bằng vai trò ứng dụng và tài khoản tester trước khi mở truy cập công khai."
+				"Will you ever charge me more automatically?",
+				"No. There are no per-contact fees and no overage charges. Your price only changes if you change your plan."
 			],
 			[
-				"Caption nên viết gì?",
-				"Dùng CTA rõ ràng như: Bình luận “trang phục” và kiểm tra hộp thư của bạn."
+				"Can I cancel?",
+				"Yes, in the app, at any time. Pro stays on until the end of the period you paid for."
+			],
+			[
+				"Will this get my account blocked?",
+				"CommentVia uses Instagram's official API, never your password, and sends at a calm pace well under Instagram's hourly limit, with rotating public replies."
+			],
+			[
+				"Why do some people get the DM in Requests?",
+				"Instagram puts messages from accounts someone doesn't follow in their Requests. CommentVia's public reply tells them where to look, and your Delivery Trail shows who opened it."
+			],
+			[
+				"Can it DM people who commented before I set it up?",
+				"Instagram allows one private reply per comment, within 7 days of the comment. Rewind 7 (Pro, included in the trial) looks back over that window and sends your link to the people who asked."
+			],
+			[
+				"Does it work in my language?",
+				"Yes. Keywords match in any language: accents and small typos are handled for Latin scripts, and Arabic, Chinese, Hindi, Japanese and Thai match exactly."
+			],
+			[
+				"What should my caption say?",
+				"A clear call to action works best, like: Comment LINK and I'll DM it to you."
 			]
 		]
 	},
 	"cta": {
-		"title": "Sẵn sàng biến bình luận thành khách hàng?",
-		"body": "Tạo quy tắc DM tự động đầu tiên và bắt đầu gửi đúng link ngay khi có người hỏi."
+		"title": "Your next Reel, accounted for.",
+		"body": "Start on the free plan. No card needed."
 	},
 	"footer": {
-		"theme": "Giao diện",
-		"system": "Hệ thống",
-		"light": "Sáng",
-		"dark": "Tối",
-		"tagline": "Tự động hóa từ bình luận đến DM cho thương mại của creator."
+		"theme": "Theme",
+		"system": "System",
+		"light": "Light",
+		"dark": "Dark",
+		"tagline": "Comment-to-DM for Instagram creators. Every comment, accounted for.",
+		"legal": "Legal links",
+		"product": "Product"
 	}
 }

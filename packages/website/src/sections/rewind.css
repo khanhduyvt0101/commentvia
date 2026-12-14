@@ -1,0 +1,138 @@
+/* Rewind 7 (spec §3.6): 7 day segments over a post tile, count rolls up, oldest pulses amber once */
+.rewind {
+	display: grid;
+	grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+	gap: clamp(32px, 5vw, 72px);
+	align-items: center;
+}
+
+.rewind-copy {
+	display: grid;
+	gap: 18px;
+}
+
+.rewind-rule {
+	color: var(--ink-muted);
+	font-size: 14px;
+	border-inline-start: 2px solid var(--line);
+	padding-inline-start: 12px;
+}
+
+.rewind-visual {
+	position: relative;
+	display: grid;
+	gap: 18px;
+	padding: 24px;
+	overflow: hidden;
+}
+
+.rewind-visual .example-label {
+	justify-self: start;
+}
+
+.rewind-post {
+	position: absolute;
+	inset: 0 0 auto auto;
+	width: 44%;
+	aspect-ratio: 4 / 5;
+	border-end-start-radius: 28px;
+	background: linear-gradient(
+		150deg,
+		color-mix(in srgb, var(--accent-fill) 30%, var(--raised)),
+		color-mix(in srgb, var(--accent-fill) 6%, var(--raised))
+	);
+	opacity: 0.7;
+}
+
+.rewind-count {
+	position: relative;
+	display: grid;
+	gap: 4px;
+	font-size: 16px;
+	color: var(--ink-muted);
+}
+
+.rewind-count .num {
+	color: var(--ink);
+	font-size: clamp(3.4rem, 7vw, 5rem);
+	font-weight: 760;
+	letter-spacing: -0.04em;
+	line-height: 1;
+	text-align: start;
+}
+
+.rewind-days {
+	position: relative;
+	display: grid;
+	grid-template-columns: repeat(7, 1fr);
+	align-items: end;
+	gap: 8px;
+	height: 120px;
+}
+
+.rewind-days li {
+	position: relative;
+	display: grid;
+	height: 100%;
+	align-items: end;
+	justify-items: center;
+}
+
+.rewind-days .bar {
+	width: 100%;
+	height: calc(var(--h) * 100%);
+	min-height: 12px;
+	border-radius: 8px;
+	background: var(--queued);
+	transform-origin: bottom;
+}
+
+.rewind-days .oldest .bar {
+	background: var(--held);
+}
+
+.rewind-days li svg {
+	position: absolute;
+	bottom: 8px;
+	color: var(--on-fill);
+}
+
+.rewind-expiring {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	color: var(--held-ink);
+	font-size: 14px;
+	font-weight: 620;
+}
+
+.motion .rewind-visual[data-seen] .bar {
+	animation: bar-grow var(--d-slow) var(--ease-out) calc(var(--i) * 60ms) both;
+}
+
+.motion .rewind-visual[data-seen] .oldest .bar {
+	animation:
+		bar-grow var(--d-slow) var(--ease-out) both,
+		pulse-once 900ms var(--ease-in-out) 700ms 1;
+}
+
+@keyframes bar-grow {
+	from {
+		scale: 1 0;
+	}
+}
+
+@keyframes pulse-once {
+	50% {
+		box-shadow: 0 0 0 6px color-mix(in srgb, var(--held), transparent 60%);
+	}
+}
+
+@media (max-width: 1023px) {
+	.rewind {
+		grid-template-columns: 1fr;
+	}
+	.rewind-copy {
+		order: -1;
+	}
+}

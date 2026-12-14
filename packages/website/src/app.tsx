@@ -1,22 +1,31 @@
 import { useEffect, useState } from "react";
 import { useHeadTags } from "./head";
-import i18n, { type Language, resources } from "./i18n";
-import { legalDocumentsByLanguage } from "./legal";
+import {
+	changeLanguage as rememberLanguage,
+	content,
+	detectLanguage,
+	type Language,
+	loadLanguage,
+	onLanguageChange,
+} from "./i18n";
+import { legalDocuments, loadLegal } from "./legal";
 import { LegalDocumentPage } from "./legal/legal-page";
+import { checkerPage } from "./pages";
 import { Cta } from "./sections/cta";
 import { Faq } from "./sections/faq";
 import { Footer } from "./sections/footer";
 import { MobileMenu, SiteHeader } from "./sections/header";
-import { Hero } from "./sections/hero";
-import { How } from "./sections/how";
+import { HeroTally } from "./sections/hero-tally";
+import { KeywordChecker } from "./sections/keyword-checker";
 import { Pricing } from "./sections/pricing";
-import { UseCases } from "./sections/use-cases";
+import { Rewind } from "./sections/rewind";
+import { SafeDefaults } from "./sections/safe-defaults";
+import { TrailExplainer } from "./sections/trail-explainer";
 import {
-	getBrowserLanguage,
 	getLanguagePath,
 	getPathLanguage,
 	getSavedTheme,
-	languageFromCode,
+	isLegalPage,
 	type SitePage,
 	type Theme,
 } from "./site";
@@ -28,29 +37,41 @@ export type AppProps = {
 	page: SitePage;
 };
 
-export function App({ initialLanguage, page: legalPage }: AppProps) {
+/** Loads a language's copy (and legal text on a legal page) before switching to it. */
+async function switchTo(language: Language, page: SitePage) {
+	await loadLanguage(language);
+	if (isLegalPage(page)) await loadLegal(language);
+}
+
+export function App({ initialLanguage, page }: AppProps) {
 	const [language, setLanguage] = useState<Language>(initialLanguage);
 	// `null` until the saved theme is read after hydration (the prerendered HTML has no localStorage).
 	const [theme, setTheme] = useState<Theme | null>(null);
 	const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-	const legal = legalDocumentsByLanguage[language];
-	const legalDocument = legalPage ? legal[legalPage] : undefined;
-	const t = resources[language].translation;
+	const t = content(language);
+	const legalDocument = isLegalPage(page)
+		? legalDocuments(language)?.[page]
+		: undefined;
+	const CheckerPage = page === "keyword-checker" ? checkerPage() : undefined;
 	const languagePath = getLanguagePath(language);
-	const pagePath = getLanguagePath(language, legalPage);
 
-	useHeadTags({ language, heroTitle: t.hero.title, legalDocument, legalPage });
+	useHeadTags({ language, page, t });
 
-	const changeLanguage = (nextLanguage: Language) => {
-		const nextPath = getLanguagePath(nextLanguage, legalPage);
-		window.history.pushState(null, "", nextPath);
-		void i18n.changeLanguage(nextLanguage);
+	const changeLanguage = (next: Language) => {
 		setMobileMenuOpen(false);
+		void switchTo(next, page).then(() => {
+			window.history.pushState(
+				null,
+				"",
+				`${getLanguagePath(next, page)}${page ? "/" : ""}`,
+			);
+			rememberLanguage(next);
+		});
 	};
 
 	const scrollToSection = (id: string) => {
 		setMobileMenuOpen(false);
-		if (legalPage) {
+		if (page) {
 			window.location.href = `${languagePath}#${id}`;
 			return;
 		}
@@ -58,38 +79,34 @@ export function App({ initialLanguage, page: legalPage }: AppProps) {
 		window.history.replaceState(null, "", `${languagePath}#${id}`);
 	};
 
-	useEffect(() => {
-		const follow = (next: string) =>
-			setLanguage(languageFromCode(next) ?? "en");
-		i18n.on("languageChanged", follow);
-		return () => i18n.off("languageChanged", follow);
-	}, []);
+	useEffect(() => onLanguageChange(setLanguage), []);
 
 	useEffect(() => {
-		if (!getPathLanguage(window.location.pathname)) {
-			// `/` is prerendered in English; a visitor without a language path gets their saved or browser language.
-			const detected =
-				languageFromCode(i18n.resolvedLanguage ?? "") ?? getBrowserLanguage();
+		const pathLanguage = getPathLanguage(window.location.pathname);
+		if (pathLanguage) {
+			rememberLanguage(pathLanguage);
+			return;
+		}
+		// `/` is prerendered in English; a visitor without a language path gets their saved or browser language.
+		const detected = detectLanguage();
+		void switchTo(detected, page).then(() => {
 			window.history.replaceState(
 				null,
 				"",
-				`${getLanguagePath(detected, legalPage)}${window.location.search}${window.location.hash}`,
+				`${getLanguagePath(detected, page)}${window.location.search}${window.location.hash}`,
 			);
-			void i18n.changeLanguage(detected);
-			setLanguage(detected);
-		}
-	}, [legalPage]);
+			rememberLanguage(detected);
+		});
+	}, [page]);
 
 	useEffect(() => {
 		const syncLanguageFromPath = () => {
-			void i18n.changeLanguage(
-				getPathLanguage(window.location.pathname) ?? getBrowserLanguage(),
-			);
+			const next = getPathLanguage(window.location.pathname) ?? detectLanguage();
+			void switchTo(next, page).then(() => rememberLanguage(next));
 		};
-
 		window.addEventListener("popstate", syncLanguageFromPath);
 		return () => window.removeEventListener("popstate", syncLanguageFromPath);
-	}, [pagePath]);
+	}, [page]);
 
 	useEffect(() => {
 		setTheme(getSavedTheme());
@@ -132,24 +149,20 @@ export function App({ initialLanguage, page: legalPage }: AppProps) {
 		};
 	}, [mobileMenuOpen]);
 
+	const nav = { t, language, page, onChangeLanguage: changeLanguage };
 	return (
 		<div className="site-shell">
 			<SiteHeader
-				t={t}
-				language={language}
-				legalPage={legalPage}
-				languagePath={languagePath}
-				onChangeLanguage={changeLanguage}
+				{...nav}
+				theme={theme ?? "system"}
+				onTheme={setTheme}
 				onOpenMenu={() => setMobileMenuOpen(true)}
 				menuOpen={mobileMenuOpen}
 			/>
 
 			{mobileMenuOpen ? (
 				<MobileMenu
-					t={t}
-					language={language}
-					legalPage={legalPage}
-					onChangeLanguage={changeLanguage}
+					{...nav}
 					onClose={() => setMobileMenuOpen(false)}
 					onScrollTo={scrollToSection}
 				/>
@@ -157,21 +170,24 @@ export function App({ initialLanguage, page: legalPage }: AppProps) {
 
 			{legalDocument ? (
 				<LegalDocumentPage document={legalDocument} />
+			) : CheckerPage ? (
+				<CheckerPage t={t} />
 			) : (
 				<main id="top">
-					<Hero t={t} />
-					<How t={t} />
-					<UseCases t={t} />
-					<Pricing t={t} />
+					<HeroTally t={t} language={language} />
+					<TrailExplainer t={t} />
+					<SafeDefaults t={t} />
+					<KeywordChecker t={t} language={language} />
+					<Rewind t={t} language={language} />
+					<Pricing t={t} language={language} />
 					<Faq t={t} />
-					<Cta t={t} />
+					<Cta t={t} language={language} />
 				</main>
 			)}
 
 			<Footer
 				t={t}
 				language={language}
-				legal={legal}
 				theme={theme ?? "system"}
 				onTheme={setTheme}
 			/>

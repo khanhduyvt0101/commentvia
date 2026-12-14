@@ -1,0 +1,170 @@
+/* Safe by default (spec §3.4) */
+.safety-grid {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 20px;
+}
+
+.safety-card {
+	display: grid;
+	align-content: start;
+	gap: 12px;
+	padding: 20px 20px 24px;
+}
+
+.safety-card h3 {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	font-size: 19px;
+	font-weight: 680;
+	letter-spacing: -0.01em;
+}
+
+.safety-card h3 svg {
+	color: var(--accent);
+	flex: none;
+}
+
+.safety-card p {
+	color: var(--ink-muted);
+	font-size: 15.5px;
+}
+
+.safety-visual {
+	position: relative;
+	display: grid;
+	place-items: center;
+	height: 150px;
+	margin-bottom: 8px;
+	border-radius: 14px;
+	background: var(--paper);
+	overflow: hidden;
+}
+
+/* Paced sending: a meter filling at a calm rate, always under the limit line */
+.pace {
+	align-content: center;
+	gap: 12px;
+	padding: 0 22px;
+	place-items: stretch;
+}
+
+.pace-meter {
+	position: relative;
+	height: 14px;
+	border-radius: 999px;
+	background: var(--queued);
+}
+
+.pace-fill {
+	position: absolute;
+	inset-block: 0;
+	inset-inline-start: 0;
+	width: 58%;
+	border-radius: inherit;
+	background: var(--ok);
+	animation: pace 4.8s var(--ease-in-out) infinite alternate;
+}
+
+.pace-limit {
+	position: absolute;
+	inset-block: -6px;
+	inset-inline-start: 86%;
+	width: 2px;
+	background: var(--ink-muted);
+}
+
+.pace-label {
+	color: var(--ok-ink);
+	font-size: 13.5px;
+	font-weight: 600;
+	text-align: center;
+}
+
+@keyframes pace {
+	from {
+		width: 34%;
+	}
+	to {
+		width: 62%;
+	}
+}
+
+/* Rotating public replies: three bubbles, 2.4 s each */
+.reply-bubble {
+	grid-area: 1 / 1;
+	max-width: 86%;
+	padding: 10px 14px;
+	border-radius: 16px 16px 16px 4px;
+	background: var(--raised);
+	border: 1px solid var(--line);
+	font-size: 14px;
+	text-align: start;
+	opacity: 0;
+	animation: reply-cycle 7.2s var(--ease-out) calc(var(--i) * 2.4s) infinite;
+}
+
+.reply-bubble:first-child {
+	opacity: 1;
+}
+
+@keyframes reply-cycle {
+	0% {
+		opacity: 0;
+		translate: 0 8px;
+	}
+	5%,
+	30% {
+		opacity: 1;
+		translate: 0 0;
+	}
+	34%,
+	100% {
+		opacity: 0;
+		translate: 0 -8px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.reply-bubble {
+		animation: none;
+	}
+	.reply-bubble:not(:first-child) {
+		display: none;
+	}
+	.pace-fill {
+		animation: none;
+	}
+}
+
+/* Lands where they'll see it: a DM with the tap button */
+.mini-dm {
+	display: grid;
+	gap: 8px;
+	justify-items: start;
+	width: 78%;
+}
+
+.mini-dm-bubble {
+	padding: 10px 14px;
+	border-radius: 16px 16px 16px 4px;
+	background: var(--raised);
+	border: 1px solid var(--line);
+	font-size: 14px;
+}
+
+.mini-dm-button {
+	padding: 8px 14px;
+	border-radius: 999px;
+	background: var(--accent-fill);
+	color: var(--on-accent);
+	font-size: 13.5px;
+	font-weight: 650;
+}
+
+@media (max-width: 900px) {
+	.safety-grid {
+		grid-template-columns: 1fr;
+	}
+}

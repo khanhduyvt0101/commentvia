@@ -1,0 +1,137 @@
+.checker-page {
+	width: var(--page);
+	margin-inline: auto;
+	padding: clamp(32px, 6vw, 72px) 0 40px;
+	display: grid;
+	gap: 32px;
+}
+
+.checker-page-head {
+	display: grid;
+	gap: 14px;
+	max-width: 760px;
+}
+
+.checker-page-head h1 {
+	font-size: clamp(2.3rem, 5vw, 3.6rem);
+	font-weight: 760;
+	letter-spacing: var(--display-tracking);
+	line-height: calc(1.05 + var(--leading-adjust));
+}
+
+.checker-page-grid {
+	display: grid;
+	grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+	gap: 20px;
+	align-items: start;
+}
+
+.checker-inputs,
+.checker-output {
+	display: grid;
+	gap: 18px;
+	padding: 22px;
+}
+
+.chip-input {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px;
+	padding: 6px 8px;
+}
+
+.chip-input input {
+	flex: 1;
+	min-width: 140px;
+	min-height: 36px;
+	border: 0;
+	background: transparent;
+	font-size: 16px;
+	outline: none;
+}
+
+.chip-input:focus-within {
+	outline: 2px solid var(--accent);
+	outline-offset: 2px;
+}
+
+.keyword-chip {
+	display: inline-flex;
+	align-items: center;
+	gap: 2px;
+	padding-inline-start: 10px;
+	border-radius: 999px;
+	background: var(--accent-soft);
+	font-size: 15px;
+	font-weight: 600;
+}
+
+.keyword-chip button {
+	display: grid;
+	place-items: center;
+	width: 32px;
+	height: 32px;
+	border: 0;
+	border-radius: 50%;
+	background: transparent;
+}
+
+.checker-options {
+	display: grid;
+	gap: 4px;
+}
+
+.checker-options label {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	min-height: 44px;
+	font-size: 15px;
+}
+
+.checker-options input {
+	width: 20px;
+	height: 20px;
+	accent-color: var(--accent-fill);
+}
+
+.checker-empty {
+	display: grid;
+	justify-items: center;
+	gap: 12px;
+	padding: 24px;
+	color: var(--ink-muted);
+	text-align: center;
+}
+
+.checker-empty img {
+	width: 200px;
+	height: auto;
+}
+
+.checker-rules {
+	display: grid;
+	gap: 14px;
+	justify-items: start;
+	max-width: 760px;
+}
+
+.checker-rules h2 {
+	font-size: 24px;
+	font-weight: 680;
+}
+
+.checker-rules ul {
+	display: grid;
+	gap: 8px;
+	padding-inline-start: 20px;
+	list-style: disc;
+	color: var(--ink-muted);
+}
+
+@media (max-width: 900px) {
+	.checker-page-grid {
+		grid-template-columns: 1fr;
+	}
+}
