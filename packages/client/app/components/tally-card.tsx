@@ -79,11 +79,9 @@ export function TallyCard({
 			aria-labelledby="tally-title"
 			className="cv-card flex flex-col gap-5 p-5 sm:p-7"
 		>
-			<div className="flex flex-wrap items-center justify-between gap-3">
-				<h2
-					className="text-sm font-semibold tracking-wide text-ink-muted uppercase"
-					id="tally-title"
-				>
+			<div className="flex flex-wrap items-center justify-end gap-3">
+				{/* The label beside the number says the same, so the heading is for screen readers only. */}
+				<h2 className="sr-only" id="tally-title">
 					{t("home.tally.title")}
 				</h2>
 				<RangeControl onChange={onRangeChange} value={range} />
@@ -107,7 +105,7 @@ export function TallyCard({
 					<Skeleton className="h-4 w-2/3" />
 				</div>
 			) : counts ? (
-				<>
+				<div className="flex flex-col gap-5 lg:grid lg:grid-cols-[auto_1px_minmax(0,1fr)] lg:items-center lg:gap-x-8">
 					<div className="flex flex-wrap items-end gap-x-4 gap-y-1">
 						<DigitRoll
 							className="text-[clamp(3rem,9vw,4.75rem)] leading-none font-[760] tracking-[-0.035em] text-ink"
@@ -125,6 +123,7 @@ export function TallyCard({
 							) : null}
 						</div>
 					</div>
+					<span aria-hidden className="hidden h-full bg-line lg:block" />
 					{segments.length ? (
 						<SegmentBar format={format} segments={segments} />
 					) : (
@@ -132,7 +131,7 @@ export function TallyCard({
 							{t(dynKey(`home.tally.zero.${range}`))}
 						</p>
 					)}
-				</>
+				</div>
 			) : null}
 			{children}
 		</section>

@@ -48,6 +48,7 @@
 	--color-on-accent: var(--on-accent);
 	--color-ok: var(--ok);
 	--color-ok-ink: var(--ok-ink);
+	--color-ok-opened: var(--ok-opened);
 	--color-held: var(--held);
 	--color-held-ink: var(--held-ink);
 	--color-fail-ink: var(--fail-ink);
@@ -86,6 +87,8 @@
 	--accent-soft: #f5ddf7;
 	--ok: #0f9b5f;
 	--ok-ink: #0b7a4b;
+	/* "Opened" fill: a darker green than sent (spec §5.2), derived, no new palette colour. */
+	--ok-opened: var(--ok-ink);
 	--held: #e8a317;
 	--held-ink: #8a5a00;
 	--fail-ink: #b42318;
@@ -154,6 +157,8 @@
 	--accent-soft: #4a1d52;
 	--ok: #3fd18c;
 	--ok-ink: #3fd18c;
+	/* Dark --ok and --ok-ink are the same green, so the opened fill is mixed toward the card. */
+	--ok-opened: color-mix(in oklab, var(--ok) 55%, var(--raised));
 	--held: #f2b544;
 	--held-ink: #f2b544;
 	--fail-ink: #ff8a80;
@@ -300,7 +305,7 @@
 	.cv-row-enter .cv-bubble {
 		animation: cv-fade var(--d-fast) var(--ease-out) both;
 	}
-	.cv-row-enter .cv-connector path:first-child {
+	.cv-row-enter .cv-connector-line {
 		animation: cv-draw 320ms var(--ease-out) 120ms both;
 	}
 	.cv-row-enter .cv-dm-chip {
@@ -309,7 +314,7 @@
 	.cv-row-enter .cv-status-icon {
 		animation: cv-pop var(--d-base) var(--ease-pop) 360ms both;
 	}
-	.cv-connector path:first-child {
+	.cv-connector-line {
 		stroke-dasharray: 1;
 		stroke-dashoffset: 0;
 	}

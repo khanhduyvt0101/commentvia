@@ -135,8 +135,9 @@ export default function AppLayout() {
 		<div className="flex min-h-dvh bg-paper text-ink">
 			<Rail account={account.data} />
 			<div className="flex min-w-0 flex-1 flex-col">
-				<header className="sticky top-0 z-30 border-b border-line/70 bg-paper/85 pt-[env(safe-area-inset-top)] backdrop-blur-md">
-					<div className="mx-auto flex h-16 w-full max-w-[1120px] items-center gap-3 px-4 lg:px-8">
+				<header className="sticky top-0 z-30 border-b border-line/70 bg-paper/85 px-4 pt-[env(safe-area-inset-top)] backdrop-blur-md lg:px-8">
+					{/* Same padding + max-width as <main>, so the top bar lines up with the content column. */}
+					<div className="mx-auto flex h-16 w-full max-w-[1120px] items-center gap-3">
 						<span className="lg:hidden">
 							<Logo compact />
 						</span>

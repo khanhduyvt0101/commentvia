@@ -99,12 +99,13 @@ export default function TrailRoute() {
 
 	return (
 		<>
-			<div className="flex flex-wrap items-end justify-between gap-3">
-				<div className="flex flex-col gap-1">
+			<div className="flex flex-wrap items-center justify-between gap-3 sm:items-end">
+				<div className="flex min-w-0 flex-col gap-1">
 					<h1 className="text-[clamp(1.6rem,4vw,2.1rem)] leading-tight font-[680] tracking-[-0.025em] text-ink">
 						{t("trail.title")}
 					</h1>
-					<p className="text-sm text-ink-muted">
+					{/* Phone: hidden so the first rows sit above the fold (Fable review). */}
+					<p className="hidden text-sm text-ink-muted sm:block">
 						{t("trail.subtitle", { days: trailDays })}
 					</p>
 				</div>
@@ -131,15 +132,19 @@ export default function TrailRoute() {
 									type="button"
 								>
 									<Icon aria-hidden className="size-4" />
-									{t(
-										value === "list" ? "trail.view.list" : "trail.view.funnel",
-									)}
+									<span className="max-sm:sr-only">
+										{t(
+											value === "list"
+												? "trail.view.list"
+												: "trail.view.funnel",
+										)}
+									</span>
 								</button>
 							);
 						})}
 					</div>
 					<button
-						className="inline-flex h-11 items-center gap-2 rounded-xl bg-raised px-3.5 text-sm font-semibold text-ink ring-1 ring-line disabled:opacity-60"
+						className="inline-flex h-11 min-w-11 items-center justify-center gap-2 rounded-xl bg-raised px-3 text-sm font-semibold text-ink ring-1 ring-line disabled:opacity-60 sm:px-3.5"
 						disabled={exportCsv.isPending}
 						onClick={onExport}
 						type="button"
@@ -149,7 +154,7 @@ export default function TrailRoute() {
 						) : (
 							<Download aria-hidden className="size-4" />
 						)}
-						{t("trail.export")}
+						<span className="max-sm:sr-only">{t("trail.export")}</span>
 						{canExport === false ? (
 							<span className="rounded-full bg-brand-fill px-1.5 py-0.5 text-[10px] font-bold text-on-accent">
 								PRO

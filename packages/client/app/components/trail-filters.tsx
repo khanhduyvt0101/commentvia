@@ -63,8 +63,8 @@ export function TrailFilters({
 					</button>
 				))}
 			</div>
-			<div className="flex flex-col gap-2 sm:flex-row">
-				<label className="relative flex-1">
+			<div className="grid grid-cols-[minmax(0,1fr)_8.25rem] gap-2 sm:flex sm:flex-row">
+				<label className="relative min-w-0 flex-1">
 					<span className="sr-only">{t("trail.filters.search")}</span>
 					<Search
 						aria-hidden
@@ -78,10 +78,10 @@ export function TrailFilters({
 						value={handle}
 					/>
 				</label>
-				<label className="sm:w-64">
+				<label className="min-w-0 sm:w-64">
 					<span className="sr-only">{t("trail.filters.rule")}</span>
 					<select
-						className="h-11 w-full rounded-xl border border-line bg-raised px-3 text-sm text-ink"
+						className="h-11 w-full truncate rounded-xl border border-line bg-raised px-3 text-sm text-ink"
 						onChange={(event) => onRule(event.target.value)}
 						value={ruleId}
 					>

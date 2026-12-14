@@ -6,7 +6,7 @@ import { statusIcons } from "./status-chip";
 
 const segmentFill: Record<SegmentKey, string> = {
 	sent: "bg-ok",
-	opened: "bg-ok-ink",
+	opened: "bg-ok-opened",
 	held: "bg-held",
 	queued: "bg-queued",
 	failed: "bg-fail-ink",
@@ -61,7 +61,7 @@ export function SegmentBar({
 					/>
 				))}
 			</div>
-			<ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm">
+			<ul className="flex flex-wrap gap-x-3 gap-y-2 text-[13px] sm:gap-x-5 sm:text-sm">
 				{segments.map((segment) => {
 					const Icon = segmentIcon[segment.key];
 					return (

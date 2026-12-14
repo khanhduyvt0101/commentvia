@@ -81,7 +81,7 @@ export function BannerSlot() {
 	return (
 		<div
 			className={cn(
-				"flex items-center gap-3 rounded-2xl border px-4 py-3 text-sm",
+				"flex items-start gap-2.5 rounded-2xl border px-3.5 py-2.5 text-sm sm:items-center sm:gap-3 sm:px-4 sm:py-3",
 				banner.tone === "fail" &&
 					"border-fail-ink/30 bg-fail-ink/8 text-fail-ink",
 				banner.tone === "held" && "border-held/40 bg-held/12 text-held-ink",
@@ -89,15 +89,20 @@ export function BannerSlot() {
 			)}
 			role={banner.tone === "fail" ? "alert" : "status"}
 		>
-			<Icon aria-hidden className="size-4 shrink-0" />
-			<p className="min-w-0 flex-1 font-medium">{banner.text}</p>
-			<Link
-				className="shrink-0 font-semibold underline underline-offset-4"
-				to={banner.to}
-				viewTransition
-			>
-				{banner.action}
-			</Link>
+			<Icon aria-hidden className="mt-0.5 size-4 shrink-0 sm:mt-0" />
+			{/* Phone: the action sits under the text so the message keeps the full width. */}
+			<div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-3 gap-y-1">
+				<p className="min-w-0 basis-full font-medium sm:flex-1 sm:basis-auto">
+					{banner.text}
+				</p>
+				<Link
+					className="shrink-0 font-semibold underline underline-offset-4"
+					to={banner.to}
+					viewTransition
+				>
+					{banner.action}
+				</Link>
+			</div>
 		</div>
 	);
 }

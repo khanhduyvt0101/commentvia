@@ -91,29 +91,42 @@ export function TimeAgo({ at, className }: { at: string; className?: string }) {
 	);
 }
 
-/** The curved connector between the comment and the DM (draws in on entrance). */
+/**
+ * The curved connector between the comment and the DM (draws in on entrance). The curve stretches across its grid
+ * column so comment -> DM reads as one path; the arrowhead stays a fixed size. No `non-scaling-stroke`: it breaks
+ * the `pathLength` dash used by the draw-in (the curve is shallow, so the horizontal stretch keeps the stroke even).
+ */
 function Connector() {
 	return (
-		<svg
+		<span
 			aria-hidden
-			className="cv-connector h-5 w-10 text-ink-muted/60"
-			fill="none"
-			viewBox="0 0 40 20"
+			className="cv-connector flex h-5 w-full items-center text-ink-muted/60"
 		>
-			<path
-				d="M2 14 C 12 2, 26 2, 36 10"
-				pathLength={1}
-				stroke="currentColor"
-				strokeLinecap="round"
-				strokeWidth={1.5}
-			/>
-			<path
-				d="M33 6.5 L37 10.5 L32 12"
-				stroke="currentColor"
-				strokeLinecap="round"
-				strokeWidth={1.5}
-			/>
-		</svg>
+			<svg
+				className="h-5 min-w-0 flex-1"
+				fill="none"
+				preserveAspectRatio="none"
+				viewBox="0 0 100 20"
+			>
+				<path
+					className="cv-connector-line"
+					d="M1 15 C 30 3, 70 3, 99 10"
+					pathLength={1}
+					stroke="currentColor"
+					strokeLinecap="round"
+					strokeWidth={1.5}
+				/>
+			</svg>
+			<svg className="-ms-1 size-2.5 shrink-0" fill="none" viewBox="0 0 10 10">
+				<path
+					d="M3 1.5 L7 5 L3 8.5"
+					stroke="currentColor"
+					strokeLinecap="round"
+					strokeLinejoin="round"
+					strokeWidth={1.5}
+				/>
+			</svg>
+		</span>
 	);
 }
 
@@ -173,7 +186,7 @@ export function TrailRow({
 					<LockedRow trailDays={trailDays} />
 				) : (
 					<button
-						className="grid min-h-16 w-full grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-3 px-4 py-3 text-start transition-colors duration-[var(--d-fast)] hover:bg-accent md:grid-cols-[auto_minmax(0,1fr)_2.5rem_minmax(0,11rem)_auto_4rem]"
+						className="grid min-h-16 w-full grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-3 px-4 py-3 text-start transition-colors duration-[var(--d-fast)] hover:bg-accent md:grid-cols-[auto_minmax(0,22rem)_minmax(3rem,1fr)_minmax(0,11rem)_13rem_4rem]"
 						onClick={() => onOpen(row.id)}
 						type="button"
 					>
@@ -203,10 +216,10 @@ export function TrailRow({
 								</span>
 							) : null}
 						</span>
-						<span className="hidden md:block">
+						<span className="hidden min-w-0 md:block">
 							<Connector />
 						</span>
-						<span className="cv-dm-chip hidden min-w-0 items-center gap-1.5 rounded-full bg-brand-soft/60 px-2.5 py-1 text-xs font-medium text-ink md:inline-flex">
+						<span className="cv-dm-chip hidden min-w-0 items-center gap-1.5 justify-self-start rounded-full bg-brand-soft/60 px-2.5 py-1 text-xs font-medium text-ink md:inline-flex">
 							<Send
 								aria-hidden
 								className="size-3.5 shrink-0 text-brand"
@@ -216,10 +229,16 @@ export function TrailRow({
 								{row.ruleName ?? t("trail.noRule")}
 							</span>
 						</span>
-						<span className="flex flex-col items-end gap-0.5">
+						<span className="flex min-w-0 flex-col items-end gap-0.5 md:items-start">
 							<StatusChip status={row.status} />
+							<span className="max-w-[7.5rem] truncate text-xs text-ink-muted md:hidden">
+								{row.ruleName ?? t("trail.noRule")}
+							</span>
 							{detail ? (
-								<span className="hidden max-w-48 truncate text-xs text-ink-muted md:block">
+								<span
+									className="hidden max-w-full truncate text-xs text-ink-muted md:block"
+									title={detail}
+								>
 									{detail}
 								</span>
 							) : null}

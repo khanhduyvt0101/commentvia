@@ -1,4 +1,5 @@
 import type { TrailDetail } from "@commentvia/api-client";
+import { useRef } from "react";
 import { useTranslation } from "react-i18next";
 import {
 	Sheet,
@@ -143,6 +144,7 @@ export function TrailSheet({
 	const desktop = useIsDesktop();
 	const { data, isLoading, isError, refetch } = useTrailRow(id);
 	const row = data?.row;
+	const titleRef = useRef<HTMLHeadingElement>(null);
 
 	return (
 		<Sheet
@@ -156,6 +158,11 @@ export function TrailSheet({
 						? "w-[420px] sm:max-w-[420px]"
 						: "max-h-[85dvh] rounded-t-[28px] pb-[env(safe-area-inset-bottom)]",
 				)}
+				// Focus the heading, not the close button: the button's ring on open read as a stray outline.
+				onOpenAutoFocus={(event) => {
+					event.preventDefault();
+					titleRef.current?.focus();
+				}}
 				side={desktop ? "right" : "bottom"}
 			>
 				{!desktop ? (
@@ -165,7 +172,11 @@ export function TrailSheet({
 					/>
 				) : null}
 				<SheetHeader className="gap-1 border-b border-line p-5">
-					<SheetTitle className="text-lg font-semibold text-ink">
+					<SheetTitle
+						className="text-lg font-semibold text-ink outline-none"
+						ref={titleRef}
+						tabIndex={-1}
+					>
 						{row?.handle ? `@${row.handle}` : t("trail.sheet.title")}
 					</SheetTitle>
 					<SheetDescription className="text-ink-muted">

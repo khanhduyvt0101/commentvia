@@ -1,19 +1,9 @@
 import type { Rule } from "@commentvia/api-client";
-import { MailOpen, Send } from "lucide-react";
+import { Image, MailOpen, Send } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
 import { Switch } from "@/components/ui/switch";
 import { cn } from "@/lib/utils";
-
-/** Abstract colour field for a post tile (no photo needed; spec §2.3), stable per media id. */
-export const postTileStyle = (seed: string): React.CSSProperties => {
-	let hash = 0;
-	for (const char of seed) hash = (hash * 31 + char.charCodeAt(0)) >>> 0;
-	const hue = hash % 360;
-	return {
-		background: `linear-gradient(135deg, hsl(${hue} 70% 72%), hsl(${(hue + 50) % 360} 65% 52%))`,
-	};
-};
 
 /** Keyword chips (read-only). The editor's input version lives in `keyword-chips.tsx` (T7-G2). */
 export function KeywordList({
@@ -72,25 +62,36 @@ export function RuleCard({
 			<article
 				className={cn(
 					"cv-card relative flex gap-4 p-4 transition-shadow duration-[var(--d-fast)] hover:ring-1 hover:ring-line sm:p-5",
-					!rule.live && "opacity-90",
 				)}
 			>
-				<div className="flex size-14 shrink-0 items-center justify-center overflow-hidden rounded-2xl sm:size-16">
+				{/* The rule payload carries no thumbnail yet: a quiet post tile (not a fake photo), dimmed when off. */}
+				<div
+					className={cn(
+						"flex size-14 shrink-0 items-center justify-center overflow-hidden rounded-2xl transition-opacity duration-[var(--d-fast)] sm:size-16",
+						!rule.live && "opacity-55",
+					)}
+				>
 					{rule.nextPost && !rule.mediaId ? (
-						<span className="grid size-full place-items-center bg-brand-soft px-1 text-center text-[11px] leading-tight font-semibold text-ink">
+						<span className="grid size-full place-items-center rounded-2xl border border-dashed border-brand/50 bg-brand-soft/50 px-1 text-center text-[11px] leading-tight font-semibold text-ink">
 							{t("rulesList.nextPost")}
 						</span>
 					) : (
 						<span
 							aria-hidden
-							className="size-full"
-							style={postTileStyle(rule.mediaId ?? rule.id)}
-						/>
+							className="grid size-full place-items-center rounded-2xl bg-paper text-ink-muted ring-1 ring-line"
+						>
+							<Image className="size-5" strokeWidth={1.75} />
+						</span>
 					)}
 				</div>
 				<div className="flex min-w-0 flex-1 flex-col gap-2.5">
 					<div className="flex items-start justify-between gap-3">
-						<h3 className="min-w-0 text-base font-semibold text-ink">
+						<h3
+							className={cn(
+								"min-w-0 text-base font-semibold",
+								rule.live ? "text-ink" : "text-ink-muted",
+							)}
+						>
 							<Link
 								className="block truncate after:absolute after:inset-0 after:rounded-[20px] focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-brand"
 								style={{ viewTransitionName: `rule-${rule.id}` }}
