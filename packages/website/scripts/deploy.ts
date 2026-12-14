@@ -99,6 +99,8 @@ const plan = changedUnits({
 		"package.json",
 		"patches",
 		"scripts/verify-prod-build.ts",
+		// Kit modules bundled into both builds (support chat, watch); a kit update must redeploy them.
+		"kit/core",
 	],
 	ignore: ["packages/website/test", "packages/client/test"],
 	all: flag("all"),
