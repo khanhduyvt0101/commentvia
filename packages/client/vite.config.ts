@@ -23,6 +23,9 @@ export default defineConfig({
 	envDir: "../..",
 	plugins: [tailwindcss(), reactRouter(), healthz()],
 	resolve: {
+		// One React: kit/core/support-chat has its own dev copy of react, and a second copy in the bundle makes every
+		// hook throw (blank page).
+		dedupe: ["react", "react-dom"],
 		tsconfigPaths: true,
 	},
 	server: {
