@@ -50,7 +50,7 @@
 		"statuses": {
 			"sent": "Envoyé",
 			"opened": "Ouvert",
-			"requests": "Dans les demandes"
+			"queued": "En file"
 		}
 	},
 	"trail": {

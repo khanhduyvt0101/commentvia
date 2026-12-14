@@ -50,7 +50,7 @@
 		"statuses": {
 			"sent": "Đã gửi",
 			"opened": "Đã mở",
-			"requests": "Trong Tin nhắn chờ"
+			"queued": "Đang chờ gửi"
 		}
 	},
 	"trail": {

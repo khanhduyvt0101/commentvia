@@ -46,7 +46,7 @@
 		"statuses": {
 			"sent": "已发送",
 			"opened": "已打开",
-			"requests": "在消息请求中"
+			"queued": "排队中"
 		}
 	},
 	"trail": {
