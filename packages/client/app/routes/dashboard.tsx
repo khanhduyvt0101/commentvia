@@ -124,9 +124,11 @@ export default function DashboardRoute() {
 										? `${metric.value}%`
 										: numberFormatter.format(metric.value)}
 								</div>
-								<p className="mt-2 text-xs text-muted-foreground">
-									{metric.change} {t("dashboard.metricChangeSuffix")}
-								</p>
+								{metric.change ? (
+									<p className="mt-2 text-xs text-muted-foreground">
+										{metric.change} {t("dashboard.metricChangeSuffix")}
+									</p>
+								) : null}
 							</CardContent>
 						</Card>
 					);

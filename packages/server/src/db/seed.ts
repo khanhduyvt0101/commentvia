@@ -1,4 +1,4 @@
-import { count } from "drizzle-orm";
+import { count, inArray } from "drizzle-orm";
 import { db } from "./client";
 import {
 	activityDaily,
@@ -99,4 +99,23 @@ export async function seedDemoData() {
 	await db.insert(keywordRules).values(seedRules).onConflictDoNothing();
 	await db.insert(activityDaily).values(seedActivity).onConflictDoNothing();
 	await db.insert(replyEvents).values(seedReplies).onConflictDoNothing();
+}
+
+/**
+ * Deletes the rows `seedDemoData` inserts (fixed ids and day keys), nothing else. Earlier releases seeded them in
+ * production; replies cascade with their rule.
+ */
+export async function removeDemoData() {
+	await db.delete(keywordRules).where(
+		inArray(
+			keywordRules.id,
+			seedRules.map((rule) => rule.id),
+		),
+	);
+	await db.delete(activityDaily).where(
+		inArray(
+			activityDaily.day,
+			seedActivity.map((point) => point.day),
+		),
+	);
 }
