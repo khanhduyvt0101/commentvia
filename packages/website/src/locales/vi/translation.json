@@ -1,116 +1,291 @@
 {
+	"meta": {
+		"title": "CommentVia: từ bình luận Instagram đến DM, không sót bình luận nào",
+		"description": "CommentVia gửi link của bạn qua DM khi ai đó bình luận từ khóa trên Instagram, và cho bạn thấy điều gì đã xảy ra với từng bình luận. Có gói miễn phí; Pro một giá cố định."
+	},
 	"nav": {
 		"how": "Cách hoạt động",
-		"useCases": "Trường hợp sử dụng",
+		"checker": "Kiểm tra từ khóa",
 		"pricing": "Bảng giá",
-		"faq": "Câu hỏi thường gặp",
+		"faq": "Câu hỏi",
 		"signIn": "Đăng nhập",
-		"getStarted": "Bắt đầu",
+		"getStarted": "Bắt đầu miễn phí",
 		"language": "Ngôn ngữ",
 		"menu": "Menu",
-		"closeMenu": "Đóng menu"
+		"closeMenu": "Đóng menu",
+		"theme": "Đổi giao diện",
+		"home": "Trang chủ CommentVia",
+		"main": "Điều hướng chính"
+	},
+	"common": {
+		"example": "Ví dụ",
+		"pro": "Pro"
 	},
 	"hero": {
-		"title": "Biến bình luận Instagram thành liên kết DM tức thì",
-		"body": "Người xem bình luận một từ khóa như outfit, hair hoặc paint — CommentVia sẽ gửi ngay cho họ một DM kèm liên kết sản phẩm của bạn.",
+		"kicker": "Bình luận thành DM cho nhà sáng tạo Instagram",
+		"title": "Mọi bình luận. Đều được ghi nhận.",
+		"body": "Ai đó bình luận từ khóa của bạn, CommentVia gửi link qua DM cho họ trong vài giây và cho bạn thấy điều gì đã xảy ra với từng bình luận. Một giá cố định, kể cả khi Reel bùng nổ.",
+		"replay": "Xem chạy thử",
 		"proofs": [
-			"Tự động 100%",
-			"Gửi DM tức thì",
-			"Nhiều lượt lưu, nhấp chuột & doanh số hơn"
+			"Gói miễn phí, không cần thẻ",
+			"Không tính phí theo liên hệ",
+			"Dùng API chính thức của Instagram"
 		],
-		"replyAccount": "yourusername",
-		"replyText": "Kiểm tra hộp thư của bạn"
+		"stageLabel": "Ví dụ: bình luận trên một Reel trở thành DM đã gửi, từng cái được đánh dấu trong sổ ghi, trong khi giá vẫn là $15 mỗi tháng.",
+		"comments": "bình luận",
+		"accounted": "đã ghi nhận",
+		"price": "$15",
+		"perMonth": "/ tháng",
+		"billLine": "giá theo liên hệ (minh họa)",
+		"summary": "{{count}} bình luận · {{count}} đã ghi nhận · vẫn $15",
+		"keyword": "link",
+		"sampleComments": [
+			["xin ", "link", " với 🙏"],
+			["", "LINK", "!!"],
+			["cho mình ", "link", " nha 😍"],
+			["", "Link", "?"],
+			["", "link", " link link"],
+			["gửi mình ", "link", " được không?"]
+		],
+		"statuses": {
+			"sent": "Đã gửi",
+			"opened": "Đã mở",
+			"requests": "Trong Tin nhắn chờ"
+		}
 	},
-	"workflow": {
-		"title": "Thiết lập luồng từ bình luận đến DM trong vài phút",
-		"body": "Những công cụ tốt nhất cho nhà sáng tạo luôn rút ngắn hành trình: chọn bài đăng, khớp bình luận, gửi đúng liên kết, rồi theo dõi nội dung nào chuyển đổi.",
+	"trail": {
+		"kicker": "Delivery Trail",
+		"title": "DM của tôi đã đi đâu?",
+		"body": "Công cụ khác chỉ báo DM đã gửi. CommentVia cho bạn biết điều gì đã xảy ra với từng bình luận, và vì sao.",
 		"steps": [
-			["Tạo một quy tắc", "Kết nối bài đăng hoặc Reel đang thu hút sự chú ý."],
-			[
-				"Khớp ý định",
-				"Dùng các từ khóa như outfit, link, recipe, size, price hoặc paint."
-			],
-			[
-				"Trả lời riêng tư",
-				"Nhắc người bình luận kiểm tra hộp thư và gửi liên kết mua sắm."
+			"Chọn một bài đăng hoặc Reel và một từ khóa.",
+			"Mọi người bình luận. Mỗi người nhận link của bạn qua DM.",
+			"Mọi bình luận đều vào Trail của bạn kèm trạng thái và lý do."
+		],
+		"hint": "Chạm vào một dòng để xem dòng thời gian.",
+		"rows": [
+			{
+				"comment": ["xin ", "link", " với 😍"],
+				"status": "sent",
+				"label": "Đã gửi",
+				"reason": "DM đã đến 2 giây sau bình luận"
+			},
+			{
+				"comment": ["", "LINK", "!!"],
+				"status": "opened",
+				"label": "Đã mở",
+				"reason": "Đã chạm vào link"
+			},
+			{
+				"comment": ["gửi mình ", "link", " được không?"],
+				"status": "held",
+				"label": "Tạm giữ",
+				"reason": "Đã hết hạn mức gói miễn phí · còn 5 ngày để gửi"
+			},
+			{
+				"comment": ["", "link", " áo khoác"],
+				"status": "skipped",
+				"label": "Bỏ qua",
+				"reason": "Quá 7 ngày: Instagram không cho trả lời nữa"
+			},
+			{
+				"comment": ["", "linkk", " ạ"],
+				"status": "failed",
+				"label": "Thất bại",
+				"reason": "Kết nối hết hạn: hãy kết nối lại Instagram"
+			}
+		],
+		"timeline": {
+			"received": "Đã nhận bình luận",
+			"matched": "Khớp từ khóa",
+			"queued": "Đang chờ",
+			"sent": "Đã gửi DM",
+			"opened": "Đã mở link",
+			"held": "Tạm giữ đến khi bạn nâng cấp",
+			"expired": "Quá cũ để trả lời",
+			"failed": "Instagram từ chối: kết nối hết hạn"
+		}
+	},
+	"safety": {
+		"kicker": "An toàn mặc định",
+		"title": "Được xây dựng để tài khoản của bạn không gặp rắc rối",
+		"body": "Mọi gói, kể cả miễn phí, đều có các tính năng an toàn. Chúng tuân theo chính quy định của Instagram về tin nhắn tự động.",
+		"pacing": {
+			"title": "Gửi có nhịp độ",
+			"body": "DM được gửi với nhịp độ đều đặn, nhẹ nhàng và tự chậm lại nếu Instagram yêu cầu.",
+			"meter": "thấp hơn nhiều so với giới hạn theo giờ của Instagram"
+		},
+		"replies": {
+			"title": "Trả lời không lặp lại",
+			"body": "Luân phiên tối đa 3 câu trả lời công khai (10 với Pro), để bình luận của bạn không bao giờ trông như bot viết.",
+			"bubbles": [
+				"Đã gửi! Kiểm tra DM nhé 💌",
+				"Mình vừa gửi cho bạn ✨",
+				"Đã vào hộp thư rồi. Chưa theo dõi mình? Xem trong Tin nhắn chờ nhé 💌"
 			]
-		]
+		},
+		"requests": {
+			"title": "Đến đúng chỗ họ sẽ thấy",
+			"body": "Người chưa theo dõi bạn sẽ nhận DM trong Tin nhắn chờ. CommentVia chỉ cho họ chỗ cần xem.",
+			"dm": "Đây là link bạn cần nè 💌",
+			"button": "Chạm để nhận link"
+		}
 	},
-	"useCases": {
-		"title": "Dành cho nhà sáng tạo bán hàng qua bình luận",
-		"items": [
-			[
-				"Ra mắt sản phẩm thời trang",
-				"Biến các bình luận về outfit, size và link thành liên kết sản phẩm riêng tư."
-			],
-			[
-				"Hướng dẫn làm đẹp",
-				"Gửi danh sách sản phẩm khi người theo dõi hỏi về hair, brush hoặc shade."
-			],
-			[
-				"Sản phẩm số",
-				"Gửi hướng dẫn, mẫu, preset hoặc lead magnet chỉ từ một từ khóa."
-			]
-		]
+	"checker": {
+		"kicker": "Từ khóa linh hoạt",
+		"title": "Từ khóa không sợ gõ sai",
+		"body": "Viết hoa, emoji, số nhiều, dấu và lỗi gõ nhỏ vẫn nhận được link của bạn. Thử một từ khóa: đây là cùng bộ so khớp mà CommentVia dùng.",
+		"keywordLabel": "Từ khóa",
+		"defaultKeyword": "link",
+		"samples": [
+			"Xin link với!",
+			"LINK 😍😍",
+			"links?",
+			"lịnk ạ",
+			"linkk pls",
+			"chảo này mua ở đâu?"
+		],
+		"count": "{{matched}} trên {{total}} sẽ nhận link của bạn",
+		"kinds": {
+			"exact": "Chính xác",
+			"accent": "Dấu",
+			"typo": "Gõ sai",
+			"none": "Không khớp"
+		},
+		"open": "Mở công cụ kiểm tra đầy đủ"
 	},
-	"analytics": {
-		"title": "Biết bình luận nào chuyển thành lượt nhấp",
-		"body": "Theo dõi quy tắc đang hoạt động, từ khóa đã khớp, DM đã gửi và lượt nhấp liên kết để mỗi caption ngày càng hiệu quả hơn.",
-		"stats": [
-			["1,234", "Bình luận đã khớp"],
-			["892", "DM đã gửi"],
-			["38%", "Tỷ lệ nhấp"]
-		]
+	"checkerPage": {
+		"metaTitle": "Công cụ kiểm tra từ khóa Instagram miễn phí",
+		"metaDescription": "Dán từ khóa bình luận thành DM và các bình luận thật. Xem bình luận nào sẽ nhận link của bạn, có tính cả lỗi gõ, số nhiều và dấu. Chạy ngay trong trình duyệt.",
+		"title": "Kiểm tra từ khóa Instagram",
+		"body": "Dán từ khóa và vài bình luận. Xem bình luận nào sẽ nhận link của bạn, và vì sao. Chạy trong trình duyệt: không có gì bạn gõ được gửi đi.",
+		"keywordsLabel": "Từ khóa",
+		"keywordsPlaceholder": "Gõ từ khóa rồi nhấn Enter",
+		"removeKeyword": "Xóa {{keyword}}",
+		"commentsLabel": "Bình luận, mỗi dòng một bình luận (tối đa 200)",
+		"accent": "Bỏ qua dấu",
+		"typo": "Cho phép lỗi gõ nhỏ",
+		"copy": "Sao chép link",
+		"copied": "Đã sao chép link",
+		"empty": "Thêm từ khóa và dán vài bình luận để xem ai sẽ nhận link của bạn.",
+		"rulesTitle": "Cách so khớp hoạt động",
+		"rules": [
+			"Chỉ khớp nguyên từ: “link” không bao giờ khớp “blink”.",
+			"Bỏ qua viết hoa, emoji và dấu câu; số nhiều vẫn tính.",
+			"Chỉ bỏ qua dấu khi từ khóa của bạn không có dấu, nên những từ khác nhau ở dấu thanh vẫn được phân biệt.",
+			"Lỗi gõ một chữ được tính với từ khóa chữ Latinh từ 5 chữ cái trở lên.",
+			"Tiếng Trung, Nhật và Thái khớp bên trong văn bản; tiếng Ả Rập và Hindi khớp chính xác."
+		],
+		"cta": "Thiết lập cho bài đăng tiếp theo"
 	},
-	"trust": {
-		"title": "Được thiết kế theo quy trình chính thức của Meta",
-		"body": "Sử dụng tài khoản thử nghiệm trong khi xây dựng. Với SaaS công khai, hãy yêu cầu Meta App Review và Advanced Access cho quyền truy cập bình luận và nhắn tin trên Instagram.",
-		"items": [
-			"Tài khoản Creator hoặc Business",
-			"Facebook Page đã kết nối",
-			"Sự kiện webhook bình luận",
-			"Quyền trả lời riêng tư / nhắn tin"
-		]
+	"rewind": {
+		"kicker": "Pro · có trong bản dùng thử",
+		"title": "Lỡ bình luận? Rewind 7",
+		"body": "Đăng bài trước khi thiết lập? CommentVia tìm những người đã hỏi, trong vòng 7 ngày, và gửi link cho họ.",
+		"count": "người đã hỏi link trong 7 ngày qua",
+		"expiring": "Ngày cũ nhất: hôm nay là cơ hội cuối",
+		"days": "7 ngày qua, ngày cũ nhất bên trái",
+		"rule": "Instagram cho phép một trả lời riêng cho mỗi bình luận, trong vòng 7 ngày kể từ bình luận."
 	},
 	"pricing": {
-		"title": "Bảng giá đơn giản cho quy tắc đầu tiên",
-		"body": "Bắt đầu với một tự động hóa, chứng minh hiệu quả quy trình, rồi mở rộng sang nhiều bài đăng và chiến dịch hơn.",
-		"plan": "Creator",
-		"price": "$19",
-		"period": "/tháng",
-		"features": [
-			"Không giới hạn từ khóa",
-			"Quy tắc cho bài đăng Instagram và Reel",
-			"Xem trước DM tự động",
-			"Phân tích cơ bản"
-		]
+		"title": "Một giá cố định. Kể cả khi Reel bùng nổ.",
+		"body": "Bắt đầu miễn phí. Nâng cấp khi cần thêm. Bài đăng viral không bao giờ làm thay đổi hóa đơn của bạn.",
+		"monthly": "Hằng tháng",
+		"yearly": "Hằng năm",
+		"yearlySave": "Tặng 2 tháng",
+		"billing": "Chu kỳ thanh toán",
+		"free": {
+			"name": "Miễn phí",
+			"tagline": "Cho những quy tắc đầu tiên",
+			"period": "mãi mãi",
+			"features": [
+				"1 tài khoản Instagram",
+				"{{rules}} quy tắc đang chạy",
+				"{{dms}} DM mỗi tháng",
+				"Từ khóa linh hoạt",
+				"Delivery Trail đầy đủ, {{days}} ngày gần nhất",
+				"Gửi an toàn có nhịp độ",
+				"Trả lời công khai luân phiên"
+			],
+			"cta": "Bắt đầu miễn phí"
+		},
+		"pro": {
+			"name": "Pro",
+			"ribbon": "Khuyên dùng",
+			"tagline": "Cho nhà sáng tạo đăng bài mỗi tuần",
+			"perMonth": "/ tháng",
+			"perYear": "/ năm",
+			"yearlyNote": "Tức là {{price}} mỗi tháng",
+			"features": [
+				"Mọi thứ trong gói Miễn phí",
+				"DM không giới hạn, gửi với nhịp độ an toàn",
+				"Quy tắc không giới hạn",
+				"Rewind 7",
+				"Quy tắc cho bài đăng tiếp theo",
+				"Chạm để nhận link và kiểm tra theo dõi",
+				"Delivery Trail {{days}} ngày",
+				"Phễu chuyển đổi và xuất CSV",
+				"Không có dòng CommentVia trong DM của bạn"
+			],
+			"cta": "Dùng thử Pro miễn phí 14 ngày",
+			"note": "Không cần thẻ. Bắt đầu khi bạn kết nối Instagram."
+		},
+		"founding": "Giá sáng lập: {{price}}/năm cho {{limit}} nhà sáng tạo đầu tiên. Còn {{left}} suất.",
+		"chart": {
+			"title": "Một tháng viral tốn bao nhiêu",
+			"flat": "CommentVia: cùng một giá dù 100 hay 100.000 bình luận",
+			"steps": "giá theo liên hệ (minh họa)",
+			"axis": "bình luận trong một tháng"
+		}
 	},
 	"faq": {
-		"title": "Những câu hỏi creator thường hỏi trước tiên",
+		"title": "Những câu nhà sáng tạo hỏi đầu tiên",
 		"items": [
 			[
-				"Công cụ này có thay thế link trong bio của tôi không?",
-				"Không. Công cụ sẽ gửi riêng đúng link đó khi có người hỏi trong bình luận."
+				"Nếu tôi vượt quá 1.000 DM thì sao?",
+				"Tháng đầu tiên vượt hạn mức vẫn được gửi đầy đủ. Sau đó, các bình luận khớp sẽ chờ tối đa 7 ngày để bạn nâng cấp. Không có gì bị bỏ qua âm thầm và bạn không bao giờ nhận hóa đơn phát sinh."
 			],
 			[
-				"Tôi có thể dùng trước khi được Meta phê duyệt không?",
-				"Bạn có thể thử nghiệm cục bộ bằng vai trò ứng dụng và tài khoản tester trước khi mở truy cập công khai."
+				"Các bạn có tự động tính thêm tiền không?",
+				"Không. Không có phí theo liên hệ và không có phí vượt mức. Giá chỉ thay đổi khi bạn đổi gói."
 			],
 			[
-				"Caption nên viết gì?",
-				"Dùng CTA rõ ràng như: Bình luận “trang phục” và kiểm tra hộp thư của bạn."
+				"Tôi có thể hủy không?",
+				"Có, trong ứng dụng, bất cứ lúc nào. Pro vẫn hoạt động đến hết kỳ bạn đã trả."
+			],
+			[
+				"Việc này có làm tài khoản tôi bị chặn không?",
+				"CommentVia dùng API chính thức của Instagram, không bao giờ dùng mật khẩu của bạn, và gửi với nhịp độ nhẹ nhàng, thấp hơn nhiều so với giới hạn theo giờ của Instagram, kèm trả lời công khai luân phiên."
+			],
+			[
+				"Vì sao có người nhận DM trong Tin nhắn chờ?",
+				"Instagram đưa tin nhắn từ tài khoản mà người đó chưa theo dõi vào Tin nhắn chờ. Trả lời công khai của CommentVia chỉ cho họ chỗ cần xem, và Delivery Trail cho bạn biết ai đã mở."
+			],
+			[
+				"Có gửi DM được cho người đã bình luận trước khi tôi thiết lập không?",
+				"Instagram cho phép một trả lời riêng cho mỗi bình luận, trong vòng 7 ngày kể từ bình luận. Rewind 7 (Pro, có trong bản dùng thử) xem lại khoảng thời gian đó và gửi link cho những người đã hỏi."
+			],
+			[
+				"Có dùng được với ngôn ngữ của tôi không?",
+				"Có. Từ khóa khớp ở mọi ngôn ngữ: dấu và lỗi gõ nhỏ được xử lý với chữ Latinh, còn tiếng Ả Rập, Trung, Hindi, Nhật và Thái khớp chính xác."
+			],
+			[
+				"Chú thích của tôi nên viết gì?",
+				"Một lời kêu gọi rõ ràng là hiệu quả nhất, ví dụ: Bình luận LINK, mình gửi qua DM cho bạn."
 			]
 		]
 	},
 	"cta": {
-		"title": "Sẵn sàng biến bình luận thành khách hàng?",
-		"body": "Tạo quy tắc DM tự động đầu tiên và bắt đầu gửi đúng link ngay khi có người hỏi."
+		"title": "Reel tiếp theo của bạn, không sót bình luận nào.",
+		"body": "Bắt đầu với gói miễn phí. Không cần thẻ."
 	},
 	"footer": {
 		"theme": "Giao diện",
 		"system": "Hệ thống",
 		"light": "Sáng",
 		"dark": "Tối",
-		"tagline": "Tự động hóa từ bình luận đến DM cho thương mại của creator."
+		"tagline": "Bình luận thành DM cho nhà sáng tạo Instagram. Mọi bình luận đều được ghi nhận.",
+		"legal": "Liên kết pháp lý",
+		"product": "Sản phẩm"
 	}
 }

@@ -1,0 +1,31 @@
+.cta-card {
+	display: grid;
+	justify-items: center;
+	gap: 18px;
+	padding: clamp(36px, 6vw, 72px) 24px;
+	border-radius: var(--r-hero);
+	background:
+		radial-gradient(60% 80% at 50% 0%, var(--accent-soft), transparent 70%),
+		var(--raised);
+	border: var(--card-border);
+	box-shadow: var(--shadow);
+	text-align: center;
+}
+
+.cta-strip {
+	display: inline-flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: center;
+	gap: 10px;
+	padding: 8px 14px;
+	border: 1px dashed var(--line);
+	border-radius: 999px;
+	color: var(--ink-muted);
+	font-size: 14px;
+	font-weight: 600;
+}
+
+.cta .num {
+	direction: inherit;
+}

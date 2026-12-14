@@ -4,14 +4,16 @@
  */
 import { z } from "zod";
 
-export const tierSchema = z.enum(["free", "pro"]);
+// Schemas are marked pure so bundles that only read the catalogue (the website) leave zod out.
+
+export const tierSchema = /* @__PURE__ */ z.enum(["free", "pro"]);
 export type Tier = z.infer<typeof tierSchema>;
 
-export const planIdSchema = z.enum(["free", "pro_monthly", "pro_yearly", "pro_founding_yearly"]);
+export const planIdSchema = /* @__PURE__ */ z.enum(["free", "pro_monthly", "pro_yearly", "pro_founding_yearly"]);
 export type PlanId = z.infer<typeof planIdSchema>;
 
 /** Plans a checkout can be opened for. */
-export const paidPlanIdSchema = planIdSchema.exclude(["free"]);
+export const paidPlanIdSchema = /* @__PURE__ */ planIdSchema.exclude(["free"]);
 export type PaidPlanId = z.infer<typeof paidPlanIdSchema>;
 
 /** Reverse trial length, counted from the first successful Instagram connection. */

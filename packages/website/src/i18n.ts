@@ -1,16 +1,4 @@
-import i18n from "i18next";
-import LanguageDetector from "i18next-browser-languagedetector";
-import { initReactI18next } from "react-i18next";
-import ar from "./locales/ar/translation.json";
-import de from "./locales/de/translation.json";
-import en from "./locales/en/translation.json";
-import es from "./locales/es/translation.json";
-import fr from "./locales/fr/translation.json";
-import hi from "./locales/hi/translation.json";
-import ja from "./locales/ja/translation.json";
-import pt from "./locales/pt/translation.json";
-import vi from "./locales/vi/translation.json";
-import zh from "./locales/zh/translation.json";
+import type en from "./locales/en/translation.json";
 
 export const supportedLanguages = [
 	"en",
@@ -67,55 +55,88 @@ export const languageDirections: Record<Language, "ltr" | "rtl"> = {
 	zh: "ltr",
 };
 
-export const resources: Record<Language, { translation: WebsiteTranslation }> =
-	{
-		ar: { translation: ar },
-		de: { translation: de },
-		en: { translation: en },
-		es: { translation: es },
-		fr: { translation: fr },
-		hi: { translation: hi },
-		ja: { translation: ja },
-		pt: { translation: pt },
-		vi: { translation: vi },
-		zh: { translation: zh },
-	};
-
-export const getSupportedLanguage = (value: string | undefined): Language => {
-	const normalized = value?.toLowerCase();
-	return (
-		supportedLanguages.find(
-			(language) =>
-				normalized === language || normalized?.startsWith(`${language}-`),
-		) ?? "en"
-	);
+// Each locale's copy is its own chunk, English too: a page loads only its language (landing JS budget 90 kB gzip).
+// Every locale file has the same keys as English (`bun run i18n:status`), so there is no runtime fallback.
+const loaders: Record<
+	Language,
+	() => Promise<{ default: WebsiteTranslation }>
+> = {
+	en: () => import("./locales/en/translation.json"),
+	ar: () => import("./locales/ar/translation.json"),
+	de: () => import("./locales/de/translation.json"),
+	es: () => import("./locales/es/translation.json"),
+	fr: () => import("./locales/fr/translation.json"),
+	hi: () => import("./locales/hi/translation.json"),
+	ja: () => import("./locales/ja/translation.json"),
+	pt: () => import("./locales/pt/translation.json"),
+	vi: () => import("./locales/vi/translation.json"),
+	zh: () => import("./locales/zh/translation.json"),
 };
 
-export const getResolvedLanguage = (): Language =>
-	getSupportedLanguage(i18n.resolvedLanguage ?? i18n.language);
+const loaded: Partial<Record<Language, WebsiteTranslation>> = {};
 
-if (!i18n.isInitialized) {
-	void i18n
-		.use(LanguageDetector)
-		.use(initReactI18next)
-		.init({
-			detection: {
-				caches: ["localStorage"],
-				lookupFromPathIndex: 0,
-				lookupLocalStorage: "commentvia-website-language",
-				order: ["path", "localStorage", "navigator", "htmlTag"],
-			},
-			fallbackLng: "en",
-			interpolation: {
-				escapeValue: false,
-			},
-			load: "languageOnly",
-			react: {
-				useSuspense: false,
-			},
-			resources,
-			supportedLngs: [...supportedLanguages],
-		});
+/** Loads a language's copy once; render only after it resolved (`content` is synchronous). */
+export async function loadLanguage(language: Language): Promise<void> {
+	loaded[language] ??= (await loaders[language]()).default;
 }
 
-export default i18n;
+/** The copy of a loaded language (`loadLanguage` first; the page and the switcher always do). */
+export function content(language: Language): WebsiteTranslation {
+	const copy = loaded[language] ?? loaded.en;
+	if (!copy) throw new Error(`Website copy for "${language}" is not loaded`);
+	return copy;
+}
+
+/** `{{name}}` placeholders, the i18next syntax the locale files use. */
+export function fill(
+	text: string,
+	values: Record<string, string | number>,
+): string {
+	return text.replace(/\{\{(\w+)\}\}/g, (match, key: string) =>
+		key in values ? String(values[key]) : match,
+	);
+}
+
+// Language choice: the path wins, then the saved choice, then the browser (the order and storage key the site used
+// with i18next's detector, which was replaced by these few lines to keep the landing JS small).
+const storageKey = "commentvia-website-language";
+const listeners = new Set<(language: Language) => void>();
+
+const matchLanguage = (
+	value: string | null | undefined,
+): Language | undefined =>
+	value
+		? supportedLanguages.find(
+				(language) =>
+					value.toLowerCase() === language ||
+					value.toLowerCase().startsWith(`${language}-`),
+			)
+		: undefined;
+
+/** The saved choice, else the browser's language, else English (used where the path has no language). */
+export function detectLanguage(): Language {
+	let saved: string | null = null;
+	try {
+		saved = localStorage.getItem(storageKey);
+	} catch {
+		// Storage blocked.
+	}
+	return matchLanguage(saved) ?? matchLanguage(navigator.language) ?? "en";
+}
+
+/** Remembers the visitor's language and tells the page (call after `loadLanguage`). */
+export function changeLanguage(language: Language): void {
+	try {
+		localStorage.setItem(storageKey, language);
+	} catch {
+		// Storage blocked: the path still carries the language.
+	}
+	for (const listener of listeners) listener(language);
+}
+
+export function onLanguageChange(
+	listener: (language: Language) => void,
+): () => void {
+	listeners.add(listener);
+	return () => listeners.delete(listener);
+}

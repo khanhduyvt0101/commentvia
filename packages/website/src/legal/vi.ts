@@ -1,4 +1,4 @@
-// Moved verbatim from app.tsx (legal text must not change).
+// Legal text: Meta and Google reviews read these pages; change wording only on purpose, URLs never move.
 import type { LegalDocuments } from "./types";
 
 export const vi: LegalDocuments = {
@@ -6,7 +6,7 @@ export const vi: LegalDocuments = {
 		title: "Chính sách quyền riêng tư",
 		description:
 			"Cách CommentVia thu thập, sử dụng, chia sẻ, lưu giữ và bảo vệ thông tin cho website và ứng dụng CommentVia.",
-		lastUpdated: "Ngày 14 tháng 12 năm 2026",
+		lastUpdated: "Ngày 15 tháng 12 năm 2026",
 		intro: [
 			"Chính sách quyền riêng tư này giải thích cách CommentVia thu thập và sử dụng thông tin khi bạn truy cập website của chúng tôi, tạo tài khoản, kết nối các quy trình creator-commerce hoặc sử dụng công cụ tự động hóa từ bình luận đến DM của chúng tôi.",
 			"Chúng tôi soạn thông báo này để nêu rõ các danh mục thông tin chúng tôi xử lý, lý do chúng tôi sử dụng thông tin đó, các dịch vụ chúng tôi dựa vào và những lựa chọn dành cho bạn.",
@@ -21,6 +21,43 @@ export const vi: LegalDocuments = {
 					"Thông tin sử dụng và thiết bị, chẳng hạn như dữ liệu nhật ký, loại trình duyệt, khu vực gần đúng, các trang đã xem, tương tác với tính năng, sự kiện chẩn đoán và cookie hoặc mã định danh công nghệ tương tự.",
 					"Thông tin thanh toán và gói đăng ký, nếu các gói trả phí được bật, chẳng hạn như gói, trạng thái thanh toán, hóa đơn và tham chiếu từ đơn vị xử lý thanh toán. Chúng tôi không lưu trữ đầy đủ số thẻ.",
 					"Trao đổi hỗ trợ, chẳng hạn như tin nhắn bạn gửi cho chúng tôi, tệp đính kèm bạn chọn cung cấp và ngữ cảnh khắc phục sự cố liên quan.",
+				],
+			},
+			{
+				title: "Dữ liệu Instagram",
+				body: [
+					"Khi bạn kết nối một tài khoản Instagram chuyên nghiệp, CommentVia dùng API chính thức của Instagram với các quyền bạn chấp thuận trên chính màn hình đồng ý của Instagram. Chúng tôi chỉ thu thập những gì quy tắc từ khóa của bạn cần.",
+				],
+				items: [
+					"Tài khoản Instagram của bạn: ID tài khoản, tên người dùng, ảnh đại diện, loại tài khoản, các quyền bạn đã cấp và một mã truy cập (access token) kèm ngày hết hạn. Mã này được mã hóa trước khi lưu và không bao giờ hiển thị cho bất kỳ ai.",
+					"Bài đăng của bạn: ID, ảnh thu nhỏ và liên kết của các bài đăng và Reel gần đây, để bạn chọn quy tắc áp dụng cho bài nào.",
+					"Bình luận trên bài đăng của bạn: khi ai đó bình luận, Instagram gửi cho chúng tôi ID bình luận, nội dung bình luận, ID bài đăng, thời gian, cùng ID theo phạm vi Instagram và tên người dùng của người bình luận. Chúng tôi đối chiếu bình luận với quy tắc của bạn.",
+					"Tin nhắn chúng tôi gửi thay bạn: trả lời riêng và trả lời công khai cho một bình luận khớp, ID tin nhắn, trạng thái gửi và việc người đó đã trả lời hay mở link chưa.",
+					"Chúng tôi không đọc các cuộc trò chuyện Instagram khác của bạn, không thu thập hồ sơ người bình luận ngoài tên người dùng và ID theo phạm vi Instagram, và không bao giờ nhắn tin cho người không bình luận từ khóa của bạn.",
+				],
+			},
+			{
+				title: "Cách chúng tôi sử dụng dữ liệu Instagram",
+				body: [
+					"Chúng tôi chỉ dùng dữ liệu Instagram để chạy các quy tắc bạn tạo: so khớp bình luận, gửi một trả lời riêng mà Instagram cho phép cho mỗi bình luận, đăng trả lời công khai của bạn và cho bạn thấy điều đã xảy ra trong Delivery Trail và thống kê. Chúng tôi không bán dữ liệu, không dùng cho quảng cáo, không lập hồ sơ về người bình luận, không kết hợp với dữ liệu từ nguồn khác và không dùng để huấn luyện mô hình AI. Chúng tôi chỉ chia sẻ với Instagram (để gửi trả lời của bạn) và với các nhà cung cấp dịch vụ vận hành CommentVia cho chúng tôi theo điều khoản bảo mật và bảo vệ dữ liệu.",
+				],
+			},
+			{
+				title: "Chúng tôi lưu dữ liệu Instagram trong bao lâu",
+				items: [
+					"Các dòng Delivery Trail (bình luận, người bình luận, trạng thái) hiển thị 7 ngày với gói Miễn phí và 90 ngày với Pro. Mọi bình luận và bản ghi gửi đều bị xóa vĩnh viễn 90 ngày sau bình luận, bất kể bạn dùng gói nào.",
+					"Bình luận đang chờ nâng cấp (“tạm giữ”) hết hạn sau 7 ngày, vì Instagram không cho phép trả lời riêng sau thời gian đó.",
+					"Mã truy cập của bạn được giữ khi tài khoản còn kết nối và bị xóa ngay khi bạn ngắt kết nối.",
+					"Các con số không chứa dữ liệu cá nhân (ví dụ “120 bình luận khớp trong tháng 3”) có thể được giữ lại cho thống kê của bạn.",
+				],
+			},
+			{
+				title: "Ngắt kết nối và xóa dữ liệu Instagram",
+				items: [
+					"Ngắt kết nối trong CommentVia → Kết nối: chúng tôi xóa mã truy cập ngay và ngừng xử lý bình luận mới. Quy tắc và Trail của bạn vẫn còn cho đến khi bạn xóa hoặc chúng đạt giới hạn 90 ngày.",
+					"Gỡ CommentVia khỏi Instagram (Instagram → Cài đặt → Ứng dụng và trang web): Instagram thông báo cho chúng tôi, chúng tôi xóa mã truy cập và toàn bộ dữ liệu Instagram liên kết với tài khoản đó, và gửi cho Instagram một mã xác nhận cho yêu cầu.",
+					"Xóa tất cả: làm theo [hướng dẫn xóa dữ liệu](https://commentvia.com/vi/data-deletion/) hoặc gửi email tới khanhduyvt0101@gmail.com. Chúng tôi hoàn tất việc xóa trong vòng 30 ngày; bản sao lưu được ghi đè theo chu kỳ thông thường.",
+					"Nếu bạn đã bình luận trên bài đăng của một nhà sáng tạo và muốn xóa dữ liệu bình luận của mình khỏi CommentVia, hãy gửi email tới khanhduyvt0101@gmail.com kèm tên người dùng Instagram; chúng tôi xóa trong vòng 30 ngày. Bản thân bình luận vẫn ở trên Instagram; chỉ nhà sáng tạo hoặc bạn mới có thể xóa nó ở đó.",
 				],
 			},
 			{
@@ -56,13 +93,14 @@ export const vi: LegalDocuments = {
 			{
 				title: "Trò chuyện trực tiếp",
 				body: [
-					"Khung chat trên website này và trong ứng dụng CommentVia không gửi gì cho đến khi bạn viết vào đó. Khi bạn viết, tin nhắn của bạn, địa chỉ email bạn cung cấp và mọi tệp, ảnh hoặc tin nhắn thoại bạn đính kèm được lưu trong hệ thống hỗ trợ của CommentVia; tệp đính kèm được lưu trên Cloudflare R2. Để trả lời nhanh, nội dung văn bản trong tin nhắn của bạn được gửi tới Google Gemini (Vertex AI), công cụ này soạn nháp hoặc viết câu trả lời dựa trên tài liệu công khai của CommentVia; những câu hỏi nó không trả lời được sẽ được chuyển cho nhà phát triển, người có thể đọc mọi cuộc trò chuyện. Các cuộc trò chuyện không được chia sẻ với bất kỳ ai khác và không được dùng cho phân tích hay quảng cáo. Cuộc trò chuyện và tệp đính kèm được lưu giữ cho đến khi bạn yêu cầu chúng tôi xóa (không có cơ chế tự động xóa; bản sao lưu duy nhất của hệ thống hỗ trợ được thay mới mỗi đêm). Khung chat lưu một mã định danh phiên trong cookie và bộ nhớ cục bộ (local storage) của trình duyệt này để cuộc trò chuyện tiếp tục khi bạn quay lại; phiên kết thúc sau 180 ngày không sử dụng. Để xóa một cuộc trò chuyện, hãy yêu cầu trong khung chat hoặc gửi email tới khanhduyvt0101@gmail.com. Phần mềm chat là mã nguồn mở theo giấy phép AGPL-3.0; mã nguồn có tại [support.khanhduy.com](https://support.khanhduy.com/static/public/licenses.html).",
+					"Khung chat trên website này và trong ứng dụng CommentVia không gửi gì cho đến khi bạn viết vào đó. Khi bạn viết, tin nhắn của bạn, địa chỉ email bạn cung cấp và mọi tệp, ảnh hoặc tin nhắn thoại bạn đính kèm được lưu trong hệ thống hỗ trợ của CommentVia; tệp đính kèm được lưu tại nhà cung cấp dịch vụ lưu trữ tệp của chúng tôi. Để trả lời nhanh, nội dung văn bản trong tin nhắn của bạn được gửi tới một nhà cung cấp mô hình AI, mô hình này soạn nháp hoặc viết câu trả lời dựa trên tài liệu công khai của CommentVia; những câu hỏi nó không trả lời được sẽ được chuyển cho nhà phát triển, người có thể đọc mọi cuộc trò chuyện. Các cuộc trò chuyện không được chia sẻ với bất kỳ ai khác và không được dùng cho phân tích hay quảng cáo. Cuộc trò chuyện và tệp đính kèm được lưu giữ cho đến khi bạn yêu cầu chúng tôi xóa (không có cơ chế tự động xóa; bản sao lưu duy nhất của hệ thống hỗ trợ được thay mới mỗi đêm). Khung chat lưu một mã định danh phiên trong cookie và bộ nhớ cục bộ (local storage) của trình duyệt này để cuộc trò chuyện tiếp tục khi bạn quay lại; phiên kết thúc sau 180 ngày không sử dụng. Để xóa một cuộc trò chuyện, hãy yêu cầu trong khung chat hoặc gửi email tới khanhduyvt0101@gmail.com. Phần mềm chat là mã nguồn mở theo giấy phép AGPL-3.0; mã nguồn có tại [support.khanhduy.com](https://support.khanhduy.com/static/public/licenses.html).",
 				],
 			},
 			{
 				title: "Lưu giữ",
 				body: [
 					"Chúng tôi lưu giữ thông tin trong thời gian cần thiết để cung cấp dịch vụ, tuân thủ nghĩa vụ pháp lý, giải quyết tranh chấp, duy trì bảo mật và thực thi thỏa thuận. Khi thông tin không còn cần thiết, chúng tôi sẽ xóa, khử định danh hoặc tổng hợp thông tin đó khi có thể thực hiện được.",
+					"Dữ liệu Instagram tuân theo các thời hạn cụ thể trong “Chúng tôi lưu dữ liệu Instagram trong bao lâu” ở trên.",
 				],
 			},
 			{
@@ -78,6 +116,7 @@ export const vi: LegalDocuments = {
 					"Tùy thuộc vào nơi bạn sinh sống, bạn có thể có quyền được biết, truy cập, chỉnh sửa, xóa, hạn chế, phản đối, chuyển dữ liệu hoặc từ chối một số hoạt động xử lý nhất định.",
 					"Cư dân California có thể yêu cầu thông tin về các danh mục thông tin cá nhân được thu thập, nguồn thu thập, mục đích, các tiết lộ và có thể yêu cầu chỉnh sửa hoặc xóa khi áp dụng.",
 					"Người dùng tại Khu vực Kinh tế Châu Âu, Vương quốc Anh và các khu vực tương tự cũng có thể có các quyền liên quan đến cơ sở pháp lý, khiếu nại tới cơ quan giám sát và chuyển dữ liệu quốc tế.",
+					"Dữ liệu Instagram: xem “Ngắt kết nối và xóa dữ liệu Instagram” ở trên.",
 				],
 			},
 			{
@@ -187,12 +226,20 @@ export const vi: LegalDocuments = {
 		title: "Hướng dẫn xóa dữ liệu",
 		description:
 			"Cách yêu cầu xóa tài khoản CommentVia và dữ liệu kết nối Meta, Instagram, Facebook và Google.",
-		lastUpdated: "28 tháng 6, 2026",
+		lastUpdated: "Ngày 15 tháng 12 năm 2026",
 		intro: [
 			"Bạn có thể yêu cầu xóa dữ liệu tài khoản CommentVia và dữ liệu nền tảng đã kết nối của mình bất kỳ lúc nào.",
 			"Trang này được cung cấp cho Meta App Review, xác minh Google OAuth và người dùng muốn xóa dữ liệu liên quan đến các tài khoản Instagram, Facebook hoặc Google đã kết nối.",
 		],
 		sections: [
+			{
+				title: "Tự xóa",
+				items: [
+					"Ngắt kết nối: trong CommentVia, mở Kết nối và ngắt kết nối tài khoản. Chúng tôi xóa mã truy cập ngay và ngừng xử lý bình luận mới.",
+					"Gỡ CommentVia khỏi Instagram: trong Instagram, vào Cài đặt → Ứng dụng và trang web rồi gỡ CommentVia. Instagram thông báo cho chúng tôi và chúng tôi xóa mã truy cập cùng toàn bộ dữ liệu Instagram liên kết với tài khoản đó.",
+					"Để xóa tất cả, bao gồm cả tài khoản CommentVia, hãy làm theo “Cách yêu cầu xóa” bên dưới.",
+				],
+			},
 			{
 				title: "Cách yêu cầu xóa",
 				items: [
@@ -207,6 +254,12 @@ export const vi: LegalDocuments = {
 					"Thông tin hồ sơ tài khoản, tùy chọn workspace, phiên đăng nhập và hồ sơ xác thực trong phạm vi pháp luật cho phép.",
 					"Mã định danh và token của tài khoản Instagram, Facebook và Google đã kết nối được CommentVia lưu trữ.",
 					"Quy tắc tự động hóa, URL bài đăng, từ khóa, phản hồi công khai, đích liên kết DM và phân tích liên quan gắn với workspace của bạn.",
+				],
+			},
+			{
+				title: "Nếu bạn đã bình luận trên bài đăng của một nhà sáng tạo",
+				body: [
+					"Nếu bạn đã bình luận trên bài đăng của một nhà sáng tạo dùng CommentVia và muốn xóa dữ liệu bình luận của mình khỏi CommentVia, hãy gửi email tới khanhduyvt0101@gmail.com kèm tên người dùng Instagram; chúng tôi xóa trong vòng 30 ngày. Bản thân bình luận vẫn ở trên Instagram; chỉ nhà sáng tạo hoặc bạn mới có thể xóa nó ở đó.",
 				],
 			},
 			{

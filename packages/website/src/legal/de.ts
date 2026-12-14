@@ -1,4 +1,4 @@
-// Moved verbatim from app.tsx (legal text must not change).
+// Legal text: Meta and Google reviews read these pages; change wording only on purpose, URLs never move.
 import type { LegalDocuments } from "./types";
 
 export const de: LegalDocuments = {
@@ -6,7 +6,7 @@ export const de: LegalDocuments = {
 		title: "Datenschutzerklärung",
 		description:
 			"Wie CommentVia Informationen für die CommentVia-Website und -App erhebt, verwendet, weitergibt, speichert und schützt.",
-		lastUpdated: "14. Dezember 2026",
+		lastUpdated: "15. Dezember 2026",
 		intro: [
 			"Diese Datenschutzerklärung erläutert, wie CommentVia Informationen erhebt und verwendet, wenn du unsere Website besuchst, ein Konto erstellst, Creator-Commerce-Workflows verbindest oder unsere Comment-to-DM-Automatisierungstools nutzt.",
 			"Wir haben diesen Hinweis verfasst, um transparent darzustellen, welche Kategorien von Informationen wir verarbeiten, aus welchen Gründen wir sie verwenden, auf welche Dienste wir uns stützen und welche Auswahlmöglichkeiten dir zur Verfügung stehen.",
@@ -21,6 +21,43 @@ export const de: LegalDocuments = {
 					"Nutzungs- und Geräteinformationen, wie Protokolldaten, Browsertyp, ungefähre Region, aufgerufene Seiten, Interaktionen mit Funktionen, Diagnoseereignisse sowie Cookie- oder ähnliche Technologiekennungen.",
 					"Zahlungs- und Abonnementinformationen, sofern kostenpflichtige Tarife aktiviert sind, wie Tarif, Abrechnungsstatus, Rechnungen und Referenzen des Zahlungsdienstleisters. Wir speichern keine vollständigen Kartennummern.",
 					"Support-Kommunikation, wie Nachrichten, die du uns sendest, Anhänge, die du bereitstellst, und zugehöriger Kontext zur Fehlerbehebung.",
+				],
+			},
+			{
+				title: "Instagram-Daten",
+				body: [
+					"Wenn du ein professionelles Instagram-Konto verbindest, nutzt CommentVia die offizielle Instagram-API mit den Berechtigungen, die du auf Instagrams eigener Zustimmungsseite erteilst. Wir erheben nur, was deine Keyword-Regeln brauchen.",
+				],
+				items: [
+					"Dein Instagram-Konto: Konto-ID, Benutzername, Profilbild, Kontotyp, die erteilten Berechtigungen und ein Zugriffstoken mit Ablaufdatum. Das Token wird vor dem Speichern verschlüsselt und niemandem angezeigt.",
+					"Deine Beiträge: IDs, Vorschaubilder und Links deiner neuesten Beiträge und Reels, damit du wählen kannst, für welchen Beitrag eine Regel gilt.",
+					"Kommentare zu deinen Beiträgen: Wenn jemand deinen Beitrag kommentiert, sendet uns Instagram die Kommentar-ID, den Kommentartext, die Beitrags-ID, die Uhrzeit sowie die Instagram-bezogene ID und den Benutzernamen der kommentierenden Person. Wir gleichen den Kommentar mit deinen Regeln ab.",
+					"Nachrichten, die wir für dich senden: die private und die öffentliche Antwort auf einen passenden Kommentar, ihre Nachrichten-IDs, der Zustellstatus und ob die Person geantwortet oder den Link geöffnet hat.",
+					"Wir lesen keine anderen Instagram-Unterhaltungen von dir, erheben von Kommentierenden nicht mehr als Benutzername und Instagram-bezogene ID und schreiben nie jemandem, der dein Keyword nicht kommentiert hat.",
+				],
+			},
+			{
+				title: "Wie wir Instagram-Daten verwenden",
+				body: [
+					"Wir verwenden Instagram-Daten nur, um die Regeln auszuführen, die du anlegst: um Kommentare abzugleichen, die eine private Antwort zu senden, die Instagram pro Kommentar erlaubt, deine öffentliche Antwort zu posten und dir im Delivery Trail und in deinen Statistiken zu zeigen, was passiert ist. Wir verkaufen sie nicht, nutzen sie nicht für Werbung, erstellen keine Profile der Kommentierenden, verknüpfen sie nicht mit Daten aus anderen Quellen und trainieren damit keine KI-Modelle. Wir teilen sie nur mit Instagram (um deine Antworten zu senden) und mit Dienstleistern, die CommentVia für uns unter Vertraulichkeits- und Datenschutzvereinbarungen betreiben.",
+				],
+			},
+			{
+				title: "Wie lange wir Instagram-Daten aufbewahren",
+				items: [
+					"Zeilen im Delivery Trail (Kommentar, kommentierende Person, Status) sind im kostenlosen Plan 7 Tage und mit Pro 90 Tage sichtbar. Jeder Kommentar und jeder Zustelldatensatz wird 90 Tage nach dem Kommentar endgültig gelöscht, unabhängig vom Plan.",
+					"Kommentare, die auf ein Upgrade warten („zurückgehalten“), verfallen nach 7 Tagen, weil Instagram danach keine private Antwort mehr erlaubt.",
+					"Dein Zugriffstoken wird aufbewahrt, solange das Konto verbunden ist, und gelöscht, sobald du die Verbindung trennst.",
+					"Zahlen ohne personenbezogene Daten (zum Beispiel „120 passende Kommentare im März“) können für deine Statistiken aufbewahrt werden.",
+				],
+			},
+			{
+				title: "Instagram-Verbindung trennen und Daten löschen",
+				items: [
+					"Trennen in CommentVia → Verbindungen: Wir löschen das Zugriffstoken sofort und verarbeiten keine neuen Kommentare mehr. Deine Regeln und dein Trail bleiben, bis du sie löschst oder sie die 90-Tage-Grenze erreichen.",
+					"CommentVia aus Instagram entfernen (Instagram → Einstellungen → Apps und Websites): Instagram benachrichtigt uns, wir löschen dein Token und alle mit diesem Konto verknüpften Instagram-Daten und geben Instagram einen Bestätigungscode für die Anfrage.",
+					"Alles löschen: Folge der [Anleitung zur Datenlöschung](https://commentvia.com/de/data-deletion/) oder schreib an khanhduyvt0101@gmail.com. Wir schließen die Löschung innerhalb von 30 Tagen ab; Sicherungen werden in ihrem normalen Zyklus überschrieben.",
+					"Wenn du einen Beitrag eines Creators kommentiert hast und deine Kommentardaten aus CommentVia entfernt haben möchtest, schreib mit deinem Instagram-Benutzernamen an khanhduyvt0101@gmail.com; wir löschen sie innerhalb von 30 Tagen. Dein Kommentar selbst bleibt auf Instagram; nur der Creator oder du können ihn dort entfernen.",
 				],
 			},
 			{
@@ -56,13 +93,14 @@ export const de: LegalDocuments = {
 			{
 				title: "Live-Chat",
 				body: [
-					"Der Chat auf dieser Website und in der CommentVia-App sendet nichts, bevor du darin schreibst. Wenn du schreibst, werden deine Nachrichten, die von dir angegebene E-Mail-Adresse und alle Dateien, Fotos oder Sprachnachrichten, die du anhängst, im Support-Desk von CommentVia gespeichert; Anhänge werden in Cloudflare R2 gespeichert. Damit wir schnell antworten können, wird der Text deiner Nachrichten an Google Gemini (Vertex AI) gesendet, das anhand der öffentlichen Dokumentation von CommentVia eine Antwort entwirft oder schreibt; Fragen, die es nicht beantworten kann, gehen an den Entwickler, der jede Unterhaltung lesen kann. Chats werden mit niemandem sonst geteilt und nicht für Analysen oder Werbung verwendet. Unterhaltungen und Anhänge werden aufbewahrt, bis du uns bittest, sie zu löschen (es gibt keine automatische Löschung; die einzige Sicherungskopie des Support-Desks wird jede Nacht ersetzt). Der Chat speichert eine Sitzungskennung in den Cookies und im lokalen Speicher dieses Browsers, damit deine Unterhaltung weitergeht, wenn du zurückkommst; die Sitzung endet nach 180 Tagen ohne Nutzung. Um eine Unterhaltung löschen zu lassen, frag im Chat danach oder schreib an khanhduyvt0101@gmail.com. Die Chat-Software ist Open Source unter der AGPL-3.0; ihr Quellcode ist unter [support.khanhduy.com](https://support.khanhduy.com/static/public/licenses.html) verfügbar.",
+					"Der Chat auf dieser Website und in der CommentVia-App sendet nichts, bevor du darin schreibst. Wenn du schreibst, werden deine Nachrichten, die von dir angegebene E-Mail-Adresse und alle Dateien, Fotos oder Sprachnachrichten, die du anhängst, im Support-Desk von CommentVia gespeichert; Anhänge werden bei unserem Anbieter für Dateispeicher gespeichert. Damit wir schnell antworten können, wird der Text deiner Nachrichten an einen Anbieter von KI-Modellen gesendet, dessen Modell anhand der öffentlichen Dokumentation von CommentVia eine Antwort entwirft oder schreibt; Fragen, die es nicht beantworten kann, gehen an den Entwickler, der jede Unterhaltung lesen kann. Chats werden mit niemandem sonst geteilt und nicht für Analysen oder Werbung verwendet. Unterhaltungen und Anhänge werden aufbewahrt, bis du uns bittest, sie zu löschen (es gibt keine automatische Löschung; die einzige Sicherungskopie des Support-Desks wird jede Nacht ersetzt). Der Chat speichert eine Sitzungskennung in den Cookies und im lokalen Speicher dieses Browsers, damit deine Unterhaltung weitergeht, wenn du zurückkommst; die Sitzung endet nach 180 Tagen ohne Nutzung. Um eine Unterhaltung löschen zu lassen, frag im Chat danach oder schreib an khanhduyvt0101@gmail.com. Die Chat-Software ist Open Source unter der AGPL-3.0; ihr Quellcode ist unter [support.khanhduy.com](https://support.khanhduy.com/static/public/licenses.html) verfügbar.",
 				],
 			},
 			{
 				title: "Aufbewahrung",
 				body: [
 					"Wir bewahren Informationen so lange auf, wie es erforderlich ist, um den Service bereitzustellen, gesetzlichen Verpflichtungen nachzukommen, Streitigkeiten beizulegen, die Sicherheit aufrechtzuerhalten und Vereinbarungen durchzusetzen. Wenn Informationen nicht mehr benötigt werden, löschen, anonymisieren oder aggregieren wir sie, soweit praktikabel.",
+					"Für Instagram-Daten gelten die konkreten Fristen unter „Wie lange wir Instagram-Daten aufbewahren“ oben.",
 				],
 			},
 			{
@@ -78,6 +116,7 @@ export const de: LegalDocuments = {
 					"Je nach deinem Standort hast du möglicherweise Rechte auf Auskunft, Zugriff, Berichtigung, Löschung, Einschränkung, Widerspruch, Übertragbarkeit oder Opt-out bezüglich bestimmter Verarbeitungen.",
 					"Einwohner Kaliforniens können Informationen zu den Kategorien der erhobenen personenbezogenen Informationen, Quellen, Zwecken und Offenlegungen anfordern und, sofern anwendbar, Berichtigung oder Löschung verlangen.",
 					"Nutzer im Europäischen Wirtschaftsraum, im Vereinigten Königreich und in ähnlichen Regionen haben möglicherweise außerdem Rechte in Bezug auf Rechtsgrundlagen, Beschwerden bei Aufsichtsbehörden und internationale Übermittlungen.",
+					"Instagram-Daten: siehe „Instagram-Verbindung trennen und Daten löschen“ oben.",
 				],
 			},
 			{
@@ -187,12 +226,20 @@ export const de: LegalDocuments = {
 		title: "Anweisungen zur Datenlöschung",
 		description:
 			"So beantragen Sie die Löschung von CommentVia-Konto-, Meta-, Instagram-, Facebook- und Google-Verbindungsdaten.",
-		lastUpdated: "28. Juni 2026",
+		lastUpdated: "15. Dezember 2026",
 		intro: [
 			"Sie können jederzeit die Löschung Ihrer CommentVia-Kontodaten und verbundenen Plattformdaten beantragen.",
 			"Diese Seite wird für die Meta App Review, die Google OAuth-Verifizierung und für Nutzer bereitgestellt, die Daten entfernen möchten, die mit verbundenen Instagram-, Facebook- oder Google-Konten verknüpft sind.",
 		],
 		sections: [
+			{
+				title: "Selbst löschen",
+				items: [
+					"Verbindung trennen: Öffnen Sie in CommentVia die Verbindungen und trennen Sie das Konto. Wir löschen dessen Zugriffstoken sofort und verarbeiten keine neuen Kommentare mehr.",
+					"CommentVia aus Instagram entfernen: Gehen Sie in Instagram zu Einstellungen → Apps und Websites und entfernen Sie CommentVia. Instagram benachrichtigt uns, und wir löschen Ihr Token und alle mit diesem Konto verknüpften Instagram-Daten.",
+					"Um alles zu löschen, einschließlich Ihres CommentVia-Kontos, folgen Sie „So beantragen Sie die Löschung“ unten.",
+				],
+			},
 			{
 				title: "So beantragen Sie die Löschung",
 				items: [
@@ -207,6 +254,12 @@ export const de: LegalDocuments = {
 					"Kontoprofilinformationen, Workspace-Einstellungen, Sitzungen und Authentifizierungsdatensätze, soweit gesetzlich zulässig.",
 					"Von CommentVia gespeicherte Kennungen und Tokens verbundener Instagram-, Facebook- und Google-Konten.",
 					"Automatisierungsregeln, Beitrags-URLs, Keywords, öffentliche Antworten, DM-Linkziele und zugehörige Analysen, die mit Ihrem Workspace verknüpft sind.",
+				],
+			},
+			{
+				title: "Wenn Sie den Beitrag eines Creators kommentiert haben",
+				body: [
+					"Wenn Sie den Beitrag eines Creators kommentiert haben, der CommentVia nutzt, und Ihre Kommentardaten aus CommentVia entfernt haben möchten, schreiben Sie mit Ihrem Instagram-Benutzernamen an khanhduyvt0101@gmail.com; wir löschen sie innerhalb von 30 Tagen. Ihr Kommentar selbst bleibt auf Instagram; nur der Creator oder Sie können ihn dort entfernen.",
 				],
 			},
 			{

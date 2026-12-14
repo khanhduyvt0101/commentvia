@@ -1,4 +1,10 @@
-import { getDefaultWebsiteBaseUrl, trimTrailingSlash } from "@commentvia/util";
+import { plans } from "@commentvia/util/plans";
+import {
+	getDefaultWebsiteBaseUrl,
+	trimTrailingSlash,
+} from "@commentvia/util/urls";
+import { pageMeta } from "../../src/page-meta";
+import type { SubPage } from "../../src/site";
 import ar from "../../src/locales/ar/translation.json";
 import de from "../../src/locales/de/translation.json";
 import en from "../../src/locales/en/translation.json";
@@ -31,8 +37,7 @@ export const supportedLanguages = [
 
 export type Language = (typeof supportedLanguages)[number];
 type Translation = typeof en;
-type LegalPage = "privacy" | "terms" | "data-deletion";
-export type PageSlug = "" | LegalPage;
+export type PageSlug = "" | SubPage;
 
 const resources: Record<Language, Translation> = {
 	en,
@@ -60,140 +65,13 @@ const localeMap: Record<Language, string> = {
 	ja: "ja_JP",
 };
 
-const legalTitles: Record<Language, Record<LegalPage, string>> = {
-	ar: {
-		privacy: "سياسة الخصوصية",
-		terms: "شروط الخدمة",
-		"data-deletion": "تعليمات حذف البيانات",
-	},
-	de: {
-		privacy: "Datenschutzrichtlinie",
-		terms: "Nutzungsbedingungen",
-		"data-deletion": "Anleitung zur Datenlöschung",
-	},
-	en: {
-		privacy: "Privacy Policy",
-		terms: "Terms of Service",
-		"data-deletion": "Data Deletion Instructions",
-	},
-	es: {
-		privacy: "Política de privacidad",
-		terms: "Términos del servicio",
-		"data-deletion": "Instrucciones para la eliminación de datos",
-	},
-	fr: {
-		privacy: "Politique de confidentialité",
-		terms: "Conditions d'utilisation",
-		"data-deletion": "Instructions de suppression des données",
-	},
-	hi: {
-		privacy: "गोपनीयता नीति",
-		terms: "सेवा की शर्तें",
-		"data-deletion": "डेटा हटाने के निर्देश",
-	},
-	ja: {
-		privacy: "プライバシーポリシー",
-		terms: "利用規約",
-		"data-deletion": "データ削除手順",
-	},
-	pt: {
-		privacy: "Política de privacidade",
-		terms: "Termos de serviço",
-		"data-deletion": "Instruções de eliminação de dados",
-	},
-	vi: {
-		privacy: "Chính sách quyền riêng tư",
-		terms: "Điều khoản dịch vụ",
-		"data-deletion": "Hướng dẫn xóa dữ liệu",
-	},
-	zh: {
-		privacy: "隐私政策",
-		terms: "服务条款",
-		"data-deletion": "数据删除说明",
-	},
-};
-
-const legalDescriptions: Record<Language, Record<LegalPage, string>> = {
-	ar: {
-		privacy:
-			"كيف تجمع CommentVia المعلومات وتستخدمها وتشاركها وتحميها عبر الموقع والتطبيق.",
-		terms:
-			"قواعد استخدام CommentVia، بما في ذلك الحسابات والتكاملات والمحتوى والمسؤولية.",
-		"data-deletion":
-			"كيفية طلب حذف بيانات حساب CommentVia وبيانات اتصال Meta وInstagram وFacebook وGoogle.",
-	},
-	de: {
-		privacy:
-			"Wie CommentVia Informationen fuer Website und App erhebt, nutzt, teilt, speichert und schuetzt.",
-		terms:
-			"Die Regeln fuer die Nutzung von CommentVia, inklusive Konten, Integrationen, Inhalte und Haftung.",
-		"data-deletion":
-			"So forderst du die Loeschung von CommentVia-Konto- und Verbindungsdaten fuer Meta, Instagram, Facebook und Google an.",
-	},
-	en: {
-		privacy:
-			"How CommentVia collects, uses, shares, retains, and protects information for the CommentVia website and app.",
-		terms:
-			"The rules for using CommentVia, including accounts, acceptable use, subscriptions, integrations, content, and liability.",
-		"data-deletion":
-			"How to request deletion of CommentVia account, Meta, Instagram, Facebook, and Google connection data.",
-	},
-	es: {
-		privacy:
-			"Cómo CommentVia recopila, usa, comparte, conserva y protege la información del sitio web y la app.",
-		terms:
-			"Las reglas para usar CommentVia, incluidas cuentas, integraciones, contenido y responsabilidad.",
-		"data-deletion":
-			"Cómo solicitar la eliminación de datos de CommentVia y conexiones de Meta, Instagram, Facebook y Google.",
-	},
-	fr: {
-		privacy:
-			"Comment CommentVia collecte, utilise, partage, conserve et protège les informations du site et de l'application.",
-		terms:
-			"Les règles d'utilisation de CommentVia, y compris les comptes, intégrations, contenus et responsabilités.",
-		"data-deletion":
-			"Comment demander la suppression des données CommentVia, Meta, Instagram, Facebook et Google.",
-	},
-	hi: {
-		privacy:
-			"CommentVia वेबसाइट और ऐप के लिए जानकारी कैसे एकत्र, उपयोग, साझा, संग्रहित और सुरक्षित करता है।",
-		terms:
-			"CommentVia उपयोग करने के नियम, जिनमें खाते, integrations, content और liability शामिल हैं।",
-		"data-deletion":
-			"CommentVia खाते और Meta, Instagram, Facebook, Google connection data हटाने का अनुरोध कैसे करें।",
-	},
-	ja: {
-		privacy:
-			"CommentViaのウェブサイトとアプリで情報を収集、利用、共有、保持、保護する方法。",
-		terms: "アカウント、連携、コンテンツ、責任を含むCommentViaの利用ルール。",
-		"data-deletion":
-			"CommentViaアカウントとMeta、Instagram、Facebook、Google連携データの削除を依頼する方法。",
-	},
-	pt: {
-		privacy:
-			"Como a CommentVia recolhe, utiliza, partilha, conserva e protege informações no site e na app.",
-		terms:
-			"As regras de utilização da CommentVia, incluindo contas, integrações, conteúdo e responsabilidade.",
-		"data-deletion":
-			"Como pedir a eliminação de dados da conta CommentVia e ligações Meta, Instagram, Facebook e Google.",
-	},
-	vi: {
-		privacy:
-			"Cách CommentVia thu thập, sử dụng, chia sẻ, lưu giữ và bảo vệ thông tin cho website và ứng dụng.",
-		terms:
-			"Các quy định sử dụng CommentVia, bao gồm tài khoản, tích hợp, nội dung và trách nhiệm pháp lý.",
-		"data-deletion":
-			"Cách yêu cầu xóa tài khoản CommentVia và dữ liệu kết nối Meta, Instagram, Facebook, Google.",
-	},
-	zh: {
-		privacy: "CommentVia 如何为网站和应用收集、使用、共享、保留和保护信息。",
-		terms: "使用 CommentVia 的规则，包括账户、集成、内容和责任。",
-		"data-deletion":
-			"如何请求删除 CommentVia 账户以及 Meta、Instagram、Facebook 和 Google 连接数据。",
-	},
-};
-
-export const pages: PageSlug[] = ["", "privacy", "terms", "data-deletion"];
+export const pages: PageSlug[] = [
+	"",
+	"keyword-checker",
+	"privacy",
+	"terms",
+	"data-deletion",
+];
 
 function escapeHtml(value: string) {
 	return value
@@ -208,17 +86,11 @@ function absoluteUrl(language: Language, page: PageSlug) {
 }
 
 export function getTitle(language: Language, page: PageSlug) {
-	if (page) {
-		return `${legalTitles[language][page]} | ${brandName}`;
-	}
-	return `${resources[language].hero.title} | ${brandName}`;
+	return pageMeta(language, page || undefined, resources[language]).title;
 }
 
 function getDescription(language: Language, page: PageSlug) {
-	if (page) {
-		return legalDescriptions[language][page];
-	}
-	return resources[language].hero.body;
+	return pageMeta(language, page || undefined, resources[language]).description;
 }
 
 function alternates(page: PageSlug) {
@@ -235,6 +107,18 @@ function alternates(page: PageSlug) {
 		}" />`,
 	);
 	return links.join("\n\t\t");
+}
+
+// The public plans (Free, Pro monthly, Pro yearly) from @commentvia/util; the founding offer is limited, not listed.
+function offers() {
+	return plans
+		.filter((plan) => !plan.founding)
+		.map((plan) => ({
+			"@type": "Offer",
+			name: plan.interval ? `${plan.name} (${plan.interval}ly)` : plan.name,
+			price: (plan.priceCents / 100).toFixed(0),
+			priceCurrency: "USD",
+		}));
 }
 
 function jsonLd(language: Language, page: PageSlug) {
@@ -282,21 +166,18 @@ function jsonLd(language: Language, page: PageSlug) {
 				description: getDescription(language, page),
 				url: absoluteUrl(language, page),
 				image: ogImageUrl,
-				offers: {
-					"@type": "Offer",
-					price: "19",
-					priceCurrency: "USD",
-				},
+				offers: offers(),
 			},
 		],
 	};
 }
 
-// Applies the saved/system dark theme before first paint (the body is prerendered, so it would flash light).
+// Before first paint (the body is prerendered): the saved/system dark theme, and `motion` when the visitor allows
+// animation (the hero then starts from its first frame instead of flashing the end frame).
 const themeScript =
-	'try{var t=localStorage.getItem("commentvia-theme");if(t==="dark"||(t!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.add("dark")}catch(e){}';
+	'try{var d=document.documentElement,t=localStorage.getItem("commentvia-theme");if(t==="dark"||(t!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches))d.classList.add("dark");if(!matchMedia("(prefers-reduced-motion: reduce)").matches)d.classList.add("motion")}catch(e){}';
 
-function headHtml(language: Language, page: PageSlug) {
+function headHtml(language: Language, page: PageSlug, fontHref?: string) {
 	const title = getTitle(language, page);
 	const description = getDescription(language, page);
 	const canonical = absoluteUrl(language, page);
@@ -311,7 +192,7 @@ function headHtml(language: Language, page: PageSlug) {
 	return `<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<meta http-equiv="content-language" content="${language}" />
-		<meta name="theme-color" content="#f7f7f5" />
+		<meta name="theme-color" content="#FAF7F2" />
 		<meta name="color-scheme" content="light dark" />
 		<link rel="icon" type="image/png" href="/favicon.png" />
 		<link rel="apple-touch-icon" href="/favicon.png" />
@@ -334,7 +215,11 @@ function headHtml(language: Language, page: PageSlug) {
 		<meta name="twitter:description" content="${escapeHtml(description)}" />
 		<meta name="twitter:image" content="${ogImageUrl}" />
 		<script type="application/ld+json">${JSON.stringify(jsonLd(language, page))}</script>
-		<script>${themeScript}</script>
+		<script>${themeScript}</script>${
+			fontHref
+				? `\n\t\t<link rel="preload" href="${fontHref}" as="font" type="font/woff2" crossorigin />`
+				: ""
+		}
 		<title>${escapeHtml(title)}</title>`;
 }
 
@@ -360,9 +245,10 @@ export function renderHtml(
 	language: Language,
 	page: PageSlug,
 	appHtml: string,
+	fontHref?: string,
 ) {
 	const assets = preservedHeadAssets(template);
-	const head = [headHtml(language, page), assets]
+	const head = [headHtml(language, page, fontHref), assets]
 		.filter(Boolean)
 		.join("\n\t\t");
 

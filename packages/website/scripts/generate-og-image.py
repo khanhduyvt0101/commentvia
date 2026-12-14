@@ -1,201 +1,133 @@
 #!/usr/bin/env python3
+"""Open Graph image (1200x630) in the look of the hero's end frame (design-spec §3.2).
+
+Run: uv run --with pillow scripts/generate-og-image.py public/og-image.png
+Pillow is a one-off tool here (not a project dependency); font: the self-hosted Inter variable woff2.
+The tally numbers are the website's labelled example, and the image says "Example" too.
+"""
 from __future__ import annotations
 
 import sys
 from pathlib import Path
+from typing import Any
 
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
-
 ROOT = Path(__file__).resolve().parents[1]
-POST_IMAGE = ROOT / "src/assets/creator-post.png"
-AVATAR_IMAGE = ROOT / "src/assets/author-account-avatar.png"
+INTER = ROOT / "src/assets/inter-latin-wght-normal.woff2"
+MARK = ROOT / "src/assets/commentvia-mark.png"
+
+# Light tokens (packages/util/lib/design-tokens.ts).
+PAPER = "#FAF7F2"
+RAISED = "#FFFFFF"
+INK = "#141218"
+MUTED = "#6B6672"
+LINE = "#E7E1D8"
+ACCENT = "#A800B7"
+OK = "#0F9B5F"
+OK_INK = "#0B7A4B"
+
+W, H = 1200, 630
+SCALE = 2  # draw at 2x, downsample once for smooth edges
 
 
-def font(size: int, weight: str = "regular") -> ImageFont.FreeTypeFont:
-    candidates = {
-        "bold": [
-            "/System/Library/Fonts/Supplemental/Arial Bold.ttf",
-            "/System/Library/Fonts/Supplemental/Helvetica Bold.ttf",
-        ],
-        "regular": [
-            "/System/Library/Fonts/Supplemental/Arial.ttf",
-            "/System/Library/Fonts/Supplemental/Helvetica.ttf",
-        ],
-    }[weight]
-
-    for path in candidates:
-        if Path(path).exists():
-            return ImageFont.truetype(path, size)
-
-    return ImageFont.load_default()
+def inter(size: int, weight: int) -> ImageFont.FreeTypeFont:
+    font = ImageFont.truetype(str(INTER), size * SCALE)
+    font.set_variation_by_axes([weight])
+    return font
 
 
-def rounded(draw: ImageDraw.ImageDraw, box: tuple[int, int, int, int], radius: int, fill: str, outline: str | None = None, width: int = 1) -> None:
-    draw.rounded_rectangle(box, radius=radius, fill=fill, outline=outline, width=width)
+def s(*values: float) -> Any:
+    """Scale design pixels to the 2x canvas (Any: Pillow wants fixed-size tuples)."""
+    return tuple(round(v * SCALE) for v in values)
 
 
-def paste_cover(canvas: Image.Image, image: Image.Image, box: tuple[int, int, int, int], radius: int = 0) -> None:
+def shadow_card(canvas: Image.Image, box: tuple[int, int, int, int], radius: int) -> None:
     x1, y1, x2, y2 = box
-    target_w = x2 - x1
-    target_h = y2 - y1
-    source = image.convert("RGB")
-    ratio = max(target_w / source.width, target_h / source.height)
-    resized = source.resize((round(source.width * ratio), round(source.height * ratio)), Image.Resampling.LANCZOS)
-    crop_x = max(0, (resized.width - target_w) // 2)
-    crop_y = max(0, (resized.height - target_h) // 2)
-    cropped = resized.crop((crop_x, crop_y, crop_x + target_w, crop_y + target_h))
-
-    if radius:
-        mask = Image.new("L", (target_w, target_h), 0)
-        ImageDraw.Draw(mask).rounded_rectangle((0, 0, target_w, target_h), radius=radius, fill=255)
-        canvas.paste(cropped, (x1, y1), mask)
-        return
-
-    canvas.paste(cropped, (x1, y1))
+    layer = Image.new("RGBA", canvas.size, (0, 0, 0, 0))
+    ImageDraw.Draw(layer).rounded_rectangle(s(x1, y1 + 18, x2, y2 + 18), radius=radius * SCALE, fill=(20, 18, 24, 46))
+    canvas.alpha_composite(layer.filter(ImageFilter.GaussianBlur(26 * SCALE)))
+    ImageDraw.Draw(canvas).rounded_rectangle(s(*box), radius=radius * SCALE, fill=RAISED, outline=LINE, width=SCALE)
 
 
-def paste_contain(canvas: Image.Image, image: Image.Image, box: tuple[int, int, int, int], fill: str = "#f1f2ef", radius: int = 0) -> None:
-    x1, y1, x2, y2 = box
-    target_w = x2 - x1
-    target_h = y2 - y1
-    source = image.convert("RGB")
-    ratio = min(target_w / source.width, target_h / source.height)
-    resized = source.resize((round(source.width * ratio), round(source.height * ratio)), Image.Resampling.LANCZOS)
-    layer = Image.new("RGB", (target_w, target_h), fill)
-    layer.paste(resized, ((target_w - resized.width) // 2, (target_h - resized.height) // 2))
-
-    if radius:
-        mask = Image.new("L", (target_w, target_h), 0)
-        ImageDraw.Draw(mask).rounded_rectangle((0, 0, target_w, target_h), radius=radius, fill=255)
-        canvas.paste(layer, (x1, y1), mask)
-        return
-
-    canvas.paste(layer, (x1, y1))
+def tick(draw: ImageDraw.ImageDraw, cx: float, cy: float) -> None:
+    draw.ellipse(s(cx - 10, cy - 10, cx + 10, cy + 10), fill=OK)
+    draw.line([s(cx - 4.5, cy + 0.5), s(cx - 1, cy + 4), s(cx + 5, cy - 3.5)], fill=RAISED, width=3 * SCALE, joint="curve")
 
 
-def paste_circle(canvas: Image.Image, image: Image.Image, xy: tuple[int, int], size: int) -> None:
-    avatar = image.convert("RGB").resize((size, size), Image.Resampling.LANCZOS)
-    mask = Image.new("L", (size, size), 0)
-    ImageDraw.Draw(mask).ellipse((0, 0, size, size), fill=255)
-    canvas.paste(avatar, xy, mask)
+def ghost_bill_line(draw: ImageDraw.ImageDraw) -> None:
+    """Dashed line stepping up behind the ledger: per-contact pricing (illustration)."""
+    steps = [(600, 560), (690, 560), (690, 500), (780, 500), (780, 420), (870, 420), (870, 330), (960, 330), (960, 230), (1050, 230), (1050, 120), (1160, 120)]
+    for (ax, ay), (bx, by) in zip(steps, steps[1:]):
+        length = max(abs(bx - ax), abs(by - ay))
+        for start in range(0, int(length), 14):
+            t1, t2 = start / length, min(start + 7, length) / length
+            draw.line([s(ax + (bx - ax) * t1, ay + (by - ay) * t1), s(ax + (bx - ax) * t2, ay + (by - ay) * t2)], fill="#CFC9D3", width=3 * SCALE)
 
 
-def text_center(draw: ImageDraw.ImageDraw, xy: tuple[int, int], text: str, font_obj: ImageFont.FreeTypeFont, fill: str) -> None:
-    x, y = xy
-    box = draw.textbbox((0, 0), text, font=font_obj)
-    draw.text((x - (box[2] - box[0]) / 2, y), text, font=font_obj, fill=fill)
-
-
-def shadowed_round_rect(canvas: Image.Image, box: tuple[int, int, int, int], radius: int, fill: str, shadow: tuple[int, int, int, int] = (15, 23, 42, 20), offset: tuple[int, int] = (0, 18), blur: int = 28, outline: str | None = None, width: int = 1) -> None:
-    x1, y1, x2, y2 = box
-    shadow_layer = Image.new("RGBA", canvas.size, (0, 0, 0, 0))
-    shadow_draw = ImageDraw.Draw(shadow_layer)
-    shadow_box = (x1 + offset[0], y1 + offset[1], x2 + offset[0], y2 + offset[1])
-    shadow_draw.rounded_rectangle(shadow_box, radius=radius, fill=shadow)
-    shadow_layer = shadow_layer.filter(ImageFilter.GaussianBlur(blur))
-    canvas.paste(Image.alpha_composite(canvas.convert("RGBA"), shadow_layer).convert("RGB"))
+def build(output: Path) -> None:
+    canvas = Image.new("RGBA", s(W, H), PAPER)
     draw = ImageDraw.Draw(canvas)
-    draw.rounded_rectangle(box, radius=radius, fill=fill, outline=outline, width=width)
+    ghost_bill_line(draw)
 
+    # Brand.
+    mark = Image.open(MARK).convert("RGBA").resize(s(40, 40), Image.Resampling.LANCZOS)
+    canvas.alpha_composite(mark, s(72, 64))
+    draw.text(s(124, 70), "CommentVia", font=inter(26, 700), fill=INK)
 
-def build(output_path: Path) -> None:
-    output_path.parent.mkdir(parents=True, exist_ok=True)
+    # Copy.
+    draw.text(s(72, 168), "Comment-to-DM for Instagram creators", font=inter(22, 600), fill=ACCENT)
+    title = inter(74, 760)
+    draw.text(s(68, 206), "Every comment.", font=title, fill=INK)
+    draw.text(s(68, 290), "Accounted for.", font=title, fill=INK)
+    body = inter(23, 450)
+    draw.text(s(72, 400), "Your link by DM in seconds, and what", font=body, fill=MUTED)
+    draw.text(s(72, 432), "happened to every single comment.", font=body, fill=MUTED)
+    draw.rounded_rectangle(s(72, 494, 392, 548), radius=14 * SCALE, fill=ACCENT)
+    draw.text(s(232, 521), "One flat price · Free plan", font=inter(21, 650), fill=RAISED, anchor="mm")
 
-    canvas = Image.new("RGB", (1200, 630), "#f7f7f5")
+    # Ledger card.
+    lx1, ly1, lx2, ly2 = 690, 92, 1110, 548
+    shadow_card(canvas, (lx1, ly1, lx2, ly2), 28)
     draw = ImageDraw.Draw(canvas)
-    post = Image.open(POST_IMAGE)
-    avatar = Image.open(AVATAR_IMAGE)
+    for x in range(lx1 + 34, lx2 - 20, 22):  # perforated top edge
+        draw.ellipse(s(x - 4, ly1 - 4, x + 4, ly1 + 4), fill=PAPER)
+    num = inter(40, 760)
+    small = inter(16, 550)
+    draw.text(s(lx1 + 32, ly1 + 34), "1,240", font=num, fill=INK)
+    draw.text(s(lx1 + 32, ly1 + 84), "comments", font=small, fill=MUTED)
+    draw.text(s(lx1 + 200, ly1 + 34), "1,240", font=num, fill=OK_INK)
+    draw.text(s(lx1 + 200, ly1 + 84), "accounted for", font=small, fill=MUTED)
+    draw.line([s(lx1 + 28, ly1 + 122), s(lx2 - 28, ly1 + 122)], fill=LINE, width=SCALE)
 
-    black = "#111111"
-    muted = "#6b7280"
-    border = "#d8ded6"
-    card = "#ffffff"
-    green = "#0f8f52"
-    blue = "#1d9bf0"
+    rows = [("link please", "Sent"), ("LINK!!", "Opened"), ("need the link", "Sent"), ("Link?", "Sent"), ("can I get the link?", "Opened")]
+    row_font = inter(18, 500)
+    status_font = inter(16, 650)
+    for index, (comment, status) in enumerate(rows):
+        y = ly1 + 150 + index * 54
+        draw.ellipse(s(lx1 + 32, y, lx1 + 64, y + 32), fill="#EFE9F0")
+        draw.rounded_rectangle(s(lx1 + 76, y + 2, lx1 + 150, y + 10), radius=4 * SCALE, fill=LINE)
+        draw.text(s(lx1 + 76, y + 14), comment, font=row_font, fill=INK)
+        tick(draw, lx2 - 118, y + 16)
+        draw.text(s(lx2 - 100, y + 16), status, font=status_font, fill=OK_INK, anchor="lm")
 
-    # A Tailwind-style social preview: one roomy browser canvas, two focused cards,
-    # and only the UI details that stay readable at OG size.
-    draw.rounded_rectangle((0, 0, 1200, 630), radius=0, fill="#f8faf8")
-    draw.ellipse((980, -120, 1300, 220), fill="#e7f7ee")
-    draw.ellipse((-120, 420, 220, 760), fill="#eef5f0")
-
-    draw.text((72, 46), "CommentVia", font=font(27, "bold"), fill=green)
-    draw.text(
-        (72, 90),
-        "Instagram comments become Auto DMs",
-        font=font(43, "bold"),
-        fill=black,
-    )
-    draw.text(
-        (74, 146),
-        "A product link is sent the moment someone asks in comments.",
-        font=font(21),
-        fill=muted,
-    )
-
-    shell = (64, 196, 1136, 574)
-    shadowed_round_rect(canvas, shell, 30, "#ffffff", outline="#dfe5de", width=2)
+    # Price tag pinned at the ledger's top right.
+    tag = (lx2 - 96, ly1 - 30, lx2 + 34, ly1 + 40)
+    shadow_card(canvas, tag, 16)
     draw = ImageDraw.Draw(canvas)
+    draw.rounded_rectangle(s(*tag), radius=16 * SCALE, fill=RAISED, outline=ACCENT, width=2 * SCALE)
+    draw.text(s(tag[0] + 65, tag[1] + 28), "$15", font=inter(30, 780), fill=ACCENT, anchor="mm")
+    draw.text(s(tag[0] + 65, tag[1] + 54), "/ month", font=inter(14, 600), fill=MUTED, anchor="mm")
 
-    # Browser dots and subtle top rail.
-    for index, color in enumerate(["#fb6b5f", "#f6c76a", "#62c87f"]):
-        draw.ellipse((94 + index * 24, 224, 106 + index * 24, 236), fill=color)
-    draw.line((64, 258, 1136, 258), fill="#edf1ec", width=2)
+    # End-frame line + Example label.
+    draw.text(s((lx1 + lx2) / 2, ly2 + 34), "1,240 comments · 1,240 accounted for · still $15", font=inter(17, 600), fill=INK, anchor="mm")
+    draw.rounded_rectangle(s(lx1, ly2 + 56, lx1 + 78, ly2 + 80), radius=12 * SCALE, fill="#EFEAE3")
+    draw.text(s(lx1 + 39, ly2 + 68), "Example", font=inter(13, 650), fill=MUTED, anchor="mm")
 
-    left = (104, 292, 526, 552)
-    right = (674, 292, 1096, 552)
-
-    draw.text((left[0], 270), "Instagram comment", font=font(23, "bold"), fill=black)
-    draw.text((right[0], 270), "Auto DM sent", font=font(23, "bold"), fill=black)
-
-    rounded(draw, left, 24, "#fbfcfb", "#dfe6dc", 2)
-    rounded(draw, right, 24, "#fbfcfb", "#dfe6dc", 2)
-
-    # Left card: post image + comment.
-    image_box = (left[0] + 28, left[1] + 28, left[0] + 178, left[3] - 28)
-    rounded(draw, (image_box[0] - 10, image_box[1] - 10, image_box[2] + 10, image_box[3] + 10), 22, "#f1f3ef")
-    paste_contain(canvas, post, image_box, fill="#f1f3ef", radius=16)
-
-    paste_circle(canvas, avatar, (left[0] + 220, left[1] + 48), 44)
-    draw.text((left[0] + 278, left[1] + 48), "sophia.tran", font=font(18, "bold"), fill=black)
-    draw.text((left[0] + 278, left[1] + 76), "commented", font=font(16), fill=muted)
-    rounded(draw, (left[0] + 220, left[1] + 118, left[2] - 28, left[1] + 190), 24, "#ffffff", "#e0e7de", 2)
-    draw.text((left[0] + 248, left[1] + 136), "outfit", font=font(31, "bold"), fill=black)
-    rounded(draw, (left[0] + 220, left[1] + 204, left[2] - 28, left[1] + 240), 18, "#eaf8f0", "#c7ecd5", 2)
-    draw.text((left[0] + 248, left[1] + 211), "Keyword matched", font=font(17, "bold"), fill=green)
-
-    # Center arrow.
-    rounded(draw, (579, 362, 621, 404), 21, "#ffffff", "#dfe6dc", 2)
-    draw.line((591, 383, 609, 383), fill=muted, width=3)
-    draw.line((603, 375, 611, 383), fill=muted, width=3)
-    draw.line((603, 391, 611, 383), fill=muted, width=3)
-
-    # Right card: DM bubble + product link preview.
-    paste_circle(canvas, avatar, (right[0] + 28, right[1] + 28), 44)
-    draw.text((right[0] + 86, right[1] + 30), "yourusername", font=font(18, "bold"), fill=black)
-    draw.ellipse((right[0] + 212, right[1] + 38, right[0] + 224, right[1] + 50), fill=blue)
-    draw.text((right[0] + 86, right[1] + 58), "sent now", font=font(16), fill=muted)
-
-    bubble = (right[0] + 40, right[1] + 86, right[2] - 28, right[1] + 176)
-    rounded(draw, bubble, 28, "#eef1f3")
-    draw.text((bubble[0] + 28, bubble[1] + 20), "Check your inbox.", font=font(23, "bold"), fill=black)
-    draw.text((bubble[0] + 28, bubble[1] + 52), "I sent the outfit link.", font=font(19), fill=black)
-
-    link = (right[0] + 40, right[1] + 188, right[2] - 28, right[1] + 244)
-    rounded(draw, link, 22, "#ffffff", "#e1e7df", 2)
-    paste_contain(canvas, post, (link[0] + 16, link[1] + 10, link[0] + 58, link[3] - 10), fill="#f1f3ef", radius=12)
-    draw.text((link[0] + 76, link[1] + 11), "My outfit details", font=font(17, "bold"), fill=black)
-    draw.text((link[0] + 76, link[1] + 34), "linktr.ee", font=font(15), fill=muted)
-    rounded(draw, (link[2] - 126, link[1] + 14, link[2] - 20, link[1] + 42), 14, "#0f8f52")
-    draw.text((link[2] - 108, link[1] + 20), "Delivered", font=font(13, "bold"), fill="#ffffff")
-
-    draw.text((92, 590), "Comment-to-DM automation for creator commerce", font=font(18), fill=muted)
-
-    canvas.save(output_path, "PNG", optimize=True)
+    canvas.convert("RGB").resize((W, H), Image.Resampling.LANCZOS).save(output, "PNG", optimize=True)
 
 
 if __name__ == "__main__":
     if len(sys.argv) != 2:
-        raise SystemExit("Usage: generate-og-image.py <output-path>")
+        raise SystemExit("usage: generate-og-image.py <output.png>")
     build(Path(sys.argv[1]))

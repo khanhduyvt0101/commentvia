@@ -1,4 +1,4 @@
-import { getDefaultAppBaseUrl, trimTrailingSlash } from "@commentvia/util";
+import { getDefaultAppBaseUrl, trimTrailingSlash } from "@commentvia/util/urls";
 
 export const createCommentViaUrls = (appBaseUrl = getDefaultAppBaseUrl()) => {
 	const baseUrl = trimTrailingSlash(appBaseUrl);

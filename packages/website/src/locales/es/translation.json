@@ -1,119 +1,291 @@
 {
+	"meta": {
+		"title": "CommentVia: de comentario a DM en Instagram, cada comentario registrado",
+		"description": "CommentVia envía tu enlace por DM cuando alguien comenta tu palabra clave en Instagram, y te muestra qué pasó con cada comentario. Plan gratis; Pro es un precio fijo."
+	},
 	"nav": {
 		"how": "Cómo funciona",
-		"useCases": "Casos de uso",
+		"checker": "Comprobador de palabras clave",
 		"pricing": "Precios",
-		"faq": "Preguntas frecuentes",
+		"faq": "Preguntas",
 		"signIn": "Iniciar sesión",
-		"getStarted": "Comenzar",
+		"getStarted": "Empieza gratis",
 		"language": "Idioma",
 		"menu": "Menú",
-		"closeMenu": "Cerrar menú"
+		"closeMenu": "Cerrar menú",
+		"theme": "Cambiar tema",
+		"home": "Inicio de CommentVia",
+		"main": "Navegación principal"
+	},
+	"common": {
+		"example": "Ejemplo",
+		"pro": "Pro"
 	},
 	"hero": {
-		"title": "Convierte comentarios de Instagram en enlaces instantáneos por DM",
-		"body": "Los espectadores comentan una palabra clave como outfit, hair o paint — CommentVia les envía al instante un DM con el enlace de tu producto.",
+		"kicker": "De comentario a DM para creadores de Instagram",
+		"title": "Cada comentario. Registrado.",
+		"body": "Alguien comenta tu palabra clave, CommentVia le envía tu enlace por DM en segundos y te muestra qué pasó con cada comentario. Un precio fijo, aunque un Reel se haga viral.",
+		"replay": "Míralo en acción",
 		"proofs": [
-			"100% automatizado",
-			"Entrega instantánea por DM",
-			"Más guardados, clics y ventas"
+			"Plan gratis, sin tarjeta",
+			"Sin cobros por contacto",
+			"Con la API oficial de Instagram"
 		],
-		"replyAccount": "yourusername",
-		"replyText": "Revisa tu bandeja de entrada"
+		"stageLabel": "Ejemplo: comentarios en un Reel que se convierten en DMs entregados, cada uno marcado en un registro, mientras el precio sigue en $15 al mes.",
+		"comments": "comentarios",
+		"accounted": "registrados",
+		"price": "$15",
+		"perMonth": "/ mes",
+		"billLine": "precio por contacto (ilustración)",
+		"summary": "{{count}} comentarios · {{count}} registrados · sigue en $15",
+		"keyword": "link",
+		"sampleComments": [
+			["", "link", " porfa 🙏"],
+			["", "LINK", "!!"],
+			["pásame el ", "link", " 😍"],
+			["¿", "Link", "?"],
+			["", "link", " link link"],
+			["¿me das el ", "link", "?"]
+		],
+		"statuses": {
+			"sent": "Enviado",
+			"opened": "Abierto",
+			"requests": "En Solicitudes"
+		}
 	},
-	"workflow": {
-		"title": "Lanza un flujo de comentarios a DM en minutos",
-		"body": "Las mejores herramientas para creadores acortan el camino: elige la publicación, detecta el comentario, envía el enlace correcto y observa qué convierte.",
+	"trail": {
+		"kicker": "Delivery Trail",
+		"title": "¿Adónde fueron mis DMs?",
+		"body": "Otras herramientas te dicen que se envió un DM. CommentVia te dice qué pasó con cada comentario, y por qué.",
 		"steps": [
-			[
-				"Crea una regla",
-				"Conecta la publicación o Reel que ya está captando atención."
-			],
-			[
-				"Detecta la intención",
-				"Usa palabras clave como outfit, link, recipe, size, price o paint."
-			],
-			[
-				"Responde en privado",
-				"Diles a quienes comentan que revisen su bandeja de entrada y entrégales el enlace de compra."
+			"Elige una publicación o un Reel y una palabra clave.",
+			"La gente la comenta. Cada persona recibe tu enlace por DM.",
+			"Cada comentario aparece en tu Trail con su estado y el motivo."
+		],
+		"hint": "Toca una fila para ver su línea de tiempo.",
+		"rows": [
+			{
+				"comment": ["", "link", " porfa 😍"],
+				"status": "sent",
+				"label": "Enviado",
+				"reason": "DM entregado 2 s después del comentario"
+			},
+			{
+				"comment": ["", "LINK", "!!"],
+				"status": "opened",
+				"label": "Abierto",
+				"reason": "Tocó el enlace"
+			},
+			{
+				"comment": ["¿me das el ", "link", "?"],
+				"status": "held",
+				"label": "Retenido",
+				"reason": "Límite del plan gratis alcanzado · quedan 5 días para enviar"
+			},
+			{
+				"comment": ["", "link", " de la chaqueta"],
+				"status": "skipped",
+				"label": "Omitido",
+				"reason": "Más de 7 días: Instagram ya no permite responder"
+			},
+			{
+				"comment": ["", "linkk", " porfa"],
+				"status": "failed",
+				"label": "Fallido",
+				"reason": "Conexión caducada: vuelve a conectar Instagram"
+			}
+		],
+		"timeline": {
+			"received": "Comentario recibido",
+			"matched": "Palabra clave encontrada",
+			"queued": "En cola",
+			"sent": "DM enviado",
+			"opened": "Enlace abierto",
+			"held": "Retenido hasta que mejores tu plan",
+			"expired": "Demasiado antiguo para responder",
+			"failed": "Instagram lo rechazó: conexión caducada"
+		}
+	},
+	"safety": {
+		"kicker": "Seguro por defecto",
+		"title": "Hecho para que tu cuenta no tenga problemas",
+		"body": "Todos los planes, también el gratis, incluyen las funciones de seguridad. Siguen las propias reglas de Instagram para mensajes automáticos.",
+		"pacing": {
+			"title": "Envío pausado",
+			"body": "Los DMs salen a un ritmo tranquilo y constante, y se frenan solos si Instagram lo pide.",
+			"meter": "muy por debajo del límite por hora de Instagram"
+		},
+		"replies": {
+			"title": "Respuestas que no se repiten",
+			"body": "Alterna hasta 3 respuestas públicas (10 en Pro), para que tus comentarios nunca parezcan escritos por un bot.",
+			"bubbles": [
+				"¡Enviado! Revisa tus DMs 💌",
+				"Te lo acabo de mandar ✨",
+				"Ya está en tu bandeja. ¿Aún no me sigues? Mira en Solicitudes 💌"
 			]
-		]
+		},
+		"requests": {
+			"title": "Llega donde lo verán",
+			"body": "Quien no te sigue recibe los DMs en Solicitudes. CommentVia le dice dónde mirar.",
+			"dm": "Aquí tienes el enlace que pediste 💌",
+			"button": "Toca para recibir el enlace"
+		}
 	},
-	"useCases": {
-		"title": "Creado para creadores que venden a través de comentarios",
-		"items": [
-			[
-				"Lanzamientos de moda",
-				"Convierte comentarios sobre outfit, size y link en enlaces privados de productos."
-			],
-			[
-				"Tutoriales de belleza",
-				"Envía listas de productos cuando tus seguidores pidan hair, brush o shade."
-			],
-			[
-				"Productos digitales",
-				"Entrega guías, plantillas, presets o lead magnets con una sola palabra clave."
-			]
-		]
+	"checker": {
+		"kicker": "Palabras clave flexibles",
+		"title": "Palabras clave a prueba de erratas",
+		"body": "Mayúsculas, emojis, plurales, acentos y pequeñas erratas también reciben tu enlace. Prueba una palabra clave: esto usa el mismo comparador que CommentVia.",
+		"keywordLabel": "Palabra clave",
+		"defaultKeyword": "receta",
+		"samples": [
+			"¡Receta, por favor!",
+			"RECETA 😍😍",
+			"¿recetas?",
+			"reseta porfa",
+			"¿recéta de esto?",
+			"¿qué sartén es esa?"
+		],
+		"count": "{{matched}} de {{total}} recibirían tu enlace",
+		"kinds": {
+			"exact": "Exacta",
+			"accent": "Acento",
+			"typo": "Errata",
+			"none": "Sin coincidencia"
+		},
+		"open": "Abrir el comprobador completo"
 	},
-	"analytics": {
-		"title": "Descubre qué comentarios se convierten en clics",
-		"body": "Haz seguimiento de reglas activas, palabras clave detectadas, DM enviados y clics en enlaces para que cada caption sea más inteligente.",
-		"stats": [
-			["1,234", "Comentarios coincidentes"],
-			["892", "DM enviados"],
-			["38%", "Tasa de clics"]
-		]
+	"checkerPage": {
+		"metaTitle": "Comprobador gratis de palabras clave para Instagram",
+		"metaDescription": "Pega tus palabras clave de comentario a DM y comentarios reales. Mira qué comentarios recibirían tu enlace, con erratas, plurales y acentos incluidos. Funciona en tu navegador.",
+		"title": "Comprobador de palabras clave para Instagram",
+		"body": "Pega tus palabras clave y algunos comentarios. Mira cuáles recibirían tu enlace, y por qué. Funciona en tu navegador: nada de lo que escribes se envía a ningún sitio.",
+		"keywordsLabel": "Palabras clave",
+		"keywordsPlaceholder": "Escribe una palabra clave y pulsa Intro",
+		"removeKeyword": "Quitar {{keyword}}",
+		"commentsLabel": "Comentarios, uno por línea (hasta 200)",
+		"accent": "Ignorar acentos",
+		"typo": "Permitir pequeñas erratas",
+		"copy": "Copiar enlace",
+		"copied": "Enlace copiado",
+		"empty": "Añade una palabra clave y pega algunos comentarios para ver quién recibiría tu enlace.",
+		"rulesTitle": "Cómo funciona la coincidencia",
+		"rules": [
+			"Solo palabras completas: «link» nunca coincide con «blink».",
+			"Se ignoran mayúsculas, emojis y puntuación; los plurales cuentan.",
+			"Los acentos se ignoran solo si tu palabra clave no tiene ninguno, así las palabras que difieren por una tilde no se confunden.",
+			"Las erratas de una letra cuentan en palabras clave de alfabeto latino de 5 letras o más.",
+			"El chino, el japonés y el tailandés coinciden dentro del texto; el árabe y el hindi coinciden de forma exacta."
+		],
+		"cta": "Configúralo para tu próxima publicación"
 	},
-	"trust": {
-		"title": "Diseñado en torno al flujo oficial de Meta",
-		"body": "Usa cuentas de prueba mientras construyes. Para un SaaS público, solicita Meta App Review y Advanced Access para permisos de comentarios y mensajería de Instagram.",
-		"items": [
-			"Cuenta de creador o empresa",
-			"Página de Facebook conectada",
-			"Eventos de webhook de comentarios",
-			"Permiso de respuesta privada / mensajería"
-		]
+	"rewind": {
+		"kicker": "Pro · incluido en la prueba",
+		"title": "¿Comentarios perdidos? Rewind 7",
+		"body": "¿Publicaste antes de configurarlo? CommentVia encuentra a quienes ya lo pidieron, hasta 7 días atrás, y les envía el enlace.",
+		"count": "personas pidieron el enlace en los últimos 7 días",
+		"expiring": "Día más antiguo: hoy es la última oportunidad",
+		"days": "Últimos 7 días, el más antiguo a la izquierda",
+		"rule": "Instagram permite una respuesta privada por comentario, dentro de los 7 días posteriores al comentario."
 	},
 	"pricing": {
-		"title": "Precios simples para la primera regla",
-		"body": "Empieza con una automatización, valida el flujo de trabajo y luego escala a más publicaciones y campañas.",
-		"plan": "Creador",
-		"price": "$19",
-		"period": "/mes",
-		"features": [
-			"Palabras clave ilimitadas",
-			"Reglas para publicaciones de Instagram y Reel",
-			"Vista previa de DM automático",
-			"Analíticas básicas"
-		]
+		"title": "Un precio fijo. Aunque un Reel se haga viral.",
+		"body": "Empieza gratis. Mejora tu plan cuando necesites más. Una publicación viral nunca cambia tu factura.",
+		"monthly": "Mensual",
+		"yearly": "Anual",
+		"yearlySave": "2 meses gratis",
+		"billing": "Periodo de facturación",
+		"free": {
+			"name": "Gratis",
+			"tagline": "Para tus primeras reglas",
+			"period": "para siempre",
+			"features": [
+				"1 cuenta de Instagram",
+				"{{rules}} reglas activas",
+				"{{dms}} DMs al mes",
+				"Palabras clave flexibles",
+				"Delivery Trail completo, últimos {{days}} días",
+				"Envío seguro y pausado",
+				"Respuestas públicas que se alternan"
+			],
+			"cta": "Empieza gratis"
+		},
+		"pro": {
+			"name": "Pro",
+			"ribbon": "Recomendado",
+			"tagline": "Para quienes publican cada semana",
+			"perMonth": "/ mes",
+			"perYear": "/ año",
+			"yearlyNote": "Son {{price}} al mes",
+			"features": [
+				"Todo lo del plan Gratis",
+				"DMs ilimitados, enviados a un ritmo seguro",
+				"Reglas ilimitadas",
+				"Rewind 7",
+				"Reglas para la próxima publicación",
+				"Toca para recibir el enlace y comprobación de seguidores",
+				"Delivery Trail de {{days}} días",
+				"Embudo y exportación CSV",
+				"Sin la línea de CommentVia en tus DMs"
+			],
+			"cta": "Prueba Pro gratis 14 días",
+			"note": "Sin tarjeta. Empieza cuando conectas Instagram."
+		},
+		"founding": "Precio fundador: {{price}}/año para los primeros {{limit}} creadores. Quedan {{left}} plazas.",
+		"chart": {
+			"title": "Lo que cuesta un mes viral",
+			"flat": "CommentVia: el mismo precio con 100 o 100.000 comentarios",
+			"steps": "precio por contacto (ilustración)",
+			"axis": "comentarios en un mes"
+		}
 	},
 	"faq": {
-		"title": "Preguntas que los creadores hacen primero",
+		"title": "Lo primero que preguntan los creadores",
 		"items": [
 			[
-				"¿Esto reemplaza mi enlace en la bio?",
-				"No. Envía el enlace exacto de forma privada cuando alguien lo pide en los comentarios."
+				"¿Qué pasa si supero los 1.000 DMs?",
+				"Tu primer mes por encima del límite se envía completo. Después, los comentarios que coinciden esperan hasta 7 días a que mejores tu plan. Nada se pierde en silencio y nunca recibes un cargo extra."
 			],
 			[
-				"¿Puedo usarlo antes de la aprobación de Meta?",
-				"Puedes probarlo localmente con roles de la app y cuentas de prueba antes del acceso público."
+				"¿Me cobraréis más de forma automática?",
+				"No. No hay cobros por contacto ni cargos por exceso. Tu precio solo cambia si cambias de plan."
 			],
 			[
-				"¿Qué deberían decir los pies de foto?",
-				"Usa un CTA claro como: Comenta outfit y revisa tu bandeja de entrada."
+				"¿Puedo cancelar?",
+				"Sí, en la app, cuando quieras. Pro sigue activo hasta el final del periodo que pagaste."
+			],
+			[
+				"¿Pueden bloquear mi cuenta por esto?",
+				"CommentVia usa la API oficial de Instagram, nunca tu contraseña, y envía a un ritmo tranquilo, muy por debajo del límite por hora de Instagram, con respuestas públicas que se alternan."
+			],
+			[
+				"¿Por qué algunas personas reciben el DM en Solicitudes?",
+				"Instagram coloca en Solicitudes los mensajes de cuentas que la persona no sigue. La respuesta pública de CommentVia le dice dónde mirar, y tu Delivery Trail muestra quién lo abrió."
+			],
+			[
+				"¿Puede enviar DMs a quienes comentaron antes de configurarlo?",
+				"Instagram permite una respuesta privada por comentario, dentro de los 7 días posteriores al comentario. Rewind 7 (Pro, incluido en la prueba) revisa ese periodo y envía tu enlace a quienes lo pidieron."
+			],
+			[
+				"¿Funciona en mi idioma?",
+				"Sí. Las palabras clave coinciden en cualquier idioma: los acentos y las pequeñas erratas se gestionan en alfabetos latinos, y el árabe, el chino, el hindi, el japonés y el tailandés coinciden de forma exacta."
+			],
+			[
+				"¿Qué debería decir mi descripción?",
+				"Funciona mejor una llamada a la acción clara, como: Comenta LINK y te lo envío por DM."
 			]
 		]
 	},
 	"cta": {
-		"title": "¿Listo para convertir comentarios en clientes?",
-		"body": "Crea tu primera regla de DM automático y empieza a enviar el enlace correcto en el momento en que alguien lo pida."
+		"title": "Tu próximo Reel, registrado.",
+		"body": "Empieza con el plan gratis. Sin tarjeta."
 	},
 	"footer": {
 		"theme": "Tema",
 		"system": "Sistema",
 		"light": "Claro",
 		"dark": "Oscuro",
-		"tagline": "Automatización de comentarios a DM para el comercio de creadores."
+		"tagline": "De comentario a DM para creadores de Instagram. Cada comentario, registrado.",
+		"legal": "Enlaces legales",
+		"product": "Producto"
 	}
 }

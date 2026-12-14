@@ -1,13 +1,16 @@
 import { commentViaUrls } from "@commentvia/api-client/urls";
-import { getDefaultWebsiteBaseUrl, trimTrailingSlash } from "@commentvia/util";
+import {
+	getDefaultApiBaseUrl,
+	getDefaultWebsiteBaseUrl,
+	trimTrailingSlash,
+} from "@commentvia/util/urls";
 import { type Language, supportedLanguages } from "./i18n";
 import type { LegalPage } from "./legal/types";
 
 export const { signIn: signInUrl, signUp: signUpUrl } = commentViaUrls;
 export const siteUrl = trimTrailingSlash(getDefaultWebsiteBaseUrl());
+export const apiBaseUrl = trimTrailingSlash(getDefaultApiBaseUrl());
 export const ogImageUrl = `${siteUrl}/og-image.png`;
-export const defaultDescription =
-	"CommentVia sends Instagram product links by DM when viewers comment a keyword on a post or Reel.";
 
 export const openGraphLocales: Record<Language, string> = {
 	ar: "ar_SA",
@@ -25,8 +28,10 @@ export const openGraphLocales: Record<Language, string> = {
 export type Theme = "system" | "light" | "dark";
 export const themeOrder: Theme[] = ["system", "light", "dark"];
 
-/** A prerendered page: the landing page (`undefined`) or one of the legal pages. */
-export type SitePage = LegalPage | undefined;
+/** A prerendered page besides the landing page. */
+export type SubPage = LegalPage | "keyword-checker";
+/** A prerendered page: the landing page (`undefined`), the Keyword Checker or one of the legal pages. */
+export type SitePage = SubPage | undefined;
 
 export function languageFromCode(value: string): Language | undefined {
 	const language = value.toLowerCase();
@@ -43,17 +48,23 @@ export function getPathLanguage(pathname: string): Language | undefined {
 	return segment ? languageFromCode(segment) : undefined;
 }
 
-function legalPageFromCode(value: string | undefined): LegalPage | undefined {
-	return value === "privacy" || value === "terms" || value === "data-deletion"
+function pageFromCode(value: string | undefined): SubPage | undefined {
+	return value === "privacy" ||
+		value === "terms" ||
+		value === "data-deletion" ||
+		value === "keyword-checker"
 		? value
 		: undefined;
 }
 
-export function getPathLegalPage(pathname: string): LegalPage | undefined {
+export function getPathPage(pathname: string): SitePage {
 	const segments = pathname.split("/").filter(Boolean);
 	const pageSegment = getPathLanguage(pathname) ? segments[1] : segments[0];
-	return legalPageFromCode(pageSegment);
+	return pageFromCode(pageSegment);
 }
+
+export const isLegalPage = (page: SitePage): page is LegalPage =>
+	page === "privacy" || page === "terms" || page === "data-deletion";
 
 export function getBrowserLanguage(): Language {
 	if (typeof navigator === "undefined") {
@@ -75,10 +86,17 @@ export function getSavedTheme(): Theme {
 		: "system";
 }
 
-export function getLanguagePath(language: Language, page?: LegalPage) {
+export function getLanguagePath(language: Language, page?: SubPage) {
 	return page ? `/${language}/${page}` : `/${language}/`;
 }
 
-export function getLanguageUrl(language: Language, page?: LegalPage) {
+export function getLanguageUrl(language: Language, page?: SubPage) {
 	return `${siteUrl}${getLanguagePath(language, page)}`;
+}
+
+/** Locale digits grouping with Latin digits (numbers stay LTR and readable in every locale). */
+export function formatNumber(language: Language, value: number): string {
+	return new Intl.NumberFormat(language, { numberingSystem: "latn" }).format(
+		value,
+	);
 }

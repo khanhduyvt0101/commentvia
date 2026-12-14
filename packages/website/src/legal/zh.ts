@@ -1,4 +1,4 @@
-// Moved verbatim from app.tsx (legal text must not change).
+// Legal text: Meta and Google reviews read these pages; change wording only on purpose, URLs never move.
 import type { LegalDocuments } from "./types";
 
 export const zh: LegalDocuments = {
@@ -6,7 +6,7 @@ export const zh: LegalDocuments = {
 		title: "隐私政策",
 		description:
 			"CommentVia 如何为 CommentVia 网站和应用收集、使用、共享、保留和保护信息。",
-		lastUpdated: "2026年12月14日",
+		lastUpdated: "2026年12月15日",
 		intro: [
 			"本隐私政策说明当您访问我们的网站、创建账户、连接创作者电商工作流，或使用我们的评论转 DM 自动化工具时，CommentVia 如何收集和使用信息。",
 			"我们撰写本声明，旨在清晰说明我们处理的信息类别、使用信息的原因、所依赖的服务，以及您可作出的选择。",
@@ -21,6 +21,43 @@ export const zh: LegalDocuments = {
 					"使用情况和设备信息，例如日志数据、浏览器类型、大致地区、浏览过的页面、功能交互、诊断事件，以及 Cookie 或类似技术标识符。",
 					"支付和订阅信息（如果已启用付费计划），例如计划、账单状态、发票和支付处理方引用信息。我们不会存储完整的银行卡号。",
 					"支持沟通信息，例如您发送给我们的消息、您选择提供的附件，以及相关的故障排查上下文。",
+				],
+			},
+			{
+				title: "Instagram 数据",
+				body: [
+					"当您连接 Instagram 专业账户时，CommentVia 会通过 Instagram 官方 API，并仅使用您在 Instagram 自己的授权页面上批准的权限。我们只收集您的关键词规则所需的信息。",
+				],
+				items: [
+					"您的 Instagram 账户：账户 ID、用户名、头像、账户类型、您授予的权限，以及带有到期日期的访问令牌。令牌在存储前会被加密，不会向任何人展示。",
+					"您的帖子：最近帖子和 Reels 的 ID、缩略图和链接，方便您选择规则适用的帖子。",
+					"您帖子下的评论：有人评论您的帖子时，Instagram 会向我们发送评论 ID、评论内容、帖子 ID、时间，以及评论者在 Instagram 范围内的 ID 和用户名。我们会将评论与您的规则进行比对。",
+					"我们代您发送的消息：针对匹配评论发送的私信回复和公开回复、消息 ID、送达状态，以及对方是否回复或打开了链接。",
+					"我们不会读取您的其他 Instagram 对话，除用户名和 Instagram 范围内的 ID 外不收集评论者的资料，也绝不会给没有评论您关键词的人发消息。",
+				],
+			},
+			{
+				title: "我们如何使用 Instagram 数据",
+				body: [
+					"我们仅将 Instagram 数据用于运行您创建的规则：匹配评论、发送 Instagram 允许的每条评论一次私信回复、发布您的公开回复，并在 Delivery Trail 和统计中向您展示结果。我们不会出售这些数据，不会用于广告，不会为评论者建立画像，不会与其他来源的数据合并，也不会用于训练 AI 模型。我们只与 Instagram（用于发送您的回复）以及在保密和数据保护条款约束下为我们运营 CommentVia 的服务提供商共享。",
+				],
+			},
+			{
+				title: "我们保留 Instagram 数据的时间",
+				items: [
+					"Delivery Trail 记录（评论、评论者、状态）在免费版中可查看 7 天，在 Pro 中可查看 90 天。无论何种方案，每条评论和送达记录都会在评论后 90 天被永久删除。",
+					"等待升级的评论（“暂存”）会在 7 天后过期，因为此后 Instagram 不再允许私信回复。",
+					"您的访问令牌在账户保持连接期间保留，断开连接后立即删除。",
+					"不含个人数据的统计数字（例如“三月匹配 120 条评论”）可能会为您的统计而保留。",
+				],
+			},
+			{
+				title: "断开连接和删除 Instagram 数据",
+				items: [
+					"在 CommentVia → 连接 中断开：我们会立即删除访问令牌，并停止处理新评论。您的规则和 Trail 会保留，直到您删除它们或达到 90 天上限。",
+					"从 Instagram 移除 CommentVia（Instagram → 设置 → 应用和网站）：Instagram 会通知我们，我们将删除您的令牌以及与该账户关联的所有 Instagram 数据，并向 Instagram 提供该请求的确认码。",
+					"删除全部内容：请按照[数据删除说明](https://commentvia.com/zh/data-deletion/)操作，或发送电子邮件至 khanhduyvt0101@gmail.com。我们会在 30 天内完成删除；备份会按正常周期被覆盖。",
+					"如果您在某位创作者的帖子下发表了评论，并希望从 CommentVia 删除您的评论数据，请将您的 Instagram 用户名发送至 khanhduyvt0101@gmail.com；我们会在 30 天内删除。您的评论本身仍保留在 Instagram 上；只有该创作者或您本人可以在那里删除它。",
 				],
 			},
 			{
@@ -56,13 +93,14 @@ export const zh: LegalDocuments = {
 			{
 				title: "在线聊天",
 				body: [
-					"本网站和 CommentVia 应用中的聊天在您输入内容之前不会发送任何信息。当您输入时，您的消息、您提供的电子邮件地址以及您附加的任何文件、照片或语音消息都会存储在 CommentVia 的客服系统中；附件存储在 Cloudflare R2。为了快速回复，您消息的文字内容会发送给 Google Gemini（Vertex AI），它会根据 CommentVia 的公开文档起草或撰写回答；它无法回答的问题会转给开发者，开发者可以阅读每一段对话。聊天内容不会与任何其他人共享，也不会用于分析或广告。对话和附件会一直保留，直到您要求我们删除（没有自动删除；客服系统唯一的备份副本每晚替换一次）。聊天会在此浏览器的 Cookie 和本地存储中保存一个会话标识符，以便您回来时继续对话；会话在 180 天未使用后结束。如需删除对话，请在聊天中提出或发送电子邮件至 khanhduyvt0101@gmail.com。聊天软件以 AGPL-3.0 许可开源；其源代码可在 [support.khanhduy.com](https://support.khanhduy.com/static/public/licenses.html) 获取。",
+					"本网站和 CommentVia 应用中的聊天在您输入内容之前不会发送任何信息。当您输入时，您的消息、您提供的电子邮件地址以及您附加的任何文件、照片或语音消息都会存储在 CommentVia 的客服系统中；附件存储在我们的文件存储服务商处。为了快速回复，您消息的文字内容会发送给一家 AI 模型服务商，由其模型根据 CommentVia 的公开文档起草或撰写回答；它无法回答的问题会转给开发者，开发者可以阅读每一段对话。聊天内容不会与任何其他人共享，也不会用于分析或广告。对话和附件会一直保留，直到您要求我们删除（没有自动删除；客服系统唯一的备份副本每晚替换一次）。聊天会在此浏览器的 Cookie 和本地存储中保存一个会话标识符，以便您回来时继续对话；会话在 180 天未使用后结束。如需删除对话，请在聊天中提出或发送电子邮件至 khanhduyvt0101@gmail.com。聊天软件以 AGPL-3.0 许可开源；其源代码可在 [support.khanhduy.com](https://support.khanhduy.com/static/public/licenses.html) 获取。",
 				],
 			},
 			{
 				title: "保留",
 				body: [
 					"我们会在提供服务、遵守法律义务、解决争议、维护安全和执行协议所需的期间保留信息。当信息不再需要时，我们会在可行情况下将其删除、去标识化或汇总处理。",
+					"Instagram 数据遵循上文“我们保留 Instagram 数据的时间”中的具体期限。",
 				],
 			},
 			{
@@ -78,6 +116,7 @@ export const zh: LegalDocuments = {
 					"根据您所在地区，您可能享有了解、访问、更正、删除、限制、反对、移植或选择退出某些处理活动的权利。",
 					"加利福尼亚州居民可以请求获取关于所收集个人信息类别、来源、目的和披露情况的信息，并可在适用情况下请求更正或删除。",
 					"欧洲经济区、英国及类似地区的用户还可能享有与法律依据、向监管机构投诉以及国际传输相关的权利。",
+					"Instagram 数据：请参阅上文“断开连接和删除 Instagram 数据”。",
 				],
 			},
 			{
@@ -187,12 +226,20 @@ export const zh: LegalDocuments = {
 		title: "数据删除说明",
 		description:
 			"如何请求删除 CommentVia 账户、Meta、Instagram、Facebook 和 Google 连接数据。",
-		lastUpdated: "2026年6月28日",
+		lastUpdated: "2026年12月15日",
 		intro: [
 			"你可以随时请求删除你的 CommentVia 账户数据和已连接平台数据。",
 			"本页面用于 Meta App Review、Google OAuth 验证，以及希望移除与已连接 Instagram、Facebook 或 Google 账户相关数据的用户。",
 		],
 		sections: [
+			{
+				title: "自行删除",
+				items: [
+					"断开连接：在 CommentVia 中打开“连接”，断开该账户。我们会立即删除其访问令牌，并停止处理新评论。",
+					"从 Instagram 移除 CommentVia：在 Instagram 中前往 设置 → 应用和网站，移除 CommentVia。Instagram 会通知我们，我们将删除您的令牌以及与该账户关联的所有 Instagram 数据。",
+					"如需删除全部内容（包括您的 CommentVia 账户），请按照下文“如何请求删除”操作。",
+				],
+			},
 			{
 				title: "如何请求删除",
 				items: [
@@ -207,6 +254,12 @@ export const zh: LegalDocuments = {
 					"在法律允许的情况下，删除账户资料信息、工作区偏好设置、会话和身份验证记录。",
 					"CommentVia 存储的已连接 Instagram、Facebook 和 Google 账户标识符与令牌。",
 					"与你的工作区相关的自动化规则、帖子 URL、关键词、公开回复、DM 链接目标地址以及相关分析数据。",
+				],
+			},
+			{
+				title: "如果您评论过某位创作者的帖子",
+				body: [
+					"如果您在使用 CommentVia 的创作者的帖子下发表了评论，并希望从 CommentVia 删除您的评论数据，请将您的 Instagram 用户名发送至 khanhduyvt0101@gmail.com；我们会在 30 天内删除。您的评论本身仍保留在 Instagram 上；只有该创作者或您本人可以在那里删除它。",
 				],
 			},
 			{

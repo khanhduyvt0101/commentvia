@@ -1,11 +1,16 @@
 import { useEffect } from "react";
-import { type Language, languageDirections, supportedLanguages } from "./i18n";
-import type { LegalDocument, LegalPage } from "./legal/types";
 import {
-	defaultDescription,
+	type Language,
+	languageDirections,
+	supportedLanguages,
+	type WebsiteTranslation,
+} from "./i18n";
+import { pageMeta } from "./page-meta";
+import {
 	getLanguageUrl,
 	ogImageUrl,
 	openGraphLocales,
+	type SitePage,
 	siteUrl,
 } from "./site";
 
@@ -42,25 +47,18 @@ function setMetaTag(
 /** Keeps <html lang/dir> and the SEO head in step when the visitor switches language without a reload. */
 export function useHeadTags({
 	language,
-	heroTitle,
-	legalDocument,
-	legalPage,
+	page,
+	t,
 }: {
 	language: Language;
-	heroTitle: string;
-	legalDocument: LegalDocument | undefined;
-	legalPage: LegalPage | undefined;
+	page: SitePage;
+	t: WebsiteTranslation;
 }) {
-	const pageUrl = getLanguageUrl(language, legalPage);
+	const pageUrl = getLanguageUrl(language, page);
 	useEffect(() => {
 		document.documentElement.lang = language;
 		document.documentElement.dir = languageDirections[language];
-		const title = legalDocument
-			? `${legalDocument.title} | CommentVia`
-			: language === "en"
-				? "CommentVia - Instagram comment to DM automation"
-				: `${heroTitle} | CommentVia`;
-		const description = legalDocument?.description ?? defaultDescription;
+		const { title, description } = pageMeta(language, page, t);
 
 		document.title = title;
 		setMetaTag('meta[http-equiv="content-language"]', {
@@ -125,14 +123,14 @@ export function useHeadTags({
 			setHeadLink(`link[rel="alternate"][hreflang="${option}"]`, {
 				rel: "alternate",
 				hreflang: option,
-				href: getLanguageUrl(option, legalPage),
+				href: getLanguageUrl(option, page),
 			});
 		}
 
 		setHeadLink('link[rel="alternate"][hreflang="x-default"]', {
 			rel: "alternate",
 			hreflang: "x-default",
-			href: legalPage ? getLanguageUrl("en", legalPage) : `${siteUrl}/`,
+			href: page ? getLanguageUrl("en", page) : `${siteUrl}/`,
 		});
-	}, [language, heroTitle, legalDocument, legalPage, pageUrl]);
+	}, [language, page, t, pageUrl]);
 }
