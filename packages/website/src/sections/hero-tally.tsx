@@ -53,13 +53,7 @@ const row = (index: number) => ({
 // The end frame: the six newest rows of a full run, newest first.
 const endRows = Array.from({ length: 6 }, (_, i) => row(COMMENTS - 1 - i));
 
-function Comment({
-	parts,
-	handle,
-}: {
-	parts: string[];
-	handle: string;
-}) {
+function Comment({ parts, handle }: { parts: string[]; handle: string }) {
 	return (
 		<>
 			<span className="tc-handle">@{handle}</span>
@@ -103,9 +97,17 @@ export function HeroTally({
 		setArrived(0);
 		const stop = runClock(element, (elapsed) => {
 			const progress = easeOutQuart((elapsed - START) / (END - START));
-			const trailing = easeOutQuart((elapsed - START - 300) / (END - START - 300));
-			setText(comments.current, formatNumber(language, Math.round(TOTAL * progress)));
-			setText(accounted.current, formatNumber(language, Math.round(TOTAL * trailing)));
+			const trailing = easeOutQuart(
+				(elapsed - START - 300) / (END - START - 300),
+			);
+			setText(
+				comments.current,
+				formatNumber(language, Math.round(TOTAL * progress)),
+			);
+			setText(
+				accounted.current,
+				formatNumber(language, Math.round(TOTAL * trailing)),
+			);
 			const count = Math.max(
 				0,
 				Math.min(COMMENTS, Math.floor((elapsed - START - ARRIVE) / STEP) + 1),
@@ -165,13 +167,18 @@ export function HeroTally({
 			</div>
 
 			<div className="tally" ref={stage} data-state="idle">
-				<figure className="tally-stage" role="img" aria-label={t.hero.stageLabel}>
+				<figure
+					className="tally-stage"
+					role="img"
+					aria-label={t.hero.stageLabel}
+				>
 					<div className="tally-canvas" aria-hidden="true">
-						<svg className="bill-line" viewBox="0 0 680 540" preserveAspectRatio="none">
-							<polyline
-								pathLength={1}
-								points="0,520 60,520 60,470 130,470 130,410 200,410 200,340 270,340 270,260 340,260 340,170 410,170 410,70 470,70 470,10"
-							/>
+						<svg
+							className="bill-line"
+							viewBox="0 0 680 540"
+							preserveAspectRatio="none"
+						>
+							<polyline points="0,520 60,520 60,470 130,470 130,410 200,410 200,340 270,340 270,260 340,260 340,170 410,170 410,70 470,70 470,10" />
 						</svg>
 						<span className="bill-label">{t.hero.billLine}</span>
 
@@ -201,7 +208,11 @@ export function HeroTally({
 						</div>
 
 						{Array.from({ length: POOL }, (_, i) => (
-							<span className="relay" key={`d${i}`} style={{ "--i": i } as CSSProperties}>
+							<span
+								className="relay"
+								key={`d${i}`}
+								style={{ "--i": i } as CSSProperties}
+							>
 								<span className="relay-dot" />
 							</span>
 						))}
@@ -242,15 +253,18 @@ export function HeroTally({
 									);
 								})}
 							</ul>
-							<div className="price-tag">
-								<strong>{t.hero.price}</strong>
-								<span>{t.hero.perMonth}</span>
-							</div>
+						</div>
+						{/* Outside the ledger: its perforated-edge mask would clip the tag. */}
+						<div className="price-tag">
+							<strong>{t.hero.price}</strong>
+							<span>{t.hero.perMonth}</span>
 						</div>
 					</div>
 				</figure>
 				<span className="example-label">{t.common.example}</span>
-				<p className="tally-summary">{fill(t.hero.summary, { count: total })}</p>
+				<p className="tally-summary">
+					{fill(t.hero.summary, { count: total })}
+				</p>
 			</div>
 		</section>
 	);

@@ -10,10 +10,18 @@ export function PriceChart({ t }: { t: WebsiteTranslation }) {
 	const figure = useRef<HTMLElement>(null);
 	const seen = useInView(figure, 0.5);
 	return (
-		<figure className="price-chart card" ref={figure} data-seen={seen || undefined}>
+		<figure
+			className="price-chart card"
+			ref={figure}
+			data-seen={seen || undefined}
+		>
 			<figcaption>{t.pricing.chart.title}</figcaption>
-			<svg viewBox="0 0 560 190" role="img" aria-label={`${t.pricing.chart.flat}. ${t.pricing.chart.steps}.`}>
-				<path className="chart-steps" d={steps} pathLength={1} />
+			<svg
+				viewBox="0 0 560 190"
+				role="img"
+				aria-label={`${t.pricing.chart.flat}. ${t.pricing.chart.steps}.`}
+			>
+				<path className="chart-steps" d={steps} />
 				<path className="chart-flat" d="M 0 120 H 560" pathLength={1} />
 			</svg>
 			<ul className="chart-legend">

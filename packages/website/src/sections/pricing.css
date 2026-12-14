@@ -26,7 +26,9 @@
 	background: transparent;
 	font-size: 15px;
 	font-weight: 620;
-	transition: background var(--d-base) var(--ease-out), color var(--d-base) var(--ease-out);
+	transition:
+		background var(--d-base) var(--ease-out),
+		color var(--d-base) var(--ease-out);
 }
 
 .period-toggle button[aria-checked="true"] {
@@ -90,7 +92,8 @@
 	unicode-bidi: isolate;
 }
 
-.plan-price span {
+/* Only the period label: the rolling digits are spans inside <strong> and keep the ink colour. */
+.plan-price > span {
 	color: var(--ink-muted);
 	font-weight: 560;
 }
