@@ -55,7 +55,111 @@
 		"tryAgain": "Thử lại"
 	},
 	"editor": {
-		"placeholder": "Trình sửa quy tắc đầy đủ có trong bản cập nhật tới."
+		"placeholder": "Trình sửa quy tắc đầy đủ có trong bản cập nhật tới.",
+		"back": "Quy tắc",
+		"caption": {
+			"copied": "Đã sao chép",
+			"copy": "Sao chép",
+			"description": "Cho mọi người biết nên bình luận gì. Dán dòng này vào chú thích.",
+			"empty": "Thêm từ khóa để tạo một dòng chú thích.",
+			"template": "Bình luận “{{keyword}}”, mình gửi link cho bạn nhé 💌",
+			"title": "Gợi ý chú thích"
+		},
+		"dm": {
+			"description": "Tin nhắn riêng gửi cho mỗi người bình luận. Instagram cho phép gửi một tin cho mỗi bình luận trong vòng 7 ngày.",
+			"followers": "Chỉ gửi cho người theo dõi",
+			"followersBody": "Sau khi bấm nút, người chưa theo dõi bạn sẽ được yêu cầu theo dõi trước. Cần bật “Yêu cầu bấm nút trước”.",
+			"link": "Liên kết",
+			"message": "Tin nhắn",
+			"messagePlaceholder": "Chào bạn! Link bạn cần đây:",
+			"namePost": "Nhắc tên bài đăng trong tin nhắn",
+			"namePostBody": "Thêm vài từ đầu của chú thích để người bình luận ở nhiều bài biết mỗi liên kết thuộc bài nào.",
+			"tapFirst": "Yêu cầu bấm nút trước",
+			"tapFirstBody": "Tin nhắn có nút “Gửi mình liên kết”. Khi người nhận bấm nút, liên kết sẽ vào thẳng hộp thư của họ.",
+			"title": "Tin nhắn riêng"
+		},
+		"editTitle": "Sửa quy tắc",
+		"errors": {
+			"dmRequired": "Nhập tin nhắn sẽ gửi cho người bình luận.",
+			"dmTooLong": "Giữ tin nhắn dưới 1.000 ký tự.",
+			"keywordsRequired": "Thêm ít nhất một từ khóa.",
+			"linkHttps": "Dùng liên kết bắt đầu bằng https://",
+			"linkInvalid": "Địa chỉ web này có vẻ không hợp lệ.",
+			"linkRequired": "Thêm liên kết cần gửi.",
+			"proRequired": "Một phần của quy tắc này cần gói Pro. Hãy tắt phần đó hoặc nâng cấp rồi lưu lại.",
+			"saveFailed": "Không lưu được quy tắc. Kiểm tra kết nối rồi thử lại.",
+			"variantLimit": "Gói của bạn cho phép {{limit}} mẫu trả lời.",
+			"variantTooLong": "Giữ mỗi câu trả lời công khai dưới 300 ký tự.",
+			"whereRequired": "Chọn một bài viết hoặc thước phim, hoặc đặt quy tắc cho bài đăng tiếp theo."
+		},
+		"keywords": {
+			"accents": "Bỏ qua dấu",
+			"accentsBody": "“cafe” cũng khớp với “café”.",
+			"accentsNote": "Từ khóa có dấu chỉ khớp khi dấu giống nhau.",
+			"description": "Tin nhắn sẽ được gửi khi bình luận chứa một trong các từ khóa này.",
+			"hint": "Nhấn Enter hoặc nhập dấu phẩy để thêm. Không phân biệt chữ hoa và chữ thường.",
+			"label": "Từ khóa",
+			"more": "Thêm từ khóa",
+			"placeholder": "Nhập từ khóa rồi nhấn Enter",
+			"remove": "Xóa {{keyword}}",
+			"title": "Từ khóa",
+			"typos": "Cho phép lỗi gõ nhỏ",
+			"typosBody": "Với từ khóa từ 5 chữ cái, sai, thiếu hoặc đảo vị trí một chữ vẫn được tính.",
+			"typosCjk": "Không áp dụng cho từ khóa tiếng Trung, tiếng Nhật, tiếng Hàn hoặc tiếng Thái.",
+			"typosShort": "Từ khóa dưới 5 chữ cái phải được viết chính xác."
+		},
+		"newTitle": "Quy tắc mới",
+		"notFound": "Quy tắc này không tồn tại hoặc đã bị xóa.",
+		"preview": "Xem trước",
+		"previewBody": "Nội dung người bình luận sẽ thấy trên Instagram.",
+		"reply": {
+			"add": "Thêm mẫu",
+			"addHint": "Thêm lời nhắc kiểm tra Tin nhắn đang chờ",
+			"count": "{{n}} trên {{limit}}",
+			"description": "Một câu trả lời ngắn dưới bình luận để mọi người biết tin nhắn đã được gửi. Các mẫu được dùng luân phiên.",
+			"hintNote": "Cho người chưa theo dõi biết tìm tin nhắn ở đâu.",
+			"none": "Chỉ gửi tin nhắn riêng cho người bình luận.",
+			"proMore": "Tối đa 10 mẫu với Pro",
+			"remove": "Xóa mẫu {{n}}",
+			"requestsHint": "Mình gửi rồi! Nếu chưa theo dõi mình, bạn xem mục Tin nhắn đang chờ nhé 💌",
+			"title": "Trả lời công khai",
+			"variantLabel": "Mẫu trả lời {{n}}"
+		},
+		"save": "Lưu quy tắc",
+		"savedPaused": "Đã lưu ở trạng thái tạm dừng vì bạn đã bật đủ số quy tắc mà gói cho phép.",
+		"saving": "Đang lưu…",
+		"tester": {
+			"empty": "Thêm từ khóa để xem bình luận mẫu.",
+			"kind": {
+				"accent": "Khớp khi bỏ qua dấu",
+				"exact": "Khớp chính xác",
+				"none": "Không khớp",
+				"typo": "Khớp dù có lỗi gõ"
+			},
+			"label": "Thử một bình luận",
+			"placeholder": "Nhập bình luận như người theo dõi bạn vẫn viết…",
+			"sampleExact": "Cho mình xin {{keyword}} với 🙏",
+			"sampleNone": "Xinh quá 😍",
+			"sampleVariant": "Trời ơi mình cần {{keyword}} quá",
+			"samples": "Bình luận mẫu"
+		},
+		"where": {
+			"connect": "Kết nối Instagram",
+			"connectBody": "Bài viết và thước phim sẽ hiện ở đây sau khi bạn kết nối tài khoản Instagram chuyên nghiệp.",
+			"connectTitle": "Kết nối Instagram trước",
+			"description": "Chọn bài viết hoặc thước phim để áp dụng quy tắc này.",
+			"error": "Instagram không phản hồi.",
+			"expiredBody": "Instagram đã ngừng chấp nhận kết nối. Kết nối lại để xem bài đăng.",
+			"expiredTitle": "Cần kết nối lại Instagram",
+			"gridLabel": "Bài đăng gần đây của @{{username}}",
+			"nextPost": "Bài đăng tiếp theo",
+			"nextPostBody": "Đặt trước để quy tắc tự áp dụng cho bài viết hoặc thước phim tiếp theo.",
+			"noPosts": "Chưa có bài đăng. Hãy đăng một bài viết hoặc thước phim, hoặc đặt quy tắc cho bài đăng tiếp theo.",
+			"reconnect": "Kết nối lại Instagram",
+			"retry": "Thử lại",
+			"title": "Áp dụng ở đâu",
+			"untitled": "Bài đăng không có chú thích"
+		}
 	},
 	"empty": {
 		"home": {
@@ -277,5 +381,134 @@
 			"title": "Gói miễn phí chạy tối đa {{limit}} quy tắc cùng lúc"
 		},
 		"seePro": "Xem Pro"
+	},
+	"accountPage": {
+		"data": {
+			"delete": "Xóa dữ liệu của bạn",
+			"export": "Yêu cầu bản sao dữ liệu",
+			"privacy": "Chính sách quyền riêng tư",
+			"title": "Dữ liệu của bạn"
+		},
+		"help": {
+			"body": "Nếu có câu hỏi về quy tắc, Instagram hay gói của bạn, đội ngũ hỗ trợ sẽ trực tiếp trả lời.",
+			"cta": "Liên hệ hỗ trợ",
+			"title": "Bạn cần trợ giúp?"
+		},
+		"instagram": "Instagram",
+		"loadError": "Không tải được thông tin gói. Tải lại trang để thử lại.",
+		"manage": "Quản lý",
+		"noInstagram": "Chưa kết nối tài khoản Instagram",
+		"plan": {
+			"billingFailed": "Không mở được trang thanh toán. Thử lại nhé.",
+			"billingNone": "Chưa có gì để quản lý: tài khoản này chưa mua gói nào.",
+			"billingUnavailable": "Hiện chưa mở được thanh toán. Bạn thử lại sau nhé.",
+			"days_one": "{{count}} ngày",
+			"days_other": "{{count}} ngày",
+			"dms": "Tin nhắn riêng mỗi tháng",
+			"endsOn": "Đã hủy: Pro vẫn dùng được đến {{date}}.",
+			"export": "Phễu theo từng quy tắc và tệp CSV",
+			"free": "Gói miễn phí",
+			"inboxAssist": "Hỗ trợ hộp thư",
+			"included": "Có",
+			"liveRules": "Quy tắc đang bật",
+			"manageBilling": "Quản lý thanh toán",
+			"nextPost": "Quy tắc cho bài đăng tiếp theo",
+			"noBranding": "Ẩn dòng “gửi bằng CommentVia”",
+			"notIncluded": "Không có",
+			"pro": "Gói Pro",
+			"reason": {
+				"comp": "Bạn được tặng gói Pro.",
+				"free": "Miễn phí mãi mãi: bật 3 quy tắc và gửi 1.000 tin nhắn riêng mỗi tháng.",
+				"owner": "Tài khoản chủ sở hữu luôn dùng gói Pro.",
+				"subscription": "Đăng ký gói Pro.",
+				"trial_one": "Dùng thử Pro: còn {{count}} ngày.",
+				"trial_other": "Dùng thử Pro: còn {{count}} ngày."
+			},
+			"renews": "Gia hạn vào {{date}}.",
+			"rewind": "Gửi lại trong 7 ngày",
+			"trail": "Lịch sử gửi tin",
+			"unlimited": "Không giới hạn",
+			"usage": "{{sent}} trên {{limit}} tin nhắn riêng tháng này",
+			"usageUnlimited": "{{sent}} tin nhắn riêng tháng này",
+			"variants": "Các mẫu trả lời công khai"
+		},
+		"preferences": "Tùy chọn",
+		"profile": "Hồ sơ",
+		"theme": {
+			"dark": "Tối",
+			"label": "Giao diện",
+			"light": "Sáng",
+			"system": "Theo hệ thống"
+		},
+		"title": "Tài khoản"
+	},
+	"connectionsPage": {
+		"connect": "Kết nối Instagram",
+		"connectedLast": "Đã kết nối · nhận bình luận gần nhất {{when}}",
+		"connectedNow": "Đã kết nối Instagram.",
+		"connectedWaiting": "Đã kết nối · đang chờ bình luận đầu tiên",
+		"description": "CommentVia đọc bình luận và gửi tin nhắn riêng qua tài khoản Instagram chuyên nghiệp của bạn.",
+		"disconnect": "Ngắt kết nối",
+		"disconnectNote": "Để ngắt kết nối, hãy xóa CommentVia trong mục Ứng dụng và trang web trên Instagram. Các quy tắc sẽ dừng ngay.",
+		"errors": {
+			"account_in_use": "Tài khoản Instagram này đã được kết nối với một tài khoản CommentVia khác.",
+			"denied": "Instagram chưa cấp quyền truy cập. Hãy thử lại và cho phép tất cả quyền.",
+			"exchange_failed": "Instagram từ chối kết nối. Vui lòng thử lại.",
+			"invalid_request": "Instagram gửi phản hồi chưa đầy đủ. Vui lòng thử lại.",
+			"invalid_state": "Liên kết kết nối đã hết hạn hoặc đã được dùng. Vui lòng thử lại.",
+			"not_configured": "Chưa thể kết nối Instagram.",
+			"signed_out": "Phiên đăng nhập đã hết hạn trong lúc kết nối. Hãy đăng nhập và thử lại.",
+			"subscribe_failed": "Instagram chưa bật cập nhật bình luận cho tài khoản này. Vui lòng thử lại.",
+			"unknown": "Chưa hoàn tất kết nối Instagram. Vui lòng thử lại."
+		},
+		"igBody": "Mỗi tài khoản CommentVia kết nối với một tài khoản Instagram chuyên nghiệp.",
+		"loadError": "Không tải được thông tin kết nối. Tải lại trang để thử lại.",
+		"none": "Chưa kết nối tài khoản Instagram. Kết nối tài khoản chuyên nghiệp để chọn bài đăng và gửi tin nhắn riêng.",
+		"notAvailable": "Tính năng kết nối Instagram sắp ra mắt.",
+		"permissions": "Quyền của CommentVia",
+		"reconnect": "Kết nối lại",
+		"renews": "Quyền truy cập tự gia hạn, lần tới chậm nhất vào {{date}}.",
+		"renewsNoDate": "Quyền truy cập tự gia hạn.",
+		"review": "Thông tin xét duyệt ứng dụng",
+		"status": {
+			"connected": "Đã kết nối",
+			"disconnected": "Đã ngắt kết nối",
+			"needs_reconnect": "Cần kết nối lại"
+		},
+		"title": "Kết nối"
+	},
+	"preview": {
+		"aboutPost": "Về “{{post}}…”:",
+		"branding": "gửi bằng CommentVia",
+		"caption": "Bản xem trước có thể hơi khác giao diện Instagram.",
+		"commentPlaceholder": "Bình luận của họ sẽ hiện ở đây",
+		"dmPlaceholder": "Tin nhắn của bạn sẽ hiện ở đây",
+		"followersNote": "Người chưa theo dõi sẽ được yêu cầu theo dõi {{handle}} trước.",
+		"linkPlaceholder": "Liên kết của bạn",
+		"messages": "Tin nhắn",
+		"post": "Bài đăng của bạn",
+		"tapButton": "Gửi mình liên kết",
+		"variantN": "Hiện mẫu {{n}}",
+		"variants": "Các mẫu trả lời công khai",
+		"viewer": "Người xem",
+		"viewerHandle": "a.follower",
+		"you": "@you"
+	},
+	"pro": {
+		"badge": "Pro",
+		"close": "Đóng",
+		"inbox_assist": {
+			"body": "Với Pro, tin nhắn có nút “Gửi mình liên kết”. Khi người nhận bấm nút, cuộc trò chuyện sẽ mở và liên kết vào thẳng hộp thư. Bạn cũng có thể chỉ gửi cho người theo dõi mình.",
+			"title": "Hỗ trợ hộp thư có trong gói Pro"
+		},
+		"next_post": {
+			"body": "Với Pro, bạn có thể tạo quy tắc ngay. Quy tắc sẽ tự áp dụng cho bài viết hoặc thước phim tiếp theo ngay khi bạn đăng.",
+			"title": "Quy tắc cho bài đăng tiếp theo có trong gói Pro"
+		},
+		"rule_limit": {
+			"body": "Pro cho phép bật bao nhiêu quy tắc tùy thích. Quy tắc đã được lưu ở trạng thái tạm dừng. Bạn có thể bật sau khi nâng cấp hoặc tạm dừng một quy tắc khác trước.",
+			"title": "Gói miễn phí cho phép bật 3 quy tắc"
+		},
+		"seePlans": "Xem gói Pro"
 	}
 }

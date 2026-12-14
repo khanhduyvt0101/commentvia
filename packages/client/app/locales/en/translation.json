@@ -55,7 +55,111 @@
 		"tryAgain": "Try again"
 	},
 	"editor": {
-		"placeholder": "The full rule editor arrives in the next update."
+		"placeholder": "The full rule editor arrives in the next update.",
+		"back": "Rules",
+		"caption": {
+			"copied": "Copied",
+			"copy": "Copy",
+			"description": "Tell people what to comment. Paste this into your caption.",
+			"empty": "Add a keyword to get a caption line.",
+			"template": "Comment \"{{keyword}}\" and I'll send you the link 💌",
+			"title": "Caption helper"
+		},
+		"dm": {
+			"description": "The private message each commenter gets. Instagram allows one per comment, within 7 days.",
+			"followers": "Only send to followers",
+			"followersBody": "After the tap, people who don't follow you are asked to follow first. Needs \"Ask them to tap first\".",
+			"link": "Link",
+			"message": "Message",
+			"messagePlaceholder": "Hi! Here's the link you asked for:",
+			"namePost": "Name the post in the DM",
+			"namePostBody": "Adds the first words of the caption, so people who comment on several posts know which link is which.",
+			"tapFirst": "Ask them to tap first",
+			"tapFirstBody": "The DM shows a \"Send me the link\" button; the link follows when they tap it, straight into their inbox.",
+			"title": "DM"
+		},
+		"editTitle": "Edit rule",
+		"errors": {
+			"dmRequired": "Write the message people get.",
+			"dmTooLong": "Keep the message under 1,000 characters.",
+			"keywordsRequired": "Add at least one keyword.",
+			"linkHttps": "Use a link that starts with https://",
+			"linkInvalid": "This doesn't look like a web address.",
+			"linkRequired": "Add the link to send.",
+			"proRequired": "Part of this rule needs Pro. Turn it off or upgrade, then save again.",
+			"saveFailed": "The rule couldn't be saved. Check your connection and try again.",
+			"variantLimit": "Your plan allows {{limit}} reply variants.",
+			"variantTooLong": "Keep each public reply under 300 characters.",
+			"whereRequired": "Pick a post or Reel (or arm the rule for your next post)."
+		},
+		"keywords": {
+			"accents": "Ignore accents",
+			"accentsBody": "\"cafe\" also matches \"café\".",
+			"accentsNote": "Keywords that have their own accents only match with those accents.",
+			"description": "When a comment contains one of these, the DM goes out.",
+			"hint": "Press Enter or type a comma to add. Upper and lower case don't matter.",
+			"label": "Keywords",
+			"more": "Add another",
+			"placeholder": "Type a keyword, then Enter",
+			"remove": "Remove {{keyword}}",
+			"title": "Keywords",
+			"typos": "Allow small typos",
+			"typosBody": "One wrong, missing or swapped letter still counts, for keywords of 5+ letters.",
+			"typosCjk": "Not available for Chinese, Japanese, Korean or Thai keywords.",
+			"typosShort": "Keywords shorter than 5 letters must be spelled exactly."
+		},
+		"newTitle": "New rule",
+		"notFound": "This rule doesn't exist or was deleted.",
+		"preview": "Preview",
+		"previewBody": "What the commenter sees on Instagram.",
+		"reply": {
+			"add": "Add variant",
+			"addHint": "Add the Requests hint",
+			"count": "{{n}} of {{limit}}",
+			"description": "A short reply under the comment, so everyone sees it worked. Variants rotate.",
+			"hintNote": "Tells non-followers where the DM landed.",
+			"none": "No public reply: comments only get the DM.",
+			"proMore": "Up to 10 variants with Pro",
+			"remove": "Remove variant {{n}}",
+			"requestsHint": "Sent! If you don't follow me yet, check your message Requests 💌",
+			"title": "Public reply",
+			"variantLabel": "Reply variant {{n}}"
+		},
+		"save": "Save rule",
+		"savedPaused": "Saved as paused: your plan's live rules are all in use.",
+		"saving": "Saving…",
+		"tester": {
+			"empty": "Add a keyword to see sample comments.",
+			"kind": {
+				"accent": "Match, accents ignored",
+				"exact": "Exact match",
+				"none": "No match",
+				"typo": "Match, typo forgiven"
+			},
+			"label": "Try a comment",
+			"placeholder": "Type a comment the way your followers would…",
+			"sampleExact": "{{keyword}} please! 🙏",
+			"sampleNone": "So pretty 😍",
+			"sampleVariant": "omg I need the {{keyword}}",
+			"samples": "Sample comments"
+		},
+		"where": {
+			"connect": "Connect Instagram",
+			"connectBody": "Your posts and Reels show up here once your Instagram professional account is connected.",
+			"connectTitle": "Connect Instagram first",
+			"description": "Pick the post or Reel this rule listens to.",
+			"error": "Instagram did not answer.",
+			"expiredBody": "Instagram stopped accepting the connection. Reconnect to see your posts again.",
+			"expiredTitle": "Instagram needs to be reconnected",
+			"gridLabel": "Recent posts of @{{username}}",
+			"nextPost": "Next post",
+			"nextPostBody": "Arm it now; it attaches to your next post or Reel.",
+			"noPosts": "No posts yet. Publish a post or Reel, or arm this rule for your next one.",
+			"reconnect": "Reconnect Instagram",
+			"retry": "Try again",
+			"title": "Where",
+			"untitled": "Post without a caption"
+		}
 	},
 	"empty": {
 		"home": {
@@ -277,5 +381,134 @@
 			"title": "The free plan runs {{limit}} live rules at once"
 		},
 		"seePro": "See Pro"
+	},
+	"accountPage": {
+		"data": {
+			"delete": "Delete your data",
+			"export": "Request a copy of your data",
+			"privacy": "Privacy policy",
+			"title": "Your data"
+		},
+		"help": {
+			"body": "Questions about a rule, Instagram or your plan: a real person answers.",
+			"cta": "Talk to a human",
+			"title": "Need help?"
+		},
+		"instagram": "Instagram",
+		"loadError": "Your plan couldn't be loaded. Refresh to try again.",
+		"manage": "Manage",
+		"noInstagram": "No Instagram account connected",
+		"plan": {
+			"billingFailed": "Billing couldn't open. Try again.",
+			"billingNone": "Nothing to manage yet: there's no purchase on this account.",
+			"billingUnavailable": "Billing is not available right now. Try again later.",
+			"days_one": "{{count}} day",
+			"days_other": "{{count}} days",
+			"dms": "DMs a month",
+			"endsOn": "Cancelled: Pro stays until {{date}}.",
+			"export": "Per-rule funnel and CSV",
+			"free": "Free plan",
+			"inboxAssist": "Inbox Assist",
+			"included": "Included",
+			"liveRules": "Live rules",
+			"manageBilling": "Manage billing",
+			"nextPost": "Next-post rules",
+			"noBranding": "No \"sent with CommentVia\" line",
+			"notIncluded": "Not included",
+			"pro": "Pro plan",
+			"reason": {
+				"comp": "Pro, on the house.",
+				"free": "Free forever: 3 live rules and 1,000 DMs a month.",
+				"owner": "Owner account: always Pro.",
+				"subscription": "Pro subscription.",
+				"trial_one": "Pro trial: {{count}} day left.",
+				"trial_other": "Pro trial: {{count}} days left."
+			},
+			"renews": "Renews on {{date}}.",
+			"rewind": "Rewind 7",
+			"trail": "Delivery Trail history",
+			"unlimited": "Unlimited",
+			"usage": "{{sent}} of {{limit}} DMs this month",
+			"usageUnlimited": "{{sent}} DMs this month",
+			"variants": "Public reply variants"
+		},
+		"preferences": "Preferences",
+		"profile": "Profile",
+		"theme": {
+			"dark": "Dark",
+			"label": "Theme",
+			"light": "Light",
+			"system": "System"
+		},
+		"title": "Account"
+	},
+	"connectionsPage": {
+		"connect": "Connect Instagram",
+		"connectedLast": "Connected · last comment received {{when}}",
+		"connectedNow": "Instagram is connected.",
+		"connectedWaiting": "Connected · waiting for the first comment",
+		"description": "CommentVia reads comments and sends DMs through your Instagram professional account.",
+		"disconnect": "Disconnect",
+		"disconnectNote": "To disconnect, remove CommentVia under Instagram's Apps and websites; your rules stop at once.",
+		"errors": {
+			"account_in_use": "This Instagram account is already connected to another CommentVia account.",
+			"denied": "Instagram did not grant access. Try again and allow every permission.",
+			"exchange_failed": "Instagram refused the connection. Please try again.",
+			"invalid_request": "Instagram sent an incomplete answer. Please try again.",
+			"invalid_state": "That connection link expired or was already used. Please try again.",
+			"not_configured": "Instagram connections are not available yet.",
+			"signed_out": "Your session ended during the connection. Sign in and try again.",
+			"subscribe_failed": "Instagram did not turn on comment updates for this account. Please try again.",
+			"unknown": "The Instagram connection did not finish. Please try again."
+		},
+		"igBody": "One Instagram professional account per CommentVia account.",
+		"loadError": "Connections couldn't be loaded. Refresh to try again.",
+		"none": "No Instagram account connected yet. Connect your professional account to pick posts and send DMs.",
+		"notAvailable": "Instagram connections open soon.",
+		"permissions": "What CommentVia may do",
+		"reconnect": "Reconnect",
+		"renews": "Access renews automatically (next by {{date}}).",
+		"renewsNoDate": "Access renews automatically.",
+		"review": "Details for app review",
+		"status": {
+			"connected": "Connected",
+			"disconnected": "Disconnected",
+			"needs_reconnect": "Needs reconnect"
+		},
+		"title": "Connections"
+	},
+	"preview": {
+		"aboutPost": "About \"{{post}}…\":",
+		"branding": "sent with CommentVia",
+		"caption": "Preview. Instagram's own look may differ slightly.",
+		"commentPlaceholder": "Their comment shows here",
+		"dmPlaceholder": "Your message shows here",
+		"followersNote": "Non-followers are asked to follow {{handle}} first.",
+		"linkPlaceholder": "Your link",
+		"messages": "Messages",
+		"post": "Your post",
+		"tapButton": "Send me the link",
+		"variantN": "Show variant {{n}}",
+		"variants": "Public reply variants",
+		"viewer": "Viewer",
+		"viewerHandle": "a.follower",
+		"you": "@you"
+	},
+	"pro": {
+		"badge": "Pro",
+		"close": "Close",
+		"inbox_assist": {
+			"body": "With Pro, the DM shows a \"Send me the link\" button. Tapping it opens the conversation, so your link lands in their inbox, and you can send it only to people who follow you.",
+			"title": "Inbox Assist is part of Pro"
+		},
+		"next_post": {
+			"body": "With Pro, you set up the rule now and it attaches itself to your next post or Reel the moment it goes live.",
+			"title": "Next-post rules are part of Pro"
+		},
+		"rule_limit": {
+			"body": "Pro runs as many rules as you like. Your rule is saved and paused, nothing is lost: turn it on after upgrading, or pause another rule first.",
+			"title": "Free keeps 3 rules live"
+		},
+		"seePlans": "See Pro plans"
 	}
 }

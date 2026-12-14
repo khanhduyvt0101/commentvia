@@ -1,109 +1,257 @@
 import { authClient } from "@commentvia/api-client/auth";
-import { LogOut, Plug } from "lucide-react";
+import { openSupportChat } from "@kit/support-chat/react";
+import {
+	Download,
+	ExternalLink,
+	LogOut,
+	MessageCircleQuestion,
+	Plug,
+	Trash2,
+} from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Link, useNavigate } from "react-router";
-import { PlanPill } from "@/components/app-nav";
-import { LanguageSwitcher } from "@/components/language-switcher";
-import { Skeleton } from "@/components/ui/skeleton";
-import { UsageMeter } from "@/components/usage-meter";
-import { getResolvedLanguage } from "@/i18n";
-import { useAccount } from "@/lib/queries";
+import { PlanCard } from "@/components/account-plan-card";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import {
+	getResolvedLanguage,
+	languageLabels,
+	supportedLanguages,
+} from "@/i18n";
+import { useAccount, useReadiness } from "@/lib/queries";
 import { resetUser } from "@/lib/telemetry";
 import { type ThemeChoice, useTheme } from "@/lib/theme";
+import { tk } from "@/lib/tokens";
 import { cn } from "@/lib/utils";
 
-export const meta = () => [{ title: "Account · CommentVia" }];
+const card = cn("grid gap-4 p-4 sm:p-6", tk.card);
+const h2 = cn("text-base font-semibold tracking-[-0.01em]", tk.ink);
+const rowLink = cn(
+	"flex min-h-12 items-center gap-3 rounded-[12px] px-3 text-sm font-medium hover:bg-black/[.03] dark:hover:bg-white/[.04]",
+	tk.ink,
+	tk.focus,
+);
 
-/** Account (spec §5.6), minimal version: profile, plan, usage, connection, language, theme. T7-G2 restyles it. */
+function Segmented<T extends string>({
+	label,
+	value,
+	options,
+	onChange,
+}: {
+	label: string;
+	value: T;
+	options: { value: T; label: string }[];
+	onChange: (value: T) => void;
+}) {
+	return (
+		<div
+			aria-label={label}
+			className={cn("inline-flex rounded-[12px] border p-1", tk.line, tk.paper)}
+			role="radiogroup"
+		>
+			{options.map((option) => (
+				<button
+					aria-checked={option.value === value}
+					className={cn(
+						"h-10 min-w-20 rounded-[9px] px-3 text-sm font-medium",
+						tk.focus,
+						option.value === value
+							? cn(tk.raised, tk.ink, "shadow-sm")
+							: tk.muted,
+					)}
+					key={option.value}
+					onClick={() => onChange(option.value)}
+					role="radio"
+					type="button"
+				>
+					{option.label}
+				</button>
+			))}
+		</div>
+	);
+}
+
+/** `/account` (design-spec §5.6): profile, language, theme, plan, billing, data rights and support. */
 export default function AccountRoute() {
-	const { t } = useTranslation();
-	const locale = getResolvedLanguage();
+	const { t, i18n } = useTranslation();
 	const navigate = useNavigate();
 	const account = useAccount();
-	const { choice, setChoice } = useTheme();
-	const data = account.data;
+	const readiness = useReadiness();
+	const { choice: theme, setChoice: setTheme } = useTheme();
+	const user = account.data?.user;
+	const ig = account.data?.accounts ?? [];
+	const initials = (user?.name || user?.email || "")
+		.split(/\s+/)
+		.map((part) => part[0])
+		.join("")
+		.slice(0, 2)
+		.toUpperCase();
 
 	return (
-		<>
-			<h1 className="text-[clamp(1.6rem,4vw,2.1rem)] leading-tight font-[680] tracking-[-0.025em] text-ink">
-				{t("shell.tab.account")}
+		<div className="mx-auto grid w-full max-w-[720px] gap-4 pb-10">
+			<h1
+				className={cn("text-[1.75rem] font-[680] tracking-[-0.025em]", tk.ink)}
+			>
+				{t("accountPage.title")}
 			</h1>
-			<section className="cv-card flex flex-col gap-4 p-5">
-				{data ? (
-					<>
-						<div className="flex flex-wrap items-center justify-between gap-3">
-							<div className="min-w-0">
-								<p className="truncate font-semibold text-ink">
-									{data.user.name}
-								</p>
-								<p className="truncate text-sm text-ink-muted">
-									{data.user.email}
-								</p>
-							</div>
-							<PlanPill account={data} />
-						</div>
-						<UsageMeter locale={locale} usage={data.usage} />
-					</>
-				) : (
-					<Skeleton className="h-12 w-2/3" />
-				)}
+
+			<section aria-labelledby="profile-title" className={card}>
+				<h2 className="sr-only" id="profile-title">
+					{t("accountPage.profile")}
+				</h2>
+				<div className="flex flex-wrap items-center gap-4">
+					<Avatar className="size-14">
+						<AvatarImage alt="" src={user?.image ?? ""} />
+						<AvatarFallback>{initials}</AvatarFallback>
+					</Avatar>
+					<div className="min-w-0 flex-1">
+						<p className={cn("truncate font-semibold", tk.ink)}>
+							{user?.name || "\u00a0"}
+						</p>
+						<p className={cn("truncate text-sm", tk.muted)}>
+							{user?.email || "\u00a0"}
+						</p>
+					</div>
+					<button
+						className={cn(
+							"inline-flex h-11 items-center gap-2 rounded-[12px] border px-4 text-sm font-medium",
+							tk.line,
+							tk.ink,
+							tk.focus,
+						)}
+						onClick={async () => {
+							await authClient.signOut();
+							resetUser();
+							await navigate("/auth/sign-in");
+						}}
+						type="button"
+					>
+						<LogOut aria-hidden className="size-4 rtl:rotate-180" />
+						{t("account.signOut")}
+					</button>
+				</div>
 			</section>
-			<section className="cv-card flex flex-col divide-y divide-line">
+
+			<section aria-labelledby="prefs-title" className={card}>
+				<h2 className={h2} id="prefs-title">
+					{t("accountPage.preferences")}
+				</h2>
+				<div className="grid gap-2 sm:grid-cols-[160px_1fr] sm:items-center">
+					<label
+						className={cn("text-sm font-medium", tk.ink)}
+						htmlFor="language"
+					>
+						{t("common.language")}
+					</label>
+					<select
+						className={cn(
+							"h-11 w-full max-w-72 px-3 text-base sm:text-sm",
+							tk.control,
+							tk.focus,
+						)}
+						id="language"
+						onChange={(event) => void i18n.changeLanguage(event.target.value)}
+						value={getResolvedLanguage()}
+					>
+						{supportedLanguages.map((language) => (
+							<option key={language} value={language}>
+								{languageLabels[language]}
+							</option>
+						))}
+					</select>
+					<span className={cn("text-sm font-medium", tk.ink)}>
+						{t("accountPage.theme.label")}
+					</span>
+					<Segmented
+						label={t("accountPage.theme.label")}
+						onChange={(value: ThemeChoice) => setTheme(value)}
+						options={[
+							{ value: "system", label: t("accountPage.theme.system") },
+							{ value: "light", label: t("accountPage.theme.light") },
+							{ value: "dark", label: t("accountPage.theme.dark") },
+						]}
+						value={theme}
+					/>
+				</div>
+			</section>
+
+			<PlanCard />
+
+			<section aria-labelledby="ig-title" className={card}>
+				<h2 className={h2} id="ig-title">
+					{t("accountPage.instagram")}
+				</h2>
 				<Link
-					className="flex min-h-14 items-center gap-3 px-5 text-sm font-medium text-ink hover:bg-accent"
+					className={cn(rowLink, "border", tk.line)}
 					to="/connections"
 					viewTransition
 				>
-					<Plug aria-hidden className="size-4 text-ink-muted" />
-					<span className="flex-1">{t("shell.connections")}</span>
-					<span className="text-ink-muted">
-						{data?.accounts[0]
-							? `@${data.accounts[0].username}`
-							: t("shell.health.none")}
+					<Plug aria-hidden className={cn("size-4", tk.accentText)} />
+					<span className="flex-1">
+						{ig.length
+							? ig.map((item) => `@${item.username}`).join(", ")
+							: t("accountPage.noInstagram")}
+					</span>
+					<span className={cn("text-sm", tk.muted)}>
+						{t("accountPage.manage")}
 					</span>
 				</Link>
-				<div className="flex min-h-14 items-center gap-3 px-5 text-sm font-medium text-ink">
-					<span className="flex-1">{t("common.language")}</span>
-					<LanguageSwitcher />
-				</div>
-				<div className="flex min-h-14 flex-wrap items-center gap-3 px-5 py-2 text-sm font-medium text-ink">
-					<span className="flex-1">{t("theme.title")}</span>
-					<div
-						className="inline-flex rounded-full bg-paper p-1 ring-1 ring-line"
-						role="radiogroup"
-						aria-label={t("theme.title")}
+			</section>
+
+			<section aria-labelledby="data-title" className={card}>
+				<h2 className={h2} id="data-title">
+					{t("accountPage.data.title")}
+				</h2>
+				<div className="grid gap-1">
+					<button
+						className={cn(rowLink, "text-start")}
+						onClick={() => openSupportChat()}
+						type="button"
 					>
-						{(["light", "dark", "system"] as ThemeChoice[]).map((option) => (
-							<button
-								aria-checked={choice === option}
-								className={cn(
-									"h-9 rounded-full px-3 text-sm text-ink-muted",
-									choice === option &&
-										"bg-raised text-ink shadow-sm ring-1 ring-line",
-								)}
-								key={option}
-								onClick={() => setChoice(option)}
-								role="radio"
-								type="button"
-							>
-								{t(`theme.${option}`)}
-							</button>
-						))}
-					</div>
+						<Download aria-hidden className={cn("size-4", tk.muted)} />
+						<span className="flex-1">{t("accountPage.data.export")}</span>
+					</button>
+					<a
+						className={rowLink}
+						href={readiness.data?.dataDeletionUrl}
+						rel="noreferrer"
+						target="_blank"
+					>
+						<Trash2 aria-hidden className={cn("size-4", tk.failInk)} />
+						<span className="flex-1">{t("accountPage.data.delete")}</span>
+						<ExternalLink aria-hidden className={cn("size-4", tk.muted)} />
+					</a>
+					<a
+						className={rowLink}
+						href={readiness.data?.privacyUrl}
+						rel="noreferrer"
+						target="_blank"
+					>
+						<ExternalLink aria-hidden className={cn("size-4", tk.muted)} />
+						<span className="flex-1">{t("accountPage.data.privacy")}</span>
+					</a>
 				</div>
+			</section>
+
+			<section aria-labelledby="help-title" className={card}>
+				<h2 className={h2} id="help-title">
+					{t("accountPage.help.title")}
+				</h2>
+				<p className={cn("text-sm leading-6", tk.muted)}>
+					{t("accountPage.help.body")}
+				</p>
 				<button
-					className="flex min-h-14 items-center gap-3 px-5 text-start text-sm font-medium text-fail-ink hover:bg-accent"
-					onClick={async () => {
-						await authClient.signOut();
-						resetUser();
-						void navigate("/auth/sign-in");
-					}}
+					className={cn(
+						"inline-flex h-11 w-fit items-center gap-2 rounded-[12px] px-4 text-sm font-semibold",
+						tk.accentFill,
+						tk.focus,
+					)}
+					onClick={() => openSupportChat()}
 					type="button"
 				>
-					<LogOut aria-hidden className="size-4" />
-					{t("account.signOut")}
+					<MessageCircleQuestion aria-hidden className="size-4" />
+					{t("accountPage.help.cta")}
 				</button>
 			</section>
-		</>
+		</div>
 	);
 }

@@ -67,7 +67,16 @@ describe("locales", () => {
 	for (const language of languages) {
 		test(`${language} has every English key, none empty`, () => {
 			const data = load(language);
-			expect(keys(data).sort()).toEqual(english);
+			// Plural forms differ per language (CLDR): Arabic adds _zero/_two/_few/_many, Spanish/French/Portuguese
+			// _many. Those extra forms are fine when English has the same base key with `_other`.
+			const plural = /_(zero|one|two|few|many|other)$/;
+			const own = keys(data).filter(
+				(key) =>
+					english.includes(key) ||
+					!plural.test(key) ||
+					!english.includes(key.replace(plural, "_other")),
+			);
+			expect(own.sort()).toEqual(english);
 			const empty = english.filter((key) => {
 				const value: unknown = key
 					.split(".")

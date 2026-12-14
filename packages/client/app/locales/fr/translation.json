@@ -55,7 +55,111 @@
 		"tryAgain": "Réessayer"
 	},
 	"editor": {
-		"placeholder": "L’éditeur de règles complet arrive dans la prochaine mise à jour."
+		"placeholder": "L’éditeur de règles complet arrive dans la prochaine mise à jour.",
+		"back": "Règles",
+		"caption": {
+			"copied": "Copié",
+			"copy": "Copier",
+			"description": "Dis aux gens quoi commenter. Colle cette phrase dans ta légende.",
+			"empty": "Ajoute un mot-clé pour obtenir une phrase à mettre dans ta légende.",
+			"template": "Commente « {{keyword}} » et je t’envoie le lien 💌",
+			"title": "Aide à la rédaction de légende"
+		},
+		"dm": {
+			"description": "Le message privé reçu par chaque personne qui commente. Instagram en autorise un par commentaire dans un délai de 7 jours.",
+			"followers": "Envoyer seulement aux abonnés",
+			"followersBody": "Après avoir appuyé, les personnes qui ne te suivent pas sont invitées à s’abonner. Il faut activer « Demander d’appuyer d’abord ».",
+			"link": "Lien",
+			"message": "Message",
+			"messagePlaceholder": "Salut ! Voici le lien que tu as demandé :",
+			"namePost": "Mentionner la publication dans le message",
+			"namePostBody": "Ajoute les premiers mots de la légende pour que les personnes qui commentent plusieurs publications sachent à laquelle correspond le lien.",
+			"tapFirst": "Demander d’appuyer d’abord",
+			"tapFirstBody": "Le message affiche le bouton « Envoie-moi le lien ». Dès que la personne appuie dessus, le lien arrive dans sa boîte de réception.",
+			"title": "Message privé"
+		},
+		"editTitle": "Modifier la règle",
+		"errors": {
+			"dmRequired": "Écris le message que les personnes recevront.",
+			"dmTooLong": "Le message doit faire moins de 1 000 caractères.",
+			"keywordsRequired": "Ajoute au moins un mot-clé.",
+			"linkHttps": "Utilise un lien qui commence par https://",
+			"linkInvalid": "Cette adresse web semble invalide.",
+			"linkRequired": "Ajoute le lien à envoyer.",
+			"proRequired": "Une partie de cette règle nécessite Pro. Désactive-la ou change de forfait, puis enregistre à nouveau.",
+			"saveFailed": "Impossible d’enregistrer la règle. Vérifie ta connexion et réessaie.",
+			"variantLimit": "Ton forfait autorise {{limit}} variantes de réponse.",
+			"variantTooLong": "Chaque réponse publique doit faire moins de 300 caractères.",
+			"whereRequired": "Choisis une publication ou un reel, ou prépare la règle pour ta prochaine publication."
+		},
+		"keywords": {
+			"accents": "Ignorer les accents",
+			"accentsBody": "« cafe » correspond aussi à « café ».",
+			"accentsNote": "Les mots-clés accentués correspondent uniquement si les accents sont identiques.",
+			"description": "Le message est envoyé quand un commentaire contient l’un de ces mots-clés.",
+			"hint": "Appuie sur Entrée ou saisis une virgule pour ajouter un mot-clé. La casse est ignorée.",
+			"label": "Mots-clés",
+			"more": "En ajouter un",
+			"placeholder": "Saisis un mot-clé, puis appuie sur Entrée",
+			"remove": "Retirer {{keyword}}",
+			"title": "Mots-clés",
+			"typos": "Accepter les petites fautes",
+			"typosBody": "À partir de 5 lettres, le mot-clé est reconnu si une lettre est erronée, manque ou a été intervertie.",
+			"typosCjk": "Non disponible pour les mots-clés en chinois, japonais, coréen ou thaï.",
+			"typosShort": "Les mots-clés de moins de 5 lettres doivent être saisis à l’identique."
+		},
+		"newTitle": "Nouvelle règle",
+		"notFound": "Cette règle n’existe pas ou a été supprimée.",
+		"preview": "Aperçu",
+		"previewBody": "Ce que voit la personne qui commente sur Instagram.",
+		"reply": {
+			"add": "Ajouter une variante",
+			"addHint": "Ajouter le rappel Invitations",
+			"count": "{{n}} sur {{limit}}",
+			"description": "Une courte réponse sous le commentaire pour montrer que le message a été envoyé. Les variantes sont utilisées à tour de rôle.",
+			"hintNote": "Indique aux personnes qui ne te suivent pas où trouver le message.",
+			"none": "Les personnes qui commentent reçoivent uniquement le message privé.",
+			"proMore": "Jusqu’à 10 variantes avec Pro",
+			"remove": "Retirer la variante {{n}}",
+			"requestsHint": "C’est envoyé ! Si tu ne me suis pas encore, regarde dans tes invitations par message 💌",
+			"title": "Réponse publique",
+			"variantLabel": "Variante de réponse {{n}}"
+		},
+		"save": "Enregistrer la règle",
+		"savedPaused": "La règle a été enregistrée en pause, car tu as atteint la limite de règles actives de ton forfait.",
+		"saving": "Enregistrement…",
+		"tester": {
+			"empty": "Ajoute un mot-clé pour voir des exemples de commentaires.",
+			"kind": {
+				"accent": "Correspondance sans les accents",
+				"exact": "Correspondance exacte",
+				"none": "Aucune correspondance",
+				"typo": "Correspondance malgré une faute"
+			},
+			"label": "Tester un commentaire",
+			"placeholder": "Écris un commentaire comme le feraient tes abonnés…",
+			"sampleExact": "{{keyword}} stp 🙏",
+			"sampleNone": "Trop beau 😍",
+			"sampleVariant": "oh là là il me faut le {{keyword}} !",
+			"samples": "Exemples de commentaires"
+		},
+		"where": {
+			"connect": "Connecter Instagram",
+			"connectBody": "Tes publications et reels s’afficheront ici après la connexion de ton compte professionnel Instagram.",
+			"connectTitle": "Connecte d’abord Instagram",
+			"description": "Choisis la publication ou le reel où la règle s’appliquera.",
+			"error": "Instagram n’a pas répondu.",
+			"expiredBody": "Instagram n’accepte plus la connexion. Reconnecte ton compte pour revoir tes publications.",
+			"expiredTitle": "Instagram doit être reconnecté",
+			"gridLabel": "Publications récentes de @{{username}}",
+			"nextPost": "Prochaine publication",
+			"nextPostBody": "Prépare la règle maintenant. Elle s’appliquera à ta prochaine publication ou à ton prochain reel.",
+			"noPosts": "Il n’y a pas encore de publication. Publie un contenu ou un reel, ou prépare la règle pour la prochaine publication.",
+			"reconnect": "Reconnecter Instagram",
+			"retry": "Réessayer",
+			"title": "Où appliquer la règle",
+			"untitled": "Publication sans légende"
+		}
 	},
 	"empty": {
 		"home": {
@@ -277,5 +381,136 @@
 			"title": "L’offre gratuite permet d’activer {{limit}} règles à la fois"
 		},
 		"seePro": "Voir Pro"
+	},
+	"accountPage": {
+		"data": {
+			"delete": "Supprimer tes données",
+			"export": "Demander une copie de tes données",
+			"privacy": "Politique de confidentialité",
+			"title": "Tes données"
+		},
+		"help": {
+			"body": "Une question sur une règle, Instagram ou ton forfait ? Notre équipe te répond.",
+			"cta": "Contacter l’assistance",
+			"title": "Besoin d’aide ?"
+		},
+		"instagram": "Instagram",
+		"loadError": "Impossible de charger ton forfait. Actualise la page pour réessayer.",
+		"manage": "Gérer",
+		"noInstagram": "Aucun compte Instagram connecté",
+		"plan": {
+			"billingFailed": "Impossible d'ouvrir la facturation. Réessaie.",
+			"billingNone": "Rien à gérer pour l'instant : aucun achat sur ce compte.",
+			"billingUnavailable": "La facturation n'est pas disponible pour le moment. Réessaie plus tard.",
+			"days_many": "{{count}} jours",
+			"days_one": "{{count}} jour",
+			"days_other": "{{count}} jours",
+			"dms": "Messages privés par mois",
+			"endsOn": "Annulé : Pro reste actif jusqu'au {{date}}.",
+			"export": "Entonnoir par règle et export CSV",
+			"free": "Forfait gratuit",
+			"inboxAssist": "Assistance de messagerie",
+			"included": "Inclus",
+			"liveRules": "Règles actives",
+			"manageBilling": "Gérer la facturation",
+			"nextPost": "Règles pour la prochaine publication",
+			"noBranding": "Sans la mention « envoyé avec CommentVia »",
+			"notIncluded": "Non inclus",
+			"pro": "Forfait Pro",
+			"reason": {
+				"comp": "On t’offre Pro.",
+				"free": "Gratuit à vie : 3 règles actives et 1 000 messages privés par mois.",
+				"owner": "Le compte propriétaire bénéficie toujours de Pro.",
+				"subscription": "Abonnement Pro.",
+				"trial_many": "Essai Pro : il reste {{count}} jours.",
+				"trial_one": "Essai Pro : il reste {{count}} jour.",
+				"trial_other": "Essai Pro : il reste {{count}} jours."
+			},
+			"renews": "Renouvellement le {{date}}.",
+			"rewind": "Renvoi sur 7 jours",
+			"trail": "Historique des envois",
+			"unlimited": "Illimité",
+			"usage": "{{sent}} messages privés sur {{limit}} ce mois-ci",
+			"usageUnlimited": "{{sent}} messages privés ce mois-ci",
+			"variants": "Variantes de réponse publique"
+		},
+		"preferences": "Préférences",
+		"profile": "Profil",
+		"theme": {
+			"dark": "Sombre",
+			"label": "Thème",
+			"light": "Clair",
+			"system": "Système"
+		},
+		"title": "Compte"
+	},
+	"connectionsPage": {
+		"connect": "Connecter Instagram",
+		"connectedLast": "Connecté · dernier commentaire reçu {{when}}",
+		"connectedNow": "Instagram est connecté.",
+		"connectedWaiting": "Connecté · en attente du premier commentaire",
+		"description": "CommentVia lit les commentaires et envoie des messages privés depuis ton compte professionnel Instagram.",
+		"disconnect": "Déconnecter",
+		"disconnectNote": "Pour déconnecter ton compte, retire CommentVia dans « Applications et sites web » sur Instagram. Les règles s’arrêteront aussitôt.",
+		"errors": {
+			"account_in_use": "Ce compte Instagram est déjà connecté à un autre compte CommentVia.",
+			"denied": "Instagram n’a pas autorisé l’accès. Réessaie et accorde toutes les autorisations.",
+			"exchange_failed": "Instagram a refusé la connexion. Réessaie.",
+			"invalid_request": "Instagram a envoyé une réponse incomplète. Réessaie.",
+			"invalid_state": "Le lien de connexion a expiré ou a déjà été utilisé. Réessaie.",
+			"not_configured": "La connexion à Instagram n’est pas encore disponible.",
+			"signed_out": "Ta session a pris fin pendant la connexion. Identifie-toi et réessaie.",
+			"subscribe_failed": "Instagram n’a pas activé les mises à jour des commentaires pour ce compte. Réessaie.",
+			"unknown": "La connexion à Instagram n’a pas abouti. Réessaie."
+		},
+		"igBody": "Un compte professionnel Instagram par compte CommentVia.",
+		"loadError": "Impossible de charger les connexions. Actualise la page pour réessayer.",
+		"none": "Aucun compte Instagram n’est connecté pour le moment. Connecte ton compte professionnel pour choisir des publications et envoyer des messages privés.",
+		"notAvailable": "La connexion à Instagram sera bientôt disponible.",
+		"permissions": "Ce que CommentVia peut faire",
+		"reconnect": "Reconnecter",
+		"renews": "L’accès se renouvelle automatiquement, au plus tard le {{date}}.",
+		"renewsNoDate": "L’accès se renouvelle automatiquement.",
+		"review": "Détails pour l’examen de l’application",
+		"status": {
+			"connected": "Connecté",
+			"disconnected": "Déconnecté",
+			"needs_reconnect": "À reconnecter"
+		},
+		"title": "Connexions"
+	},
+	"preview": {
+		"aboutPost": "À propos de « {{post}}… » :",
+		"branding": "envoyé avec CommentVia",
+		"caption": "Aperçu. L’affichage dans Instagram peut être légèrement différent.",
+		"commentPlaceholder": "Son commentaire s’affiche ici",
+		"dmPlaceholder": "Ton message s’affiche ici",
+		"followersNote": "Les personnes qui ne te suivent pas sont invitées à s’abonner à {{handle}}.",
+		"linkPlaceholder": "Ton lien",
+		"messages": "Messages",
+		"post": "Ta publication",
+		"tapButton": "Envoie-moi le lien",
+		"variantN": "Afficher la variante {{n}}",
+		"variants": "Variantes de réponse publique",
+		"viewer": "Visiteur",
+		"viewerHandle": "a.follower",
+		"you": "@you"
+	},
+	"pro": {
+		"badge": "Pro",
+		"close": "Fermer",
+		"inbox_assist": {
+			"body": "Avec Pro, le message privé affiche le bouton « Envoie-moi le lien ». Un appui ouvre la conversation et le lien arrive directement dans la boîte de réception. Tu peux aussi réserver l’envoi à tes abonnés.",
+			"title": "L’assistance de messagerie est incluse dans Pro"
+		},
+		"next_post": {
+			"body": "Avec Pro, tu prépares la règle dès maintenant. Elle s’applique à ta prochaine publication ou à ton prochain reel dès sa mise en ligne.",
+			"title": "Les règles pour la prochaine publication sont incluses dans Pro"
+		},
+		"rule_limit": {
+			"body": "Avec Pro, tu peux activer autant de règles que tu veux. Ta règle est enregistrée et mise en pause. Active-la après avoir changé de forfait, ou mets d’abord une autre règle en pause.",
+			"title": "Le forfait gratuit permet 3 règles actives"
+		},
+		"seePlans": "Voir les forfaits Pro"
 	}
 }

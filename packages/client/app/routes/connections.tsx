@@ -1,271 +1,411 @@
-import type {
-	ConnectionsPayload,
-	PlatformReadiness,
-} from "@commentvia/api-client";
+import type { IgAccount, PlatformReadiness } from "@commentvia/api-client";
 import { authClient } from "@commentvia/api-client/auth";
 import { orpc } from "@commentvia/api-client/orpc";
 import {
-	CheckCircle2,
+	CircleCheck,
+	CircleX,
 	ExternalLink,
 	KeyRound,
-	LinkIcon,
+	Link2,
+	RefreshCw,
 	ShieldCheck,
+	TriangleAlert,
 } from "lucide-react";
 import { useState } from "react";
-import { useLoaderData, useSearchParams } from "react-router";
-import { ScopeList, StatusBadge, UrlRow } from "@/components/connection-rows";
-import { InstagramAccounts } from "@/components/instagram-accounts";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import {
-	Card,
-	CardContent,
-	CardDescription,
-	CardHeader,
-	CardTitle,
-} from "@/components/ui/card";
+import { useTranslation } from "react-i18next";
+import { useSearchParams } from "react-router";
+import { useConnections, useReadiness } from "@/lib/queries";
+import { tk } from "@/lib/tokens";
+import { cn } from "@/lib/utils";
 
-export async function clientLoader() {
-	const [readiness, connections] = await Promise.all([
-		orpc.platformReadiness(),
-		orpc.connections.list(),
-	]);
-	return { readiness, connections };
+/** Codes set by the API's `/meta/oauth/callback` redirect (`/connections?provider=meta&error=<code>`). */
+const errorCodes = [
+	"not_configured",
+	"denied",
+	"invalid_request",
+	"signed_out",
+	"invalid_state",
+	"account_in_use",
+	"exchange_failed",
+	"subscribe_failed",
+] as const;
+type ErrorCode = (typeof errorCodes)[number];
+
+const card = cn("grid gap-4 p-4 sm:p-6", tk.card);
+const button = cn(
+	"inline-flex h-11 items-center gap-2 rounded-[12px] px-4 text-sm font-semibold disabled:opacity-50",
+	tk.focus,
+);
+
+const ago = (iso: string, locale: string) => {
+	const seconds = (new Date(iso).getTime() - Date.now()) / 1000;
+	const format = new Intl.RelativeTimeFormat(locale, { numeric: "auto" });
+	const abs = Math.abs(seconds);
+	if (abs < 60) return format.format(Math.round(seconds), "second");
+	if (abs < 3600) return format.format(Math.round(seconds / 60), "minute");
+	if (abs < 86_400) return format.format(Math.round(seconds / 3600), "hour");
+	return format.format(Math.round(seconds / 86_400), "day");
+};
+
+/** Connection health dot: 2 s soft pulse while connected, none under reduced motion (§5.6). */
+function HealthDot({ ok }: { ok: boolean }) {
+	return (
+		<span aria-hidden className="relative grid size-3 place-items-center">
+			{ok ? (
+				<span
+					className={cn(
+						"absolute inset-0 animate-ping rounded-full opacity-40 [animation-duration:2s] motion-reduce:hidden",
+						tk.okFill,
+					)}
+				/>
+			) : null}
+			<span
+				className={cn("size-2.5 rounded-full", ok ? tk.okFill : "bg-fail-ink")}
+			/>
+		</span>
+	);
 }
 
-export default function ConnectionsRoute() {
-	const { readiness, connections } = useLoaderData() as {
-		readiness: PlatformReadiness;
-		connections: ConnectionsPayload;
-	};
-	const [searchParams] = useSearchParams();
-	const connectError =
-		searchParams.get("provider") === "meta" ? searchParams.get("error") : null;
-	const instagramEnabled =
-		readiness.meta.instagramConnectEnabled ?? connections.configured;
-	const [metaLoading, setMetaLoading] = useState(false);
-
-	const signInWithGoogle = () =>
-		authClient.signIn.social({
-			callbackURL: "/",
-			provider: "google",
-			scopes: readiness.google.scopes.map((scope) => scope.name),
-		});
-
-	const signInWithFacebook = () =>
-		authClient.signIn.social({
-			callbackURL: "/",
-			provider: "facebook",
-			scopes: ["email", "public_profile"],
-		});
-
-	const connectMeta = async () => {
-		setMetaLoading(true);
-		try {
-			const payload = await orpc.metaConnection();
-			if (payload.authorizationUrl) {
-				window.location.href = payload.authorizationUrl;
-			}
-		} finally {
-			setMetaLoading(false);
-		}
-	};
-
+function AccountCard({
+	account,
+	onReconnect,
+	busy,
+}: {
+	account: IgAccount;
+	onReconnect: () => void;
+	busy: boolean;
+}) {
+	const { t, i18n } = useTranslation();
+	const ok = account.status === "connected";
 	return (
-		<>
-			<section className="flex flex-col gap-2">
-				<Badge className="w-fit" variant="secondary">
-					<ShieldCheck data-icon="inline-start" />
-					Review readiness
-				</Badge>
-				<div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
-					<div>
-						<h1 className="font-heading text-3xl font-semibold tracking-tight">
-							Account connections
-						</h1>
-						<p className="mt-2 max-w-2xl text-sm leading-6 text-muted-foreground">
-							Use minimal OAuth scopes, verified legal URLs, and clear
-							permission reasons so Meta and Google reviewers can approve the
-							app faster.
+		<div
+			className={cn("grid gap-3 rounded-[16px] border p-4", tk.line, tk.paper)}
+		>
+			<div className="flex flex-wrap items-center justify-between gap-3">
+				<div className="flex min-w-0 items-center gap-3">
+					<HealthDot ok={ok} />
+					<div className="min-w-0">
+						<p className={cn("truncate font-semibold", tk.ink)}>
+							@{account.username}
+						</p>
+						<p
+							className={cn(
+								"flex items-center gap-1 text-sm",
+								ok ? tk.okInk : tk.failInk,
+							)}
+						>
+							{ok ? (
+								<CircleCheck aria-hidden className="size-4" />
+							) : (
+								<CircleX aria-hidden className="size-4" />
+							)}
+							{ok
+								? account.lastWebhookAt
+									? t("connectionsPage.connectedLast", {
+											when: ago(account.lastWebhookAt, i18n.language),
+										})
+									: t("connectionsPage.connectedWaiting")
+								: t(`connectionsPage.status.${account.status}`)}
 						</p>
 					</div>
 				</div>
-			</section>
+				<div className="flex flex-wrap gap-2">
+					<button
+						className={cn(
+							button,
+							ok ? cn("border", tk.line, tk.raised, tk.ink) : tk.accentFill,
+						)}
+						disabled={busy}
+						onClick={onReconnect}
+						type="button"
+					>
+						<RefreshCw aria-hidden className="size-4" />
+						{t("connectionsPage.reconnect")}
+					</button>
+					<a
+						className={cn(button, "border", tk.line, tk.raised, tk.ink)}
+						href="https://www.instagram.com/accounts/manage_access/"
+						rel="noreferrer"
+						target="_blank"
+					>
+						{t("connectionsPage.disconnect")}
+						<ExternalLink aria-hidden className="size-4" />
+					</a>
+				</div>
+			</div>
+			<p className={cn("text-[13px] leading-5", tk.muted)}>
+				{account.tokenExpiresAt
+					? t("connectionsPage.renews", {
+							date: new Intl.DateTimeFormat(i18n.language, {
+								dateStyle: "medium",
+							}).format(new Date(account.tokenExpiresAt)),
+						})
+					: t("connectionsPage.renewsNoDate")}{" "}
+				{t("connectionsPage.disconnectNote")}
+			</p>
+		</div>
+	);
+}
 
-			<section className="grid gap-4 xl:grid-cols-2">
-				<Card>
-					<CardHeader>
-						<div className="flex items-center justify-between gap-3">
-							<div>
-								<CardTitle>Google sign-in</CardTitle>
-								<CardDescription>
-									Non-sensitive Google OAuth scopes for account login only.
-								</CardDescription>
-							</div>
-							<StatusBadge enabled={readiness.google.enabled} />
-						</div>
-					</CardHeader>
-					<CardContent className="grid gap-4">
-						<div className="flex flex-wrap gap-2">
-							<Button
-								disabled={!readiness.google.enabled}
-								onClick={signInWithGoogle}
-								variant="outline"
-							>
-								<KeyRound data-icon="inline-start" />
-								Continue with Google
-							</Button>
-						</div>
-						<ScopeList scopes={readiness.google.scopes} />
-						<UrlRow
-							label="Authorized redirect URI"
-							value={readiness.google.redirectUri}
-						/>
-						<UrlRow
-							label="Authorized domain"
-							value={readiness.google.authorizedDomains.join(", ")}
-						/>
-					</CardContent>
-				</Card>
-
-				<Card>
-					<CardHeader>
-						<div className="flex items-center justify-between gap-3">
-							<div>
-								<CardTitle>Facebook login</CardTitle>
-								<CardDescription>
-									Basic sign-in only. Instagram permissions are requested in the
-									Meta connection flow.
-								</CardDescription>
-							</div>
-							<StatusBadge enabled={readiness.meta.enabled} />
-						</div>
-					</CardHeader>
-					<CardContent className="grid gap-4">
-						<Button
-							disabled={!readiness.meta.enabled}
-							onClick={signInWithFacebook}
-							variant="outline"
+/** Reviewer material (Meta/Google app review): callback URLs, sign-in buttons and checklists, folded away. */
+function ReviewDetails({ readiness }: { readiness: PlatformReadiness }) {
+	const { t } = useTranslation();
+	const rows = [
+		["Meta OAuth callback", readiness.meta.connectionRedirectUri],
+		["Graph API version", readiness.meta.graphApiVersion],
+		["Facebook Login callback", readiness.meta.authRedirectUri],
+		["Google redirect URI", readiness.google.redirectUri],
+		["Privacy policy", readiness.privacyUrl],
+		["Terms of service", readiness.termsUrl],
+		["Data deletion", readiness.dataDeletionUrl],
+	];
+	const signIn = (provider: "google" | "facebook") =>
+		authClient.signIn.social({
+			callbackURL: "/",
+			provider,
+			scopes:
+				provider === "google"
+					? readiness.google.scopes.map((scope) => scope.name)
+					: ["email", "public_profile"],
+		});
+	return (
+		<details
+			className={cn("rounded-[20px] border p-4 sm:p-6", tk.line, tk.raised)}
+		>
+			<summary
+				className={cn(
+					"flex min-h-11 cursor-pointer items-center gap-2 text-sm font-semibold",
+					tk.ink,
+					tk.focus,
+				)}
+			>
+				<ShieldCheck aria-hidden className={cn("size-4", tk.muted)} />
+				{t("connectionsPage.review")}
+			</summary>
+			<div className="mt-4 grid gap-3">
+				<dl className="grid gap-2 sm:grid-cols-2">
+					{rows.map(([label, value]) => (
+						<div
+							className={cn(
+								"grid gap-1 rounded-[12px] border p-3",
+								tk.line,
+								tk.paper,
+							)}
+							key={label}
 						>
-							<KeyRound data-icon="inline-start" />
-							Continue with Facebook
-						</Button>
-						<ScopeList
-							scopes={[
-								{
-									name: "email",
-									reason:
-										"Create and match the CommentVia user account by email.",
-									required: true,
-								},
-								{
-									name: "public_profile",
-									reason: "Display the user's Facebook name and avatar.",
-									required: true,
-								},
-							]}
-						/>
-						<UrlRow
-							label="Facebook Login callback"
-							value={readiness.meta.authRedirectUri}
-						/>
-					</CardContent>
-				</Card>
-			</section>
-
-			<Card>
-				<CardHeader>
-					<div className="flex flex-col gap-3 md:flex-row md:items-start md:justify-between">
-						<div>
-							<CardTitle>Instagram connection</CardTitle>
-							<CardDescription>
-								Connect an Instagram professional account to power comment
-								matching and private reply automation.
-							</CardDescription>
+							<dt className={cn("text-xs font-medium", tk.muted)}>{label}</dt>
+							<dd className={cn("break-all font-mono text-xs", tk.ink)}>
+								{value}
+							</dd>
 						</div>
-						<StatusBadge enabled={instagramEnabled} />
-					</div>
-				</CardHeader>
-				<CardContent className="grid gap-4">
-					<InstagramAccounts
-						accounts={connections.accounts}
-						error={connectError}
-					/>
-					<div className="flex flex-wrap gap-2">
-						<Button
-							disabled={!instagramEnabled || metaLoading}
-							onClick={connectMeta}
-						>
-							<LinkIcon data-icon="inline-start" />
-							{connections.accounts.length
-								? "Reconnect Instagram"
-								: "Continue with Instagram"}
-						</Button>
-						<Button asChild variant="outline">
-							<a
-								href={readiness.dataDeletionUrl}
-								rel="noreferrer"
-								target="_blank"
-							>
-								<ExternalLink data-icon="inline-start" />
-								Data deletion
-							</a>
-						</Button>
-					</div>
-					<div className="grid gap-3 md:grid-cols-2">
-						<UrlRow
-							label="Meta OAuth callback"
-							value={readiness.meta.connectionRedirectUri}
-						/>
-						<UrlRow
-							label="Graph API version"
-							value={readiness.meta.graphApiVersion}
-						/>
-						<UrlRow label="Privacy policy" value={readiness.privacyUrl} />
-						<UrlRow label="Terms of service" value={readiness.termsUrl} />
-					</div>
-					<ScopeList scopes={readiness.meta.requestedPermissions} />
-				</CardContent>
-			</Card>
+					))}
+				</dl>
+				<div className="flex flex-wrap gap-2">
+					<button
+						className={cn(button, "border", tk.line, tk.ink)}
+						disabled={!readiness.google.enabled}
+						onClick={() => signIn("google")}
+						type="button"
+					>
+						<KeyRound aria-hidden className="size-4" />
+						Continue with Google
+					</button>
+					<button
+						className={cn(button, "border", tk.line, tk.ink)}
+						disabled={!readiness.meta.enabled}
+						onClick={() => signIn("facebook")}
+						type="button"
+					>
+						<KeyRound aria-hidden className="size-4" />
+						Continue with Facebook
+					</button>
+				</div>
+				<ul
+					className={cn(
+						"grid list-disc gap-1 ps-5 text-[13px] leading-5",
+						tk.muted,
+					)}
+				>
+					{[
+						...readiness.meta.reviewChecklist,
+						...readiness.google.verificationChecklist,
+					].map((item) => (
+						<li key={item}>{item}</li>
+					))}
+				</ul>
+			</div>
+		</details>
+	);
+}
 
-			<section className="grid gap-4 lg:grid-cols-2">
-				<Card>
-					<CardHeader>
-						<CardTitle>Google verification checklist</CardTitle>
-					</CardHeader>
-					<CardContent>
-						<ul className="grid gap-2 text-sm text-muted-foreground">
-							{readiness.google.verificationChecklist.map((item) => (
-								<li className="flex gap-2" key={item}>
-									<CheckCircle2
-										className="mt-0.5 text-primary"
-										data-icon="inline-start"
+/** `/connections` (design-spec §5.6). Meta's OAuth returns here: `?provider=meta[&error=<code>]` (kept from T1). */
+export default function ConnectionsRoute() {
+	const { t } = useTranslation();
+	const readiness = useReadiness();
+	const connections = useConnections();
+	const [searchParams] = useSearchParams();
+	const [busy, setBusy] = useState(false);
+	const returned = searchParams.get("provider") === "meta";
+	const rawError = returned ? searchParams.get("error") : null;
+	const error: ErrorCode | "unknown" | null = rawError
+		? (errorCodes as readonly string[]).includes(rawError)
+			? (rawError as ErrorCode)
+			: "unknown"
+		: null;
+	const enabled =
+		readiness.data?.meta.instagramConnectEnabled ??
+		connections.data?.configured ??
+		false;
+	const accounts = connections.data?.accounts ?? [];
+
+	const connect = async () => {
+		setBusy(true);
+		try {
+			const payload = await orpc.metaConnection();
+			if (payload.authorizationUrl)
+				window.location.href = payload.authorizationUrl;
+		} finally {
+			setBusy(false);
+		}
+	};
+
+	let body: React.ReactNode;
+	if (connections.isPending || readiness.isPending) {
+		body = (
+			<div
+				className={cn(
+					"h-24 animate-pulse rounded-[16px] motion-reduce:animate-none",
+					tk.queued,
+				)}
+			/>
+		);
+	} else if (connections.isError) {
+		body = (
+			<p className={cn("text-sm", tk.failInk)} role="alert">
+				{t("connectionsPage.loadError")}
+			</p>
+		);
+	} else if (accounts.length) {
+		body = accounts.map((account) => (
+			<AccountCard
+				account={account}
+				busy={busy || !enabled}
+				key={account.id}
+				onReconnect={connect}
+			/>
+		));
+	} else {
+		body = (
+			<div
+				className={cn(
+					"grid gap-3 rounded-[16px] border border-dashed p-4",
+					tk.line,
+					tk.paper,
+				)}
+			>
+				<p className={cn("text-sm leading-6", tk.ink)}>
+					{t("connectionsPage.none")}
+				</p>
+				<button
+					className={cn(button, "w-fit", tk.accentFill)}
+					disabled={busy || !enabled}
+					onClick={connect}
+					type="button"
+				>
+					<Link2 aria-hidden className="size-4" />
+					{t("connectionsPage.connect")}
+				</button>
+				{enabled ? null : (
+					<p className={cn("text-[13px]", tk.heldInk)}>
+						{t("connectionsPage.notAvailable")}
+					</p>
+				)}
+			</div>
+		);
+	}
+
+	return (
+		<div className="mx-auto grid w-full max-w-[720px] gap-4 pb-10">
+			<div className="grid gap-1">
+				<h1
+					className={cn(
+						"text-[1.75rem] font-[680] tracking-[-0.025em]",
+						tk.ink,
+					)}
+				>
+					{t("connectionsPage.title")}
+				</h1>
+				<p className={cn("text-sm leading-6", tk.muted)}>
+					{t("connectionsPage.description")}
+				</p>
+			</div>
+
+			{error ? (
+				<p
+					className={cn(
+						"flex items-start gap-2 rounded-[16px] border p-4 text-sm",
+						tk.line,
+						tk.raised,
+						tk.failInk,
+					)}
+					role="alert"
+				>
+					<TriangleAlert aria-hidden className="mt-0.5 size-4 shrink-0" />
+					{t(`connectionsPage.errors.${error}`)}
+				</p>
+			) : returned && accounts.length ? (
+				<p
+					className={cn(
+						"flex items-center gap-2 rounded-[16px] border p-4 text-sm font-medium",
+						tk.line,
+						tk.raised,
+						tk.okInk,
+					)}
+					role="status"
+				>
+					<CircleCheck aria-hidden className="size-4" />
+					{t("connectionsPage.connectedNow")}
+				</p>
+			) : null}
+
+			<section aria-labelledby="ig-title" className={card}>
+				<div className="grid gap-1">
+					<h2 className={cn("text-base font-semibold", tk.ink)} id="ig-title">
+						Instagram
+					</h2>
+					<p className={cn("text-sm leading-6", tk.muted)}>
+						{t("connectionsPage.igBody")}
+					</p>
+				</div>
+				{body}
+				{readiness.data ? (
+					<div className={cn("grid gap-2 border-t pt-4", tk.line)}>
+						<h3 className={cn("text-sm font-semibold", tk.ink)}>
+							{t("connectionsPage.permissions")}
+						</h3>
+						<ul className="grid gap-2">
+							{readiness.data.meta.requestedPermissions.map((scope) => (
+								<li className="flex gap-2 text-sm" key={scope.name}>
+									<CircleCheck
+										aria-hidden
+										className={cn("mt-0.5 size-4 shrink-0", tk.okInk)}
 									/>
-									<span>{item}</span>
+									<span>
+										<code className={cn("text-xs", tk.ink)}>{scope.name}</code>
+										<span
+											className={cn("block text-[13px] leading-5", tk.muted)}
+										>
+											{scope.reason}
+										</span>
+									</span>
 								</li>
 							))}
 						</ul>
-					</CardContent>
-				</Card>
-				<Card>
-					<CardHeader>
-						<CardTitle>Meta review checklist</CardTitle>
-					</CardHeader>
-					<CardContent>
-						<ul className="grid gap-2 text-sm text-muted-foreground">
-							{readiness.meta.reviewChecklist.map((item) => (
-								<li className="flex gap-2" key={item}>
-									<CheckCircle2
-										className="mt-0.5 text-primary"
-										data-icon="inline-start"
-									/>
-									<span>{item}</span>
-								</li>
-							))}
-						</ul>
-					</CardContent>
-				</Card>
+					</div>
+				) : null}
 			</section>
-		</>
+
+			{readiness.data ? <ReviewDetails readiness={readiness.data} /> : null}
+		</div>
 	);
 }
