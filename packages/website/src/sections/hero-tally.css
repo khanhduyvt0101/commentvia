@@ -7,7 +7,7 @@
 	grid-template-columns: repeat(12, minmax(0, 1fr));
 	gap: 24px;
 	align-items: center;
-	padding-block: clamp(32px, 6vw, 80px) clamp(48px, 7vw, 96px);
+	padding-block: clamp(32px, 6vw, 80px) clamp(32px, 4vw, 48px);
 }
 
 .hero-copy {
@@ -95,12 +95,14 @@
 	--dir: -1;
 }
 
-/* Ghost bill line: per-contact pricing climbing behind the stage */
+/* Ghost bill line: per-contact pricing climbing in the band under the ledger (ledger bottom ~46.4em), labelled at
+   its high end */
 .bill-line {
 	position: absolute;
-	inset: 0;
-	width: 100%;
-	height: 100%;
+	inset-inline-start: 34em;
+	top: 47em;
+	width: 33em;
+	height: 5.6em;
 	overflow: visible;
 }
 
@@ -111,7 +113,7 @@
 .bill-line polyline {
 	fill: none;
 	stroke: var(--ink-muted);
-	stroke-opacity: 0.35;
+	stroke-opacity: 0.5;
 	stroke-width: 2;
 	stroke-dasharray: 6 7;
 	vector-effect: non-scaling-stroke;
@@ -119,8 +121,8 @@
 
 .bill-label {
 	position: absolute;
-	inset-inline-start: 0;
-	bottom: -0.2em;
+	inset-inline-end: 0;
+	top: 41.3em;
 	color: var(--ink-muted);
 	font-size: 1.25em;
 }
@@ -371,7 +373,8 @@
 	display: flex;
 	align-items: baseline;
 	gap: 0.3em;
-	padding: 0.8em 1.3em 0.8em 2.2em;
+	padding-block: 0.8em;
+	padding-inline: 2.2em 1.3em;
 	border-radius: 1em;
 	background: var(--accent-fill);
 	color: var(--on-accent);
@@ -589,19 +592,43 @@
 }
 
 @media (max-width: 1023px) {
+	/* The stage comes right after the actions; the proof row moves below it (hero-copy children join the hero grid). */
 	.hero {
-		grid-template-columns: 1fr;
-		gap: 40px;
+		grid-template-columns: minmax(0, 1fr);
+		gap: 16px;
 	}
 
-	.hero-copy,
+	.hero-copy {
+		display: contents;
+	}
+
+	.hero-copy > * {
+		grid-column: 1;
+		justify-self: start;
+	}
+
+	.hero-body {
+		font-size: 16px;
+		line-height: calc(1.5 + var(--leading-adjust));
+	}
+
+	/* The price tag on the stage says it */
+	.hero-body-more {
+		display: none;
+	}
+
 	.tally {
 		grid-column: 1;
+		order: 1;
+		width: 100%;
+		max-width: 640px;
+		justify-self: center;
+		margin-top: 8px;
 	}
 
-	.tally {
-		width: min(92vw, 640px);
-		justify-self: center;
+	.proof-row {
+		order: 2;
+		margin-top: 8px;
 	}
 }
 
@@ -609,7 +636,7 @@
 @container (max-width: 560px) {
 	.tally-canvas {
 		width: 40em;
-		height: 47em;
+		height: 49.5em;
 		font-size: calc(100cqw / 40);
 		--relay-dx: 4em;
 		--relay-dy: -15em;
@@ -664,7 +691,14 @@
 		top: 3.1em;
 	}
 
+	.bill-line {
+		inset-inline-start: 1em;
+		top: 44.3em;
+		width: 38em;
+		height: 2.8em;
+	}
+
 	.bill-label {
-		bottom: -1.6em;
+		top: 37.8em;
 	}
 }

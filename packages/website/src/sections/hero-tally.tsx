@@ -81,6 +81,9 @@ export function HeroTally({
 	const [arrived, setArrived] = useState<number | null>(null);
 	const total = formatNumber(language, TOTAL);
 	const samples = t.hero.sampleComments;
+	// Phones hide the second sentence (the flat price) to bring the stage up; the price tag on the stage says it.
+	const [, bodyHead = t.hero.body, bodyGap = "", bodyMore = ""] =
+		/^(.+?[.!?。！？।])(\s*)(\S.*)$/su.exec(t.hero.body) ?? [];
 
 	// Plays once on first view; "Watch it run" replays. Reduced motion keeps the prerendered end frame.
 	useEffect(() => {
@@ -142,7 +145,15 @@ export function HeroTally({
 			<div className="hero-copy">
 				<p className="kicker">{t.hero.kicker}</p>
 				<h1 id="hero-title">{t.hero.title}</h1>
-				<p className="hero-body">{t.hero.body}</p>
+				<p className="hero-body">
+					{bodyHead}
+					{bodyMore ? (
+						<span className="hero-body-more">
+							{bodyGap}
+							{bodyMore}
+						</span>
+					) : null}
+				</p>
 				<div className="hero-actions">
 					<a className="button primary-button" href={signUpUrl}>
 						{t.nav.getStarted}
@@ -175,10 +186,10 @@ export function HeroTally({
 					<div className="tally-canvas" aria-hidden="true">
 						<svg
 							className="bill-line"
-							viewBox="0 0 680 540"
+							viewBox="0 0 400 60"
 							preserveAspectRatio="none"
 						>
-							<polyline points="0,520 60,520 60,470 130,470 130,410 200,410 200,340 270,340 270,260 340,260 340,170 410,170 410,70 470,70 470,10" />
+							<polyline points="0,58 50,58 50,50 100,50 100,41 150,41 150,32 200,32 200,23 250,23 250,15 300,15 300,7 350,7 350,2 400,2" />
 						</svg>
 						<span className="bill-label">{t.hero.billLine}</span>
 

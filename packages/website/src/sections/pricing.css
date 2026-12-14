@@ -205,7 +205,6 @@
 	stroke: var(--accent-fill);
 	stroke-width: 3;
 	stroke-linecap: round;
-	vector-effect: non-scaling-stroke;
 }
 
 .chart-legend {

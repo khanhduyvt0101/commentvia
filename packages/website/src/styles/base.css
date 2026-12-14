@@ -95,7 +95,7 @@ img {
 .section {
 	width: var(--page);
 	margin-inline: auto;
-	padding-block: clamp(64px, 9vw, 120px);
+	padding-block: clamp(56px, 6vw, 88px);
 }
 
 .kicker {

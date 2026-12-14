@@ -3,25 +3,23 @@ import { fill, type Language, type WebsiteTranslation } from "../i18n";
 import { apiBaseUrl, formatNumber } from "../site";
 
 // Seats left come from the API at runtime, never baked in; on any error, 404 or zero seats the strip stays hidden.
-// The public endpoint is not in packages/contract yet (T4 adds `pricing.foundingSeats`): until it is, set this to
-// `true` together with that route, so the site does not call a missing route on every visit.
-const foundingSeatsRouteExists = false;
+// Public oRPC procedure `pricing.foundingSeats`, called with a plain fetch in the oRPC JSON envelope so the landing
+// bundle does not pull in the oRPC client.
 const foundingSeatsUrl = `${apiBaseUrl}/rpc/pricing/foundingSeats`;
 
 async function fetchSeatsLeft(signal: AbortSignal): Promise<number | null> {
-	if (!foundingSeatsRouteExists) return null;
 	try {
 		const response = await fetch(foundingSeatsUrl, {
 			method: "POST",
 			headers: { "content-type": "application/json" },
-			body: JSON.stringify({}),
+			body: JSON.stringify({ json: {} }),
 			signal,
 		});
 		if (!response.ok) return null;
 		const body = (await response.json()) as {
-			json?: { left?: unknown; seatsLeft?: unknown };
+			json?: { seatsLeft?: unknown };
 		};
-		const left = body.json?.left ?? body.json?.seatsLeft;
+		const left = body.json?.seatsLeft;
 		return typeof left === "number" && Number.isInteger(left) && left > 0
 			? left
 			: null;
