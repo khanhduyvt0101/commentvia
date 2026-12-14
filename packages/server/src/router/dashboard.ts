@@ -1,6 +1,6 @@
 import { getDashboardPayload } from "../db/queries";
-import { procedure } from "../orpc";
+import { authed } from "../orpc";
 
-export const dashboard = procedure.dashboard.handler(({ input }) =>
-	getDashboardPayload(input?.range ?? "30d"),
+export const dashboard = authed.dashboard.handler(({ context, input }) =>
+	getDashboardPayload(context.session.userId, input?.range ?? "30d"),
 );

@@ -42,10 +42,9 @@ export const assertCanCreateAccount = (
 
 const googleClientId = process.env.GOOGLE_CLIENT_ID;
 const googleClientSecret = process.env.GOOGLE_CLIENT_SECRET;
-const facebookClientId =
-	process.env.FACEBOOK_CLIENT_ID ?? process.env.META_APP_ID;
-const facebookClientSecret =
-	process.env.FACEBOOK_CLIENT_SECRET ?? process.env.META_APP_SECRET;
+// Facebook sign-in has its own app keys: META_APP_ID/META_APP_SECRET now hold the Instagram Login app (src/instagram.ts).
+const facebookClientId = process.env.FACEBOOK_CLIENT_ID;
+const facebookClientSecret = process.env.FACEBOOK_CLIENT_SECRET;
 
 const socialProviders = {
 	...(googleClientId && googleClientSecret

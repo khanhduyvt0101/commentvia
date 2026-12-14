@@ -1,6 +1,7 @@
 import { handleRequest } from "./app";
 import { prepareDatabase } from "./db/migrations";
 import { captureHandled, startTelemetry } from "./telemetry";
+import { startTokenRefreshJob } from "./token-refresh";
 
 startTelemetry();
 
@@ -28,6 +29,11 @@ const server = Bun.serve({
 		return new Response("Internal Server Error", { status: 500 });
 	},
 });
+
+// Daily: refresh Instagram tokens that expire within 10 days (no-op while the connection is not configured).
+startTokenRefreshJob((error) =>
+	captureHandled(error, { where: "token_refresh" }),
+);
 
 console.log(
 	`CommentVia API running on http://${server.hostname}:${server.port}`,

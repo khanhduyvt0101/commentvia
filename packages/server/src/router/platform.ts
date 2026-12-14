@@ -4,13 +4,14 @@ import {
 	getDefaultWebsiteBaseUrl,
 	trimTrailingSlash,
 } from "@commentvia/util";
+import { createConnectPayload } from "../connections";
+import { getInstagramConfig } from "../instagram";
 import {
-	createMetaConnectionPayload,
 	getMetaConfig,
 	getPublicOrigins,
 	metaConnectionPermissions,
 } from "../meta";
-import { procedure } from "../orpc";
+import { authed, procedure } from "../orpc";
 
 export const platformReadiness = procedure.platformReadiness.handler(() => {
 	const origins = getPublicOrigins();
@@ -22,8 +23,7 @@ export const platformReadiness = procedure.platformReadiness.handler(() => {
 		process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET,
 	);
 	const facebookEnabled = Boolean(
-		(process.env.FACEBOOK_CLIENT_ID ?? process.env.META_APP_ID) &&
-			(process.env.FACEBOOK_CLIENT_SECRET ?? process.env.META_APP_SECRET),
+		process.env.FACEBOOK_CLIENT_ID && process.env.FACEBOOK_CLIENT_SECRET,
 	);
 
 	return {
@@ -64,7 +64,9 @@ export const platformReadiness = procedure.platformReadiness.handler(() => {
 			],
 		},
 		meta: {
-			enabled: facebookEnabled && Boolean(metaConfig.appId),
+			// `enabled` = Facebook sign-in (what deployed apps read); the Instagram connection has its own flag.
+			enabled: facebookEnabled,
+			instagramConnectEnabled: Boolean(getInstagramConfig()),
 			graphApiVersion: metaConfig.graphApiVersion,
 			authRedirectUri: `${apiUrl}/api/auth/callback/facebook`,
 			connectionRedirectUri:
@@ -74,13 +76,14 @@ export const platformReadiness = procedure.platformReadiness.handler(() => {
 				"Request only the Instagram business permissions needed for comment matching and private replies.",
 				"Keep Facebook Login scopes limited to email and public_profile for app sign-in.",
 				"Provide reviewer credentials, screen recording, privacy policy, terms, and data deletion URL.",
-				"Show a working tester flow with an Instagram professional account connected to a Facebook Page.",
+				"Show a working tester flow with an Instagram professional (Business or Creator) account.",
 				"Explain every requested permission in the App Review submission using the same wording shown in the app.",
 			],
 		},
 	};
 });
 
-export const metaConnection = procedure.metaConnection.handler(() =>
-	createMetaConnectionPayload(),
+// Signed-in only: the OAuth state is bound to this session (checked again in `/meta/oauth/callback`).
+export const metaConnection = authed.metaConnection.handler(({ context }) =>
+	createConnectPayload(context.session),
 );

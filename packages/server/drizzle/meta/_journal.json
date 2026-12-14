@@ -8,6 +8,13 @@
 			"when": 1782632640710,
 			"tag": "0000_right_dust",
 			"breakpoints": true
+		},
+		{
+			"idx": 1,
+			"version": "7",
+			"when": 1797270840954,
+			"tag": "0001_tenancy_connections",
+			"breakpoints": true
 		}
 	]
 }

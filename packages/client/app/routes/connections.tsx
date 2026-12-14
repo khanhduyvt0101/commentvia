@@ -1,4 +1,7 @@
-import type { PlatformReadiness } from "@commentvia/api-client";
+import type {
+	ConnectionsPayload,
+	PlatformReadiness,
+} from "@commentvia/api-client";
 import { authClient } from "@commentvia/api-client/auth";
 import { orpc } from "@commentvia/api-client/orpc";
 import {
@@ -7,10 +10,11 @@ import {
 	KeyRound,
 	LinkIcon,
 	ShieldCheck,
-	TriangleAlert,
 } from "lucide-react";
 import { useState } from "react";
-import { useLoaderData } from "react-router";
+import { useLoaderData, useSearchParams } from "react-router";
+import { ScopeList, StatusBadge, UrlRow } from "@/components/connection-rows";
+import { InstagramAccounts } from "@/components/instagram-accounts";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -22,55 +26,23 @@ import {
 } from "@/components/ui/card";
 
 export async function clientLoader() {
-	return orpc.platformReadiness();
-}
-
-type Scope = PlatformReadiness["google"]["scopes"][number];
-
-function StatusBadge({ enabled }: { enabled: boolean }) {
-	return (
-		<Badge variant={enabled ? "secondary" : "outline"}>
-			{enabled ? (
-				<CheckCircle2 data-icon="inline-start" />
-			) : (
-				<TriangleAlert data-icon="inline-start" />
-			)}
-			{enabled ? "Configured" : "Needs credentials"}
-		</Badge>
-	);
-}
-
-function ScopeList({ scopes }: { scopes: Scope[] }) {
-	return (
-		<div className="grid gap-2">
-			{scopes.map((scope) => (
-				<div className="rounded-lg border bg-background p-3" key={scope.name}>
-					<div className="flex flex-wrap items-center gap-2">
-						<code className="rounded bg-muted px-1.5 py-0.5 text-xs">
-							{scope.name}
-						</code>
-						{scope.required ? <Badge variant="outline">Required</Badge> : null}
-					</div>
-					<p className="mt-2 text-xs leading-5 text-muted-foreground">
-						{scope.reason}
-					</p>
-				</div>
-			))}
-		</div>
-	);
-}
-
-function UrlRow({ label, value }: { label: string; value: string }) {
-	return (
-		<div className="grid gap-1 rounded-lg bg-muted/50 p-3">
-			<p className="text-xs font-medium text-muted-foreground">{label}</p>
-			<code className="break-all text-xs">{value}</code>
-		</div>
-	);
+	const [readiness, connections] = await Promise.all([
+		orpc.platformReadiness(),
+		orpc.connections.list(),
+	]);
+	return { readiness, connections };
 }
 
 export default function ConnectionsRoute() {
-	const readiness = useLoaderData() as PlatformReadiness;
+	const { readiness, connections } = useLoaderData() as {
+		readiness: PlatformReadiness;
+		connections: ConnectionsPayload;
+	};
+	const [searchParams] = useSearchParams();
+	const connectError =
+		searchParams.get("provider") === "meta" ? searchParams.get("error") : null;
+	const instagramEnabled =
+		readiness.meta.instagramConnectEnabled ?? connections.configured;
 	const [metaLoading, setMetaLoading] = useState(false);
 
 	const signInWithGoogle = () =>
@@ -205,23 +177,29 @@ export default function ConnectionsRoute() {
 				<CardHeader>
 					<div className="flex flex-col gap-3 md:flex-row md:items-start md:justify-between">
 						<div>
-							<CardTitle>Meta Instagram connection</CardTitle>
+							<CardTitle>Instagram connection</CardTitle>
 							<CardDescription>
 								Connect an Instagram professional account to power comment
 								matching and private reply automation.
 							</CardDescription>
 						</div>
-						<StatusBadge enabled={readiness.meta.enabled} />
+						<StatusBadge enabled={instagramEnabled} />
 					</div>
 				</CardHeader>
 				<CardContent className="grid gap-4">
+					<InstagramAccounts
+						accounts={connections.accounts}
+						error={connectError}
+					/>
 					<div className="flex flex-wrap gap-2">
 						<Button
-							disabled={!readiness.meta.enabled || metaLoading}
+							disabled={!instagramEnabled || metaLoading}
 							onClick={connectMeta}
 						>
 							<LinkIcon data-icon="inline-start" />
-							Connect Instagram/Facebook
+							{connections.accounts.length
+								? "Reconnect Instagram"
+								: "Continue with Instagram"}
 						</Button>
 						<Button asChild variant="outline">
 							<a

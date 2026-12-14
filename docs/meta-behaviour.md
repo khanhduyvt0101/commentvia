@@ -1,0 +1,57 @@
+# Meta behaviour (Instagram API with Instagram Login)
+
+What CommentVia relies on from Meta, what was verified live, and which safe defaults stay on until it is.
+Code: `packages/server/src/instagram.ts` (OAuth + Graph calls), `src/connections.ts` (callback, storage),
+`src/token-refresh.ts` (daily refresh). Tests use a fake Instagram (`test/meta.test.ts`), never live HTTP.
+
+## T0 results (2026-12-15): not run live
+
+The live checks could not run: the owner's Meta developer account has no CommentVia app (its only app,
+"Orchestero", is a different product), so there is no Instagram app id/secret and no test account, and the Keychain
+has no Meta app keys (only `commentvia-meta-webhook-verify-token`). The engine is built against Meta's documented
+Instagram Login API; every behaviour below that was not verified keeps its safe fallback on by default.
+
+## Live checks still to run (once a CommentVia Meta app + a test professional account exist)
+
+Run in `development` against the real Graph API with the owner's test account, then update this file:
+
+1. **Private reply to a comment made before the account connected** (< 7 days old): accepted or refused? Decides
+   onboarding step 3 (missed-comment scan) and Rewind.
+2. **Private reply to the account's own comment**: accepted or refused? Confirms the "test it from a second account"
+   copy.
+3. **Interactive elements in a private reply**: which ones Instagram Login allows today (quick replies, button
+   template), and that a tap arrives as a `messaging` webhook carrying the commenter's IGSID.
+4. **`is_user_follow_business`** on that IGSID after the tap (needed for followers-only rules and Inbox Assist).
+
+Also to confirm by hand: the App Review / Advanced Access status of `instagram_business_manage_comments` and
+`instagram_business_manage_messages` (Meta dashboard), which app secret signs webhooks and the data-deletion
+`signed_request` for an Instagram Login app, and which user id the data-deletion callback sends (the code matches
+both the professional account id `user_id` and the app-scoped `id` from `/me`).
+
+## Fallbacks active by default
+
+| Spec item | Default until verified | Switch on when |
+|---|---|---|
+| Onboarding step 3, missed-comment scan (design-spec §5.1) | Dry-run count only, with "from now on" copy; nothing is sent to past comments | Check 1 passes |
+| Inbox Assist "Ask them to tap first" (design-spec §6.4) | Off: the private reply carries the link directly | Checks 3 and 4 pass |
+| Self-test copy | "Test from a second account" | Check 2 confirms own comments are refused |
+
+## Connection flow (as built in T1)
+
+1. The signed-in app calls oRPC `metaConnection`: the API stores a single-use `state` (sha256 only, 10 min, bound
+   to the better-auth session and user, table `oauth_states`) and returns
+   `https://www.instagram.com/oauth/authorize?client_id&redirect_uri&response_type=code&scope=instagram_business_basic,instagram_business_manage_comments,instagram_business_manage_messages&state`.
+2. `GET /meta/oauth/callback` checks the session cookie and consumes the state (wrong user, other session, expired,
+   reused = `error=invalid_state`), then: `POST api.instagram.com/oauth/access_token` (short token) ->
+   `GET graph.instagram.com/access_token?grant_type=ig_exchange_token` (60-day token) -> `GET /me?fields=user_id,username,id`
+   -> `POST /me/subscribed_apps?subscribed_fields=comments,messages` -> upsert `ig_accounts` with the token
+   AES-256-GCM encrypted (`COMMENTVIA_TOKEN_KEY`).
+3. Redirect to `<app>/connections?provider=meta`, plus `&error=<code>` on failure (`not_configured`, `denied`,
+   `invalid_request`, `signed_out`, `invalid_state`, `account_in_use`, `exchange_failed`, `subscribe_failed`).
+   No token or secret ever appears in a URL, a response body or a log line.
+4. Daily job: tokens expiring in < 10 days are refreshed (`refresh_access_token`); expired or rejected ones mark the
+   account `needs_reconnect`.
+
+`META_APP_ID` / `META_APP_SECRET` hold the **Instagram** app id and secret (Meta app > Instagram > API setup with
+Instagram login). Facebook sign-in uses its own `FACEBOOK_CLIENT_ID` / `FACEBOOK_CLIENT_SECRET`. Without the
+Instagram pair and a valid token key the connection reports `configured: false` and the app's button stays disabled.

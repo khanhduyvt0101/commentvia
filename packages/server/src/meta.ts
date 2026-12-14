@@ -5,6 +5,7 @@ import {
 	getDefaultApiBaseUrl,
 	getDefaultAppBaseUrl,
 	getDefaultWebsiteBaseUrl,
+	isLive,
 	trimTrailingSlash,
 } from "@commentvia/util";
 
@@ -79,7 +80,9 @@ export const getMetaConfig = (): MetaConfig => ({
 	appSecret:
 		process.env.META_APP_SECRET ?? process.env.FACEBOOK_CLIENT_SECRET ?? "",
 	graphApiVersion: process.env.META_GRAPH_API_VERSION ?? "v24.0",
-	pageAccessToken: process.env.META_PAGE_ACCESS_TOKEN ?? "",
+	// Local demo only (`/webhooks/instagram/test`): one hard-wired token must never send for anyone in production;
+	// real sending uses each user's own encrypted Instagram token (ig_accounts).
+	pageAccessToken: isLive ? "" : (process.env.META_PAGE_ACCESS_TOKEN ?? ""),
 	verifyToken: process.env.META_WEBHOOK_VERIFY_TOKEN ?? "commentvia-local",
 });
 
@@ -96,48 +99,6 @@ export const verifyWebhookChallenge = (
 	}
 
 	return new Response("Webhook verification failed", { status: 403 });
-};
-
-export const createMetaConnectionPayload = () => {
-	const config = getMetaConfig();
-	const { apiUrl, dataDeletionUrl } = getPublicOrigins();
-	const redirectUri =
-		process.env.META_REDIRECT_URI ?? `${apiUrl}/meta/oauth/callback`;
-	const state = crypto.randomUUID();
-	const permissions = [...metaConnectionPermissions];
-
-	if (!config.appId) {
-		return {
-			configured: false,
-			provider: "meta" as const,
-			redirectUri,
-			state,
-			permissions,
-			dataDeletionUrl,
-		};
-	}
-
-	const authorizationUrl = new URL(
-		`https://www.facebook.com/${config.graphApiVersion}/dialog/oauth`,
-	);
-	authorizationUrl.searchParams.set("client_id", config.appId);
-	authorizationUrl.searchParams.set("redirect_uri", redirectUri);
-	authorizationUrl.searchParams.set(
-		"scope",
-		permissions.map((permission) => permission.name).join(","),
-	);
-	authorizationUrl.searchParams.set("state", state);
-	authorizationUrl.searchParams.set("response_type", "code");
-
-	return {
-		configured: true,
-		provider: "meta" as const,
-		authorizationUrl: authorizationUrl.toString(),
-		redirectUri,
-		state,
-		permissions,
-		dataDeletionUrl,
-	};
 };
 
 const decodeBase64Url = (value: string) => {
@@ -188,7 +149,14 @@ const verifySignedRequest = async (
 	};
 };
 
-export const handleMetaDataDeletion = async (request: Request) => {
+/**
+ * Meta's data deletion callback. A valid signed request also deletes that Instagram user's connection data through
+ * `deleteData` (`deleteInstagramData` in `connections.ts`; passed in to keep this module free of the database).
+ */
+export const handleMetaDataDeletion = async (
+	request: Request,
+	deleteData?: (metaUserId: string) => Promise<unknown>,
+) => {
 	const config = getMetaConfig();
 	const { dataDeletionUrl } = getPublicOrigins();
 	let signedRequest = "";
@@ -205,6 +173,9 @@ export const handleMetaDataDeletion = async (request: Request) => {
 	}
 
 	const payload = await verifySignedRequest(signedRequest, config.appSecret);
+	if (payload?.user_id && deleteData) {
+		await deleteData(String(payload.user_id));
+	}
 	const confirmationCode = `meta-delete-${payload?.user_id ?? crypto.randomUUID()}`;
 
 	return {
