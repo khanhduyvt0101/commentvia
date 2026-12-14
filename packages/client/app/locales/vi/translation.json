@@ -694,6 +694,6 @@
 			"body": "Quá trình này mất vài giây sau khi thanh toán.",
 			"title": "Đang xác nhận nâng cấp…"
 		},
-		"yearlyNote": "= {{price}} / tháng · miễn phí {{n}} tháng"
+		"yearlyNote": "= {{price}} / tháng · tiết kiệm {{n}}%"
 	}
 }

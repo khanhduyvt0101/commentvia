@@ -4,7 +4,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import {
 	formatPrice,
 	monthlyEquivalentCents,
-	monthsFree,
+	yearlySavingPercent,
 	type PaidPlanId,
 	type PlanOption,
 } from "@/lib/plan-sheet";
@@ -49,7 +49,7 @@ export function PlanToggle({
 	} else if (current?.interval === "year") {
 		note = t("upgradeSheet.yearlyNote", {
 			price: formatPrice(monthlyEquivalentCents(current), locale),
-			n: monthsFree(current, monthly?.priceCents),
+			n: yearlySavingPercent(current, monthly?.priceCents),
 		});
 	}
 

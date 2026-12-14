@@ -52,7 +52,7 @@ export function UpgradeSheet() {
 			open={open}
 		>
 			<Dialog.Portal>
-				<Dialog.Overlay className="fixed inset-0 z-50 bg-[rgb(20_18_24/0.42)] data-[state=open]:animate-[cv-fade_var(--d-base)_var(--ease-out)]" />
+				<Dialog.Overlay className="fixed inset-0 z-50 bg-[rgb(20_18_24/0.42)] dark:bg-black/70 data-[state=open]:animate-[cv-fade_var(--d-base)_var(--ease-out)]" />
 				<Dialog.Content
 					aria-describedby={undefined}
 					onOpenAutoFocus={(event) => {

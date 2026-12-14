@@ -698,6 +698,6 @@
 			"body": "Isso leva alguns segundos após o pagamento.",
 			"title": "Confirmando sua mudança de plano…"
 		},
-		"yearlyNote": "= {{price}} / mês · {{n}} meses grátis"
+		"yearlyNote": "= {{price}} / mês · economize {{n}}%"
 	}
 }

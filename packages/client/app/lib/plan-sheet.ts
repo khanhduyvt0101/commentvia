@@ -89,16 +89,14 @@ export const monthlyEquivalentCents = (option: PlanOption): number =>
 		? Math.round(option.priceCents / 12)
 		: option.priceCents;
 
-/** Whole months saved by paying yearly instead of `monthlyCents` (e.g. $120 vs $15 -> 4). */
-export const monthsFree = (
+/** Percent saved by paying yearly instead of 12 x `monthlyCents` (e.g. $120 vs $15 -> 33). */
+export const yearlySavingPercent = (
 	option: PlanOption,
 	monthlyCents: number | undefined,
 ): number => {
 	if (option.interval !== "year" || !monthlyCents) return 0;
-	return Math.max(
-		0,
-		Math.floor((monthlyCents * 12 - option.priceCents) / monthlyCents),
-	);
+	const full = monthlyCents * 12;
+	return Math.max(0, Math.round(((full - option.priceCents) / full) * 100));
 };
 
 export type Gain =

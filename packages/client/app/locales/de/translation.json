@@ -694,6 +694,6 @@
 			"body": "Das dauert nach der Zahlung ein paar Sekunden.",
 			"title": "Dein Upgrade wird bestätigt …"
 		},
-		"yearlyNote": "= {{price}} / Monat · {{n}} Monate gratis"
+		"yearlyNote": "= {{price}} / Monat · {{n}} % gespart"
 	}
 }

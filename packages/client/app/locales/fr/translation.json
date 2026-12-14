@@ -698,6 +698,6 @@
 			"body": "Cela prend quelques secondes après le paiement.",
 			"title": "Confirmation du changement d’offre…"
 		},
-		"yearlyNote": "= {{price}} / mois · {{n}} mois offerts"
+		"yearlyNote": "= {{price}} / mois · {{n}} % d'économie"
 	}
 }

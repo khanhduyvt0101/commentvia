@@ -694,6 +694,6 @@
 			"body": "结账后需要几秒钟。",
 			"title": "正在确认升级…"
 		},
-		"yearlyNote": "= {{price}} / 月 · 免费 {{n}} 个月"
+		"yearlyNote": "= {{price}} / 月 · 省 {{n}}%"
 	}
 }

@@ -16,7 +16,7 @@ import {
 	headerLines,
 	momentFrom,
 	monthlyEquivalentCents,
-	monthsFree,
+	yearlySavingPercent,
 	planOptions,
 } from "../app/lib/plan-sheet";
 
@@ -179,7 +179,7 @@ describe("plan toggle", () => {
 			"pro_founding_yearly",
 		]);
 	});
-	test("yearly is preselected; prices format per locale; yearly = 4 months free", () => {
+	test("yearly is preselected; prices format per locale; yearly saves 33%", () => {
 		const options = planOptions({
 			plans,
 			foundingSeats: { seatsLeft: 0, total: 200 },
@@ -193,8 +193,10 @@ describe("plan toggle", () => {
 		const yearly = options[1];
 		if (!yearly) throw new Error("yearly missing");
 		expect(monthlyEquivalentCents(yearly)).toBe(1000);
-		expect(monthsFree(yearly, 1500)).toBe(4);
-		expect(monthsFree(options[0] as (typeof options)[number], 1500)).toBe(0);
+		expect(yearlySavingPercent(yearly, 1500)).toBe(33);
+		expect(
+			yearlySavingPercent(options[0] as (typeof options)[number], 1500),
+		).toBe(0);
 	});
 	test("the moment's gain comes first; held only with held comments", () => {
 		expect(gainsFor("rule_limit", 0)[0]).toBe("rules");

@@ -694,6 +694,6 @@
 			"body": "This takes a few seconds after checkout.",
 			"title": "Confirming your upgrade…"
 		},
-		"yearlyNote": "= {{price}} / month · {{n}} months free"
+		"yearlyNote": "= {{price}} / month · save {{n}}%"
 	}
 }
