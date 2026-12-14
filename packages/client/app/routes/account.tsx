@@ -48,7 +48,7 @@ function Segmented<T extends string>({
 		<div
 			aria-label={label}
 			className={cn(
-				"grid w-full grid-cols-3 rounded-[12px] border p-1 sm:max-w-[320px]",
+				"grid w-full grid-cols-3 rounded-[12px] border p-1 sm:max-w-[360px]",
 				tk.line,
 				tk.paper,
 			)}
@@ -58,7 +58,7 @@ function Segmented<T extends string>({
 				<button
 					aria-checked={option.value === value}
 					className={cn(
-						"min-h-11 w-full rounded-[9px] px-2 text-sm font-medium",
+						"min-h-11 w-full rounded-[9px] px-2 text-sm leading-tight font-medium",
 						tk.focus,
 						option.value === value
 							? cn(tk.raised, tk.ink, "shadow-sm")
@@ -150,7 +150,7 @@ export default function AccountRoute() {
 					>
 						{t("common.language")}
 					</label>
-					<div className="relative w-full sm:max-w-[320px]">
+					<div className="relative w-full sm:max-w-[360px]">
 						<select
 							className={cn(
 								"h-11 w-full appearance-none ps-3 pe-10 text-base sm:text-sm",
