@@ -13,7 +13,10 @@ Instagram Login API; every behaviour below that was not verified keeps its safe 
 
 ## Live checks still to run (once a CommentVia Meta app + a test professional account exist)
 
-Run in `development` against the real Graph API with the owner's test account, then update this file:
+Step-by-step: `docs/meta-live-runbook.md`.
+
+Run against the real Graph API with Instagram Tester accounts (Meta app in development mode; webhooks reach only the
+public production callback), then update this file:
 
 1. **Private reply to a comment made before the account connected** (< 7 days old): accepted or refused? Decides
    onboarding step 3 (missed-comment scan) and Rewind.
