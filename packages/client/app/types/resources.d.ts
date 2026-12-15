@@ -79,7 +79,7 @@ export default interface Resources {
 			DONT_HAVE_AN_ACCOUNT: "Don't have an account?";
 			EMAIL: "Email";
 			EMAIL_INSTRUCTIONS: "Please enter a valid email address.";
-			EMAIL_PLACEHOLDER: "m@example.com";
+			EMAIL_PLACEHOLDER: "you@example.com";
 			EMAIL_REQUIRED: "Email address is required";
 			FORGOT_PASSWORD: "Forgot Password";
 			FORGOT_PASSWORD_ACTION: "Send reset link";
@@ -97,20 +97,21 @@ export default interface Resources {
 			RESET_PASSWORD: "Reset Password";
 			RESET_PASSWORD_ACTION: "Save new password";
 			RESET_PASSWORD_DESCRIPTION: "Enter your new password below";
-			SIGN_IN: "Sign In";
-			SIGN_IN_ACTION: "Login";
-			SIGN_IN_DESCRIPTION: "Enter your email below to login to your account";
+			SIGN_IN: "Sign in";
+			SIGN_IN_ACTION: "Sign in";
+			SIGN_IN_DESCRIPTION: "Use your email and password.";
 			SIGN_IN_WITH: "Continue with";
 			SIGN_OUT: "Sign Out";
-			SIGN_UP: "Sign Up";
+			SIGN_UP: "Sign up";
 			SIGN_UP_ACTION: "Create an account";
 			SIGN_UP_DESCRIPTION: "Enter your information to create an account";
 		};
 		banner: {
-			disconnected: "@{{handle}} needs reconnecting. New comments can't be answered until then.";
 			held: "{{n}} comments are waiting for an upgrade. Instagram allows a reply for 7 days.";
 			keepPro: "Keep Pro";
+			pausedTitle: "DMs are paused.";
 			reconnect: "Reconnect Instagram";
+			reconnectToResume: "Reconnect @{{handle}} to resume. Your rules stay as they are.";
 			seePlans: "See plans";
 			sendThem: "Send them";
 			trialEnds_one: "Your Pro trial ends in {{count}} day.";
@@ -146,6 +147,10 @@ export default interface Resources {
 			loadError: "Connections couldn't be loaded. Refresh to try again.";
 			none: "No Instagram account connected yet. Connect your professional account to pick posts and send DMs.";
 			notAvailable: "Instagram connections open soon.";
+			paused: {
+				body: "Instagram stopped accepting CommentVia's access for @{{handle}}. Comments that arrive before you reconnect get no DM. Your rules stay as they are.";
+				title: "DMs are paused";
+			};
 			permissions: "What CommentVia may do";
 			reconnect: "Reconnect";
 			renews: "Access renews automatically (next by {{date}}).";
@@ -496,6 +501,7 @@ export default interface Resources {
 			rule_paused: "Rule was paused";
 		};
 		rulesList: {
+			dmsPaused: "DMs paused";
 			keywords: "Keywords";
 			live: "Live";
 			liveCount: "{{live}} of {{limit}} live";
@@ -522,6 +528,7 @@ export default interface Resources {
 			connections: "Instagram connection";
 			health: {
 				broken: "Needs reconnect";
+				brokenHandle: "@{{handle}} · Needs reconnect";
 				none: "Not connected";
 				ok: "Connected · @{{handle}}";
 			};
@@ -567,6 +574,7 @@ export default interface Resources {
 			detail: {
 				expired: "Older than 7 days: Instagram no longer allows a reply";
 				held: "Waiting for an upgrade · {{days}} d left";
+				paused: "DMs paused";
 				queued: "In line";
 				queuedMinutes: "In line · about {{minutes}} min";
 				queuedSoon: "In line · under a minute";
@@ -696,7 +704,7 @@ export default interface Resources {
 				body: "This takes a few seconds after checkout.";
 				title: "Confirming your upgrade…";
 			};
-			yearlyNote: "= {{price}} / month · {{n}} months free";
+			yearlyNote: "= {{price}} / month · save {{n}}%";
 		};
 	};
 }

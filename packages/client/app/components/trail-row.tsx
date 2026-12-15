@@ -13,6 +13,7 @@ import {
 import { dynKey, tDyn } from "@/lib/i18n-keys";
 import { cn } from "@/lib/utils";
 import { StatusChip } from "./status-chip";
+import { useBrokenConnection } from "@/lib/reconnect";
 import { useUpgrade } from "@/lib/upgrade";
 
 export type RuleMatchInfo = {
@@ -60,7 +61,10 @@ export function HighlightedComment({
 /** One line of detail under the status: ETA, days left, or the translated reason. */
 export function useStatusDetail(row: TrailRowData, queuePosition?: number) {
 	const { t } = useTranslation();
+	const paused = useBrokenConnection() !== null;
 	if (row.status === "queued") {
+		// No ETA while Instagram refuses the connection: it would be a promise the app cannot keep.
+		if (paused) return t("trail.detail.paused");
 		if (!queuePosition) return t("trail.detail.queued");
 		const eta = queueEta(queuePosition);
 		return eta.key === "eta.minutes"

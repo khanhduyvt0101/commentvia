@@ -55,6 +55,7 @@ export function TallyCard({
 	error,
 	onRetry,
 	locale,
+	paused = false,
 	children,
 }: {
 	range: TallyRange;
@@ -64,6 +65,8 @@ export function TallyCard({
 	error: boolean;
 	onRetry: () => void;
 	locale: string;
+	/** DMs paused (Instagram connection broken): the numbers stay (they are history) but greyed (spec §5.8). */
+	paused?: boolean;
 	/** Slot under the bar (the free plan's usage meter). */
 	children?: React.ReactNode;
 }) {
@@ -105,7 +108,12 @@ export function TallyCard({
 					<Skeleton className="h-4 w-2/3" />
 				</div>
 			) : counts ? (
-				<div className="flex flex-col gap-5 lg:grid lg:grid-cols-[auto_1px_minmax(0,1fr)] lg:items-center lg:gap-x-8">
+				<div
+					className={cn(
+						"flex flex-col gap-5 lg:grid lg:grid-cols-[auto_1px_minmax(0,1fr)] lg:items-center lg:gap-x-8",
+						paused && "opacity-60 grayscale",
+					)}
+				>
 					<div className="flex flex-wrap items-end gap-x-4 gap-y-1">
 						<DigitRoll
 							className="text-[clamp(3rem,9vw,4.75rem)] leading-none font-[760] tracking-[-0.035em] text-ink"

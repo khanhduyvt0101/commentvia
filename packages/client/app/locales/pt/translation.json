@@ -107,10 +107,11 @@
 		"SIGN_UP_DESCRIPTION": "Digite suas informações para criar uma conta"
 	},
 	"banner": {
-		"disconnected": "Reconecte @{{handle}} para responder a novos comentários.",
 		"held": "{{n}} comentários aguardam a mudança de plano. O Instagram permite responder por 7 dias.",
 		"keepPro": "Manter Pro",
+		"pausedTitle": "As DMs estão pausadas.",
 		"reconnect": "Reconectar Instagram",
+		"reconnectToResume": "Reconecte @{{handle}} para retomar. Suas regras continuam como estão.",
 		"seePlans": "Ver planos",
 		"sendThem": "Enviar agora",
 		"trialEnds_many": "Seu teste Pro termina em {{count}} dias.",
@@ -147,6 +148,10 @@
 		"loadError": "Não foi possível carregar as conexões. Atualize a página para tentar de novo.",
 		"none": "Ainda não há conta do Instagram conectada. Conecte sua conta profissional para escolher publicações e enviar mensagens diretas.",
 		"notAvailable": "Em breve você poderá conectar o Instagram.",
+		"paused": {
+			"body": "O Instagram deixou de aceitar o acesso do CommentVia para @{{handle}}. Comentários que chegarem antes de você reconectar não recebem DM. Suas regras continuam como estão.",
+			"title": "As DMs estão pausadas"
+		},
 		"permissions": "O que o CommentVia pode fazer",
 		"reconnect": "Reconectar",
 		"renews": "O acesso é renovado automaticamente, com a próxima renovação até {{date}}.",
@@ -497,6 +502,7 @@
 		"rule_paused": "A regra estava em pausa"
 	},
 	"rulesList": {
+		"dmsPaused": "DMs pausadas",
 		"keywords": "Palavras-chave",
 		"live": "Ativa",
 		"liveCount": "{{live}} de {{limit}} ativas",
@@ -523,6 +529,7 @@
 		"connections": "Conexão com o Instagram",
 		"health": {
 			"broken": "Precisa reconectar",
+			"brokenHandle": "@{{handle}} · Precisa reconectar",
 			"none": "Desconectado",
 			"ok": "Conectado · @{{handle}}"
 		},
@@ -569,6 +576,7 @@
 		"detail": {
 			"expired": "Passaram mais de 7 dias. O Instagram não permite mais responder",
 			"held": "Aguardando mudança de plano · restam {{days}} d",
+			"paused": "DMs pausadas",
 			"queued": "Na fila",
 			"queuedMinutes": "Na fila · cerca de {{minutes}} min",
 			"queuedSoon": "Na fila · menos de um minuto"

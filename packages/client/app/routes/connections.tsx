@@ -78,6 +78,40 @@ function AccountCard({
 }) {
 	const { t, i18n } = useTranslation();
 	const ok = account.status === "connected";
+	const reconnect = (
+		<button
+			className={cn(
+				button,
+				ok
+					? cn("border", tk.line, tk.raised, tk.ink)
+					: cn(tk.accentFill, "max-sm:w-full max-sm:justify-center"),
+			)}
+			disabled={busy}
+			onClick={onReconnect}
+			type="button"
+		>
+			<RefreshCw aria-hidden className="size-4" />
+			{t("connectionsPage.reconnect")}
+		</button>
+	);
+	const disconnect = (
+		<a
+			className={cn(
+				button,
+				"border",
+				tk.line,
+				tk.raised,
+				tk.ink,
+				!ok && "max-sm:w-full max-sm:justify-center",
+			)}
+			href="https://www.instagram.com/accounts/manage_access/"
+			rel="noreferrer"
+			target="_blank"
+		>
+			{t("connectionsPage.disconnect")}
+			<ExternalLink aria-hidden className="size-4" />
+		</a>
+	);
 	return (
 		<div
 			className={cn("grid gap-3 rounded-[16px] border p-4", tk.line, tk.paper)}
@@ -103,40 +137,52 @@ function AccountCard({
 							: t(`connectionsPage.status.${account.status}`)}
 					</p>
 				</div>
-				<div className="flex flex-wrap gap-2">
-					<button
-						className={cn(
-							button,
-							ok ? cn("border", tk.line, tk.raised, tk.ink) : tk.accentFill,
-						)}
-						disabled={busy}
-						onClick={onReconnect}
-						type="button"
-					>
-						<RefreshCw aria-hidden className="size-4" />
-						{t("connectionsPage.reconnect")}
-					</button>
-					<a
-						className={cn(button, "border", tk.line, tk.raised, tk.ink)}
-						href="https://www.instagram.com/accounts/manage_access/"
-						rel="noreferrer"
-						target="_blank"
-					>
-						{t("connectionsPage.disconnect")}
-						<ExternalLink aria-hidden className="size-4" />
-					</a>
-				</div>
+				{ok ? (
+					<div className="flex flex-wrap gap-2">
+						{reconnect}
+						{disconnect}
+					</div>
+				) : null}
 			</div>
-			<p className={cn("text-[13px] leading-5", tk.muted)}>
-				{account.tokenExpiresAt
-					? t("connectionsPage.renews", {
-							date: new Intl.DateTimeFormat(i18n.language, {
-								dateStyle: "medium",
-							}).format(new Date(account.tokenExpiresAt)),
-						})
-					: t("connectionsPage.renewsNoDate")}{" "}
-				{t("connectionsPage.disconnectNote")}
-			</p>
+			{ok ? (
+				<p className={cn("text-[13px] leading-5", tk.muted)}>
+					{account.tokenExpiresAt
+						? t("connectionsPage.renews", {
+								date: new Intl.DateTimeFormat(i18n.language, {
+									dateStyle: "medium",
+								}).format(new Date(account.tokenExpiresAt)),
+							})
+						: t("connectionsPage.renewsNoDate")}{" "}
+					{t("connectionsPage.disconnectNote")}
+				</p>
+			) : (
+				// Broken: explanation first, then the actions; renewal and the "to disconnect" note would only add alarm.
+				<>
+					<div
+						className="flex items-start gap-2.5 rounded-[12px] border border-fail-ink/30 bg-fail-ink/8 p-3 text-sm"
+						role="alert"
+					>
+						<TriangleAlert
+							aria-hidden
+							className={cn("mt-0.5 size-4 shrink-0", tk.failInk)}
+						/>
+						<p className="grid gap-0.5">
+							<span className={cn("font-semibold", tk.failInk)}>
+								{t("connectionsPage.paused.title")}
+							</span>
+							<span className={tk.ink}>
+								{t("connectionsPage.paused.body", {
+									handle: account.username,
+								})}
+							</span>
+						</p>
+					</div>
+					<div className="flex flex-wrap gap-2">
+						{reconnect}
+						{disconnect}
+					</div>
+				</>
+			)}
 		</div>
 	);
 }

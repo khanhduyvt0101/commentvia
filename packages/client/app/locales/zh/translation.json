@@ -105,10 +105,11 @@
 		"SIGN_UP_DESCRIPTION": "输入信息创建账号"
 	},
 	"banner": {
-		"disconnected": "请重新连接 @{{handle}}，以便回复新评论。",
 		"held": "有 {{n}} 条评论等待升级后回复。Instagram 允许在 7 天内回复。",
 		"keepPro": "继续使用 Pro",
+		"pausedTitle": "私信已暂停。",
 		"reconnect": "重新连接 Instagram",
+		"reconnectToResume": "重新连接 @{{handle}} 即可恢复。你的规则保持不变。",
 		"seePlans": "查看套餐",
 		"sendThem": "立即发送",
 		"trialEnds_one": "你的 Pro 试用将在 {{count}} 天后结束。",
@@ -144,6 +145,10 @@
 		"loadError": "无法加载连接信息。请刷新页面后重试。",
 		"none": "还没有连接 Instagram 账户。连接专业账户后即可选择帖子并发送私信。",
 		"notAvailable": "Instagram 连接功能即将开放。",
+		"paused": {
+			"body": "Instagram 已不再接受 CommentVia 对 @{{handle}} 的访问权限。在你重新连接之前收到的评论不会收到私信。你的规则保持不变。",
+			"title": "私信已暂停"
+		},
 		"permissions": "CommentVia 的权限",
 		"reconnect": "重新连接",
 		"renews": "访问权限将自动续期，下次续期不晚于 {{date}}。",
@@ -494,6 +499,7 @@
 		"rule_paused": "规则当时已暂停"
 	},
 	"rulesList": {
+		"dmsPaused": "私信已暂停",
 		"keywords": "关键词",
 		"live": "已启用",
 		"liveCount": "已启用 {{live}} / {{limit}} 条",
@@ -520,6 +526,7 @@
 		"connections": "Instagram 连接",
 		"health": {
 			"broken": "需要重新连接",
+			"brokenHandle": "@{{handle}} · 需要重新连接",
 			"none": "未连接",
 			"ok": "已连接 · @{{handle}}"
 		},
@@ -565,6 +572,7 @@
 		"detail": {
 			"expired": "已超过 7 天，Instagram 不再允许回复",
 			"held": "等待升级 · 剩余 {{days}} 天",
+			"paused": "私信已暂停",
 			"queued": "排队中",
 			"queuedMinutes": "排队中 · 约 {{minutes}} 分钟",
 			"queuedSoon": "排队中 · 不到 1 分钟"

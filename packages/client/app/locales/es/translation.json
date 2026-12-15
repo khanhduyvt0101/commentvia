@@ -107,10 +107,11 @@
 		"SIGN_UP_DESCRIPTION": "Introduce tus datos para crear una cuenta"
 	},
 	"banner": {
-		"disconnected": "Vuelve a conectar @{{handle}} para poder responder a los comentarios nuevos.",
 		"held": "{{n}} comentarios pendientes de un cambio de plan. Instagram permite responder durante 7 días.",
 		"keepPro": "Mantener Pro",
+		"pausedTitle": "Los DM están en pausa.",
 		"reconnect": "Volver a conectar Instagram",
+		"reconnectToResume": "Vuelve a conectar @{{handle}} para reanudarlos. Tus reglas se mantienen tal cual.",
 		"seePlans": "Ver planes",
 		"sendThem": "Enviarlos",
 		"trialEnds_many": "Tu prueba Pro termina en {{count}} días.",
@@ -147,6 +148,10 @@
 		"loadError": "No se pudieron cargar las conexiones. Actualiza la página para reintentar.",
 		"none": "Aún no hay una cuenta de Instagram conectada. Conecta tu cuenta profesional para elegir publicaciones y enviar mensajes directos.",
 		"notAvailable": "Pronto podrás conectar Instagram.",
+		"paused": {
+			"body": "Instagram dejó de aceptar el acceso de CommentVia para @{{handle}}. Los comentarios que lleguen antes de que vuelvas a conectar no recibirán DM. Tus reglas se mantienen tal cual.",
+			"title": "Los DM están en pausa"
+		},
 		"permissions": "Qué puede hacer CommentVia",
 		"reconnect": "Volver a conectar",
 		"renews": "El acceso se renueva automáticamente, a más tardar el {{date}}.",
@@ -497,6 +502,7 @@
 		"rule_paused": "La regla estaba en pausa"
 	},
 	"rulesList": {
+		"dmsPaused": "DM en pausa",
 		"keywords": "Palabras clave",
 		"live": "Activa",
 		"liveCount": "{{live}} de {{limit}} activas",
@@ -523,6 +529,7 @@
 		"connections": "Conexión con Instagram",
 		"health": {
 			"broken": "Hay que volver a conectar",
+			"brokenHandle": "@{{handle}} · Hay que volver a conectar",
 			"none": "Sin conexión",
 			"ok": "Conectado · @{{handle}}"
 		},
@@ -569,6 +576,7 @@
 		"detail": {
 			"expired": "Han pasado más de 7 días. Instagram ya no permite responder",
 			"held": "Pendiente de un cambio de plan · quedan {{days}} d",
+			"paused": "DM en pausa",
 			"queued": "En cola",
 			"queuedMinutes": "En cola · unos {{minutes}} min",
 			"queuedSoon": "En cola · menos de un minuto"

@@ -105,10 +105,11 @@
 		"SIGN_UP_DESCRIPTION": "情報を入力してアカウントを作成"
 	},
 	"banner": {
-		"disconnected": "@{{handle}} を再連携してください。それまでは新しいコメントに返信できません。",
 		"held": "{{n}}件のコメントがプランのアップグレード待ちです。Instagram で返信できるのは7日以内です。",
 		"keepPro": "Pro を継続",
+		"pausedTitle": "DM は一時停止中です。",
 		"reconnect": "Instagram を再連携",
+		"reconnectToResume": "@{{handle}} を再連携すると再開します。ルールはそのまま残ります。",
 		"seePlans": "プランを見る",
 		"sendThem": "今すぐ送信",
 		"trialEnds_one": "Pro お試しはあと {{count}} 日で終了します。",
@@ -144,6 +145,10 @@
 		"loadError": "接続情報を読み込めませんでした。ページを更新して再試行してください。",
 		"none": "Instagram アカウントはまだ接続されていません。プロアカウントを接続すると、投稿の選択と DM の送信ができます。",
 		"notAvailable": "まもなく Instagram に接続できるようになります。",
+		"paused": {
+			"body": "Instagram が @{{handle}} への CommentVia のアクセスを受け付けなくなりました。再連携するまでに届いたコメントには DM が送られません。ルールはそのまま残ります。",
+			"title": "DM は一時停止中です"
+		},
 		"permissions": "CommentVia に許可される操作",
 		"reconnect": "再接続",
 		"renews": "アクセス権は自動更新されます。次回は {{date}} までに更新されます。",
@@ -494,6 +499,7 @@
 		"rule_paused": "ルールは一時停止中でした"
 	},
 	"rulesList": {
+		"dmsPaused": "DM 停止中",
 		"keywords": "キーワード",
 		"live": "有効",
 		"liveCount": "{{limit}}件中{{live}}件が有効",
@@ -520,6 +526,7 @@
 		"connections": "Instagram 連携",
 		"health": {
 			"broken": "再連携が必要",
+			"brokenHandle": "@{{handle}} · 再接続が必要",
 			"none": "未連携",
 			"ok": "連携済み · @{{handle}}"
 		},
@@ -565,6 +572,7 @@
 		"detail": {
 			"expired": "7日を過ぎたため、Instagram では返信できません",
 			"held": "アップグレード待ち · 残り{{days}}日",
+			"paused": "DM 停止中",
 			"queued": "送信待ち",
 			"queuedMinutes": "送信待ち · 約{{minutes}}分",
 			"queuedSoon": "送信待ち · 1分未満"

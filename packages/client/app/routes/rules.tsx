@@ -9,6 +9,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { UpgradePrompt } from "@/components/upgrade-prompt";
 import { getResolvedLanguage } from "@/i18n";
 import { useRuleList, useSetRuleLive } from "@/lib/queries";
+import { useBrokenConnection } from "@/lib/reconnect";
 
 export const meta = () => [{ title: "Rules · CommentVia" }];
 
@@ -24,6 +25,7 @@ export default function RulesRoute() {
 	const [limitFor, setLimitFor] = useState<string | null>(null);
 	const [failedFor, setFailedFor] = useState<string | null>(null);
 	const data = list.data;
+	const paused = useBrokenConnection() !== null;
 
 	const toggle = (id: string, live: boolean) => {
 		setLimitFor(null);
@@ -64,6 +66,12 @@ export default function RulesRoute() {
 										live: data.liveCount,
 										limit: data.liveLimit,
 									})}
+							{paused ? (
+								<span className="font-semibold text-fail-ink">
+									{" · "}
+									{t("rulesList.dmsPaused")}
+								</span>
+							) : null}
 						</p>
 					) : null}
 				</div>
@@ -112,6 +120,7 @@ export default function RulesRoute() {
 							key={rule.id}
 							locale={locale}
 							onToggle={(live) => toggle(rule.id, live)}
+							paused={paused}
 							pending={setLive.isPending && setLive.variables?.id === rule.id}
 							rule={rule}
 						>
