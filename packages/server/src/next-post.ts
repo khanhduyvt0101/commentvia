@@ -33,6 +33,7 @@ const mediaPublishedAt = async (
 ): Promise<MediaTime> => {
 	const cached = mediaTimes.get(mediaId);
 	if (cached) return { at: cached };
+	if (account.status !== "connected") return { fallback: "not_connected" };
 	const key = getTokenKey();
 	if (!key) return { fallback: "no_token_key" };
 	let timer: ReturnType<typeof setTimeout> | undefined;
