@@ -1,5 +1,6 @@
 import type { Rule } from "@commentvia/api-client";
 import { Image, MailOpen, Send } from "lucide-react";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
 import { Switch } from "@/components/ui/switch";
@@ -45,11 +46,14 @@ export function RuleCard({
 	pending,
 	locale,
 	paused = false,
+	thumbnailUrl,
 	children,
 }: {
 	rule: Rule;
 	/** DMs paused (connection broken): the rule stays on, but "Live" is not shown as healthy green. */
 	paused?: boolean;
+	/** The post's current image from `media.recent` (short-lived Instagram URL); absent = the quiet tile. */
+	thumbnailUrl?: string;
 	onToggle: (live: boolean) => void;
 	pending: boolean;
 	locale: string;
@@ -59,6 +63,13 @@ export function RuleCard({
 	const { t } = useTranslation();
 	const number = new Intl.NumberFormat(locale);
 	const switchId = `live-${rule.id}`;
+	// An expired or blocked Instagram URL falls back to the tile instead of a broken image.
+	const [failedUrl, setFailedUrl] = useState<string | null>(null);
+	const [loadedUrl, setLoadedUrl] = useState<string | null>(null);
+	const image =
+		rule.mediaId && thumbnailUrl && thumbnailUrl !== failedUrl
+			? thumbnailUrl
+			: null;
 
 	return (
 		<li className="flex flex-col gap-2">
@@ -67,25 +78,48 @@ export function RuleCard({
 					"cv-card relative flex gap-4 p-4 transition-shadow duration-[var(--d-fast)] hover:ring-1 hover:ring-line sm:p-5",
 				)}
 			>
-				{/* The rule payload carries no thumbnail yet: a quiet post tile (not a fake photo), dimmed when off. */}
-				<div
-					className={cn(
-						"flex size-14 shrink-0 items-center justify-center overflow-hidden rounded-2xl transition-opacity duration-[var(--d-fast)] sm:size-16",
-						!rule.live && "opacity-55",
-					)}
-				>
-					{rule.nextPost && !rule.mediaId ? (
-						<span className="grid size-full place-items-center rounded-2xl border border-dashed border-brand/50 bg-brand-soft/50 px-1 text-center text-[11px] leading-tight font-semibold text-ink">
+				{/* The post's real image when Instagram still lists it, faded in over the quiet tile (never a fake photo); the
+				    edge is drawn on top so it shows over pale and dark photos alike. Off rules dim the photo only; once it has
+				    loaded the tile underneath is dropped so its glyph never shows through a dimmed photo. */}
+				<div className="relative size-14 shrink-0 overflow-hidden rounded-[12px] after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:ring-1 after:ring-ink/10 after:ring-inset sm:size-16">
+					{image && loadedUrl === image ? null : rule.nextPost &&
+						!rule.mediaId ? (
+						<span
+							className={cn(
+								"grid size-full place-items-center rounded-[inherit] border border-dashed px-1 text-center text-[11px] leading-tight font-semibold",
+								rule.live
+									? "border-brand/50 bg-brand-soft/50 text-ink"
+									: "border-line text-ink-muted",
+							)}
+						>
 							{t("rulesList.nextPost")}
 						</span>
 					) : (
 						<span
 							aria-hidden
-							className="grid size-full place-items-center rounded-2xl bg-paper text-ink-muted ring-1 ring-line"
+							className="grid size-full place-items-center bg-line/40 text-ink-muted/70"
 						>
-							<Image className="size-5" strokeWidth={1.75} />
+							<Image className="size-4" strokeWidth={1.75} />
 						</span>
 					)}
+					{image ? (
+						<img
+							alt=""
+							className={cn(
+								"absolute inset-0 size-full object-cover transition-opacity duration-[var(--d-fast)] motion-reduce:transition-none",
+								loadedUrl !== image
+									? "opacity-0"
+									: rule.live
+										? "opacity-100"
+										: "opacity-60 grayscale",
+							)}
+							decoding="async"
+							onError={() => setFailedUrl(image)}
+							onLoad={() => setLoadedUrl(image)}
+							referrerPolicy="no-referrer"
+							src={image}
+						/>
+					) : null}
 				</div>
 				<div className="flex min-w-0 flex-1 flex-col gap-2.5">
 					<div className="flex items-start justify-between gap-3">

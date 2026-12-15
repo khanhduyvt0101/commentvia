@@ -8,7 +8,7 @@ import { RuleCard } from "@/components/rule-card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { UpgradePrompt } from "@/components/upgrade-prompt";
 import { getResolvedLanguage } from "@/i18n";
-import { useRuleList, useSetRuleLive } from "@/lib/queries";
+import { useRuleList, useRuleThumbnails, useSetRuleLive } from "@/lib/queries";
 import { useBrokenConnection } from "@/lib/reconnect";
 
 export const meta = () => [{ title: "Rules · CommentVia" }];
@@ -26,6 +26,9 @@ export default function RulesRoute() {
 	const [failedFor, setFailedFor] = useState<string | null>(null);
 	const data = list.data;
 	const paused = useBrokenConnection() !== null;
+	const thumbnails = useRuleThumbnails(
+		data?.rules.map((rule) => rule.mediaId) ?? [],
+	);
 
 	const toggle = (id: string, live: boolean) => {
 		setLimitFor(null);
@@ -123,6 +126,9 @@ export default function RulesRoute() {
 							paused={paused}
 							pending={setLive.isPending && setLive.variables?.id === rule.id}
 							rule={rule}
+							thumbnailUrl={
+								rule.mediaId ? thumbnails.get(rule.mediaId) : undefined
+							}
 						>
 							{limitFor === rule.id ? (
 								<UpgradePrompt

@@ -75,14 +75,37 @@ export const useRule = (id: string | undefined) =>
 		retry: false,
 	});
 
-/** The connected account's recent posts/Reels for the editor's post picker (errors carry `not_connected` etc.). */
-export const useRecentMedia = () =>
+/**
+ * The connected account's recent posts/Reels for the editor's post picker and the rule cards' thumbnails (errors carry
+ * `not_connected` etc.). Instagram's image URLs expire, so they live only in this cache, never in the database.
+ */
+export const useRecentMedia = (enabled = true) =>
 	useQuery({
 		queryKey: queryKeys.media,
 		queryFn: () => orpc.media.recent({ limit: 24 }),
+		enabled,
 		retry: false,
 		staleTime: 60_000,
 	});
+
+/**
+ * Post image per media id for the rule cards, joined client-side with `media.recent` (the same cache as the post
+ * picker). Asks Instagram only when an account is connected and some rule targets a specific post; a rule whose post
+ * is older than the recent window, or any error, simply gets no image (the card keeps its quiet tile).
+ */
+export const useRuleThumbnails = (mediaIds: (string | null)[]) => {
+	const account = useAccount();
+	const connected =
+		account.data?.accounts.some((item) => item.status === "connected") ?? false;
+	const wanted = mediaIds.some(Boolean);
+	const media = useRecentMedia(connected && wanted);
+	const map = new Map<string, string>();
+	for (const item of media.data?.items ?? []) {
+		const image = item.thumbnailUrl ?? item.mediaUrl;
+		if (image) map.set(item.id, image);
+	}
+	return map;
+};
 
 export const useRuleList = () =>
 	useQuery({
