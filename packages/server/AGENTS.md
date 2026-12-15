@@ -27,7 +27,7 @@ Bun HTTP server on Postgres 17 + Drizzle, run on the owner's Mac mini by the Lau
 - Comment engine (migration 0002, design-spec §6.1-6.4): `POST /webhooks/instagram` (`src/webhooks.ts`) checks
   `X-Hub-Signature-256` over the raw body with `META_APP_SECRET` (missing 401, wrong 403, no secret 503) and records
   each comment once (`src/engine.ts`: own comment / `no_match` / `rule_paused` / `duplicate_commenter` skips, next-post
-  binding, Free cap via `capDecision` + `usage_monthly`, `held` or a `send_jobs` row). Plan input comes from
+  binding in `src/next-post.ts` by the media's Graph `timestamp`, Free cap via `capDecision` + `usage_monthly`, `held` or a `send_jobs` row). Plan input comes from
   `loadEntitlementInput` (the seam billing extends). `src/worker.ts` (1 s loop from `src/index.ts`, `FOR UPDATE SKIP
   LOCKED`, per-account pacing in `ig_accounts.pacing_state`) sends through `src/graph-client.ts`, the ONE Graph client
   (tests pass a fake); texts in `src/messages.ts`; its fixed texts (default public reply, branding, tap-first, follow
@@ -76,7 +76,7 @@ Bun HTTP server on Postgres 17 + Drizzle, run on the owner's Mac mini by the Lau
 | oRPC: the api-client calls `/rpc`; signed out = 401 on user data; user A never sees user B's rules/events; bad input 400 | `test/rpc.test.ts` |
 | Support chat: anonymous config, signed-in user token (id/email), own-domain CORS, off outside production | `test/support-chat.test.ts` |
 | Meta: webhook verify; Instagram callback stores an encrypted account for the signed-in user (fake Instagram), foreign/reused/unknown state rejected, no token in any answer; signed data deletion removes the account; keyword comment match | `test/meta.test.ts` |
-| Webhook: signature reject/accept, comment recorded once, own/no-match skips, Free cap send/forgiven/hold, next-post binding | `test/webhooks.test.ts` |
+| Webhook: signature reject/accept, comment recorded once, own/no-match skips, Free cap send/forgiven/hold, next-post binding by media publish time (fake Graph) + heuristic fallback | `test/webhooks.test.ts` |
 | Send queue: private + public reply with the fake Graph client, fixed texts in the rule's language (`test/message-texts.test.ts`), pacing on a fake clock, auth/rate-limit errors, held release/expiry, `/l/:code`, Inbox Assist | `test/worker.test.ts` |
 | App rules: A never reads/changes B's rules; validation; Free 3 live rules = `rule_limit`; Pro-only fields = `pro_required` | `test/app-rules.test.ts` |
 | Trail/Tally: isolation, cursor pages, `no_match` hidden, Free rows > 7 days locked without content, CSV Pro only, no delta without a previous period | `test/app-trail.test.ts` |

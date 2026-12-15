@@ -1,4 +1,4 @@
-import { afterAll, afterEach, beforeEach, expect, test } from "bun:test";
+import { afterAll, afterEach, beforeEach, expect, spyOn, test } from "bun:test";
 import { eq } from "drizzle-orm";
 import { handleRequest } from "../src/app";
 import { db } from "../src/db/client";
@@ -10,6 +10,8 @@ import {
 	usageMonthly,
 } from "../src/db/schema";
 import { monthKey } from "../src/engine";
+import { type GraphReader, setGraphReader } from "../src/graph-client";
+import { InstagramApiError } from "../src/instagram";
 import { handleInstagramWebhook } from "../src/webhooks";
 import {
 	commentBody,
@@ -17,6 +19,8 @@ import {
 	createRule,
 	DAY,
 	SECRET,
+	TOKEN,
+	tokenKey,
 	uid,
 	webhookRequest,
 	cleanupFixtures,
@@ -30,6 +34,8 @@ beforeEach(() => {
 afterAll(cleanupFixtures);
 afterEach(() => {
 	delete process.env.META_APP_SECRET;
+	delete process.env.COMMENTVIA_TOKEN_KEY;
+	setGraphReader();
 });
 
 const eventFor = async (commentId: string) => {
@@ -260,4 +266,94 @@ test("a next-post rule binds to the first new media after it was armed", async (
 		.from(keywordRules)
 		.where(eq(keywordRules.id, rule.id));
 	expect(bound?.mediaId).toBe(fresh);
+});
+
+/** Fake Instagram for next-post binding: publish times per media id, or an error for every call. */
+const fakeMediaTimes = (times: Record<string, Date>, failWith?: Error) => {
+	process.env.COMMENTVIA_TOKEN_KEY = tokenKey.toString("base64");
+	const calls: { token: string; mediaId: string }[] = [];
+	const reader: GraphReader = {
+		listMedia: async () => [],
+		listComments: async () => [],
+		async mediaTimestamp({ token, mediaId }) {
+			calls.push({ token, mediaId });
+			if (failWith) throw failWith;
+			return times[mediaId] ?? null;
+		},
+	};
+	setGraphReader(reader);
+	return calls;
+};
+
+const boundMedia = async (ruleId: string) => {
+	const [row] = await db
+		.select({ mediaId: keywordRules.mediaId })
+		.from(keywordRules)
+		.where(eq(keywordRules.id, ruleId));
+	return row?.mediaId;
+};
+
+const commentOn = async (
+	account: { igUserId: string },
+	mediaId: string,
+	at: Date,
+) => {
+	const body = commentBody(account.igUserId, { text: "outfit", mediaId });
+	await handleInstagramWebhook(webhookRequest(body), at);
+	return eventFor(body.entry[0]?.changes[0]?.value.id as string);
+};
+
+test("next-post binding uses the media publish time: an old post's first comment after arming does not bind", async () => {
+	const now = new Date();
+	const account = await createAccount({ connectedAt: now });
+	const rule = await createRule(account, {
+		mediaId: null,
+		nextPost: true,
+		armedAt: now,
+	});
+	const old = uid("media_old_");
+	const fresh = uid("media_new_");
+	const calls = fakeMediaTimes({
+		[old]: new Date(now.getTime() - DAY),
+		[fresh]: new Date(now.getTime() + 60_000),
+	});
+
+	// The heuristic alone would bind the old post here (no comment on it was ever recorded).
+	expect((await commentOn(account, old, now))?.reason).toBe("no_match");
+	expect(await boundMedia(rule.id)).toBeNull();
+	// A second comment on the same old post reuses the remembered publish time.
+	await commentOn(account, old, now);
+	expect(calls.filter((call) => call.mediaId === old)).toHaveLength(1);
+	expect(calls[0]?.token).toBe(TOKEN);
+
+	expect((await commentOn(account, fresh, now))?.status).toBe("queued");
+	expect(await boundMedia(rule.id)).toBe(fresh);
+});
+
+test("next-post binding falls back to the comment heuristic on a Graph error and logs why", async () => {
+	const now = new Date();
+	const account = await createAccount({ connectedAt: now });
+	const rule = await createRule(account, {
+		mediaId: null,
+		nextPost: true,
+		armedAt: now,
+	});
+	fakeMediaTimes({}, new InstagramApiError("media_timestamp", 500, false));
+	const warn = spyOn(console, "warn").mockImplementation(() => {});
+	try {
+		const fresh = uid("media_new_");
+		expect((await commentOn(account, fresh, now))?.status).toBe("queued");
+		expect(await boundMedia(rule.id)).toBe(fresh);
+		const logged = warn.mock.calls.map((args) => String(args[0]));
+		expect(
+			logged.some(
+				(line) =>
+					line.includes("next_post_bind_fallback") &&
+					line.includes("graph_error:media_timestamp:500"),
+			),
+		).toBe(true);
+		expect(logged.join("\n")).not.toContain(TOKEN);
+	} finally {
+		warn.mockRestore();
+	}
 });

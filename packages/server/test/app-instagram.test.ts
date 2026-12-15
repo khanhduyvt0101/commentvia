@@ -76,6 +76,9 @@ const fakeGraph = (
 				from: { id: c.from, username: c.from },
 			}));
 		},
+		async mediaTimestamp() {
+			return null;
+		},
 	};
 	setGraphReader(client);
 	return tokens;
