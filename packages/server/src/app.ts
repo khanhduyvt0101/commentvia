@@ -12,13 +12,18 @@ import {
 import { RPCHandler } from "@orpc/server/fetch";
 import { CORSPlugin } from "@orpc/server/plugins";
 import { auth } from "./auth";
-import { deleteInstagramData, handleInstagramCallback } from "./connections";
+import {
+	deauthorizeInstagram,
+	deleteInstagramData,
+	handleInstagramCallback,
+} from "./connections";
 import { healthzResponse } from "./healthz";
 import { handleLinkTap } from "./links";
 import {
 	getPublicOrigins,
 	handleCommentAutomation,
 	handleMetaDataDeletion,
+	handleMetaDeauthorize,
 	requiredMetaPermissions,
 	verifyWebhookChallenge,
 } from "./meta";
@@ -155,7 +160,11 @@ export async function handleRequest(request: Request): Promise<Response> {
 	}
 
 	if (url.pathname === "/meta/data-deletion") {
-		return json(await handleMetaDataDeletion(request, deleteInstagramData));
+		return handleMetaDataDeletion(request, deleteInstagramData);
+	}
+
+	if (url.pathname === "/meta/deauthorize") {
+		return handleMetaDeauthorize(request, deauthorizeInstagram);
 	}
 
 	if (url.pathname === "/webhooks/instagram" && request.method === "GET") {

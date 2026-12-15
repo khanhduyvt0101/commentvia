@@ -1,11 +1,10 @@
-import { timingSafeEqual } from "node:crypto";
+import { createHmac, randomBytes, timingSafeEqual } from "node:crypto";
 import type { InstagramCommentEvent, KeywordRule } from "@commentvia/util";
 import {
 	findMatchingRule,
 	getDefaultApiBaseUrl,
 	getDefaultAppBaseUrl,
 	getDefaultWebsiteBaseUrl,
-	isLive,
 	trimTrailingSlash,
 } from "@commentvia/util";
 
@@ -13,15 +12,7 @@ export type MetaConfig = {
 	appId: string;
 	appSecret: string;
 	graphApiVersion: string;
-	pageAccessToken: string;
 	verifyToken: string;
-};
-
-export type PrivateReplyResult = {
-	commentId: string;
-	messageId?: string;
-	status: "sent" | "skipped" | "failed";
-	reason?: string;
 };
 
 export const metaConnectionPermissions = [
@@ -75,14 +66,15 @@ export const getPublicOrigins = () => {
 	};
 };
 
+/**
+ * The Instagram Login app (`META_APP_ID` / `META_APP_SECRET`) only. Facebook sign-in keeps its own
+ * `FACEBOOK_CLIENT_*` keys (`src/auth.ts`); the two never fall back to each other (one Meta app cannot use both
+ * Instagram Login and Facebook Login).
+ */
 export const getMetaConfig = (): MetaConfig => ({
-	appId: process.env.META_APP_ID ?? process.env.FACEBOOK_CLIENT_ID ?? "",
-	appSecret:
-		process.env.META_APP_SECRET ?? process.env.FACEBOOK_CLIENT_SECRET ?? "",
+	appId: process.env.META_APP_ID ?? "",
+	appSecret: process.env.META_APP_SECRET ?? "",
 	graphApiVersion: process.env.META_GRAPH_API_VERSION ?? "v24.0",
-	// Local demo only (`/webhooks/instagram/test`): one hard-wired token must never send for anyone in production;
-	// real sending uses each user's own encrypted Instagram token (ig_accounts).
-	pageAccessToken: isLive ? "" : (process.env.META_PAGE_ACCESS_TOKEN ?? ""),
 	verifyToken: process.env.META_WEBHOOK_VERIFY_TOKEN ?? "commentvia-local",
 });
 
@@ -111,127 +103,134 @@ const decodeBase64Url = (value: string) => {
 	return Buffer.from(padded, "base64");
 };
 
-const verifySignedRequest = async (
+type SignedPayload = { user_id?: unknown; algorithm?: unknown };
+
+/** HMAC-SHA256 of the payload part with the app secret; the payload when the signature matches, else undefined. */
+const verifySignedRequest = (
 	signedRequest: string,
 	appSecret: string,
-) => {
-	const [encodedSignature, encodedPayload] = signedRequest.split(".");
-
-	if (!(encodedSignature && encodedPayload && appSecret)) {
+): SignedPayload | undefined => {
+	const [encodedSignature, encodedPayload, extra] = signedRequest.split(".");
+	if (!(encodedSignature && encodedPayload) || extra !== undefined) {
 		return undefined;
 	}
-
 	const signature = decodeBase64Url(encodedSignature);
-	const expected = Buffer.from(
-		await crypto.subtle.sign(
-			"HMAC",
-			await crypto.subtle.importKey(
-				"raw",
-				new TextEncoder().encode(appSecret),
-				{ hash: "SHA-256", name: "HMAC" },
-				false,
-				["sign"],
-			),
-			new TextEncoder().encode(encodedPayload),
-		),
-	);
-
+	const expected = createHmac("sha256", appSecret)
+		.update(encodedPayload)
+		.digest();
 	if (
 		signature.length !== expected.length ||
 		!timingSafeEqual(signature, expected)
 	) {
 		return undefined;
 	}
+	try {
+		const payload = JSON.parse(
+			decodeBase64Url(encodedPayload).toString("utf8"),
+		) as unknown;
+		return payload && typeof payload === "object"
+			? (payload as SignedPayload)
+			: {};
+	} catch {
+		return {};
+	}
+};
 
-	return JSON.parse(decodeBase64Url(encodedPayload).toString("utf8")) as {
-		user_id?: string;
-		algorithm?: string;
-	};
+const readSignedRequestField = async (request: Request) => {
+	const contentType = request.headers.get("Content-Type") ?? "";
+	try {
+		if (contentType.includes("application/json")) {
+			const body = (await request.json()) as { signed_request?: unknown };
+			return typeof body?.signed_request === "string"
+				? body.signed_request
+				: "";
+		}
+		if (
+			contentType.includes("application/x-www-form-urlencoded") ||
+			contentType.includes("multipart/form-data")
+		) {
+			const value = (await request.formData()).get("signed_request");
+			return typeof value === "string" ? value : "";
+		}
+	} catch {
+		return "";
+	}
+	return "";
 };
 
 /**
- * Meta's data deletion callback. A valid signed request also deletes that Instagram user's connection data through
- * `deleteData` (`deleteInstagramData` in `connections.ts`; passed in to keep this module free of the database).
+ * A Meta `signed_request` callback (data deletion, deauthorize): POST with `signed_request` (form or JSON), signed
+ * with `META_APP_SECRET`. No secret = 503; not a POST, missing or malformed = 400; wrong signature = 403. Returns the
+ * Meta user id it names (professional `user_id` or app-scoped id), or the error response.
+ */
+const readSignedRequest = async (
+	request: Request,
+): Promise<{ userId: string } | { error: Response }> => {
+	const fail = (status: number, error: string) => ({
+		error: Response.json({ error }, { status }),
+	});
+	const { appSecret } = getMetaConfig();
+	if (!appSecret) return fail(503, "not_configured");
+	if (request.method !== "POST") return fail(400, "signed_request_required");
+	const signedRequest = await readSignedRequestField(request);
+	if (!signedRequest.includes(".")) {
+		return fail(400, "signed_request_required");
+	}
+	const payload = verifySignedRequest(signedRequest, appSecret);
+	if (!payload) return fail(403, "invalid_signature");
+	if (
+		payload.algorithm !== undefined &&
+		String(payload.algorithm).toUpperCase() !== "HMAC-SHA256"
+	) {
+		return fail(400, "unsupported_algorithm");
+	}
+	const userId =
+		typeof payload.user_id === "string" || typeof payload.user_id === "number"
+			? String(payload.user_id)
+			: "";
+	if (!userId) return fail(400, "user_id_required");
+	return { userId };
+};
+
+/**
+ * Meta's data deletion callback. A valid signed request deletes that Instagram user's connection data through
+ * `deleteData` (`deleteInstagramData` in `connections.ts`; passed in to keep this module free of the database) and
+ * answers Meta's `{ url, confirmation_code }` with a random, unguessable code. Errors: see `readSignedRequest`.
  */
 export const handleMetaDataDeletion = async (
 	request: Request,
-	deleteData?: (metaUserId: string) => Promise<unknown>,
-) => {
-	const config = getMetaConfig();
+	deleteData: (metaUserId: string) => Promise<unknown>,
+): Promise<Response> => {
+	const signed = await readSignedRequest(request);
+	if ("error" in signed) return signed.error;
+	await deleteData(signed.userId);
+	const confirmationCode = `del_${randomBytes(16).toString("hex")}`;
 	const { dataDeletionUrl } = getPublicOrigins();
-	let signedRequest = "";
-
-	if (request.method === "POST") {
-		const contentType = request.headers.get("Content-Type") ?? "";
-		if (contentType.includes("application/json")) {
-			const body = (await request.json()) as { signed_request?: string };
-			signedRequest = body.signed_request ?? "";
-		} else {
-			const form = await request.formData();
-			signedRequest = String(form.get("signed_request") ?? "");
-		}
-	}
-
-	const payload = await verifySignedRequest(signedRequest, config.appSecret);
-	if (payload?.user_id && deleteData) {
-		await deleteData(String(payload.user_id));
-	}
-	const confirmationCode = `meta-delete-${payload?.user_id ?? crypto.randomUUID()}`;
-
-	return {
+	return Response.json({
 		confirmation_code: confirmationCode,
 		url: `${dataDeletionUrl}?code=${encodeURIComponent(confirmationCode)}`,
-	};
-};
-
-export const sendPrivateReply = async (
-	commentId: string,
-	message: string,
-	config = getMetaConfig(),
-): Promise<PrivateReplyResult> => {
-	if (!config.pageAccessToken) {
-		return {
-			commentId,
-			status: "skipped",
-			reason: "META_PAGE_ACCESS_TOKEN is not configured. Local demo mode only.",
-		};
-	}
-
-	const url = new URL(
-		`https://graph.facebook.com/${config.graphApiVersion}/${commentId}/private_replies`,
-	);
-
-	const response = await fetch(url, {
-		method: "POST",
-		headers: {
-			"Content-Type": "application/json",
-		},
-		body: JSON.stringify({
-			access_token: config.pageAccessToken,
-			message,
-		}),
 	});
-
-	const payload = (await response.json()) as {
-		id?: string;
-		error?: { message?: string };
-	};
-
-	if (!response.ok) {
-		return {
-			commentId,
-			status: "failed",
-			reason: payload.error?.message ?? "Meta private reply failed.",
-		};
-	}
-
-	return {
-		commentId,
-		messageId: payload.id,
-		status: "sent",
-	};
 };
 
+/**
+ * Meta's deauthorize callback (the person removed CommentVia from their Instagram apps): a valid signed request
+ * marks that Instagram account disconnected and drops its token through `disconnect` (`deauthorizeInstagram` in
+ * `connections.ts`). Errors: see `readSignedRequest`.
+ */
+export const handleMetaDeauthorize = async (
+	request: Request,
+	disconnect: (metaUserId: string) => Promise<unknown>,
+): Promise<Response> => {
+	const signed = await readSignedRequest(request);
+	if ("error" in signed) return signed.error;
+	await disconnect(signed.userId);
+	return Response.json({ ok: true });
+};
+
+/**
+ * Local demo only (`/webhooks/instagram/test`, off in production): reports which demo rule a comment matches.
+ * Nothing is sent: real sends go through the worker with each user's own token (`src/graph-client.ts`).
+ */
 export const handleCommentAutomation = async (
 	rules: KeywordRule[],
 	event: InstagramCommentEvent,
@@ -245,11 +244,9 @@ export const handleCommentAutomation = async (
 		};
 	}
 
-	const result = await sendPrivateReply(event.commentId, match.rule.dmMessage);
-
 	return {
-		status: result.status,
-		result,
+		status: "skipped" as const,
+		reason: "Demo only: nothing is sent.",
 		ruleId: match.rule.id,
 	};
 };

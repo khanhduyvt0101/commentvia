@@ -56,8 +56,21 @@ without it the private reply carries the tracked link directly.
    account `needs_reconnect`.
 
 `META_APP_ID` / `META_APP_SECRET` hold the **Instagram** app id and secret (Meta app > Instagram > API setup with
-Instagram login). Facebook sign-in uses its own `FACEBOOK_CLIENT_ID` / `FACEBOOK_CLIENT_SECRET`. Without the
+Instagram login). Facebook sign-in uses its own `FACEBOOK_CLIENT_ID` / `FACEBOOK_CLIENT_SECRET`; neither pair falls
+back to the other. Without the
 Instagram pair and a valid token key the connection reports `configured: false` and the app's button stays disabled.
+
+## Meta callbacks (App Review item 8, 15)
+
+Both take Meta's `signed_request` (form or JSON), HMAC-SHA256 over the payload with `META_APP_SECRET`; no secret =
+503, not a POST / missing / malformed / no `user_id` / other algorithm = 400, wrong signature = 403. The user id may be
+the professional `user_id` or the app-scoped id from `/me`; both are matched.
+
+- `POST /meta/data-deletion`: deletes the `ig_accounts` row (token included) and its events, unlinks rules, answers
+  `{ url, confirmation_code }` with a random `del_<32 hex>` code (status page `/en/data-deletion?code=`).
+- `POST /meta/deauthorize` (dashboard: Business login settings > Deauthorize callback URL
+  `https://api.commentvia.com/meta/deauthorize`): marks the row `disconnected` and empties its token; rules and the
+  Delivery Trail stay; a reconnect writes a new token.
 
 ## Comment engine (as built in T3)
 

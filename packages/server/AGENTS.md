@@ -4,7 +4,7 @@ Bun HTTP server on Postgres 17 + Drizzle, run on the owner's Mac mini by the Lau
 (127.0.0.1:41412) and published as `https://api.commentvia.com` by the shared Cloudflare Tunnel `macmini`
 (`infra/macmini-tunnel/`). Not a Worker, no Docker (`.kit/customizations.md`).
 
-- `src/app.ts`: every route (`/api/auth/*` better-auth, `/rpc` oRPC, `/health`, `/healthz`, `/meta/*`,
+- `src/app.ts`: every route (`/api/auth/*` better-auth, `/rpc` oRPC, `/health`, `/healthz`, `/meta/*` (`oauth/callback`, `data-deletion`, `deauthorize`, `requirements`),
   `/webhooks/instagram*`, `/webhooks/polar`, `/l/:code`, `/api/support/chat` support chat config). Paths and response shapes are a contract with Meta, Google and old clients: never rename.
 - Tenancy: every oRPC procedure that reads rules, events or connections (`dashboard`, `rules`, `metaConnection`,
   `connections.list`, and the app's `rule.*`, `trail.*`, `tally.get`, `media.recent`, `scan.run`, `account.get`,
@@ -23,7 +23,9 @@ Bun HTTP server on Postgres 17 + Drizzle, run on the owner's Mac mini by the Lau
   (`src/connections.ts`) exchanges the code for a 60-day token, encrypts it (`src/crypto.ts`, AES-256-GCM), upserts
   `ig_accounts`, subscribes webhooks, then 302s to `<app>/connections?provider=meta[&error=<code>]`. Never put a
   token in a URL, response or log. `src/token-refresh.ts` refreshes tokens expiring in < 10 days (daily, started in
-  `src/index.ts`). `/meta/data-deletion` also deletes the named `ig_accounts` row and its events.
+  `src/index.ts`). Meta `signed_request` callbacks (`src/meta.ts`, HMAC with `META_APP_SECRET`; no secret 503, bad
+  input 400, wrong signature 403): `/meta/data-deletion` deletes the named `ig_accounts` row and its events and answers
+  a random `del_<hex>` code; `/meta/deauthorize` marks the row `disconnected` and empties its token.
 - Comment engine (migration 0002, design-spec §6.1-6.4): `POST /webhooks/instagram` (`src/webhooks.ts`) checks
   `X-Hub-Signature-256` over the raw body with `META_APP_SECRET` (missing 401, wrong 403, no secret 503) and records
   each comment once (`src/engine.ts`: own comment / `no_match` / `rule_paused` / `duplicate_commenter` skips, next-post
@@ -65,7 +67,8 @@ Bun HTTP server on Postgres 17 + Drizzle, run on the owner's Mac mini by the Lau
   `pg_dump -h 127.0.0.1 -U commentvia commentvia > <backup>` (password from the Keychain item).
 - Production is invite-only (`src/auth.ts`): other emails get 403; HTTP email sign-up is closed even for the invited
   email (unverified). Owner account: Google, or `host/run-api.sh create-owner` on the Mac mini.
-- `/webhooks/instagram/test` exists outside production only.
+- `/webhooks/instagram/test` exists outside production only and sends nothing (the old `graph.facebook.com`
+  `private_replies` path is gone).
 
 ## Essential flows
 
@@ -75,7 +78,7 @@ Bun HTTP server on Postgres 17 + Drizzle, run on the owner's Mac mini by the Lau
 | Sign-in: email sign-up -> `commentvia.session_token` cookie -> get-session; app-origin CORS; invite-only in production | `test/auth.test.ts` |
 | oRPC: the api-client calls `/rpc`; signed out = 401 on user data; user A never sees user B's rules/events; bad input 400 | `test/rpc.test.ts` |
 | Support chat: anonymous config, signed-in user token (id/email), own-domain CORS, off outside production | `test/support-chat.test.ts` |
-| Meta: webhook verify; Instagram callback stores an encrypted account for the signed-in user (fake Instagram), foreign/reused/unknown state rejected, no token in any answer; signed data deletion removes the account; keyword comment match | `test/meta.test.ts` |
+| Meta: webhook verify; Instagram callback stores an encrypted account for the signed-in user (fake Instagram), foreign/reused/unknown state rejected, no token in any answer; signed data deletion removes the account (random code), deauthorize disconnects it, 503/400/403 on bad callbacks, no Facebook-key fallback, demo route sends nothing | `test/meta.test.ts` |
 | Webhook: signature reject/accept, comment recorded once, own/no-match skips, Free cap send/forgiven/hold, next-post binding by media publish time (fake Graph) + heuristic fallback | `test/webhooks.test.ts` |
 | Send queue: private + public reply with the fake Graph client, fixed texts in the rule's language (`test/message-texts.test.ts`), pacing on a fake clock, auth/rate-limit errors, held release/expiry, `/l/:code`, Inbox Assist | `test/worker.test.ts` |
 | App rules: A never reads/changes B's rules; validation; Free 3 live rules = `rule_limit`; Pro-only fields = `pro_required` | `test/app-rules.test.ts` |

@@ -242,3 +242,25 @@ export const deleteInstagramData = async (metaUserId: string) => {
 		return accounts.length;
 	});
 };
+
+/**
+ * Meta deauthorize callback for one Instagram user id (professional or app-scoped): the account stays (rules and
+ * Delivery Trail keep their history) but becomes `disconnected` with its token removed, so nothing is sent or read
+ * for it until the owner reconnects (the OAuth callback writes a new token and `connected`). Returns the count.
+ */
+export const deauthorizeInstagram = async (metaUserId: string) => {
+	if (!metaUserId) {
+		return 0;
+	}
+	const accounts = await db
+		.update(igAccounts)
+		.set({ status: "disconnected", accessTokenEnc: "", tokenExpiresAt: null })
+		.where(
+			or(
+				eq(igAccounts.igUserId, metaUserId),
+				eq(igAccounts.appScopedId, metaUserId),
+			),
+		)
+		.returning({ id: igAccounts.id });
+	return accounts.length;
+};

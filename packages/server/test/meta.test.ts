@@ -10,6 +10,8 @@ import { handleRequest } from "../src/app";
 import { decryptToken } from "../src/crypto";
 import { db } from "../src/db/client";
 import { igAccounts } from "../src/db/schema";
+import * as metaModule from "../src/meta";
+import { getMetaConfig } from "../src/meta";
 import { rpcClient, signUpUser } from "./support/users";
 
 // Essential flow: the Meta endpoints Meta itself calls (webhook verification, OAuth callback, data deletion) keep
@@ -230,10 +232,29 @@ test("a foreign, unknown or signed-out state is rejected before any Instagram ca
 	expect(rows).toEqual([]);
 });
 
-test("data deletion removes the Instagram account it names", async () => {
+/** A Meta `signed_request` for `user_id`, signed with `secret` (HMAC-SHA256 over the base64url payload). */
+const signedRequest = (
+	payload: Record<string, unknown>,
+	secret = "meta-test-secret",
+) => {
+	const encoded = Buffer.from(JSON.stringify(payload)).toString("base64url");
+	const signature = createHmac("sha256", secret)
+		.update(encoded)
+		.digest("base64url");
+	return `${signature}.${encoded}`;
+};
+
+const postForm = (path: string, signed: string) => {
+	const body = new FormData();
+	body.set("signed_request", signed);
+	return call(path, { method: "POST", body });
+};
+
+/** Connects a fresh Instagram account for a new user through the real callback (fake Instagram). */
+const connectedAccount = async () => {
 	configure();
 	const user = await signUpUser();
-	const igUserId = `1785${Date.now()}`;
+	const igUserId = `1785${Date.now()}${Math.floor(Math.random() * 1000)}`;
 	const { state } = await rpcClient(user.cookie).metaConnection();
 	const instagram = fakeInstagram(igUserId);
 	try {
@@ -244,55 +265,124 @@ test("data deletion removes the Instagram account it names", async () => {
 	} finally {
 		instagram.restore();
 	}
-	const payload = Buffer.from(
-		JSON.stringify({ algorithm: "HMAC-SHA256", user_id: `scoped-${igUserId}` }),
-	).toString("base64url");
-	const signature = createHmac("sha256", "meta-test-secret")
-		.update(payload)
-		.digest("base64url");
-	const body = new FormData();
-	body.set("signed_request", `${signature}.${payload}`);
-	const response = await call("/meta/data-deletion", { method: "POST", body });
-	expect(
-		((await response.json()) as { confirmation_code: string })
-			.confirmation_code,
-	).toBe(`meta-delete-scoped-${igUserId}`);
-	const rows = await db
-		.select()
-		.from(igAccounts)
-		.where(eq(igAccounts.igUserId, igUserId));
-	expect(rows).toEqual([]);
-});
+	return { user, igUserId };
+};
 
-test("data deletion confirms a signed request and ignores a tampered one", async () => {
-	process.env.META_APP_SECRET = "meta-test-secret";
-	const payload = Buffer.from(
-		JSON.stringify({ algorithm: "HMAC-SHA256", user_id: "42" }),
-	).toString("base64url");
-	const signature = createHmac("sha256", "meta-test-secret")
-		.update(payload)
-		.digest("base64url");
-	const form = (signed: string) => {
-		const body = new FormData();
-		body.set("signed_request", signed);
-		return { method: "POST", body };
-	};
-	const signed = (await (
-		await call("/meta/data-deletion", form(`${signature}.${payload}`))
-	).json()) as {
+const accountRows = (igUserId: string) =>
+	db.select().from(igAccounts).where(eq(igAccounts.igUserId, igUserId));
+
+test("data deletion removes the Instagram account it names and answers an unguessable code", async () => {
+	const { igUserId } = await connectedAccount();
+	const response = await postForm(
+		"/meta/data-deletion",
+		signedRequest({ algorithm: "HMAC-SHA256", user_id: `scoped-${igUserId}` }),
+	);
+	expect(response.status).toBe(200);
+	const body = (await response.json()) as {
 		confirmation_code: string;
 		url: string;
 	};
-	expect(signed.confirmation_code).toBe("meta-delete-42");
-	expect(signed.url).toBe(
-		`${getDefaultWebsiteBaseUrl()}/en/data-deletion?code=meta-delete-42`,
+	expect(body.confirmation_code).toMatch(/^del_[0-9a-f]{32}$/);
+	expect(body.confirmation_code).not.toContain(igUserId);
+	expect(body.url).toBe(
+		`${getDefaultWebsiteBaseUrl()}/en/data-deletion?code=${body.confirmation_code}`,
 	);
-	const tampered = (await (
-		await call("/meta/data-deletion", form(`x${signature}.${payload}`))
-	).json()) as {
-		confirmation_code: string;
-	};
-	expect(tampered.confirmation_code).not.toBe("meta-delete-42");
+	expect(await accountRows(igUserId)).toEqual([]);
+
+	// JSON bodies work too, and every request gets a new code.
+	const again = (await (
+		await call("/meta/data-deletion", {
+			method: "POST",
+			headers: { "content-type": "application/json" },
+			body: JSON.stringify({
+				signed_request: signedRequest({ user_id: igUserId }),
+			}),
+		})
+	).json()) as { confirmation_code: string };
+	expect(again.confirmation_code).toMatch(/^del_[0-9a-f]{32}$/);
+	expect(again.confirmation_code).not.toBe(body.confirmation_code);
+});
+
+test("signed_request callbacks: 503 without secret, 400 bad input (never 500), 403 bad signature, nothing deleted", async () => {
+	for (const path of ["/meta/data-deletion", "/meta/deauthorize"]) {
+		delete process.env.META_APP_SECRET;
+		expect(
+			(await postForm(path, signedRequest({ user_id: "42" }))).status,
+		).toBe(503);
+	}
+	const { igUserId } = await connectedAccount();
+	for (const path of ["/meta/data-deletion", "/meta/deauthorize"]) {
+		expect((await call(path, { method: "POST" })).status).toBe(400);
+		expect((await call(path)).status).toBe(400);
+		expect(
+			(
+				await call(path, {
+					method: "POST",
+					headers: { "content-type": "application/json" },
+					body: "{not json",
+				})
+			).status,
+		).toBe(400);
+		expect((await postForm(path, "no-dot")).status).toBe(400);
+		expect(
+			(await postForm(path, signedRequest({ algorithm: "HMAC-SHA256" })))
+				.status,
+		).toBe(400);
+		expect(
+			(
+				await postForm(
+					path,
+					signedRequest({ algorithm: "MD5", user_id: igUserId }),
+				)
+			).status,
+		).toBe(400);
+		const tampered = await postForm(
+			path,
+			signedRequest({ user_id: igUserId }, "another-secret"),
+		);
+		expect(tampered.status).toBe(403);
+	}
+	const [row] = await accountRows(igUserId);
+	expect(row?.status).toBe("connected");
+});
+
+test("deauthorize marks the Instagram account disconnected and removes its token; the row stays with its owner", async () => {
+	const { user, igUserId } = await connectedAccount();
+	const [before] = await accountRows(igUserId);
+	expect(before?.accessTokenEnc).not.toBe("");
+	const response = await postForm(
+		"/meta/deauthorize",
+		signedRequest({ algorithm: "HMAC-SHA256", user_id: igUserId }),
+	);
+	expect(response.status).toBe(200);
+	expect(await response.json()).toEqual({ ok: true });
+	const [after] = await accountRows(igUserId);
+	expect(after?.status).toBe("disconnected");
+	expect(after?.accessTokenEnc).toBe("");
+	expect(after?.tokenExpiresAt).toBeNull();
+	expect(after?.userId).toBe(user.id);
+	// The app shows it as disconnected (no token in the answer).
+	const { accounts } = await rpcClient(user.cookie).connections.list();
+	expect(accounts.find((a) => a.igUserId === igUserId)?.status).toBe(
+		"disconnected",
+	);
+});
+
+test("Instagram keys never fall back to the Facebook sign-in keys", async () => {
+	process.env.FACEBOOK_CLIENT_ID = "fb-id";
+	process.env.FACEBOOK_CLIENT_SECRET = "fb-secret";
+	try {
+		expect(getMetaConfig()).toMatchObject({ appId: "", appSecret: "" });
+		// A request signed with the Facebook secret is not accepted as Meta's: the callback is off (503).
+		const response = await postForm(
+			"/meta/data-deletion",
+			signedRequest({ user_id: "42" }, "fb-secret"),
+		);
+		expect(response.status).toBe(503);
+	} finally {
+		delete process.env.FACEBOOK_CLIENT_ID;
+		delete process.env.FACEBOOK_CLIENT_SECRET;
+	}
 });
 
 test("requirements name the callback and deletion URLs", async () => {
@@ -306,7 +396,10 @@ test("requirements name the callback and deletion URLs", async () => {
 	);
 });
 
-test("a comment with the keyword matches the demo rule (no token: reply skipped)", async () => {
+test("a comment with the keyword matches the demo rule; the old graph.facebook.com send path is gone", async () => {
+	expect("sendPrivateReply" in metaModule).toBe(false);
+	process.env.META_PAGE_ACCESS_TOKEN = "page-token";
+	const fetchSpy = spyOn(globalThis, "fetch");
 	const response = await call("/webhooks/instagram/test", {
 		method: "POST",
 		headers: { "content-type": "application/json" },
@@ -322,6 +415,10 @@ test("a comment with the keyword matches the demo rule (no token: reply skipped)
 		status: "skipped",
 		ruleId: "rule_outfit",
 	});
+	// Nothing is sent, even with the old page token in env.
+	expect(fetchSpy).not.toHaveBeenCalled();
+	fetchSpy.mockRestore();
+	delete process.env.META_PAGE_ACCESS_TOKEN;
 });
 
 test("the demo webhook answers 400 on a bad event and does not exist in production", async () => {
