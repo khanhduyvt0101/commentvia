@@ -35,7 +35,9 @@ export const assertCanCreateAccount = (
 		return;
 	}
 
+	// `code` lets the app show this in the user's language (`authUi.INVITE_ONLY`); the message stays for other clients.
 	throw new APIError("FORBIDDEN", {
+		code: "INVITE_ONLY",
 		message: "CommentVia is invite-only right now.",
 	});
 };
