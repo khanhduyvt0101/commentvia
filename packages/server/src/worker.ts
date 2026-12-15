@@ -35,6 +35,7 @@ import {
 	pickPublicReply,
 	tapFirstMessage,
 } from "./messages";
+import { ruleMessageLanguage } from "./message-texts";
 
 const DAY_MS = 86_400_000;
 const MINUTE_MS = 60_000;
@@ -153,10 +154,12 @@ const send = async (
 	const { event, account, rule } = ctx;
 	const entitlements = await loadEntitlements(account.userId, now);
 	const branding = entitlements.limits.brandingLine;
+	const language = ruleMessageLanguage(rule);
 	const linkDm = (): OutgoingMessage => ({
 		text: composeDm(rule, {
 			trackedLink: trackedLink(event.linkCode),
 			branding,
+			language,
 		}),
 	});
 
@@ -167,7 +170,7 @@ const send = async (
 			token,
 			igUserId: account.igUserId,
 			commentId: String(event.commentId),
-			message: tapFirst ? tapFirstMessage(rule, event.id) : linkDm(),
+			message: tapFirst ? tapFirstMessage(rule, event.id, language) : linkDm(),
 		});
 		await db.transaction(async (tx) => {
 			await tx
@@ -200,6 +203,7 @@ const send = async (
 			rule,
 			rule.sent,
 			entitlements.limits.replyVariants,
+			language,
 		);
 		await client.replyToComment({
 			token,
@@ -219,7 +223,7 @@ const send = async (
 			token,
 			igUserId: account.igUserId,
 			recipientId,
-			message: followPromptMessage(account.username, event.id),
+			message: followPromptMessage(account.username, event.id, language),
 		});
 		return;
 	}

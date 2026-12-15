@@ -30,7 +30,10 @@ Bun HTTP server on Postgres 17 + Drizzle, run on the owner's Mac mini by the Lau
   binding, Free cap via `capDecision` + `usage_monthly`, `held` or a `send_jobs` row). Plan input comes from
   `loadEntitlementInput` (the seam billing extends). `src/worker.ts` (1 s loop from `src/index.ts`, `FOR UPDATE SKIP
   LOCKED`, per-account pacing in `ig_accounts.pacing_state`) sends through `src/graph-client.ts`, the ONE Graph client
-  (tests pass a fake); texts in `src/messages.ts`. `GET /l/:code` (`src/links.ts`) 302s to the rule link and records
+  (tests pass a fake); texts in `src/messages.ts`; its fixed texts (default public reply, branding, tap-first, follow
+  prompt) come in the app's 10 languages from `src/message-texts.ts`, picked by the rule's `match_options.dmLanguage`
+  (written on `rule.create`/`rule.update` from `Accept-Language`, which the api-client fills with `<html lang>`; no
+  column), English otherwise. The creator's own texts are never translated. `GET /l/:code` (`src/links.ts`) 302s to the rule link and records
   the open. `src/housekeeping.ts`: nightly expiry of held > 7 days and 90-day purge, `releaseHeld(userId)` for
   upgrades. Inbox Assist tap-first needs env `COMMENTVIA_TAP_FIRST=on` (off until verified, `docs/meta-behaviour.md`).
 - Billing (migration 0003 `subscriptions` + `billing_events`): who is Pro = owner > subscription > comp > trial >
@@ -74,7 +77,7 @@ Bun HTTP server on Postgres 17 + Drizzle, run on the owner's Mac mini by the Lau
 | Support chat: anonymous config, signed-in user token (id/email), own-domain CORS, off outside production | `test/support-chat.test.ts` |
 | Meta: webhook verify; Instagram callback stores an encrypted account for the signed-in user (fake Instagram), foreign/reused/unknown state rejected, no token in any answer; signed data deletion removes the account; keyword comment match | `test/meta.test.ts` |
 | Webhook: signature reject/accept, comment recorded once, own/no-match skips, Free cap send/forgiven/hold, next-post binding | `test/webhooks.test.ts` |
-| Send queue: private + public reply with the fake Graph client, pacing on a fake clock, auth/rate-limit errors, held release/expiry, `/l/:code`, Inbox Assist | `test/worker.test.ts` |
+| Send queue: private + public reply with the fake Graph client, fixed texts in the rule's language (`test/message-texts.test.ts`), pacing on a fake clock, auth/rate-limit errors, held release/expiry, `/l/:code`, Inbox Assist | `test/worker.test.ts` |
 | App rules: A never reads/changes B's rules; validation; Free 3 live rules = `rule_limit`; Pro-only fields = `pro_required` | `test/app-rules.test.ts` |
 | Trail/Tally: isolation, cursor pages, `no_match` hidden, Free rows > 7 days locked without content, CSV Pro only, no delta without a previous period | `test/app-trail.test.ts` |
 | Post picker + scan (fake Graph client, typed Instagram errors), account/plan entitlements, public founding seats + website CORS | `test/app-instagram.test.ts` |

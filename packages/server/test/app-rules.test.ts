@@ -3,7 +3,7 @@ import { appErrorOf } from "@commentvia/api-client/errors";
 import type { RuleCreateInput } from "@commentvia/contract";
 import { eq } from "drizzle-orm";
 import { db } from "../src/db/client";
-import { replyEvents } from "../src/db/schema";
+import { keywordRules, replyEvents } from "../src/db/schema";
 import {
 	addEvent,
 	connectAccount,
@@ -180,4 +180,53 @@ test("Free: Pro-only fields and too many reply variants are pro_required; Pro tr
 	});
 	expect(proRule.replyVariants).toHaveLength(10);
 	expect(proRule.inboxAssist).toBe(true);
+});
+
+test("the app's UI language (<html lang> -> Accept-Language) is saved for the rule's fixed DM texts", async () => {
+	const user = await signUpUser();
+	await connectAccount(user.id, PRO_TRIAL);
+	const client = rpcClient(user.cookie);
+	const savedLanguage = async (id: string) => {
+		const [row] = await db
+			.select({ matchOptions: keywordRules.matchOptions })
+			.from(keywordRules)
+			.where(eq(keywordRules.id, id));
+		return row?.matchOptions?.dmLanguage;
+	};
+	const scope = globalThis as { document?: unknown };
+	scope.document = { documentElement: { lang: "vi" } };
+	let created: Awaited<ReturnType<typeof client.rule.create>>;
+	try {
+		created = await client.rule.create(validRule);
+	} finally {
+		delete scope.document;
+	}
+	expect(await savedLanguage(created.id)).toBe("vi");
+	// The language is not part of the editor's match options.
+	expect(created.matchOptions).toEqual({
+		ignoreAccents: true,
+		allowTypos: true,
+	});
+
+	// A save without a language (old client) keeps it, also when matchOptions are replaced.
+	await client.rule.update({
+		id: created.id,
+		matchOptions: { ignoreAccents: false, allowTypos: true },
+	});
+	expect(await savedLanguage(created.id)).toBe("vi");
+	// A save from the app in another language switches it; unsupported languages change nothing.
+	scope.document = { documentElement: { lang: "de" } };
+	try {
+		await client.rule.update({ id: created.id, name: "Neu" });
+	} finally {
+		delete scope.document;
+	}
+	expect(await savedLanguage(created.id)).toBe("de");
+	scope.document = { documentElement: { lang: "tr" } };
+	try {
+		await client.rule.update({ id: created.id, name: "Yeni" });
+	} finally {
+		delete scope.document;
+	}
+	expect(await savedLanguage(created.id)).toBe("de");
 });

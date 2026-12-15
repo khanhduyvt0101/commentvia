@@ -17,6 +17,7 @@ import { db } from "./db/client";
 import { pickAccount } from "./db/owned";
 import { keywordRules, replyEvents, type SelectKeywordRule } from "./db/schema";
 import { loadEntitlements } from "./engine";
+import type { MessageLanguage } from "./message-texts";
 import { startOfLocalDay } from "./periods";
 
 /** `post_url` is NOT NULL and the old shape wants a URL: rules without a chosen post keep Instagram's home. */
@@ -232,7 +233,17 @@ export const getRule = async (
 	return toRule(row, today.get(row.id));
 };
 
-export const createRule = async (userId: string, input: RuleCreateData) => {
+/** `dmLanguage` (the creator's app language for the fixed DM texts) rides in `match_options`: no new column. */
+const withLanguage = (
+	matchOptions: Record<string, unknown>,
+	language: MessageLanguage | undefined,
+) => (language ? { ...matchOptions, dmLanguage: language } : matchOptions);
+
+export const createRule = async (
+	userId: string,
+	input: RuleCreateData,
+	language?: MessageLanguage,
+) => {
 	const entitlements = await loadEntitlements(userId, new Date());
 	assertPlanAllows(input, entitlements);
 	const account = input.igAccountId
@@ -244,6 +255,7 @@ export const createRule = async (userId: string, input: RuleCreateData) => {
 		if (live) {
 			await assertCanGoLive(tx, userId, entitlements);
 		}
+		const columns = columnsFrom(input);
 		const [row] = await tx
 			.insert(keywordRules)
 			.values({
@@ -256,8 +268,11 @@ export const createRule = async (userId: string, input: RuleCreateData) => {
 				dmMessage: input.dmMessage,
 				dmLink: input.dmLink,
 				publicReply: "",
-				matchOptions: { ignoreAccents: true, allowTypos: true },
-				...columnsFrom(input),
+				...columns,
+				matchOptions: withLanguage(
+					columns.matchOptions ?? { ignoreAccents: true, allowTypos: true },
+					language,
+				),
 				enabled: live,
 				status: live ? "active" : "paused",
 			})
@@ -269,7 +284,11 @@ export const createRule = async (userId: string, input: RuleCreateData) => {
 	});
 };
 
-export const updateRule = async (userId: string, input: RuleUpdateData) => {
+export const updateRule = async (
+	userId: string,
+	input: RuleUpdateData,
+	language?: MessageLanguage,
+) => {
 	const existing = await ownRule(userId, input.id);
 	assertPlanAllows(input, await loadEntitlements(userId, new Date()));
 	if (input.igAccountId !== undefined) {
@@ -281,6 +300,15 @@ export const updateRule = async (userId: string, input: RuleUpdateData) => {
 	if (Object.keys(set).length === 0) {
 		return getRule(userId, existing.id);
 	}
+	// A save keeps the saved language unless the request names one (new matchOptions replace the old object).
+	const savedLanguage = existing.matchOptions?.dmLanguage;
+	set.matchOptions = withLanguage(
+		set.matchOptions ?? existing.matchOptions ?? {},
+		language ??
+			(typeof savedLanguage === "string"
+				? (savedLanguage as MessageLanguage)
+				: undefined),
+	);
 	const [row] = await db
 		.update(keywordRules)
 		.set(set)

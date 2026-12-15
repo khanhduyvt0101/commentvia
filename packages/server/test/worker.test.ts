@@ -16,6 +16,7 @@ import {
 	DEFAULT_PUBLIC_REPLY,
 	TAP_PREFIX,
 } from "../src/messages";
+import { MESSAGE_TEXTS } from "../src/message-texts";
 import { runSendTick } from "../src/worker";
 import {
 	authError,
@@ -298,4 +299,27 @@ test("Inbox Assist: tap-first private reply, the tap queues the link; non-follow
 	const link = unknown.calls.find((c) => c.kind === "message");
 	expect(link?.message?.text).toContain("/l/");
 	expect((await eventById(id))?.reason).toBe("follow_check_unknown");
+});
+
+test("fixed texts (branding, default public reply) go out in the rule's saved language", async () => {
+	const now = new Date();
+	// Past the trial: the Free plan adds the branding line.
+	const account = await createAccount({
+		connectedAt: new Date(now.getTime() - 30 * DAY),
+	});
+	const rule = await createRule(account, {
+		matchOptions: { ignoreAccents: true, allowTypos: true, dmLanguage: "vi" },
+	});
+	const id = eventId(await comment(account, rule.mediaId, now));
+	const graph = fakeGraph();
+	await runSendTick({ client: graph.client, now, tokenKey });
+	await runSendTick({ client: graph.client, now, tokenKey });
+	const dm = graph.calls[0]?.message?.text ?? "";
+	expect(dm).toContain("Here is the outfit link:");
+	expect(dm).toEndWith(MESSAGE_TEXTS.vi.branding);
+	expect(graph.calls[1]).toMatchObject({
+		kind: "public_reply",
+		text: MESSAGE_TEXTS.vi.publicReply,
+	});
+	expect((await eventById(id))?.reply).toBe(MESSAGE_TEXTS.vi.publicReply);
 });
