@@ -25,6 +25,7 @@ import {
 	usageMonthly,
 } from "./db/schema";
 import { TAP_PREFIX } from "./messages";
+import { bindNextPost } from "./next-post";
 import { loadBillingInput } from "./subscriptions";
 
 type Tx = Parameters<Parameters<typeof db.transaction>[0]>[0];
@@ -167,46 +168,6 @@ const matchRules = (rules: SelectKeywordRule[], comment: IncomingComment) => {
 
 const isLiveRule = (rule: SelectKeywordRule) =>
 	rule.status === "active" && rule.enabled;
-
-/**
- * Next-post rules: a live `next_post` rule without a media binds to the first media that gets a comment after it was
- * armed and that this account never had a comment on before (the webhook carries no media timestamp; documented in
- * docs/meta-behaviour.md). Pro (or trial) only. Returns the bound rule, if any.
- */
-const bindNextPost = async (
-	account: SelectIgAccount,
-	rules: SelectKeywordRule[],
-	mediaId: string,
-	entitlements: Entitlements,
-) => {
-	if (!(mediaId && entitlements.limits.nextPostRules)) return [];
-	if (rules.some((rule) => rule.mediaId === mediaId)) return [];
-	const armed = rules
-		.filter((rule) => rule.nextPost && !rule.mediaId && isLiveRule(rule))
-		.sort((a, b) => a.createdAt.getTime() - b.createdAt.getTime());
-	for (const rule of armed) {
-		const armedAt = rule.armedAt ?? rule.createdAt;
-		const [seenBefore] = await db
-			.select({ id: replyEvents.id })
-			.from(replyEvents)
-			.where(
-				and(
-					eq(replyEvents.igAccountId, account.id),
-					eq(replyEvents.mediaId, mediaId),
-					lt(replyEvents.receivedAt, armedAt),
-				),
-			)
-			.limit(1);
-		if (seenBefore) return [];
-		const bound = await db
-			.update(keywordRules)
-			.set({ mediaId })
-			.where(and(eq(keywordRules.id, rule.id), isNull(keywordRules.mediaId)))
-			.returning();
-		if (bound.length) return bound;
-	}
-	return [];
-};
 
 /** Records one webhook comment (once per comment id) and queues, holds or skips it. */
 export const recordComment = async (

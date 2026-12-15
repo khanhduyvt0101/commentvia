@@ -71,10 +71,13 @@ uses; tests pass a fake). Unverified assumptions, each with its safe choice:
   else the receive time. It drives the 7-day private-reply window and held expiry.
 - **Own comments** (including our own public replies, which come back as `comments` webhooks): `from.id` equal to the
   account's `ig_user_id` is skipped as `own_comment`.
-- **Next-post rules**: the webhook has no media timestamp, so a live `next_post` rule binds to the first media that
-  gets a comment after `armed_at` (else `created_at`) and that this account never had a recorded comment on before
-  then. An old post that gets its very first comment after arming would capture the rule; a `media` poll (Graph
-  `GET /{media-id}?fields=timestamp`) can replace this once live calls are possible.
+- **Next-post rules** (`src/next-post.ts`): the webhook has no media timestamp, so on a comment on a media no rule
+  is bound to, a live `next_post` rule asks Graph `GET /{media-id}?fields=timestamp` (through the injectable
+  `GraphReader`, 3 s timeout, cached per media id) and binds only when the media was published at or after `armed_at`
+  (else `created_at`). When the time is unknown (no token key, Graph error, timeout, no `timestamp` field) it falls back
+  to the old heuristic: the first media that gets a comment after arming and that this account never had a recorded
+  comment on before; the API log gets a `next_post_bind_fallback` line with the reason (step + status, never the
+  token). Unverified live: that `timestamp` is readable with `instagram_business_basic` on the account's own media.
 - **Private reply**: `POST graph.instagram.com/{v}/{ig-user-id}/messages` with `recipient.comment_id`, bearer token;
   the response `message_id` is stored as `dm_message_id`. Public reply: `POST /{comment-id}/replies` with `message`.
 - **Taps**: the tap-first button is a quick reply (payload `cv_link:<reply event id>`); its webhook is read from

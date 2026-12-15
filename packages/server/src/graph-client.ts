@@ -139,6 +139,11 @@ export type GraphReader = {
 		mediaId: string;
 		since: Date;
 	}): Promise<GraphComment[]>;
+	/** `GET /{media-id}?fields=timestamp`: when the post/Reel was published, or null when Instagram does not say. */
+	mediaTimestamp(input: {
+		token: string;
+		mediaId: string;
+	}): Promise<Date | null>;
 };
 
 const MAX_COMMENT_PAGES = 6;
@@ -181,6 +186,14 @@ export const instagramGraphReader = (
 			next = anyRecent ? paging?.next : undefined;
 		}
 		return comments;
+	},
+	async mediaTimestamp({ token, mediaId }) {
+		const url = graph(config, `/${encodeURIComponent(mediaId)}`);
+		url.searchParams.set("fields", "timestamp");
+		const body = await getAuthed("media_timestamp", url, token);
+		const at =
+			typeof body.timestamp === "string" ? Date.parse(body.timestamp) : NaN;
+		return Number.isFinite(at) ? new Date(at) : null;
 	},
 });
 
