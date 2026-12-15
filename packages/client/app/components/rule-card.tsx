@@ -44,9 +44,12 @@ export function RuleCard({
 	onToggle,
 	pending,
 	locale,
+	paused = false,
 	children,
 }: {
 	rule: Rule;
+	/** DMs paused (connection broken): the rule stays on, but "Live" is not shown as healthy green. */
+	paused?: boolean;
 	onToggle: (live: boolean) => void;
 	pending: boolean;
 	locale: string;
@@ -105,7 +108,7 @@ export function RuleCard({
 							<label
 								className={cn(
 									"text-xs font-semibold",
-									rule.live ? "text-ok-ink" : "text-ink-muted",
+									rule.live && !paused ? "text-ok-ink" : "text-ink-muted",
 								)}
 								htmlFor={switchId}
 							>

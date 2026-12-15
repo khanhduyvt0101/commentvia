@@ -16,6 +16,8 @@ import {
 	shouldShowOnboarding,
 } from "@/lib/onboarding";
 import { useAccount, useRuleList, useTally, useTrailFeed } from "@/lib/queries";
+import { useBrokenConnection } from "@/lib/reconnect";
+import { cn } from "@/lib/utils";
 
 export const meta = () => [{ title: "Home · CommentVia" }];
 
@@ -29,6 +31,7 @@ export default function HomeRoute() {
 	const account = useAccount();
 	const rules = useRuleList();
 	const feed = useTrailFeed(20);
+	const paused = useBrokenConnection() !== null;
 
 	const noRules = rules.data?.rules.length === 0;
 	const location = useLocation();
@@ -55,6 +58,7 @@ export default function HomeRoute() {
 				locale={locale}
 				onRangeChange={setRange}
 				onRetry={() => void tally.refetch()}
+				paused={paused}
 				range={range}
 			>
 				{account.data ? (
@@ -107,7 +111,10 @@ export default function HomeRoute() {
 							>
 								<span
 									aria-hidden
-									className="cv-pulse size-2 rounded-full bg-ok"
+									className={cn(
+										"size-2 rounded-full",
+										paused ? "bg-queued" : "cv-pulse bg-ok",
+									)}
 								/>
 								{t("home.feed.title")}
 							</h2>

@@ -87,11 +87,14 @@ function HealthDot({ account }: { account: AccountPayload | undefined }) {
 		state === "ok"
 			? t("shell.health.ok", { handle: ig?.username ?? "" })
 			: state === "broken"
-				? t("shell.health.broken")
+				? t("shell.health.brokenHandle", { handle: ig?.username ?? "" })
 				: t("shell.health.none");
 	return (
 		<Link
-			className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-xs text-ink-muted hover:bg-accent"
+			className={cn(
+				"flex items-center gap-2.5 rounded-xl px-3 py-2 text-xs hover:bg-accent",
+				state === "broken" ? "font-semibold text-fail-ink" : "text-ink-muted",
+			)}
 			title={text}
 			to="/connections"
 			viewTransition
@@ -105,7 +108,7 @@ function HealthDot({ account }: { account: AccountPayload | undefined }) {
 					state === "none" && "bg-queued",
 				)}
 			/>
-			<span className="truncate max-xl:sr-only">{text}</span>
+			<span className="line-clamp-2 break-all max-xl:sr-only">{text}</span>
 		</Link>
 	);
 }

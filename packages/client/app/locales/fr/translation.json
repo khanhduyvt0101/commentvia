@@ -107,10 +107,11 @@
 		"SIGN_UP_DESCRIPTION": "Entrez vos informations pour créer un compte"
 	},
 	"banner": {
-		"disconnected": "Reconnectez @{{handle}} pour pouvoir répondre aux nouveaux commentaires.",
 		"held": "{{n}} commentaires attendent un changement d’offre. Instagram autorise les réponses pendant 7 jours.",
 		"keepPro": "Garder Pro",
+		"pausedTitle": "Les DM sont en pause.",
 		"reconnect": "Reconnecter Instagram",
+		"reconnectToResume": "Reconnectez @{{handle}} pour les reprendre. Vos règles restent inchangées.",
 		"seePlans": "Voir les offres",
 		"sendThem": "Les envoyer",
 		"trialEnds_many": "Votre essai Pro se termine dans {{count}} jours.",
@@ -147,6 +148,10 @@
 		"loadError": "Impossible de charger les connexions. Actualise la page pour réessayer.",
 		"none": "Aucun compte Instagram n’est connecté pour le moment. Connecte ton compte professionnel pour choisir des publications et envoyer des messages privés.",
 		"notAvailable": "La connexion à Instagram sera bientôt disponible.",
+		"paused": {
+			"body": "Instagram n'accepte plus l'accès de CommentVia pour @{{handle}}. Les commentaires reçus avant votre reconnexion ne recevront pas de DM. Vos règles restent inchangées.",
+			"title": "Les DM sont en pause"
+		},
 		"permissions": "Ce que CommentVia peut faire",
 		"reconnect": "Reconnecter",
 		"renews": "L’accès se renouvelle automatiquement, au plus tard le {{date}}.",
@@ -497,6 +502,7 @@
 		"rule_paused": "La règle était en pause"
 	},
 	"rulesList": {
+		"dmsPaused": "DM en pause",
 		"keywords": "Mots-clés",
 		"live": "Active",
 		"liveCount": "{{live}} actives sur {{limit}}",
@@ -523,6 +529,7 @@
 		"connections": "Connexion à Instagram",
 		"health": {
 			"broken": "Reconnexion nécessaire",
+			"brokenHandle": "@{{handle}} · À reconnecter",
 			"none": "Non connecté",
 			"ok": "Connecté · @{{handle}}"
 		},
@@ -569,6 +576,7 @@
 		"detail": {
 			"expired": "Plus de 7 jours se sont écoulés. Instagram ne permet plus de répondre",
 			"held": "En attente d’un changement d’offre · reste {{days}} j",
+			"paused": "DM en pause",
 			"queued": "En file d’attente",
 			"queuedMinutes": "En file d’attente · environ {{minutes}} min",
 			"queuedSoon": "En file d’attente · moins d’une minute"

@@ -105,10 +105,11 @@
 		"SIGN_UP_DESCRIPTION": "Nhập thông tin của bạn để tạo tài khoản"
 	},
 	"banner": {
-		"disconnected": "@{{handle}} cần kết nối lại. Bình luận mới chưa thể được trả lời.",
 		"held": "{{n}} bình luận đang chờ nâng cấp. Instagram cho phép trả lời trong 7 ngày.",
 		"keepPro": "Giữ Pro",
+		"pausedTitle": "Tin nhắn DM đang tạm dừng.",
 		"reconnect": "Kết nối lại Instagram",
+		"reconnectToResume": "Kết nối lại @{{handle}} để tiếp tục. Các quy tắc của bạn vẫn giữ nguyên.",
 		"seePlans": "Xem gói",
 		"sendThem": "Gửi ngay",
 		"trialEnds_one": "Bản dùng thử Pro kết thúc sau {{count}} ngày.",
@@ -144,6 +145,10 @@
 		"loadError": "Không tải được thông tin kết nối. Tải lại trang để thử lại.",
 		"none": "Chưa kết nối tài khoản Instagram. Kết nối tài khoản chuyên nghiệp để chọn bài đăng và gửi tin nhắn riêng.",
 		"notAvailable": "Tính năng kết nối Instagram sắp ra mắt.",
+		"paused": {
+			"body": "Instagram không còn chấp nhận quyền truy cập của CommentVia cho @{{handle}}. Bình luận đến trước khi bạn kết nối lại sẽ không nhận được DM. Các quy tắc của bạn vẫn giữ nguyên.",
+			"title": "Tin nhắn DM đang tạm dừng"
+		},
 		"permissions": "Quyền của CommentVia",
 		"reconnect": "Kết nối lại",
 		"renews": "Quyền truy cập tự gia hạn, lần tới chậm nhất vào {{date}}.",
@@ -494,6 +499,7 @@
 		"rule_paused": "Quy tắc đang tạm dừng"
 	},
 	"rulesList": {
+		"dmsPaused": "DM tạm dừng",
 		"keywords": "Từ khóa",
 		"live": "Đang chạy",
 		"liveCount": "{{live}} / {{limit}} đang chạy",
@@ -520,6 +526,7 @@
 		"connections": "Kết nối Instagram",
 		"health": {
 			"broken": "Cần kết nối lại",
+			"brokenHandle": "@{{handle}} · Cần kết nối lại",
 			"none": "Chưa kết nối",
 			"ok": "Đã kết nối · @{{handle}}"
 		},
@@ -565,6 +572,7 @@
 		"detail": {
 			"expired": "Quá 7 ngày: Instagram không cho trả lời nữa",
 			"held": "Chờ nâng cấp · còn {{days}} ngày",
+			"paused": "DM tạm dừng",
 			"queued": "Đang chờ",
 			"queuedMinutes": "Đang chờ · khoảng {{minutes}} phút",
 			"queuedSoon": "Đang chờ · dưới một phút"

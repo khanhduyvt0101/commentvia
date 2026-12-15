@@ -105,10 +105,11 @@
 		"SIGN_UP_DESCRIPTION": "Gib deine Daten ein, um ein Konto zu erstellen"
 	},
 	"banner": {
-		"disconnected": "Verbinde @{{handle}} erneut, damit neue Kommentare beantwortet werden können.",
 		"held": "{{n}} Kommentare warten auf ein Upgrade. Instagram erlaubt Antworten innerhalb von 7 Tagen.",
 		"keepPro": "Pro behalten",
+		"pausedTitle": "DMs sind pausiert.",
 		"reconnect": "Instagram erneut verbinden",
+		"reconnectToResume": "Verbinde @{{handle}} erneut, um fortzufahren. Deine Regeln bleiben unverändert.",
 		"seePlans": "Tarife ansehen",
 		"sendThem": "Jetzt senden",
 		"trialEnds_one": "Dein Pro-Test endet in {{count}} Tag.",
@@ -144,6 +145,10 @@
 		"loadError": "Verbindungen konnten nicht geladen werden. Lade die Seite neu und versuche es erneut.",
 		"none": "Es ist noch kein Instagram-Konto verbunden. Verbinde dein professionelles Konto, um Beiträge auszuwählen und Direktnachrichten zu senden.",
 		"notAvailable": "Du kannst Instagram bald verbinden.",
+		"paused": {
+			"body": "Instagram akzeptiert den Zugriff von CommentVia für @{{handle}} nicht mehr. Kommentare, die vor der erneuten Verbindung eingehen, erhalten keine DM. Deine Regeln bleiben unverändert.",
+			"title": "DMs sind pausiert"
+		},
 		"permissions": "Was CommentVia tun darf",
 		"reconnect": "Erneut verbinden",
 		"renews": "Der Zugriff wird automatisch verlängert, das nächste Mal bis zum {{date}}.",
@@ -494,6 +499,7 @@
 		"rule_paused": "Die Regel war pausiert"
 	},
 	"rulesList": {
+		"dmsPaused": "DMs pausiert",
 		"keywords": "Stichwörter",
 		"live": "Aktiv",
 		"liveCount": "{{live}} von {{limit}} aktiv",
@@ -520,6 +526,7 @@
 		"connections": "Instagram-Verbindung",
 		"health": {
 			"broken": "Erneut verbinden",
+			"brokenHandle": "@{{handle}} · Erneut verbinden",
 			"none": "Nicht verbunden",
 			"ok": "Verbunden · @{{handle}}"
 		},
@@ -565,6 +572,7 @@
 		"detail": {
 			"expired": "Älter als 7 Tage. Instagram erlaubt keine Antwort mehr",
 			"held": "Wartet auf Upgrade · noch {{days}} T.",
+			"paused": "DMs pausiert",
 			"queued": "In der Warteschlange",
 			"queuedMinutes": "In der Warteschlange · etwa {{minutes}} Min.",
 			"queuedSoon": "In der Warteschlange · unter einer Minute"

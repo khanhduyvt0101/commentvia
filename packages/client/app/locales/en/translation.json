@@ -105,10 +105,11 @@
 		"SIGN_UP_DESCRIPTION": "Enter your information to create an account"
 	},
 	"banner": {
-		"disconnected": "@{{handle}} needs reconnecting. New comments can't be answered until then.",
 		"held": "{{n}} comments are waiting for an upgrade. Instagram allows a reply for 7 days.",
 		"keepPro": "Keep Pro",
+		"pausedTitle": "DMs are paused.",
 		"reconnect": "Reconnect Instagram",
+		"reconnectToResume": "Reconnect @{{handle}} to resume. Your rules stay as they are.",
 		"seePlans": "See plans",
 		"sendThem": "Send them",
 		"trialEnds_one": "Your Pro trial ends in {{count}} day.",
@@ -144,6 +145,10 @@
 		"loadError": "Connections couldn't be loaded. Refresh to try again.",
 		"none": "No Instagram account connected yet. Connect your professional account to pick posts and send DMs.",
 		"notAvailable": "Instagram connections open soon.",
+		"paused": {
+			"body": "Instagram stopped accepting CommentVia's access for @{{handle}}. Comments that arrive before you reconnect get no DM. Your rules stay as they are.",
+			"title": "DMs are paused"
+		},
 		"permissions": "What CommentVia may do",
 		"reconnect": "Reconnect",
 		"renews": "Access renews automatically (next by {{date}}).",
@@ -494,6 +499,7 @@
 		"rule_paused": "Rule was paused"
 	},
 	"rulesList": {
+		"dmsPaused": "DMs paused",
 		"keywords": "Keywords",
 		"live": "Live",
 		"liveCount": "{{live}} of {{limit}} live",
@@ -520,6 +526,7 @@
 		"connections": "Instagram connection",
 		"health": {
 			"broken": "Needs reconnect",
+			"brokenHandle": "@{{handle}} · Needs reconnect",
 			"none": "Not connected",
 			"ok": "Connected · @{{handle}}"
 		},
@@ -565,6 +572,7 @@
 		"detail": {
 			"expired": "Older than 7 days: Instagram no longer allows a reply",
 			"held": "Waiting for an upgrade · {{days}} d left",
+			"paused": "DMs paused",
 			"queued": "In line",
 			"queuedMinutes": "In line · about {{minutes}} min",
 			"queuedSoon": "In line · under a minute"
