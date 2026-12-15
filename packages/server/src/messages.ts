@@ -1,14 +1,14 @@
 /**
  * What CommentVia sends on a creator's behalf (pure, no I/O): the DM text with the tracked link, the free-plan
- * branding line, the Inbox Assist tap-first and follow-first messages, and the rotating public reply.
+ * branding line, the Inbox Assist tap-first and follow-first messages, and the rotating public reply. The fixed texts
+ * come in the creator's language (`src/message-texts.ts`, English by default); the creator's own text is sent as is.
  */
 import type { OutgoingMessage } from "./graph-client";
+import { type MessageLanguage, MESSAGE_TEXTS, textsFor } from "./message-texts";
 
 /** Default public reply: tells people who do not follow the account where the DM landed (design-spec §5.5). */
-export const DEFAULT_PUBLIC_REPLY =
-	"Sent! If you don't follow me yet, check your message Requests 💌";
-export const BRANDING_LINE =
-	"Sent with CommentVia · https://commentvia.com/?ref=dm";
+export const DEFAULT_PUBLIC_REPLY = MESSAGE_TEXTS.en.publicReply;
+export const BRANDING_LINE = MESSAGE_TEXTS.en.branding;
 /** Quick-reply payload of the Inbox Assist tap: `cv_link:<reply event id>`. */
 export const TAP_PREFIX = "cv_link:";
 
@@ -28,7 +28,11 @@ const withoutLink = (rule: DmRule) =>
  */
 export const composeDm = (
 	rule: DmRule,
-	options: { trackedLink: string | null; branding: boolean },
+	options: {
+		trackedLink: string | null;
+		branding: boolean;
+		language?: MessageLanguage;
+	},
 ): string => {
 	const link =
 		options.trackedLink && isWebLink(rule.dmLink) ? options.trackedLink : null;
@@ -38,32 +42,42 @@ export const composeDm = (
 			? body.split(rule.dmLink).join(link)
 			: [body, link].filter(Boolean).join("\n\n");
 	}
-	return options.branding ? `${body}\n\n${BRANDING_LINE}` : body;
+	return options.branding
+		? `${body}\n\n${textsFor(options.language).branding}`
+		: body;
 };
 
 /** Inbox Assist "Ask them to tap first": the private reply carries a button instead of the link. */
 export const tapFirstMessage = (
 	rule: DmRule,
 	replyEventId: string,
-): OutgoingMessage => ({
-	text: [withoutLink(rule), "Tap below and I'll send you the link 👇"]
-		.filter(Boolean)
-		.join("\n\n"),
-	quickReplies: [
-		{ title: "Send me the link", payload: `${TAP_PREFIX}${replyEventId}` },
-	],
-});
+	language?: MessageLanguage,
+): OutgoingMessage => {
+	const texts = textsFor(language);
+	return {
+		text: [withoutLink(rule), texts.tapFirst].filter(Boolean).join("\n\n"),
+		quickReplies: [
+			{ title: texts.tapButton, payload: `${TAP_PREFIX}${replyEventId}` },
+		],
+	};
+};
 
 /** "Only send to followers": the tap came from someone who does not follow the account (one retry button). */
 export const followPromptMessage = (
 	username: string,
 	replyEventId: string,
-): OutgoingMessage => ({
-	text: `Follow @${username} first, then tap "Tap again" and I'll send you the link.`,
-	quickReplies: [
-		{ title: "Tap again", payload: `${TAP_PREFIX}${replyEventId}` },
-	],
-});
+	language?: MessageLanguage,
+): OutgoingMessage => {
+	const texts = textsFor(language);
+	return {
+		text: texts.followPrompt
+			.replace("{username}", username)
+			.replace("{button}", texts.tapAgain),
+		quickReplies: [
+			{ title: texts.tapAgain, payload: `${TAP_PREFIX}${replyEventId}` },
+		],
+	};
+};
 
 /**
  * Rotating public reply: the rule's variants (at most the plan's number), else its old single reply, else the
@@ -73,13 +87,15 @@ export const pickPublicReply = (
 	rule: { replyVariants: string[] | null; publicReply: string },
 	turn: number,
 	maxVariants: number,
+	language?: MessageLanguage,
 ): string => {
+	const fallback = textsFor(language).publicReply;
 	const variants = (rule.replyVariants ?? [])
 		.map((variant) => variant.trim())
 		.filter(Boolean)
 		.slice(0, Math.max(1, maxVariants));
 	if (variants.length === 0) {
-		return rule.publicReply.trim() || DEFAULT_PUBLIC_REPLY;
+		return rule.publicReply.trim() || fallback;
 	}
-	return variants[Math.abs(turn) % variants.length] ?? DEFAULT_PUBLIC_REPLY;
+	return variants[Math.abs(turn) % variants.length] ?? fallback;
 };
