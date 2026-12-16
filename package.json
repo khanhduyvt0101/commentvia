@@ -44,9 +44,6 @@
 		"@types/node": "^26.0.1",
 		"i18next-cli": "^1.64.2"
 	},
-	"patchedDependencies": {
-		"@react-router/dev@8.0.1": "patches/@react-router%2Fdev@8.0.1.patch"
-	},
 	"overrides": {
 		"@better-auth/api-key": "1.6.22",
 		"@better-auth/passkey": "1.6.22"

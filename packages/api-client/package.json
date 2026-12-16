@@ -16,8 +16,8 @@
 	"dependencies": {
 		"@commentvia/contract": "workspace:^",
 		"@commentvia/util": "workspace:^",
-		"@orpc/client": "1.14.6",
-		"@orpc/contract": "1.14.6",
+		"@orpc/client": "1.14.8",
+		"@orpc/contract": "1.14.8",
 		"better-auth": "1.6.22"
 	},
 	"description": "CommentVia typed API client (oRPC + Better Auth) and app URLs, used by the app and the website"

@@ -10,8 +10,8 @@
 		".": "./src/index.ts"
 	},
 	"dependencies": {
-		"@orpc/contract": "1.14.6",
-		"zod": "4.4.3"
+		"@orpc/contract": "1.14.8",
+		"zod": "4.6.7"
 	},
 	"description": "CommentVia oRPC contract (zod) shared by the API and its callers"
 }
