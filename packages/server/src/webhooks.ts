@@ -77,6 +77,7 @@ export const handleInstagramWebhook = async (
 		track("webhook_rejected", {
 			provider: "instagram",
 			reason: "bad_signature",
+			is_internal: false,
 		});
 		return text("Missing signature", 401);
 	}
@@ -84,6 +85,7 @@ export const handleInstagramWebhook = async (
 		track("webhook_rejected", {
 			provider: "instagram",
 			reason: "bad_signature",
+			is_internal: false,
 		});
 		return text("Invalid signature", 403);
 	}
@@ -94,6 +96,7 @@ export const handleInstagramWebhook = async (
 		track("webhook_rejected", {
 			provider: "instagram",
 			reason: "invalid_payload",
+			is_internal: false,
 		});
 		return text("Invalid payload", 400);
 	}
@@ -118,6 +121,7 @@ export const handleInstagramWebhook = async (
 				track("webhook_received", {
 					provider: "instagram",
 					event_type: "comments",
+					is_internal: false,
 				});
 				await recordComment(
 					{
@@ -141,6 +145,7 @@ export const handleInstagramWebhook = async (
 				track("webhook_received", {
 					provider: "instagram",
 					event_type: "messaging",
+					is_internal: false,
 				});
 				await recordTap({ igUserId, senderId, payload }, now);
 			}

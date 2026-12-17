@@ -7,6 +7,7 @@
  * so Polar redelivers. Payloads hold emails: never log them.
  */
 import { createHmac, timingSafeEqual } from "node:crypto";
+import { polarEnv } from "./billing-config";
 import { type BillingEffect, applyBillingEvent } from "./billing-sync";
 import { db } from "./db/client";
 import { billingEvents } from "./db/schema";
@@ -126,7 +127,11 @@ export const handlePolarWebhook = async (
 		now.getTime(),
 	);
 	if (check !== "ok") {
-		track("webhook_rejected", { provider: "polar", reason: "bad_signature" });
+		track("webhook_rejected", {
+			provider: "polar",
+			reason: "bad_signature",
+			is_internal: polarEnv() !== "production",
+		});
 		return text("Invalid signature", 403);
 	}
 	let event: { type?: unknown; data?: unknown } | null;
@@ -136,7 +141,11 @@ export const handlePolarWebhook = async (
 		event = null;
 	}
 	if (!event || typeof event !== "object") {
-		track("webhook_rejected", { provider: "polar", reason: "invalid_payload" });
+		track("webhook_rejected", {
+			provider: "polar",
+			reason: "invalid_payload",
+			is_internal: polarEnv() !== "production",
+		});
 		return text("Invalid payload", 400);
 	}
 	const { data } = event;
@@ -161,7 +170,12 @@ export const handlePolarWebhook = async (
 		});
 		return text("Retry later", 500);
 	}
-	track("webhook_received", { provider: "polar", event_type: type });
+	// Sandbox (test-mode) billing events are ours, not users' (tracking.md rule 6).
+	track("webhook_received", {
+		provider: "polar",
+		event_type: type,
+		is_internal: polarEnv() !== "production",
+	});
 	for (const effect of effects) {
 		try {
 			await runEffect(effect);

@@ -23,9 +23,10 @@ export interface Events extends CoreEvents {
     utm_content?: string;
     path: string;
   };
-  webhook_received: { provider: string; event_type: string };
-  webhook_rejected: { provider: string; reason: "bad_signature" | "invalid_payload" };
-  housekeeping_finished: { verifications: number; sessions: number };
+  /** System events carry `is_internal` themselves (tracking.md rule 6): true for test-mode traffic. */
+  webhook_received: { provider: string; event_type: string; is_internal: boolean };
+  webhook_rejected: { provider: string; reason: "bad_signature" | "invalid_payload"; is_internal: boolean };
+  housekeeping_finished: { verifications: number; sessions: number; is_internal: boolean };
   /** Example event of the oRPC router (`server/lib/router.ts`). */
   note_added: {};
   /** Money fact sent by the billing webhook only (tracking.md rule 3): a paid renewal. */
