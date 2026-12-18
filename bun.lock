@@ -39,6 +39,10 @@
         "kit-rollout": "./cli.ts",
       },
     },
+    "kit/core/security": {
+      "name": "@kit/security",
+      "version": "0.1.0",
+    },
     "kit/core/support-chat": {
       "name": "@kit/support-chat",
       "version": "0.1.0",
@@ -58,6 +62,9 @@
       "version": "0.2.0",
       "dependencies": {
         "web-vitals": "6.2.3",
+      },
+      "devDependencies": {
+        "@types/react": "^19.2.18",
       },
       "optionalDependencies": {
         "@rrweb/record": "2.2.2",
@@ -509,6 +516,8 @@
     "@kit/feedback": ["@kit/feedback@workspace:kit/core/feedback"],
 
     "@kit/rollout": ["@kit/rollout@workspace:kit/core/rollout"],
+
+    "@kit/security": ["@kit/security@workspace:kit/core/security"],
 
     "@kit/support-chat": ["@kit/support-chat@workspace:kit/core/support-chat"],
 
@@ -1721,6 +1730,8 @@
     "@kit/support-chat/@types/react": ["@types/react@19.3.3", "", { "dependencies": { "csstype": "^3.2.2" } }, "sha512-K8uWpJc4teiuOPdiP1umjeA9rGMgVPiXuoL66fcS1QlwBT1WMqY8PORmub9FadopIs+RCW6siYEs7Lpq+vDlog=="],
 
     "@kit/support-chat/react": ["react@19.3.1", "", {}, "sha512-QNhWdt7nrgVWWQG58QuGsAR3jv3Hbe4mb4vz7w2csnHavciZJgda1CPNaldF6eVxv90ud3jUXpKlHL69gO38yw=="],
+
+    "@kit/watch/@types/react": ["@types/react@19.3.3", "", { "dependencies": { "csstype": "^3.2.2" } }, "sha512-K8uWpJc4teiuOPdiP1umjeA9rGMgVPiXuoL66fcS1QlwBT1WMqY8PORmub9FadopIs+RCW6siYEs7Lpq+vDlog=="],
 
     "@modelcontextprotocol/sdk/content-type": ["content-type@1.0.5", "", {}, "sha512-nTjqfcBFEipKdXCv4YDQWCfmcLZKm81ldF0pAopTvyrFGVbcR6P/VAAd5G7N+0tTr8QqiU0tFadD6FK4NtJwOA=="],
 

@@ -9,12 +9,12 @@
 		"kit/core/*/*"
 	],
 	"scripts": {
-		"kit": "bun kit/core/cli/src/main.ts",
-		"autopilot": "bun kit/core/autopilot/src/main.ts",
-		"gate:fast": "bun kit/core/cli/src/main.ts gate fast",
-		"gate:full": "bun kit/core/cli/src/main.ts gate full",
-		"gate:deploy": "bun kit/core/cli/src/main.ts gate deploy",
-		"gate:extended": "bun kit/core/cli/src/main.ts gate extended",
+		"kit": "bun kit/core/config/bin/kit.ts kit/core/cli/src/main.ts",
+		"autopilot": "bun kit/core/config/bin/kit.ts kit/core/autopilot/src/main.ts",
+		"gate:fast": "bun kit/core/config/bin/kit.ts kit/core/cli/src/main.ts gate fast",
+		"gate:full": "bun kit/core/config/bin/kit.ts kit/core/cli/src/main.ts gate full",
+		"gate:deploy": "bun kit/core/config/bin/kit.ts kit/core/cli/src/main.ts gate deploy",
+		"gate:extended": "bun kit/core/config/bin/kit.ts kit/core/cli/src/main.ts gate extended",
 		"prepare": "bun kit/core/cli/scripts/hooks-install.ts",
 		"dev": "bun --filter '@commentvia/client' dev",
 		"dev:website": "bun --filter '@commentvia/website' dev",
@@ -43,5 +43,6 @@
 		"@tsconfig/bun": "^1.0.10",
 		"@types/node": "^26.0.1",
 		"i18next-cli": "^1.64.2"
-	}
+	},
+	"trustedDependencies": []
 }
