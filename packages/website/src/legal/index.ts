@@ -1,4 +1,5 @@
 import type { Language } from "../i18n";
+import { loadChunk } from "../lib/chunks";
 import type { LegalDocuments } from "./types";
 
 export { legalTitles } from "./titles";
@@ -22,7 +23,7 @@ const loaders: Record<Language, () => Promise<LegalDocuments>> = {
 const loaded: Partial<Record<Language, LegalDocuments>> = {};
 
 export async function loadLegal(language: Language): Promise<void> {
-	loaded[language] ??= await loaders[language]();
+	loaded[language] ??= await loadChunk(loaders[language]);
 }
 
 /** The documents of a loaded language (`loadLegal` first), or undefined. */

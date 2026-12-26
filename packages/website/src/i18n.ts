@@ -1,3 +1,4 @@
+import { loadChunk } from "./lib/chunks";
 import type en from "./locales/en/translation.json";
 
 export const supportedLanguages = [
@@ -77,7 +78,7 @@ const loaded: Partial<Record<Language, WebsiteTranslation>> = {};
 
 /** Loads a language's copy once; render only after it resolved (`content` is synchronous). */
 export async function loadLanguage(language: Language): Promise<void> {
-	loaded[language] ??= (await loaders[language]()).default;
+	loaded[language] ??= (await loadChunk(loaders[language])).default;
 }
 
 /** The copy of a loaded language (`loadLanguage` first; the page and the switcher always do). */

@@ -7,7 +7,7 @@ import { App } from "./app";
 import { preparePage } from "./entry-client";
 import "./styles/index.css";
 import { getPathLanguage, getPathPage } from "./site";
-import { initTelemetry } from "./telemetry";
+import { handleChunkError, initTelemetry } from "./telemetry";
 
 initTelemetry();
 
@@ -16,7 +16,7 @@ const pathname = window.location.pathname;
 const language = getPathLanguage(pathname) ?? "en";
 const page = getPathPage(pathname);
 
-void preparePage(language, page).then(() => {
+const start = () => {
 	hydrateRoot(
 		document.getElementById("root") as HTMLElement,
 		<StrictMode>
@@ -31,4 +31,9 @@ void preparePage(language, page).then(() => {
 			<App initialLanguage={language} page={page} />
 		</StrictMode>,
 	);
-});
+};
+
+// Without its copy the page is not hydrated: the prerendered HTML stays, readable and with working links.
+preparePage(language, page).then(start, (error) =>
+	handleChunkError(error, "page-start"),
+);

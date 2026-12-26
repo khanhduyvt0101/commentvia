@@ -29,6 +29,7 @@ import {
 	type SitePage,
 	type Theme,
 } from "./site";
+import { handleChunkError } from "./telemetry";
 
 export type AppProps = {
 	/** Language of the prerendered HTML (the path's language; `en` for `/`). */
@@ -42,6 +43,9 @@ async function switchTo(language: Language, page: SitePage) {
 	await loadLanguage(language);
 	if (isLegalPage(page)) await loadLegal(language);
 }
+
+const onChunkError = (error: unknown) =>
+	handleChunkError(error, "language-switch");
 
 export function App({ initialLanguage, page }: AppProps) {
 	const [language, setLanguage] = useState<Language>(initialLanguage);
@@ -59,14 +63,15 @@ export function App({ initialLanguage, page }: AppProps) {
 
 	const changeLanguage = (next: Language) => {
 		setMobileMenuOpen(false);
-		void switchTo(next, page).then(() => {
-			window.history.pushState(
-				null,
-				"",
-				`${getLanguagePath(next, page)}${page ? "/" : ""}`,
-			);
-			rememberLanguage(next);
-		});
+		const path = `${getLanguagePath(next, page)}${page ? "/" : ""}`;
+		switchTo(next, page).then(
+			() => {
+				window.history.pushState(null, "", path);
+				rememberLanguage(next);
+			},
+			// The copy did not arrive: open that language's own prerendered page instead.
+			() => window.location.assign(path),
+		);
 	};
 
 	const scrollToSection = (id: string) => {
@@ -89,20 +94,21 @@ export function App({ initialLanguage, page }: AppProps) {
 		}
 		// `/` is prerendered in English; a visitor without a language path gets their saved or browser language.
 		const detected = detectLanguage();
-		void switchTo(detected, page).then(() => {
+		switchTo(detected, page).then(() => {
 			window.history.replaceState(
 				null,
 				"",
 				`${getLanguagePath(detected, page)}${window.location.search}${window.location.hash}`,
 			);
 			rememberLanguage(detected);
-		});
+		}, onChunkError);
 	}, [page]);
 
 	useEffect(() => {
 		const syncLanguageFromPath = () => {
-			const next = getPathLanguage(window.location.pathname) ?? detectLanguage();
-			void switchTo(next, page).then(() => rememberLanguage(next));
+			const next =
+				getPathLanguage(window.location.pathname) ?? detectLanguage();
+			switchTo(next, page).then(() => rememberLanguage(next), onChunkError);
 		};
 		window.addEventListener("popstate", syncLanguageFromPath);
 		return () => window.removeEventListener("popstate", syncLanguageFromPath);
