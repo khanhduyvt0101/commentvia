@@ -29,5 +29,8 @@ export function initTelemetry(): void {
 		environment: import.meta.env.VITE_APP_ENV,
 		service: "app",
 		productionOrigins: [hostsFor({ kind: "production" }).app],
+		// Web vitals only where their library runs: it calls `Array.prototype.at` (Chrome 92+, Safari 15.4+) and
+		// throws on every metric without it.
+		sdk: { webVitals: typeof Array.prototype.at === "function" },
 	});
 }

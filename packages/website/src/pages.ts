@@ -1,5 +1,6 @@
 import type { ComponentType } from "react";
 import type { WebsiteTranslation } from "./i18n";
+import { loadChunk } from "./lib/chunks";
 
 type PageComponent = ComponentType<{ t: WebsiteTranslation }>;
 
@@ -7,7 +8,8 @@ type PageComponent = ComponentType<{ t: WebsiteTranslation }>;
 let checker: PageComponent | undefined;
 
 export async function loadCheckerPage(): Promise<void> {
-	checker ??= (await import("./pages/keyword-checker-page")).KeywordCheckerPage;
+	checker ??= (await loadChunk(() => import("./pages/keyword-checker-page")))
+		.KeywordCheckerPage;
 }
 
 export const checkerPage = (): PageComponent | undefined => checker;

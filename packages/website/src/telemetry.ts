@@ -8,6 +8,7 @@
  */
 import type { Events } from "@commentvia/util/events";
 import type { Track } from "@kit/watch/kit/events";
+import { loadChunk, recoverFromChunkError } from "./lib/chunks";
 
 type Kit = typeof import("./telemetry-kit");
 
@@ -30,14 +31,25 @@ export function captureHandled(
 	whenLoaded((loaded) => loaded.captureHandled(...args));
 }
 
+/** For a lazy chunk that failed after its retries: reload once, report only a failure that a reload did not fix. */
+export function handleChunkError(error: unknown, where: string): void {
+	void recoverFromChunkError(error).then((recovery) => {
+		if (recovery === "failed") captureHandled(error, { where });
+	});
+}
+
 /** Page views, uncaught errors and web vitals; replay stays off. Call once, in the browser. */
 export function initTelemetry(): void {
 	const load = () => {
-		void import("./telemetry-kit").then((loaded) => {
-			loaded.start();
-			kit = loaded;
-			for (const call of queue.splice(0)) call(loaded);
-		});
+		loadChunk(() => import("./telemetry-kit")).then(
+			(loaded) => {
+				loaded.start();
+				kit = loaded;
+				for (const call of queue.splice(0)) call(loaded);
+			},
+			// The page works without it, and without the SDK there is nothing to report with.
+			(error) => console.warn("telemetry did not load", error),
+		);
 	};
 	const idle = () => {
 		if ("requestIdleCallback" in window) {
